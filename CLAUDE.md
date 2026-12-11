@@ -1,0 +1,54 @@
+# Reglas del repositorio (leer SIEMPRE al empezar una sesión)
+
+Repositorio compartido de **dos personas** para hacer diapositivas universitarias (UNAM, Ing. Ambiental, Ilo, Perú).
+Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el tema y los integrantes debe bastar para generar las mejores diapositivas posibles.**
+
+## Al empezar una sesión (obligatorio)
+1. Leer `sesiones/HANDOFF.md` (dónde quedamos y qué sigue). Si el pedido es de un proyecto existente, leer también `proyectos/<proyecto>/README.md` y `notas/`.
+2. Leer `conocimiento/estilo-diapositivas.md` y `conocimiento/flujo-canva.md` antes de diseñar nada.
+3. Preguntar quién está trabajando hoy (cada persona puede tener preferencias propias; ver `conocimiento/preferencias-por-persona.md`).
+
+## Las 4 reglas base
+### Regla 1 – Orden total
+- Todo archivo va en su carpeta. Nada suelto en la raíz salvo `CLAUDE.md`, `README.md` y `.gitignore`.
+- Mapa de carpetas (detalle en `README.md`):
+  - `proyectos/<nombre-en-minusculas-con-guiones>/` → un proyecto = una carpeta, con `README.md`, `entregables/`, `material-de-apoyo/`, `notas/`.
+  - `conocimiento/` → reglas y aprendizajes que sirven para TODOS los proyectos (estilo, flujo, lecciones).
+  - `plantillas/` → moldes reutilizables (pedido corto, checklist, proyecto nuevo).
+  - `sesiones/` → `HANDOFF.md` (estado actual) e `historial/` (un archivo por sesión).
+- Nombres: sin espacios ni tildes en archivos/carpetas; versiones como `_v2`, `_v3`; fechas `AAAA-MM-DD`.
+- Para un proyecto nuevo, copiar `plantillas/proyecto-nuevo/`. No inventar estructuras distintas.
+- No duplicar: si una regla ya existe en `conocimiento/`, editarla ahí, no crear otra copia.
+- Archivos de otros (material original, fotos de pizarra) se guardan tal cual en `material-de-apoyo/`; no se modifican.
+
+### Regla 2 – Cierre de sesión con guía de continuación (obligatorio)
+- **Al final de cada sesión, PREGUNTAR**: «¿Guardo todo y dejo la guía para que el próximo Claude continúe?». Hacerlo también si la persona dice “listo”, “chau”, “terminamos”, “por hoy basta” o si la sesión parece cerrarse.
+- Si dice sí (o la sesión se corta y ya se confirmó antes), hacer en este orden:
+  1. Guardar todo lo trabajado en su carpeta correcta.
+  2. Reescribir `sesiones/HANDOFF.md` usando `plantillas/handoff-sesion.md` (qué se hizo, qué falta, qué NO se tocó, decisiones, enlaces, siguiente paso exacto).
+  3. Crear `sesiones/historial/AAAA-MM-DD_<proyecto>_<quien>.md` con el resumen de la sesión.
+  4. Actualizar `proyectos/<proyecto>/notas/historial-y-decisiones.md` y el `README.md` del proyecto (estado + enlaces).
+  5. Pasar lo aprendido que sirva para otros trabajos a `conocimiento/`.
+  6. Commit con mensaje claro y `git push` a la rama de trabajo.
+- La guía debe estar escrita para un Claude **sin contexto**: no asumir que recuerda nada. Incluir qué parte NO avanzó y por qué.
+- Si un enlace (Canva, artefacto) es la única copia de algo, anotarlo en el README del proyecto.
+
+### Regla 3 – Tomarse el proyecto en serio: mensaje corto → mejores diapositivas
+- Seguir `conocimiento/proceso-pedido-corto.md`: del tema + integrantes se deduce todo lo demás (universidad, curso, estructura, estilo) y solo se pregunta lo que realmente falta.
+- Calidad antes que velocidad: investigar con fuentes reales y verificables (DOI, normas peruanas vigentes), APA 7, imágenes reales con crédito. **Nunca inventar datos, citas, cifras ni normas**; si no se pudo verificar, decirlo y marcarlo en las notas.
+- Revisar cada diapositiva (miniatura) antes de entregar y pasar `plantillas/checklist-entrega.md`.
+- Cada corrección que haga la persona (“no me gustó X”) se convierte en regla en `conocimiento/` para no repetir el error.
+
+### Regla 4 – Mejorar las reglas por iniciativa propia
+- Si se detecta una regla, truco o práctica que haría el trabajo mejor, **agregarla directamente** (en `CLAUDE.md` si es de proceso, en `conocimiento/` si es de diseño/técnica) y avisar en una línea. No hace falta pedir permiso para reglas; sí para borrar o cambiar las existentes de la otra persona.
+- Mantener este archivo corto: el detalle va en `conocimiento/`.
+
+## Reglas adicionales (agregadas por iniciativa, regla 4)
+- **Dos personas, una rama sin choques**: antes de trabajar, `git pull`; trabajar en la rama indicada por la sesión; commits pequeños y frecuentes; al terminar, push. Si hay conflicto, no sobrescribir el trabajo del otro: fusionar a mano.
+- **No hacer PR ni tocar `main` salvo que se pida.**
+- **Datos personales**: nombres y códigos de estudiante solo en portadas/informes que los necesiten; nunca contraseñas, tokens ni claves. Si el repo es público, no subir material con datos personales sin avisar.
+- **Archivos pesados**: no subir archivos > 25 MB sin avisar; preferir enlace (Canva/Drive) + nota en el README.
+- **Diapositivas en Canva**: las ediciones expiran si no se guardan; commit de la herramienta cada 2–3 diapositivas (ver `conocimiento/flujo-canva.md`). Canva no borra páginas ni diseños: archivar en carpeta y avisar.
+- **Fuente de verdad del estado** = `sesiones/HANDOFF.md`. Si algo contradice al HANDOFF, preguntar.
+- **Lo no verificado se etiqueta** `[SIN VERIFICAR]` en notas y guías para que no se exponga como hecho.
+- **Guía de exposición** por cada deck: qué decir por diapositiva, preguntas probables con respuesta y qué recortar si falta tiempo (modelo: guía SINANPE).
