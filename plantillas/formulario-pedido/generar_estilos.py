@@ -14,7 +14,9 @@ SELLO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/
 W, H = 960, 540
 
 def font(fam, w=700, size=30):
-    return ImageFont.truetype(os.path.join(FONTS, fam, "files", f"{fam}-latin-{w}-normal.woff"), size)
+    f = os.path.join(FONTS, fam, "files", f"{fam}-latin-{w}-normal.woff")
+    if not os.path.exists(f): f = os.path.join(FONTS, fam, "files", f"{fam}-latin-400-normal.woff")
+    return ImageFont.truetype(f, size)
 
 def foto(name, w, h, focus=(0.5, 0.5)):
     im = Image.open(os.path.join(FOTOS, name)).convert("RGB"); sw, sh = im.size; r = w / h
@@ -118,6 +120,125 @@ ESTILOS = [
     ("industrial", lambda: banda("industrial", "#263238", "#f2b705", "#1a1a1a", "#eceff1", "#f2b705", "oswald", "source-sans-3")),
 ]
 
+# ---------- temáticos nuevos (2026-12-12) ----------
+import math, random
+
+def motivo_curvas(d, col, x0=0, y0=0, w=W, h=H, n=9):
+    """Curvas de nivel (cartografía)."""
+    for k in range(n):
+        cx, cy, r = x0 + w * 0.82, y0 + h * 0.85, 60 + k * 42
+        d.arc([cx - r * 1.4, cy - r, cx + r * 1.4, cy + r], 180, 300, fill=col, width=2)
+
+def motivo_cuadricula(d, col, paso=24, y0=76):
+    for x in range(0, W, paso): d.line([x, y0, x, H], fill=col)
+    for y in range(y0, H, paso): d.line([0, y, W, y], fill=col)
+
+def motivo_olas_arena(d, col):
+    for k in range(4):
+        y = H - 22 - k * 9
+        d.line([(x, y + 4 * math.sin(x / 40 + k)) for x in range(0, W, 6)], fill=col, width=2)
+
+def tematico(fondo, tit, txt, acento, ftit, ftxt, foto_n="sucia.jpg", banda=None, banda_txt=None, motivo=None, mcol=None):
+    img, d = base(fondo)
+    if motivo == "cuadricula": motivo_cuadricula(d, mcol)
+    d.rectangle([0, 0, W, 76], fill="#ffffff"); logos(img)
+    if banda:
+        d.rectangle([0, 76, W, 150], fill=banda)
+        texto(d, (40, 94), TITULO, font(ftit, 700, 32), banda_txt, 880); y = 190; fy = 170; fh = 330
+    else:
+        d.line([0, 76, W, 76], fill="#c8d3dc", width=2)
+        y = texto(d, (40, 100), TITULO, font(ftit, 700, 38), tit, 470) + 30; fy = 104; fh = 380
+    if motivo == "curvas": motivo_curvas(d, mcol)
+    if motivo == "olas": motivo_olas_arena(d, mcol)
+    img.paste(foto(foto_n, 400, fh), (W - 440, fy))
+    fx = font(ftxt, 400, 23); fb = font(ftxt, 700, 23)
+    for ln in LINEAS:
+        k, v = ln.split("  ", 1); d.text((40, y), k, font=fb, fill=acento); texto(d, (92, y), v, fx, txt, 360); y += 64 if not banda else 70
+    d.text((40, H - 40), nota(foto_n), font=font(ftxt, 400, 12), fill=txt)
+    return img
+
+ESTILOS += [
+    ("desierto", lambda: tematico("#ffffff", "#7a5c2e", "#2b2418", "#b07d2b", "montserrat", "source-sans-3", banda="#d9c49a", banda_txt="#3e2f16", motivo="olas", mcol="#e6d6b3")),
+    ("lomas", lambda: tematico("#eef2ef", "#3d5a47", "#1f2a23", "#5f7f6a", "nunito", "nunito", foto_n="portada.jpg")),
+    ("aire", lambda: tematico("#eaf4fc", "#1565c0", "#1b2733", "#1e88e5", "nunito", "nunito", foto_n="portada.jpg")),
+    ("solar", lambda: tematico("#ffffff", "#263238", "#263238", "#f9a825", "montserrat", "montserrat", banda="#f9a825", banda_txt="#1a1a1a")),
+    ("reciclaje", lambda: tematico("#ffffff", "#2e3b2f", "#222222", "#7cb342", "nunito", "nunito", banda="#455a64", banda_txt="#ffffff")),
+    ("laboratorio", lambda: tematico("#ffffff", "#283593", "#1c1f33", "#00acc1", "source-sans-3", "source-sans-3", foto_n="muestreo.jpg", motivo="cuadricula", mcol="#eef1fa")),
+    ("cartografia", lambda: tematico("#f6f7f2", "#2f4f4f", "#1f2a2a", "#c0392b", "merriweather", "source-sans-3", foto_n="portada.jpg", motivo="curvas", mcol="#d7dccd")),
+    ("glaciar", lambda: tematico("#f5fafd", "#1f3b4d", "#1a2a33", "#4a90a4", "montserrat", "montserrat", foto_n="portada.jpg", banda="#4a90a4", banda_txt="#ffffff")),
+    ("agricola", lambda: tematico("#ffffff", "#556b2f", "#25291c", "#c9a227", "merriweather", "source-sans-3", foto_n="portada.jpg")),
+    ("salud", lambda: tematico("#ffffff", "#212121", "#212121", "#c62828", "montserrat", "source-sans-3", banda="#eceff1", banda_txt="#b71c1c")),
+]
+
+# ---------- informales ----------
+def pizarra():
+    img, d = base("#2f4f3a")
+    d.rectangle([0, 0, W, H], outline="#7a5230", width=14)
+    d.rectangle([14, 14, W - 14, 84], fill="#2f4f3a"); d.rectangle([24, 18, 110, 78], fill="#f4f1e8"); d.rectangle([W - 96, 18, W - 24, 78], fill="#f4f1e8"); logos(img, 21, 54)
+    ft = font("caveat", 700, 50); fx = font("caveat", 400, 32)
+    y = texto(d, (44, 96), TITULO, ft, "#f4f1e8", 480, 1.0) + 16
+    for ln in LINEAS:
+        k, v = ln.split("  ", 1); d.text((44, y), k, font=font("caveat", 700, 32), fill="#ffd54f"); texto(d, (96, y), v, fx, "#f4f1e8", 380, 1.0); y += 70
+    ph = foto("sucia.jpg", 380, 300); fr = Image.new("RGB", (396, 316), "#f4f1e8"); fr.paste(ph, (8, 8)); img.paste(fr, (W - 440, 120))
+    d.text((44, H - 46), nota("sucia.jpg"), font=font("nunito", 400, 12), fill="#cfd8cc")
+    return img
+
+def cuaderno():
+    img, d = base("#ffffff")
+    for y in range(110, H, 34): d.line([0, y, W, y], fill="#cfe0f5")
+    d.line([70, 76, 70, H], fill="#f08a8a", width=2)
+    d.rectangle([0, 0, W, 76], fill="#ffffff"); logos(img)
+    ft = font("patrick-hand", 400, 46); fx = font("patrick-hand", 400, 28)
+    y = texto(d, (88, 92), TITULO, ft, "#1a3a8a", 440, 1.0) + 20
+    for ln in LINEAS:
+        k, v = ln.split("  ", 1); d.text((88, y), k, font=fx, fill="#c62828"); texto(d, (134, y), v, fx, "#222222", 340, 1.0); y += 68
+    ph = foto("muestreo.jpg", 330, 300); fr = Image.new("RGB", (350, 360), "#ffffff"); fr.paste(ph, (10, 10))
+    fr = fr.rotate(3, expand=True, fillcolor="#ffffff"); img.paste(fr, (W - 410, 110))
+    d.rectangle([W - 300, 100, W - 220, 122], fill="#f6e58d")
+    d.text((88, H - 36), nota("muestreo.jpg"), font=font("nunito", 400, 12), fill="#555555")
+    return img
+
+def pop():
+    img, d = base("#ffd23f")
+    d.rectangle([0, 0, W, 76], fill="#ffffff"); logos(img)
+    ft = font("bebas-neue", 400, 64); fx = font("nunito", 700, 23)
+    y = texto(d, (40, 92), TITULO.upper(), ft, "#111111", 470, 0.95) + 20
+    for ln in LINEAS:
+        k, v = ln.split("  ", 1); d.rectangle([40, y + 2, 78, y + 30], fill="#111111"); d.text((46, y + 2), k, font=fx, fill="#ffd23f"); texto(d, (92, y), v, fx, "#111111", 360); y += 64
+    ph = foto("sucia.jpg", 390, 380); d.rectangle([W - 446, 110, W - 34, 502], fill="#111111"); img.paste(ph, (W - 440, 116))
+    d.text((40, H - 34), nota("sucia.jpg"), font=font("nunito", 400, 12), fill="#333333")
+    return img
+
+def polaroid():
+    img, d = base("#e9e1d3")
+    d.rectangle([0, 0, W, 76], fill="#ffffff"); logos(img)
+    ft = font("caveat", 700, 48); fx = font("nunito", 400, 20)
+    texto(d, (40, 86), TITULO, ft, "#3b2f2a", 880, 1.0)
+    for i, (n, ln, rot) in enumerate(zip(["muestreo.jpg", "sucia.jpg", "portada.jpg"], LINEAS, [-4, 2, -2])):
+        ph = foto(n, 250, 200); fr = Image.new("RGB", (270, 290), "#ffffff"); fr.paste(ph, (10, 10))
+        fd = ImageDraw.Draw(fr); texto(fd, (14, 218), ln.split("  ", 1)[1], font("caveat", 700, 24), "#333333", 245, 1.0)
+        fr = fr.convert("RGBA").rotate(rot, expand=True, resample=Image.BICUBIC)
+        img.paste(fr, (30 + i * 305, 175), fr)
+    d.text((40, H - 30), nota("muestreo.jpg", "sucia.jpg", "portada.jpg"), font=font("nunito", 400, 12), fill="#4a3f38")
+    return img
+
+def smurf():
+    img, d = base("#0b0f14")
+    for y in range(80, H, 4): d.line([0, y, W, y], fill="#0e141b")
+    d.rectangle([0, 0, W, 76], fill="#ffffff"); logos(img)
+    ft = font("jetbrains-mono", 700, 32); fx = font("jetbrains-mono", 400, 19)
+    d.text((40, 96), "> analisis --rio osmore", font=fx, fill="#39ff14")
+    y = texto(d, (40, 128), TITULO, ft, "#4fc3f7", 470, 1.15) + 22
+    for ln in LINEAS:
+        k, v = ln.split("  ", 1); d.text((40, y), "[" + k + "]", font=font("jetbrains-mono", 700, 19), fill="#39ff14"); texto(d, (104, y), v, fx, "#d8f3ff", 360); y += 58
+    ph = foto("sucia.jpg", 400, 360); d.rectangle([W - 444, 110, W - 36, 478], outline="#4fc3f7", width=3); img.paste(ph, (W - 440, 114))
+    d.text((40, H - 34), nota("sucia.jpg"), font=font("jetbrains-mono", 400, 11), fill="#7fa7b8")
+    return img
+
+ESTILOS += [("pizarra", pizarra), ("cuaderno", cuaderno), ("pop", pop), ("polaroid", polaroid), ("smurf", smurf)]
+
+solo = set(sys.argv[3:])
 for clave, fn in ESTILOS:
+    if solo and clave not in solo: continue
     fn().save(os.path.join(OUT, f"estilo_{clave}.jpg"), quality=80)
     print("ok", clave)

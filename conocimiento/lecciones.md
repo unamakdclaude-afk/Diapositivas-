@@ -22,3 +22,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-12 – Refs G (279 diapos) y H (34): pasan 13. Lección: incluso las buenas fotos fallan si llevan 12+ líneas de texto; marcar la imagen (círculo/flecha) es lo que más la hace explicar.
 - 2026-12-12 – Formulario: sbx pidió que NO muestre los pasos, solo las preguntas, y que se llame «Diapositivas pro hacker smurf».
 - 2026-12-12 – sbx: el formulario debe ofrecer al menos 10 estilos, cada uno con una imagen de ejemplo → 12 estilos en `catalogo-estilos.md` con vistas previas.
+- 2026-12-12 – sbx pidió 10 estilos temáticos más y 5 informales → 27 estilos en 3 grupos (clásicos, temáticos, informales).
