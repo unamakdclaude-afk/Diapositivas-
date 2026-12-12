@@ -198,3 +198,16 @@ No se guardó el PDF original: pesa 27 MB (> 25 MB) y trae nombres de estudiante
 de gradiente (caricaturas), p151 ciclo dibujado a mano con flechas, p211 nota de cuaderno pegada, p081 fondo oscuro ilustrado.
 Descartadas (resto): pastillas redondeadas A/B/C/D con imágenes chicas, títulos dentro de cápsulas, tablas y textos diminutos,
 fondos negros con letra fina ilegible, «Gracias»/«Thank you», índices, caricaturas.
+
+## Inventario de ambientaciones «solo temática informal» (regla secundaria, revisión de TODAS las referencias, 2026-12-12)
+| Ref | Ambientación tomada | Diseño informal que la usa |
+| --- | --- | --- |
+| A | verde y blanco con motivo natural | floral |
+| C | acuarela de mar, olas y corales en esquinas | acuarela_mar |
+| E | crema con garabatos rosados (cerebros) | manchas_rosa (sin doodles repetidos en títulos) |
+| F | banda diagonal granate + rosa | diagonal |
+| G | menta con garabatos médicos; papel kraft; manchas rosadas | garabatos, papel_kraft, manchas_rosa |
+| H | lila con degradado | (ya cubierto por «lila académico») |
+| L | verde bosque oscuro + crema, puntos | pitch_verde |
+| M | marco pastel dibujado; noche con estrellas; beige con ondas; glóbulos rojos; cuaderno rosa con cinta | marco_pastel, noche_estrellas, ondas_beige, globulos, cuaderno_rosa |
+Todos respetan las reglas principales: fotos reales, ≥ 1 imagen por diapositiva, texto corto y legible, créditos.

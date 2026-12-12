@@ -44,3 +44,38 @@ nombre de la fuente; en Canva todas existen.
 | pop | Pop | #FFD23F | #111111 | negro sobre amarillo | Bebas Neue / Nunito Bold | foto con marco negro grueso, etiquetas P1–P3 en bloque negro |
 | polaroid | Polaroid | #E9E1D3 | #3B2F2A | – | Caveat / Nunito | 3 fotos tipo instantánea, leyenda a mano, giros −4°/2°/−2° |
 | smurf | Hacker smurf | #0B0F14 con líneas de escaneo | #4FC3F7 / #D8F3FF | #39FF14 | JetBrains Mono | línea de comando arriba, foto con borde #4FC3F7 |
+
+## Ampliación 2026-12-12: 50 diseños para la UNAM y 10 para la UCSG
+Código: `plantillas/formulario-pedido/disenos_extra.py` (motivos y layouts), llamado desde `generar_estilos.py`
+(`UNI=ucsg` genera los de Medicina en `estilos_ucsg/` con imágenes médicas de ejemplo).
+
+**UNAM – 50** = 12 clásicos + 21 temáticos + 17 informales.
+| Clave | Grupo | Fondo / títulos / acento | Fuentes | Detalle |
+| --- | --- | --- | --- | --- |
+| cobalto | clásico | #FFFFFF / #1D3FBB / #1D3FBB | Raleway | – |
+| esmeralda | clásico | banda #046C4E con título blanco | Raleway | – |
+| grafito | clásico | #F4F4F4 / #2B2B2B / coral #FF5A36 | DM Serif Display / Source Sans 3 | – |
+| indigo | clásico | foto de fondo + velo #141846 / blanco / #FFD166 | Playfair Display / Source Sans 3 | portada o diapositivas de impacto |
+| minimal | clásico | #FFFFFF / #111111 / #1F3864 | EB Garamond / Source Sans 3 | línea negra bajo la franja |
+| arena_carbon | clásico | #F2EFE9, banda #222222 / #F2EFE9 / #C27C3A | Anton (MAYÚSCULAS) / Source Sans 3 | – |
+| humedal | temático | #FFFFFF / #2F6F73 / #8FB339 | Nunito | juncos al pie |
+| mineria | temático | banda #3A3A3A con título #F4C542 / #D4A017 | Oswald / Source Sans 3 | montañas al pie |
+| pesca | temático | #0B2D4F / blanco / #FFB703 | Montserrat | burbujas |
+| volcan | temático | #FFFFFF / #7A2E1F / #E85D04 | Merriweather / Source Sans 3 | silueta de volcán |
+| urbano | temático | #F5F5F5 / #263238 / #00897B | Raleway | siluetas de ciudad bajas |
+| acuarela_mar | informal | #EEF7FB / #0B4F7C / #1D7FB8 | Fredoka | acuarela azul + corales (Ref C) |
+| floral | informal | #FFFFFF / #2F5D3A / #5A8F5F | Playfair Display / Raleway | ramas de hojas en esquinas (Ref A) |
+| garabatos | informal | #DFF1EA / #1F4D45 / #2A9D8F | Quicksand | garabatos + cinta (Ref G) |
+| papel_kraft | informal | #E3CFA6 / #4A3422 / #7A4B2A | Patrick Hand | foto pegada inclinada (Ref G) |
+| manchas_rosa | informal | #FFFFFF / #B0304A / #E05B7A | Raleway | manchas rosadas (Ref G/E) |
+| marco_pastel | informal | #FDF8F2 / #3C3A6E / #8E7CC3 | Caveat / Nunito | marco dibujado (Ref M) |
+| noche_estrellas | informal | #1D2433 / #F6D365 / #F6D365 | Caveat / Nunito | estrellas y luna (Ref M) |
+| ondas_beige | informal | #F3ECE3 / #5A3E2B / #A0704C | EB Garamond / Source Sans 3 | ondas suaves (Ref M) |
+| globulos | informal | #8E0F1D / blanco / #FFC2C8 | DM Serif Display / Source Sans 3 | glóbulos en los bordes (Ref M) |
+| cuaderno_rosa | informal | #FDE4E8 / #C2185B / #E91E63 | Patrick Hand | punteado + cinta (Ref M) |
+| pitch_verde | informal | #12352A / #F1E9D2 / #9CCC65 | Anton (MAYÚSCULAS) / Source Sans 3 | punteado (Ref L, Daniel) |
+| diagonal | informal | #FFF4F5, banda #8E1B2C + #E7A3AD | Oswald / Source Sans 3 | bandas diagonales (Ref F) |
+
+**UCSG Medicina – 10** = 5 formales (sobrio_ucsg #FFFFFF/#8A1C2B Poppins; clinico banda #0D47A1 + #00897B Raleway; editorial;
+tecnico; radiologia #0B0F19/blanco/#4FC3F7 con borde celeste en la imagen) + 5 informales (pizarra, cuaderno_rosa, garabatos,
+manchas_rosa, polaroid).

@@ -261,6 +261,16 @@ def smurf():
 
 ESTILOS += [("pizarra", pizarra), ("cuaderno", cuaderno), ("pop", pop), ("polaroid", polaroid), ("smurf", smurf)]
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import disenos_extra
+NUEVOS_UNAM, NUEVOS_UCSG = disenos_extra.instalar(globals())
+if UNI == "ucsg":  # 10 diseños para Medicina: 5 formales + 5 informales
+    todos = dict(ESTILOS + NUEVOS_UNAM + NUEVOS_UCSG)
+    ESTILOS = [(k, todos[k]) for k in ["sobrio_ucsg", "clinico", "editorial", "tecnico", "radiologia",
+                                       "pizarra", "cuaderno_rosa", "garabatos", "manchas_rosa", "polaroid"]]
+else:
+    ESTILOS += NUEVOS_UNAM
+
 solo = set(sys.argv[3:])
 for clave, fn in ESTILOS:
     if solo and clave not in solo: continue

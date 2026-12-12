@@ -123,7 +123,7 @@ body.ucsg .tabs button[aria-selected=true]{color:#8a1c2b}
     <label><input type="checkbox" name="formato" value="canva"> Canva</label>
   </div>
 
-  <label>Estilo <small>(27 estilos: clásicos, temáticos e informales; toca uno para elegirlo)</small></label>
+  <label>Estilo <small id="estilosN"></small></label>
   <div class="estilos" id="estilos"></div>
 
   <label for="info">Libros, artículos, enlaces o información que debe usar</label>
@@ -183,58 +183,70 @@ function setUni(u, desdeClic){
   $("#uniTxt").textContent = c.txt; $("#logosLbl").textContent = c.logos;
   $("#tema").placeholder = c.tema; $("#curso").placeholder = c.curso; $("#integrantes").placeholder = c.integ;
   if (desdeClic){ const r = document.querySelector('input[name=citas][value="' + c.citas + '"]'); if (r) r.checked = true; }
-  document.querySelectorAll("#estilos img").forEach(im => { im.src = (u === "ucsg" ? "estilos_ucsg/estilo_" : "estilos/estilo_") + im.dataset.k + ".jpg"; });
+  pintarEstilos();
   if (location.hash !== "#" + u) history.replaceState(null, "", "#" + u);
   if (typeof render === "function") render();
 }
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => setUni(b.dataset.uni, true)));
 addEventListener("hashchange", () => { const u = location.hash === "#ucsg" ? "ucsg" : "unam"; if (u !== UNIV) setUni(u, true); });
 
-const ESTILOS = [
-  ["Clásicos", [
-    ["sobrio","Sobrio","Blanco y azul marino. Sirve para cualquier curso."],
-    ["hueso","Hueso","Fondo hueso y azul petróleo, letra Poppins."],
-    ["lila","Lila académico","Fondo lila suave y títulos violeta."],
-    ["noche","Noche","Fondo azul oscuro y texto blanco. Luce en salas oscuras."],
-    ["editorial","Editorial","Foto a media página y título grande. Mucho impacto."],
-    ["tecnico","Técnico","Blanco y negro, fotos numeradas. Datos y monitoreo."]]],
-  ["Temáticos", [
-    ["oceano","Océano","Azules de mar. Agua, costa, pesca."],
-    ["turquesa","Turquesa costero","Banda turquesa. Costa y mar de Ilo."],
-    ["desierto","Desierto costero","Arena y ocre. Costa desértica de Moquegua e Ilo."],
-    ["lomas","Lomas","Verde neblina y gris. Lomas costeras, ecosistemas frágiles."],
-    ["bosque","Bosque","Blanco y verde. Biodiversidad, áreas protegidas."],
-    ["agricola","Agrícola","Verde oliva y trigo. Riego, cultivos, suelos agrícolas."],
-    ["tierra","Tierra","Tonos tierra y títulos con serifa. Suelos, geología, minería."],
-    ["glaciar","Glaciar","Azul hielo. Montaña, glaciares, recursos hídricos."],
-    ["aire","Aire","Celeste cielo. Calidad del aire, atmósfera, clima."],
-    ["solar","Energía solar","Amarillo sol y gris. Energías renovables."],
-    ["reciclaje","Reciclaje","Gris y verde lima. Residuos sólidos, economía circular."],
-    ["laboratorio","Laboratorio","Cuadrícula y azul cobalto. Química, análisis, métodos."],
-    ["cartografia","Cartografía","Curvas de nivel y puntos rojos. SIG, mapas, cuencas."],
-    ["salud","Salud pública","Gris y rojo. Epidemiología, toxicología, riesgos."],
-    ["granate","Granate","Banda granate con el título. Salud, medicina."],
-    ["industrial","Industrial","Carbón y amarillo. Industria, contaminación, seguridad."]]],
-  ["Informales", [
-    ["pizarra","Pizarra","Tiza sobre pizarra verde y letra a mano."],
-    ["cuaderno","Cuaderno","Hoja rayada, margen rojo y foto pegada con cinta."],
-    ["pop","Pop","Amarillo y negro, títulos de póster."],
-    ["polaroid","Polaroid","Fotos instantáneas con su leyenda escrita a mano."],
-    ["smurf","Hacker smurf","Negro, azul pitufo y verde terminal."]]]
-];
-{
-  const box = $("#estilos");
-  const auto = el("label"); const ai = el("input"); ai.type = "radio"; ai.name = "estilo"; ai.value = "auto"; ai.checked = true;
+const D = {
+  sobrio:["Sobrio","Blanco y azul marino. Sirve para cualquier curso."], hueso:["Hueso","Fondo hueso y azul petróleo."],
+  lila:["Lila académico","Fondo lila suave y títulos violeta."], noche:["Noche","Fondo azul oscuro y texto blanco."],
+  editorial:["Editorial","Foto a media página y título grande."], tecnico:["Técnico","Fotos numeradas con su resultado."],
+  cobalto:["Cobalto","Blanco y azul cobalto, letra Raleway."], esmeralda:["Esmeralda","Banda verde esmeralda con el título."],
+  grafito:["Grafito","Gris claro, títulos con serifa y acento coral."], indigo:["Índigo","Foto de fondo con velo índigo."],
+  minimal:["Minimal","Blanco y negro, títulos Garamond."], arena_carbon:["Arena y carbón","Banda negra y títulos en mayúsculas."],
+  oceano:["Océano","Azules de mar. Agua, costa, pesca."], turquesa:["Turquesa costero","Banda turquesa. Costa y mar de Ilo."],
+  desierto:["Desierto costero","Arena y ocre. Costa de Moquegua e Ilo."], lomas:["Lomas","Verde neblina. Lomas costeras."],
+  bosque:["Bosque","Blanco y verde. Biodiversidad."], agricola:["Agrícola","Verde oliva y trigo. Riego, cultivos."],
+  tierra:["Tierra","Tonos tierra. Suelos, geología."], glaciar:["Glaciar","Azul hielo. Montaña, recursos hídricos."],
+  aire:["Aire","Celeste cielo. Calidad del aire."], solar:["Energía solar","Amarillo sol. Renovables."],
+  reciclaje:["Reciclaje","Gris y verde lima. Residuos sólidos."], laboratorio:["Laboratorio","Cuadrícula y cobalto. Métodos."],
+  cartografia:["Cartografía","Curvas de nivel. SIG, cuencas."], salud:["Salud pública","Gris y rojo. Riesgos."],
+  granate:["Granate","Banda granate. Salud, toxicología."], industrial:["Industrial","Carbón y amarillo. Industria."],
+  humedal:["Humedal","Juncos al pie. Humedales, aves."], mineria:["Minería","Montañas y dorado. Minería, pasivos."],
+  pesca:["Pesca","Azul profundo con burbujas. Pesca, mar."], volcan:["Volcán","Silueta de volcán. Riesgos, geología."],
+  urbano:["Urbano","Siluetas de ciudad. Gestión urbana."],
+  pizarra:["Pizarra","Tiza sobre pizarra verde."], cuaderno:["Cuaderno","Hoja rayada y foto con cinta."],
+  pop:["Pop","Amarillo y negro, títulos de póster."], polaroid:["Polaroid","Fotos instantáneas con leyenda a mano."],
+  smurf:["Hacker smurf","Negro, azul pitufo y verde terminal."], acuarela_mar:["Acuarela marina","Manchas de acuarela y corales."],
+  floral:["Floral","Ramas de hojas en las esquinas."], garabatos:["Garabatos","Menta con garabatos y cinta."],
+  papel_kraft:["Papel kraft","Papel kraft, foto pegada y letra a mano."], manchas_rosa:["Manchas rosa","Manchas rosadas orgánicas."],
+  marco_pastel:["Marco pastel","Marco dibujado a mano, lavanda."], noche_estrellas:["Noche estrellada","Azul noche, estrellas y letra a mano."],
+  ondas_beige:["Ondas beige","Beige con ondas suaves."], globulos:["Glóbulos","Fondo rojo con glóbulos."],
+  cuaderno_rosa:["Cuaderno rosa","Rosa punteado, foto con cinta."], pitch_verde:["Pitch verde","Verde bosque oscuro y crema."],
+  diagonal:["Diagonal","Banda diagonal granate y rosa."],
+  sobrio_ucsg:["Sobrio UCSG","Blanco y granate del emblema."], clinico:["Clínico","Banda azul clínico."],
+  radiologia:["Radiología","Fondo oscuro, imagen con borde celeste."]
+};
+const LISTAS = {
+  unam: [["Clásicos", ["sobrio","hueso","lila","noche","editorial","tecnico","cobalto","esmeralda","grafito","indigo","minimal","arena_carbon"]],
+         ["Temáticos", ["oceano","turquesa","desierto","lomas","bosque","agricola","tierra","glaciar","aire","solar","reciclaje","laboratorio","cartografia","salud","granate","industrial","humedal","mineria","pesca","volcan","urbano"]],
+         ["Informales", ["pizarra","cuaderno","pop","polaroid","smurf","acuarela_mar","floral","garabatos","papel_kraft","manchas_rosa","marco_pastel","noche_estrellas","ondas_beige","globulos","cuaderno_rosa","pitch_verde","diagonal"]]],
+  ucsg: [["Formales", ["sobrio_ucsg","clinico","editorial","tecnico","radiologia"]],
+         ["Informales", ["pizarra","cuaderno_rosa","garabatos","manchas_rosa","polaroid"]]]
+};
+function pintarEstilos(){
+  const box = $("#estilos"); const prev = (document.querySelector("input[name=estilo]:checked") || {}).value || "auto";
+  box.replaceChildren();
+  const auto = el("label"); const ai = el("input"); ai.type = "radio"; ai.name = "estilo"; ai.value = "auto";
   const ad = el("div", null, "auto"); ad.append(el("b", "Que Claude elija"), el("span", "Según el tema y las referencias buenas."));
   auto.append(ai, ad); box.append(auto);
-  ESTILOS.forEach(([grupo, lista]) => {
-    box.append(el("h3", grupo + " (" + lista.length + ")", "grupo"));
-    lista.forEach(([k, n, d]) => {
-      const l = el("label"); const i = el("input"); i.type = "radio"; i.name = "estilo"; i.value = k;
-      const im = el("img"); im.dataset.k = k; im.onerror = () => { if (!im.src.includes("/estilos/")) im.src = "estilos/estilo_" + k + ".jpg"; }; im.src = (UNIV === "ucsg" ? "estilos_ucsg/estilo_" : "estilos/estilo_") + k + ".jpg"; im.alt = "Vista previa del estilo " + n; im.loading = "lazy";
-      l.append(i, im, el("b", n), el("span", d)); box.append(l);
+  let n = 0, hay = false;
+  LISTAS[UNIV].forEach(([grupo, claves]) => {
+    box.append(el("h3", grupo + " (" + claves.length + ")", "grupo"));
+    claves.forEach(k => {
+      n++; const [nom, desc] = D[k]; const l = el("label"); const i = el("input"); i.type = "radio"; i.name = "estilo"; i.value = k;
+      if (k === prev){ i.checked = true; hay = true; }
+      const im = el("img"); const dir = UNIV === "ucsg" ? "estilos_ucsg/" : "estilos/";
+      im.onerror = () => { if (!im.src.includes("/estilos/")) im.src = "estilos/estilo_" + k + ".jpg"; };
+      im.src = dir + "estilo_" + k + ".jpg"; im.alt = "Vista previa del estilo " + nom; im.loading = "lazy";
+      l.append(i, im, el("b", nom), el("span", desc)); box.append(l);
     });
   });
+  if (!hay) ai.checked = true;
+  $("#estilosN").textContent = "(" + n + " diseños; toca uno para elegirlo)";
 }
 setUni(UNIV, true);
 // borrador en este navegador
