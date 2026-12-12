@@ -163,3 +163,14 @@ expectoración y exploración física (buenas fotos pero 12+ líneas de texto), 
 
 Descartadas (13): portadas con caricatura, cajas de 10–15 líneas de texto justificado al lado del esquema (médula, puente, mesencéfalo,
 cerebelo), créditos como enlace de YouTube suelto.
+
+## Referencia K (2026-12-12) – Defectos del sistema nervioso (docente, PowerPoint): pasan 4 de 20
+| Archivo | Patrón | Por qué pasa |
+| --- | --- | --- |
+| RefK_p06 | Par de imágenes con «Figura N» | RM con flecha + foto real del caso, cada una con su leyenda de libro |
+| RefK_p09 | Fotos reales con figura | Evidencia directa, leyenda con fuente |
+| RefK_p14 | Gráfico con fuente | Curva de perímetro cefálico (OMS) + esquema que la explica |
+| RefK_p19 | Imágenes grandes, solo título | Dos RM a toda la diapositiva; el expositor explica |
+Descartadas (16): texto justificado de 8–15 líneas al lado de buenas imágenes (anencefalia, macrocefalia, paquigiria, agenesia del
+cuerpo calloso), pirámide de SmartArt, portada con caricatura, divisorias de solo texto.
+Lección repetida: la docente tiene buenas imágenes, pero el texto largo las arruina; nuestra versión = la misma imagen + ≤ 4 líneas.
