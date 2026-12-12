@@ -36,6 +36,11 @@ Este es el método por defecto. Si algo mejora, actualizar esta receta (Regla 4)
 - **Ejemplo en flecha** bajo cada imagen: «causa → efecto» en 2–4 palabras (p. ej. «vertimiento → coliformes altos»).
 - **Caso real en el tiempo**: misma vista en dos fechas (antes/después, 2023 → 2025).
 
+## 1d. Patrones extra (referencias I y J, 2026-12-12)
+- **Números en la imagen → resultado al lado**: numerar en el mapa/esquema los lugares (puntos de muestreo, estaciones, tramos del río)
+  y poner en una columna el resultado de cada número (p. ej. «P1: pH 7,8 cumple», «P2: coliformes 3 500, no cumple»).
+- **Esquema grande sin texto**: cuando el esquema lo dice todo, la diapositiva es solo el esquema (el expositor explica).
+
 ## 2. Qué NO hacer (rechazado)
 Cajas/píldoras redondeadas, círculos con íconos, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
 frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.

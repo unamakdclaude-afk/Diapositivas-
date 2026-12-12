@@ -146,3 +146,20 @@ frascos de vómito y tratamiento de Bell (IA), náuseas (esquema ilegible), caso
 Descartadas (300): muros de texto y tablas de letra diminuta (la mayoría de G), plantillas distintas mezcladas en una misma clase,
 clipart y personajes ilustrados (tabaquismo, sueño), fotos de stock posando y texto en cajas de color (agnosias/apraxias de H),
 expectoración y exploración física (buenas fotos pero 12+ líneas de texto), fondos oscuros con texto ilegible (G p241–256).
+
+## Referencias I y J (2026-12-12) – clases de docente (neuroanatomía), PowerPoint
+| Ref | Qué es | Diapos | Pasan |
+| --- | --- | --- | --- |
+| I | Lesiones de la vía óptica | 6 | 3 |
+| J | Desarrollo del tronco encefálico y cerebelo | 13 | 3 |
+
+| Archivo | Patrón | Por qué pasa |
+| --- | --- | --- |
+| RefI_p02 | Esquema grande sin texto | La vía óptica completa rotulada; la diapositiva es solo la imagen |
+| RefI_p05, p06 | **Números en el esquema → resultado al lado** | Cada lugar de lesión lleva un número en el dibujo y, en una columna, el defecto visual de ese número |
+| RefJ_p02 | Esquema rotulado + 1 frase | Vesículas primarias → secundarias → adulto, con una sola nota |
+| RefJ_p03 | Tabla de libro | Tabla legible que cuenta como la imagen (falta citar el libro) |
+| RefJ_p05 | Figura con fuente | «Figura 26-7» con su leyenda: el estilo APA que buscamos |
+
+Descartadas (13): portadas con caricatura, cajas de 10–15 líneas de texto justificado al lado del esquema (médula, puente, mesencéfalo,
+cerebelo), créditos como enlace de YouTube suelto.
