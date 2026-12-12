@@ -19,6 +19,7 @@ Trabajo de diapositivas universitarias (Universidad Nacional de Moquegua, Ingeni
 | --- | --- | --- |
 | SINANPE – Gestión Ambiental (SIGAM), exposición Parte III | Deck corto en Canva listo (31 págs); informe Word y guía de exposición hechos | `proyectos/sinanpe-gestion-ambiental/` |
 | Bioquímica – Métodos de análisis | Rehecho en Canva (15 diapositivas) | `proyectos/bioquimica-metodos-analisis/` |
+| Prueba: monitoreo del agua (5 diapositivas) | v1 en PPTX, faltan fotos reales | `proyectos/prueba-monitoreo-agua/` |
 
 ## Cómo pedir diapositivas (mensaje corto)
 Ver `plantillas/pedido-corto.md`. Ejemplo:

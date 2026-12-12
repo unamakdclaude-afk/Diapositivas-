@@ -13,6 +13,9 @@ Repo ordenado en `main`, con reglas (`CLAUDE.md`) y un análisis de 4 decks de r
 - Decisiones de sbx: franja UNAM (logos) en TODAS las diapositivas; Poppins y fondo hueso permitidos.
 - Fila de Daniel actualizada: poco texto, más imagen y color, estilo "temático UNAM" por defecto.
 
+- Prueba de pedido corto: `proyectos/prueba-monitoreo-agua/` (5 diapositivas PPTX, v1). Faltan fotos reales (Wikimedia 429) y datos de portada.
+- Nuevo flujo documentado: `conocimiento/flujo-pptx.md`; logos en `conocimiento/referencias-de-estilo/logos/`.
+
 ## Falta / NO avanzó
 - Daniel debe confirmar colores/fuente exactos y aclarar qué es «el definitivo».
 - La rama por defecto del repo sigue siendo `claude/invite-user-repository-ihc1je`: el dueño (Daniel) debe ponerla en `main` (Settings → General → Default branch) y borrar ramas `claude/...` viejas.

@@ -9,3 +9,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-07 – Paletas rechazadas: verde/hueso/ocre y azul+teal; fuente Poppins → usar blanco + azul marino #1F3864, una sola fuente sans. (2026-12-12: Poppins y fondo hueso vuelven a estar permitidos.)
 - 2026-12-12 – Referencias de compañeros (4 decks) analizadas: gustan el fondo temático, fotos reales del lugar y la franja UNAM; fallan por muros de texto, tablas como imagen borrosa, leyendas en inglés y "Thank you" → ver `referencias-de-estilo/analisis-referencias-companeros.md`.
 - 2026-12-12 – Si una diapositiva necesita más de 5 líneas, le falta imagen/esquema/gráfico/íconos (ver tabla "Las mejores").
+- 2026-12-12 – Primera prueba de pedido corto (monitoreo del agua, 5 diapos) hecha en PPTX con íconos y esquemas propios porque Wikimedia dio 429 → ver `flujo-pptx.md`.
