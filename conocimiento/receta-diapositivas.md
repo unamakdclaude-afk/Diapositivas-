@@ -1,0 +1,70 @@
+# Receta: cómo hacer las diapositivas (método que funcionó)
+
+Probada el 2026-12-12 con `proyectos/prueba-monitoreo-agua/` (v2). Opinión de sbx: **«decente, todavía no al 100 %, pero mejoró mucho»** frente a la v1 («parece IA»).
+Este es el método por defecto. Si algo mejora, actualizar esta receta (Regla 4) y anotar la fecha.
+
+## 0. Antes de diseñar
+0. Mirar la galería `referencias-de-estilo/buenas/` (solo diapositivas que pasaron la ficha) para elegir patrones.
+1. Leer el pedido corto y completar con `proceso-pedido-corto.md` (UNAM, Ilo, APA, etc.).
+2. Ver `lecciones.md` (sobre todo el rechazo «parece IA») y `preferencias-por-persona.md`.
+3. Escribir la **tesis de cada diapositiva** (título = afirmación). Para 5 diapositivas, el esquema que funcionó:
+   portada → **qué se mide/hace (fotos)** → **norma en tabla** → **problema: foto grande + gráfico con fuente** → **proceso: fotos en fila**.
+
+## 1. Qué SÍ hacer (lo que hizo que dejara de parecer IA)
+- **Mínimo una imagen por diapositiva** (foto real, esquema, gráfico o una tabla grande). Si se mencionan N cosas, **una imagen por cosa**;
+  si no caben grandes, **dividir**: una cosa con su imagen por diapositiva (regla de sbx, 2026-12-12).
+- **Fotos reales primero**: una foto por concepto (un parámetro, un paso, un equipo). La foto explica; el texto solo nombra.
+- **Bordes rectos**: fotos recortadas a su caja sin deformar, sin esquinas redondeadas, sin sombras.
+- **Texto mínimo**: bajo cada foto solo la palabra (p. ej. «Muestreo») y, si hace falta, una etiqueta corta en cursiva («in situ»).
+- **Normas en tabla APA**: «Tabla N» en negrita, título en cursiva, solo líneas horizontales (arriba, bajo el encabezado, abajo), *Nota.* con la fuente.
+- **Datos de impacto en gráfico** con fuente citada (gráfico nativo de PowerPoint, editable). Un color base y uno de acento para el dato clave.
+- **Foto grande del problema** (½ diapositiva, de borde a borde) junto al gráfico.
+- **Créditos APA** pequeños (10–11 pt): *Nota.* Fotografías: Autor (año), licencia. Wikimedia Commons.
+- **Franja UNAM** en todas: logo UNAM izq., sello Ing. Ambiental der., línea gris fina debajo. Portada: foto a sangre con velo oscuro a la izquierda.
+- **Notas del expositor** en cada diapositiva (qué decir).
+
+## 1b. Patrones extra (referencias E y F, 2026-12-12)
+- **Fila comparativa** para clasificaciones: 3-4 imágenes iguales en tamaño, solo el nombre debajo (tipos de muestra, de contaminante, de tratamiento).
+- **Esquema técnico/anatómico** al lado de 3-4 viñetas cuando no hay foto que lo explique (con fuente).
+- **Caso real con datos** (antes/después, resultados propios) para dar peso.
+- **Tabla de dos columnas** para contrastar dos conceptos parecidos.
+
+## 1c. Patrones extra (referencias G y H, 2026-12-12)
+- **Marcar la imagen**: círculo o flecha sobre lo importante (la lesión, el contaminante, el punto de muestreo). Una foto marcada explica más que un párrafo.
+- **Esquema → imagen real**: dibujo simple del concepto unido con flecha a su foto/imagen real.
+- **Árbol con imagen por rama**: clasificación en 2–4 ramas, cada rama con su imagen.
+- **Ejemplo en flecha** bajo cada imagen: «causa → efecto» en 2–4 palabras (p. ej. «vertimiento → coliformes altos»).
+- **Caso real en el tiempo**: misma vista en dos fechas (antes/después, 2023 → 2025).
+
+## 2. Qué NO hacer (rechazado)
+Cajas/píldoras redondeadas, círculos con íconos, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
+frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.
+
+## 3. Conseguir las fotos (Wikimedia Commons)
+1. Buscar con `plantillas/generador-pptx/buscar_wikimedia.py salida.json "término 1" "término 2" ...`
+   (da título, tamaño, licencia, autor, descripción y URL exacta). Términos en inglés funcionan mejor.
+2. Elegir por título/descripción: equipo real, en uso, sin personas en laboratorio, sin imágenes de IA. Preferir CC BY / CC BY-SA / dominio público.
+3. Descargar despacio con `plantillas/generador-pptx/descargar_wikimedia.sh <carpeta> <lista.txt>`
+   (miniaturas de 1280/960/1920 px; reintenta solo ante 429). Detalles técnicos: `flujo-pptx.md`.
+4. **Mirar cada foto** antes de usarla. Si el objeto se ve chico, recortarla alrededor del objeto (ImageMagick `convert -crop`).
+5. Guardar las fotos en `proyectos/<p>/material-de-apoyo/fotos-wikimedia/` con un `CREDITOS.md` (autor, año, licencia, enlace).
+
+## 4. Armar el PPTX
+1. Crear `proyectos/<p>/notas/imagenes.json`: `{"clave": {"path": "...", "corto": "Autor (año), licencia", "focus": [x, y]}}`.
+2. Copiar `plantillas/generador-pptx/generador.py` a `proyectos/<p>/notas/` y cambiar títulos, textos, tabla y datos del gráfico.
+   (Es el generador de la v2: portada, fila de fotos, tabla APA, foto + gráfico, proceso con flechas.)
+3. Generar: `python3 generador.py salida.pptx imagenes.json`.
+4. Revisar: `soffice --headless --convert-to pdf salida.pptx` + `pdftoppm -r 60 -png` y **mirar cada diapositiva**:
+   nada encimado, títulos de máx. 2–3 líneas, fotos con el objeto visible, tabla sin cortes, números en formato peruano (1 500; 6,5).
+5. Corregir y repetir hasta que esté limpio.
+
+## 5. Entregar
+- Guardar en `proyectos/<p>/entregables/` como `_v1`, `_v2`...; **enviar PDF y PPTX en el chat**.
+- Decir qué falta verificar (`[SIN VERIFICAR]`) y qué foto es floja.
+- Commit + push a la rama de trabajo y a `main` (sin preguntar).
+
+## 6. Pendiente para llegar al 100 % (ideas a probar)
+- Fotos **del lugar** (Ilo, río Osmore, bahía) en vez de fotos genéricas de otros países: pedir fotos propias del grupo o buscar en Commons por lugar.
+- Mejor foto para temperatura (termómetro/sonda en agua, en primer plano).
+- Probar 2–3 estilos de portada y dejar que la persona elija.
+- Guía de exposición en documento aparte (qué decir, preguntas probables).

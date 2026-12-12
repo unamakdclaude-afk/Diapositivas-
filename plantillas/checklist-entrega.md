@@ -12,4 +12,5 @@
 - [ ] Referencias APA 7 en la parte que corresponda (alfabético, sangría francesa).
 - [ ] Guía de exposición hecha (qué decir, preguntas probables, qué recortar).
 - [ ] Enlaces de Canva en el README del proyecto; versiones viejas archivadas.
+- [ ] Archivos enviados en el chat (PDF de vista previa + PPTX editable o enlace de Canva).
 - [ ] Cierre de sesión hecho (HANDOFF + historial + commit + push).

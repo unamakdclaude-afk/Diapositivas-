@@ -5,7 +5,7 @@ Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el 
 
 ## Al empezar una sesión (obligatorio)
 1. Leer `sesiones/HANDOFF.md` (dónde quedamos y qué sigue). Si el pedido es de un proyecto existente, leer también `proyectos/<proyecto>/README.md` y `notas/`.
-2. Leer `conocimiento/estilo-diapositivas.md` y `conocimiento/flujo-canva.md` antes de diseñar nada.
+2. Leer `conocimiento/receta-diapositivas.md` (método que funciona) y `conocimiento/estilo-diapositivas.md` antes de diseñar nada.
 3. Preguntar quién está trabajando hoy (cada persona puede tener preferencias propias; ver `conocimiento/preferencias-por-persona.md`).
 
 ## Las 4 reglas base
@@ -45,10 +45,14 @@ Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el 
 
 ## Reglas adicionales (agregadas por iniciativa, regla 4)
 - **Dos personas, una rama sin choques**: antes de trabajar, `git pull`; trabajar en la rama indicada por la sesión; commits pequeños y frecuentes; al terminar, push. Si hay conflicto, no sobrescribir el trabajo del otro: fusionar a mano.
-- **No hacer PR ni tocar `main` salvo que se pida.**
+- **Commit y push siempre, sin preguntar** (autorizado por sbx, 2026-12-12): después de cada cambio, commit + push a la rama de trabajo y a `main`, para que el otro integrante lo vea al instante. Antes, `git pull` de `main`; si hay conflicto, fusionar sin borrar trabajo ajeno. No hacer PR salvo que se pida.
 - **Datos personales**: nombres y códigos de estudiante solo en portadas/informes que los necesiten; nunca contraseñas, tokens ni claves. Si el repo es público, no subir material con datos personales sin avisar.
 - **Archivos pesados**: no subir archivos > 25 MB sin avisar; preferir enlace (Canva/Drive) + nota en el README.
 - **Diapositivas en Canva**: las ediciones expiran si no se guardan; commit de la herramienta cada 2–3 diapositivas (ver `conocimiento/flujo-canva.md`). Canva no borra páginas ni diseños: archivar en carpeta y avisar.
 - **Fuente de verdad del estado** = `sesiones/HANDOFF.md`. Si algo contradice al HANDOFF, preguntar.
 - **Lo no verificado se etiqueta** `[SIN VERIFICAR]` en notas y guías para que no se exponga como hecho.
+- **Entregar siempre en el chat**: al terminar o actualizar unas diapositivas, enviar los archivos directamente en la conversación (PDF para verlas + PPTX editable, o el enlace de Canva), además de guardarlos en `proyectos/<p>/entregables/`. No basta con decir dónde quedaron.
+- **Pedidos por formulario**: los pedidos de diapositivas llegan por el artefacto «Pedido de diapositivas»; seguir `conocimiento/flujo-pedido-formulario.md` (preguntas en el formulario → investigación → diapositivas → entrega en el formato elegido + guía de exposición).
+- **Referencias nuevas**: cuando la persona pase diapositivas de referencia, seguir `conocimiento/proceso-analizar-referencias.md` (evaluar TODAS con la ficha, guardar solo las buenas en `referencias-de-estilo/buenas/`, mejorar la receta).
+- **Mínimo una imagen por diapositiva**; N cosas = N imágenes; si no caben, una por diapositiva.
 - **Guía de exposición** por cada deck: qué decir por diapositiva, preguntas probables con respuesta y qué recortar si falta tiempo (modelo: guía SINANPE).

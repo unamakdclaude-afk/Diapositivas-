@@ -21,8 +21,12 @@ Guía completa (Claude Doc): https://claude.ai/artifact/C7JTMgxxJLGgGfMtysshXu
   citas autor-año pequeñas y DOI en figuras. Detalle en sección 12 de la guía.
 - TikTok útil: transición Transformar con moderación, imagen dentro de forma, combinar formas. Evitar 3D/efectos.
 
+## Referencias de compañeros
+- Hay un segundo estilo, "temático UNAM" (fondo y fotos según el tema, franja UNAM en todas), analizado en
+  `referencias-de-estilo/analisis-referencias-companeros.md`. Elegir sobrio o temático según la persona. Franja UNAM (logo UNAM + sello Ing. Ambiental) en TODAS las diapositivas en ambos estilos (decidido 2026-12-12).
+
 ## Reglas clave
-- Prohibido: línea/barra de color bajo título o en bordes de tarjetas, etiquetas en
+- Prohibido: cajas o píldoras con esquinas redondeadas, círculos con íconos, tarjetas con sombra (rechazado 2026-12-12 por «se ve IA»); línea/barra de color bajo título o en bordes de tarjetas, etiquetas en
   MAYÚSCULAS pequeñas, cursiva serif decorativa en títulos, fondo crema+rojo, dashboards de
   números, íconos genéricos (foco, engranaje), layouts simétricos repetidos, "¡Gracias!",
   frases vacías ("es fundamental"), imágenes generadas por IA.
@@ -34,7 +38,7 @@ Guía completa (Claude Doc): https://claude.ai/artifact/C7JTMgxxJLGgGfMtysshXu
   ~1 diapositiva/min; ≤6 elementos; ≤6–7 líneas × ~7 palabras; entender en 5–20 s sin narración;
   énfasis solo negrita (sin MAYÚSCULAS/subrayado); color solo para resaltar lo clave, apto daltónicos;
   diagrama > texto, gráfico > tabla larga; sin SmartArt decorativo; ≤2–3 imágenes, rotular con flechas;
-  logos solo en portada; PDF de respaldo. Citar: Naegle 2021, Garner & Alley 2013, Sato et al. 2026.
+  logos UNAM en TODAS (franja UNAM, decidido 2026-12-12); PDF de respaldo. Citar: Naegle 2021, Garner & Alley 2013, Sato et al. 2026.
 - Lista de 15 artículos de ChatGPT revisada (dic 2026): todos existen, pero el DOI de Garner & Alley
   era incorrecto (no tiene DOI; IJEE 29(6) 1564–1579) y Grambow & Weinfurt 2024 está en revista de baja calidad.
 - 1 fondo + 1 texto + 1–2 acentos. Sin animaciones salvo Desvanecer/Transformar puntual.

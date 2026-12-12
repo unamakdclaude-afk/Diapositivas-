@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedido de diapositivas</title>
+<meta name="claude:search" content="Formulario para pedir diapositivas universitarias: tema, curso, docente, integrantes, cantidad de diapositivas, logos, formato de entrega, archivos de apoyo y comentarios. Al enviarlo, Claude responde en la misma página con preguntas y muestra el avance del pedido paso a paso, como una solicitud con seguimiento de estado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1724);--ink:light-dark(#14202c,#e8eef4);--mut:light-dark(#5a6672,#9fb0c0);--navy:#1e4570;--teal:#2fa596;--line:light-dark(#d5dde5,#2a3a4c);--field:light-dark(#f5f8fb,#132233);--acc:#e0603a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:28px 20px 24px}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;max-width:60ch;color:#d6e4f2}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:22px}
+.step{border-top:4px solid rgba(255,255,255,.25);padding-top:8px;font-size:13px;color:#b9cde2}
+.step b{display:block;font-size:15px;color:#fff;font-weight:600}
+.step.on{border-color:var(--teal)}.step.now{border-color:#fff}.step.now b::after{content:" ←";color:var(--teal)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.step{font-size:12px}.step b{font-size:13px}}
+h2{font-size:22px;margin:0 0 14px;color:var(--navy)}
+:root[data-theme=dark] h2{color:#9cc4ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9cc4ec}}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 4px}
+small{color:var(--mut);font-weight:400;font-size:13px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;border:1px solid var(--line);border-radius:6px;padding:9px 12px;min-height:44px;cursor:pointer;background:var(--field)}
+.opts input{width:auto;margin:0}
+.opts label:has(input:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:12px 20px;min-height:44px;cursor:pointer;background:var(--navy);color:#fff}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed var(--line);border-radius:8px;padding:16px;text-align:center;color:var(--mut)}
+.files{list-style:none;padding:0;margin:8px 0 0}
+.files li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.files a{color:inherit;overflow-wrap:anywhere}
+.msg{margin-top:12px;font-size:15px}
+.msg.err{color:var(--acc)}
+aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26px}
+.estado{font-size:20px;font-weight:600}
+.q{margin:12px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 6px;font-weight:600}
+.note{border-left:3px solid var(--teal);padding:4px 0 4px 10px;margin:8px 0;font-size:15px}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.list button{padding:6px 12px;min-height:36px;font-size:14px}
+.copy{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Pedido de diapositivas</h1>
+  <p>Llena el pedido y envíalo. Claude te responde aquí con lo que le falte saber, investiga con fuentes reales, arma las diapositivas y te entrega una guía para exponer.</p>
+  <div class="steps" id="steps">
+    <div class="step"><b>1. Pedido</b>tus datos</div>
+    <div class="step"><b>2. Preguntas</b>lo que falta</div>
+    <div class="step"><b>3. Investigación</b>fuentes reales</div>
+    <div class="step"><b>4. Diapositivas</b>armado y revisión</div>
+    <div class="step"><b>5. Entrega</b>archivos + guía</div>
+  </div>
+</div></header>
+
+<main>
+<form id="f" novalidate>
+  <h2>Nuevo pedido</h2>
+  <label for="tema">Tema <small>(obligatorio)</small></label>
+  <input id="tema" name="tema" required placeholder="Ej.: Monitoreo de la calidad del agua en el río Osmore">
+  <div class="row">
+    <div><label for="curso">Curso</label><input id="curso" name="curso" placeholder="Ej.: Gestión Ambiental"></div>
+    <div><label for="profesor">Docente</label><input id="profesor" name="profesor" placeholder="Nombre del profesor"></div>
+  </div>
+  <label for="integrantes">Integrantes <small>(uno por línea; obligatorio)</small></label>
+  <textarea id="integrantes" name="integrantes" required placeholder="Apellidos, Nombres – código"></textarea>
+  <label for="expone">¿Quién expone y qué parte? <small>(opcional)</small></label>
+  <input id="expone" name="expone" placeholder="Ej.: yo expongo la parte III (caso práctico)">
+  <div class="row">
+    <div><label for="cantidad">Cantidad de diapositivas</label><input id="cantidad" name="cantidad" type="number" min="1" max="80" inputmode="numeric" placeholder="Ej.: 10"></div>
+    <div><label for="tiempo">Tiempo de exposición (min)</label><input id="tiempo" name="tiempo" type="number" min="1" max="120" inputmode="numeric" placeholder="Ej.: 12"></div>
+  </div>
+
+  <label>¿Usar logos de la UNAM?</label>
+  <div class="opts">
+    <label><input type="radio" name="logos" value="si" checked> Sí, en todas</label>
+    <label><input type="radio" name="logos" value="portada"> Solo en la portada</label>
+    <label><input type="radio" name="logos" value="no"> No</label>
+  </div>
+
+  <label>Formato de entrega <small>(puedes marcar varios)</small></label>
+  <div class="opts">
+    <label><input type="checkbox" name="formato" value="pptx" checked> PowerPoint (PPTX)</label>
+    <label><input type="checkbox" name="formato" value="pdf" checked> PDF</label>
+    <label><input type="checkbox" name="formato" value="canva"> Canva</label>
+  </div>
+
+  <label>Estilo</label>
+  <div class="opts">
+    <label><input type="radio" name="estilo" value="auto" checked> Que Claude elija</label>
+    <label><input type="radio" name="estilo" value="sobrio"> Sobrio (blanco y azul)</label>
+    <label><input type="radio" name="estilo" value="tematico"> Temático (colores del tema)</label>
+  </div>
+
+  <label for="info">Libros, artículos, enlaces o información que debe usar</label>
+  <textarea id="info" name="info" placeholder="Títulos, autores, DOI, enlaces, normas, apuntes de clase..."></textarea>
+
+  <label for="archivos">Fotos o archivos de apoyo <small>(fotos de pizarra, sílabo, informes, fotos propias del lugar)</small></label>
+  <div class="drop" id="drop">
+    <input id="archivos" type="file" multiple accept="image/*,application/pdf,.txt,.md,.csv">
+    <div id="upMsg" class="msg"></div>
+  </div>
+  <ul class="files" id="fileList"></ul>
+
+  <label for="comentarios">Comentarios extra</label>
+  <textarea id="comentarios" name="comentarios" placeholder="Estructura que pidió el docente, qué no te gustó antes, algo que sí o sí debe ir..."></textarea>
+
+  <p style="margin-top:18px"><button type="submit" id="send">Enviar pedido a Claude</button></p>
+  <div id="formMsg" class="msg" role="status"></div>
+  <div id="fallback" class="hide">
+    <p class="msg">No se pudo avisar a Claude desde la página. Copia este texto y pégalo en el chat:</p>
+    <div class="copy" id="fallbackText"></div>
+    <p><button type="button" class="sec" id="copyBtn">Copiar</button></p>
+  </div>
+</form>
+
+<aside>
+  <section id="seg">
+    <h2>Seguimiento</h2>
+    <div id="segBody"><p class="msg">Cuando envíes un pedido, aquí verás en qué paso va y las preguntas de Claude.</p></div>
+  </section>
+  <section>
+    <h2>Pedidos anteriores</h2>
+    <ul class="list" id="hist"><li>Cargando…</li></ul>
+  </section>
+</aside>
+</main>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const ESTADOS = {enviado:0, preguntas:1, respondido:1, investigando:2, armando:3, listo:4};
+const TXT = {enviado:"Enviado: Claude lo está leyendo", preguntas:"Claude tiene preguntas para ti", respondido:"Respuestas enviadas", investigando:"Investigando con fuentes reales", armando:"Armando y revisando las diapositivas", listo:"Listo: revisa el chat"};
+let db = null, assets = null, comments = null, files = [], pedidos = [], actual = null, hilos = {};
+
+function setSteps(estado){
+  const i = estado in ESTADOS ? ESTADOS[estado] : -1;
+  [...$("#steps").children].forEach((el, k) => { el.classList.toggle("on", k <= i); el.classList.toggle("now", k === i); });
+}
+function el(tag, text, cls){ const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+
+// borrador en este navegador
+const DRAFT = "pedido-borrador";
+function draftSave(){ try{ const d = {}; for (const x of $("#f").elements) if (x.name && x.type !== "file") d[x.name + (x.type==="checkbox"||x.type==="radio" ? ":"+x.value : "")] = (x.type==="checkbox"||x.type==="radio") ? x.checked : x.value; localStorage.setItem(DRAFT, JSON.stringify(d)); }catch(e){} }
+function draftLoad(){ try{ const d = JSON.parse(localStorage.getItem(DRAFT) || "null"); if (!d) return; for (const x of $("#f").elements){ if (!x.name || x.type === "file") continue; const k = x.name + (x.type==="checkbox"||x.type==="radio" ? ":"+x.value : ""); if (k in d){ if (x.type==="checkbox"||x.type==="radio") x.checked = d[k]; else x.value = d[k]; } } }catch(e){} }
+draftLoad();
+$("#f").addEventListener("input", draftSave);
+
+function renderFiles(){
+  const ul = $("#fileList"); ul.replaceChildren();
+  files.forEach((f, i) => {
+    const li = el("li"); const a = el("a", f.name); a.href = "/_blob/" + f.id; a.target = "_blank"; li.append(a);
+    const b = el("button", "Quitar", "sec"); b.type = "button"; b.onclick = () => { files.splice(i, 1); renderFiles(); }; li.append(b);
+    ul.append(li);
+  });
+}
+$("#archivos").addEventListener("change", async ev => {
+  const msg = $("#upMsg");
+  if (!assets){ msg.textContent = "Subir archivos no está disponible en esta vista. Mándalos por el chat."; msg.className = "msg err"; return; }
+  for (const file of ev.target.files){
+    msg.textContent = "Subiendo " + file.name + "…"; msg.className = "msg";
+    try{ const r = await assets.upload(file); files.push({id: r.id, name: file.name, type: r.contentType, size: r.sizeBytes}); renderFiles(); msg.textContent = "Listo."; }
+    catch(e){ msg.textContent = "No se pudo subir " + file.name + ": " + (e && e.message || e); msg.className = "msg err"; }
+  }
+  ev.target.value = "";
+});
+
+function leerForm(){
+  const f = $("#f"); const v = n => (f.elements[n]?.value || "").trim();
+  return {
+    tema: v("tema"), curso: v("curso"), profesor: v("profesor"),
+    integrantes: v("integrantes").split("\n").map(s => s.trim()).filter(Boolean),
+    expone: v("expone"), cantidad: Number(v("cantidad")) || null, tiempo: Number(v("tiempo")) || null,
+    logos: (f.querySelector("input[name=logos]:checked") || {}).value || "si",
+    formatos: [...f.querySelectorAll("input[name=formato]:checked")].map(x => x.value),
+    estilo: (f.querySelector("input[name=estilo]:checked") || {}).value || "auto",
+    info: v("info"), comentarios: v("comentarios"), archivos: files.slice()
+  };
+}
+function resumen(id, p){
+  return "Nuevo pedido de diapositivas (" + id + "): " + p.tema + ". Integrantes: " + p.integrantes.join("; ") +
+    (p.cantidad ? ". " + p.cantidad + " diapositivas" : "") + ". Formato: " + (p.formatos.join(", ") || "sin elegir") +
+    ". Datos completos en la base de la página, pedidos/" + id + ".";
+}
+
+async function avisarClaude(target, text){
+  if (!comments) return false;
+  try{
+    if ((await comments.canSendToClaude()) !== "available") return false;
+    const r = await comments.sendToClaude(Object.assign({text}, target));
+    return r && r.threadId;
+  }catch(e){ return false; }
+}
+
+$("#f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const msg = $("#formMsg"); msg.className = "msg"; $("#fallback").classList.add("hide");
+  const p = leerForm();
+  if (!p.tema || !p.integrantes.length){ msg.textContent = "Falta el tema o los integrantes."; msg.className = "msg err"; return; }
+  const id = new Date().toISOString().slice(0,10) + "-" + Math.random().toString(36).slice(2,7);
+  const texto = resumen(id, p);
+  $("#send").disabled = true; msg.textContent = "Enviando…";
+  // avisar a Claude primero (necesita el clic reciente), guardar en paralelo
+  let anchorP = comments ? comments.anchorFor($("#f")).catch(() => null) : Promise.resolve(null);
+  const anchor = await anchorP;
+  const hiloP = anchor ? avisarClaude({anchor}, texto) : Promise.resolve(false);
+  let guardado = false;
+  if (db){
+    try{ await db.doc("pedidos/" + id).set(Object.assign({}, p, {estado: "enviado", creado: Date.now(), preguntas: [], mensajes: []})); guardado = true; }
+    catch(e){ msg.textContent = "No se pudo guardar el pedido: " + (e && e.message || e); msg.className = "msg err"; }
+  }
+  const hilo = await hiloP;
+  if (hilo){ hilos[id] = hilo; if (guardado) try{ await db.doc("pedidos/" + id).update({hilo}); }catch(e){} }
+  if (guardado && hilo){ msg.textContent = "Pedido enviado. Claude ya fue avisado y responderá aquí."; try{ localStorage.removeItem(DRAFT); }catch(e){} files = []; renderFiles(); }
+  else {
+    msg.textContent = guardado ? "Pedido guardado, pero Claude no pudo ser avisado desde aquí." : (msg.textContent || "No se pudo guardar.");
+    $("#fallbackText").textContent = texto + (guardado ? "" : "\n\n" + JSON.stringify(p, null, 1));
+    $("#fallback").classList.remove("hide");
+  }
+  actual = id; $("#send").disabled = false; render();
+});
+$("#copyBtn").addEventListener("click", async () => { try{ await navigator.clipboard.writeText($("#fallbackText").textContent); $("#copyBtn").textContent = "Copiado"; }catch(e){ $("#copyBtn").textContent = "Selecciona y copia a mano"; } });
+
+function render(){
+  const p = pedidos.find(x => x.id === actual) || pedidos[0];
+  const body = $("#segBody");
+  const hist = $("#hist"); hist.replaceChildren();
+  if (!pedidos.length) hist.append(el("li", "Todavía no hay pedidos."));
+  pedidos.forEach(x => {
+    const li = el("li"); li.append(el("span", (x.tema || "Sin tema") + " · " + (TXT[x.estado] || x.estado || "")));
+    const b = el("button", "Ver", "sec"); b.type = "button"; b.onclick = () => { actual = x.id; render(); }; li.append(b); hist.append(li);
+  });
+  if (!p){ setSteps(null); return; }
+  setSteps(p.estado);
+  body.replaceChildren();
+  body.append(el("p", p.tema, "estado"));
+  body.append(el("p", TXT[p.estado] || p.estado || "", "msg"));
+  (p.mensajes || []).forEach(m => body.append(el("div", m.texto || String(m), "note")));
+  const qs = p.preguntas || [];
+  if (qs.length){
+    body.append(el("h2", "Preguntas de Claude"));
+    const pend = p.estado === "preguntas";
+    qs.forEach((q, i) => {
+      const box = el("div", null, "q"); box.append(el("p", q.q));
+      if (pend){ const t = el("textarea"); t.value = q.r || ""; t.dataset.i = i; t.setAttribute("aria-label", q.q); box.append(t); }
+      else box.append(el("div", q.r || "(sin respuesta)"));
+      body.append(box);
+    });
+    if (pend){
+      const b = el("button", "Enviar respuestas"); b.type = "button";
+      const m = el("div", null, "msg");
+      b.onclick = async () => {
+        const nuevas = qs.map((q, i) => ({q: q.q, r: (body.querySelector('textarea[data-i="' + i + '"]')?.value || "").trim()}));
+        b.disabled = true; m.textContent = "Enviando…";
+        const target = p.hilo || hilos[p.id] ? {threadId: p.hilo || hilos[p.id]} : (comments ? {anchor: await comments.anchorFor($("#seg")).catch(() => null)} : null);
+        const hiloP = target && (target.threadId || target.anchor) ? avisarClaude(target, "Respondí las preguntas del pedido " + p.id + " (" + p.tema + ").") : Promise.resolve(false);
+        try{ await db.doc("pedidos/" + p.id).update({preguntas: nuevas, estado: "respondido", respondido: Date.now()}); }
+        catch(e){ m.textContent = "No se pudo guardar: " + (e && e.message || e); m.className = "msg err"; b.disabled = false; return; }
+        const ok = await hiloP;
+        m.textContent = ok ? "Respuestas enviadas. Claude sigue con la investigación." : "Respuestas guardadas. Avisa a Claude en el chat: «respondí las preguntas del pedido " + p.id + "».";
+      };
+      body.append(b, m);
+    }
+  }
+}
+
+(async () => {
+  const timer = setTimeout(() => { if (!db) $("#hist").replaceChildren(el("li", "La base de datos no responde. Puedes llenar el pedido igual y copiarlo al chat.")); }, 10000);
+  try{ comments = await claude.use("comments"); }catch(e){}
+  try{ assets = await claude.use("assets"); }catch(e){}
+  if (!assets){ $("#upMsg").textContent = "Para adjuntar archivos, mándalos por el chat."; }
+  try{ db = await claude.use("db"); }catch(e){}
+  clearTimeout(timer);
+  if (!db){ $("#hist").replaceChildren(el("li", "Sin base de datos en esta vista: al enviar te daré un texto para pegar en el chat.")); return; }
+  db.collection("pedidos").orderBy("creado", "desc").limit(20).onSnapshot(snap => {
+    pedidos = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+    render();
+  }, err => { $("#hist").replaceChildren(el("li", "No se pudieron leer los pedidos: " + (err && err.message || err))); });
+})();
+}
+</script>
+</body>
+</html>

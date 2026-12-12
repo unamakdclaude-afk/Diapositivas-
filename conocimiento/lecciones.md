@@ -6,4 +6,17 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-07 – Se perdieron 13 diapositivas en Canva porque la transacción de edición expiró → guardar (commit) cada 2–3 diapositivas.
 - 2026-12-07 – Lista de 15 artículos de ChatGPT: un DOI estaba mal (Garner & Alley no tiene DOI) → verificar siempre cada DOI antes de citar.
 - 2026-12-07 – Fotos referenciales (no del lugar real) → decirlo en la nota de la figura y en la guía de exposición.
-- 2026-12-07 – Paletas rechazadas: verde/hueso/ocre y azul+teal; fuente Poppins → usar blanco + azul marino #1F3864, una sola fuente sans.
+- 2026-12-07 – Paletas rechazadas: verde/hueso/ocre y azul+teal; fuente Poppins → usar blanco + azul marino #1F3864, una sola fuente sans. (2026-12-12: Poppins y fondo hueso vuelven a estar permitidos.)
+- 2026-12-12 – Referencias de compañeros (4 decks) analizadas: gustan el fondo temático, fotos reales del lugar y la franja UNAM; fallan por muros de texto, tablas como imagen borrosa, leyendas en inglés y "Thank you" → ver `referencias-de-estilo/analisis-referencias-companeros.md`.
+- 2026-12-12 – Si una diapositiva necesita más de 5 líneas, le falta imagen/esquema/gráfico/íconos (ver tabla "Las mejores").
+- 2026-12-12 – Primera prueba de pedido corto (monitoreo del agua, 5 diapos) hecha en PPTX con íconos y esquemas propios porque Wikimedia dio 429 → ver `flujo-pptx.md`.
+- 2026-12-12 – **Prueba de monitoreo del agua RECHAZADA por «parece IA»** (sbx): cajas y píldoras con bordes redondeados, círculos con íconos, tarjetas y cero fotos → REGLAS:
+  - **Fotos reales primero.** Íconos solo como apoyo mínimo, nunca como imagen principal.
+  - **Prohibido**: cajas/píldoras con esquinas redondeadas, círculos con íconos, tarjetas con borde/sombra, semáforos de cajas de color.
+  - Parámetros medidos (in situ y laboratorio): **una foto real por parámetro** (pH, temperatura, oxígeno disuelto, conductividad, coliformes...).
+  - Si se habla de normas: **tabla real del ECA** con categorías y valores (estilo APA, solo líneas horizontales).
+  - Datos de salud/impacto: **foto grande** del problema real (agua contaminada) + **gráfico con datos de una fuente citada**.
+  - Procesos (muestreo → análisis → comparación → acción): una foto real por paso y solo la palabra; nada de frases debajo.
+- 2026-12-12 – v2 de la prueba (fotos reales, tabla ECA APA, gráfico OMS/UNICEF, sin cajas) → sbx: «decente, no al 100 %, mejoró mucho». Método guardado en `receta-diapositivas.md`.
+- 2026-12-12 – sbx: «analiza todas las referencias, quédate solo con las buenas y mejora siempre» → `proceso-analizar-referencias.md` (ficha) + galería `buenas/`. Regla: mínimo 1 imagen por diapositiva; N cosas = N imágenes o dividir.
+- 2026-12-12 – Refs G (279 diapos) y H (34): pasan 13. Lección: incluso las buenas fotos fallan si llevan 12+ líneas de texto; marcar la imagen (círculo/flecha) es lo que más la hace explicar.

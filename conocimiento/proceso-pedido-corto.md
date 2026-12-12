@@ -1,5 +1,7 @@
 # Proceso: de un mensaje corto a las mejores diapositivas
 
+Canal normal: el formulario «Pedido de diapositivas» (ver `flujo-pedido-formulario.md`).
+
 Entrada mínima: **tema + integrantes** (idealmente curso y quién expone). Todo lo demás se deduce o se investiga.
 
 ## 1. Leer el pedido y rellenar por defecto (no preguntar lo obvio)
@@ -25,13 +27,14 @@ Solo preguntar (en UNA sola tanda de preguntas cortas) lo que falte y no se pued
 - Anotar en `proyectos/<p>/notas/` qué quedó verificado y qué `[SIN VERIFICAR]`.
 
 ## 4. Diseñar
+- **Seguir `receta-diapositivas.md`** (método probado: fotos reales, tabla APA, gráfico con fuente, sin cajas redondeadas).
 - Cumplir `estilo-diapositivas.md` + `flujo-canva.md` (tamaños de letra, APA, imágenes reales completas, tablas APA).
 - 1 idea por diapositiva; ~1 diapositiva por minuto de exposición.
 - Fotos reales con crédito (Wikimedia/Unsplash/Pexels), nunca personas en laboratorio ni imágenes de IA.
 
 ## 5. Entregar
 - Pasar `plantillas/checklist-entrega.md`.
-- Entregar: enlace de Canva + (si se puede) PDF/PPTX en `entregables/` + guía de exposición (qué decir, preguntas probables, qué recortar).
+- Entregar en el chat: PDF + PPTX (o enlace de Canva), guardados también en `entregables/` + guía de exposición (qué decir, preguntas probables, qué recortar).
 - Registrar todo en el README y notas del proyecto; luego cierre de sesión (Regla 2).
 
 ## 6. Aprender
