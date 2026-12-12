@@ -79,3 +79,10 @@ Código: `plantillas/formulario-pedido/disenos_extra.py` (motivos y layouts), ll
 **UCSG Medicina** = los mismos 50 diseños (solo cambian el emblema UCSG y las imágenes de ejemplo) + 3 propios. Primera idea (reemplazada): 10 = 5 formales (sobrio_ucsg #FFFFFF/#8A1C2B Poppins; clinico banda #0D47A1 + #00897B Raleway; editorial;
 tecnico; radiologia #0B0F19/blanco/#4FC3F7 con borde celeste en la imagen) + 5 informales (pizarra, cuaderno_rosa, garabatos,
 manchas_rosa, polaroid).
+
+## Distribuciones de los 21 temáticos (2026-12-12)
+Cada temático mantiene su paleta y fuentes, pero ahora tiene su propia distribución (`layouts_tematicos.py`):
+foto_completa: oceano, glaciar, industrial · arbol: bosque, granate, urbano · mosaico: lomas, laboratorio, pesca ·
+foto_arriba: desierto, humedal · mapa_puntos: aire, cartografia, mineria · secuencia: turquesa, reciclaje ·
+comparacion: agricola, salud · dato_grande: tierra, solar, volcan.
+Al hacer un deck real con un temático, usar su distribución en las diapositivas clave y alternar con las otras (ver receta 1f).

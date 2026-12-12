@@ -274,6 +274,10 @@ if UNI == "ucsg":  # 10 diseños para Medicina: 5 formales + 5 informales
 else:
     ESTILOS += NUEVOS_UNAM
 
+import layouts_tematicos  # distribuciones variadas para los 21 temáticos
+TEM = dict(layouts_tematicos.instalar(globals()))
+ESTILOS = [(k, TEM.get(k, fn)) for k, fn in ESTILOS]
+
 solo = set(sys.argv[3:])
 for clave, fn in ESTILOS:
     if solo and clave not in solo: continue
