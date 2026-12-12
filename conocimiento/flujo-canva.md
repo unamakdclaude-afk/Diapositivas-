@@ -29,7 +29,7 @@ con fuentes reales (DOI, normas peruanas) -> armar en Canva -> entregar enlace d
 - Datos tipo lista de normas/unidades (p. ej. ECA agua/suelo) en TABLA limpia estilo APA:
   solo líneas horizontales finas negras, sin bordes verticales ni colores de relleno.
 - Que no se vean sosas: decoración sutil y constante (p. ej. marco fino), nada llamativo.
-- Rechazado: Poppins (YAFdJld5jms), paleta verde/hueso/ocre ("de IA"), azul+teal.
+- Permitidos desde 2026-12-12: Poppins (YAFdJld5jms) y fondo hueso #FFFEF7. Sigue rechazado: paleta verde/hueso/ocre combinada ("de IA") y azul+teal.
 
 ## Plantilla que se usó en la 3.ª versión (pendiente de aprobación)
 Fondo blanco, azul marino #1F3864 solo en títulos, texto #222222, notas #555555; una

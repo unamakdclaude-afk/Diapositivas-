@@ -28,6 +28,32 @@ efecto de la conversión y no del original. Juzgar el diseño, no esos choques d
 8. **Docente (D)**: un concepto por diapositiva, figura técnica grande (esquemas en línea), título fijo arriba repetido por
    bloque ("Clasificación de los movimientos"), definición corta + figura. Coincide con la regla de aserción-evidencia.
 
+## Las mejores: poco texto + imagen que explica (galería `ejemplos-de-companeros/galeria_MEJORES_poco_texto_mas_imagen.jpg`)
+Modelos a imitar. M = número en la galería (Ref y página entre paréntesis).
+
+| M | Diapositiva | Por qué funciona | Patrón para reutilizar |
+| --- | --- | --- | --- |
+| M1 | Portada océano (C p1) | Foto del mar a sangre, franja UNAM, título grande, corales en esquinas | **Portada temática** |
+| M2 | Contaminación marina en cuadrantes (C p4) | 4 ideas, cada una con ícono + foto + 1 frase | **Cuadrantes problema** (fuentes/actividad/riesgos/impacto) |
+| M3 | Parámetros en "píldoras" (C p6) | Parámetros como botones + foto de los equipos reales | **Píldoras + foto de equipos** |
+| M4 | 01 / 02 instrumentos (C p8) | Dos métodos numerados en cajas, cita del laboratorio abajo | **Comparar 2 métodos** |
+| M5 | Figura 4 con ECA (C p12) | Gráfico + 2 líneas de lectura arriba | **Resultado = gráfico + frase-conclusión** |
+| M6 | Portada foto mar (B p1) | Foto completa, solo título e integrantes | Portada minimalista |
+| M7 | Objetivos con fotos de Ilo (B p3) | Fotos reales del lugar enmarcan el texto | **Fotos del lugar alrededor** |
+| M8 | Fuentes con 3 íconos (B p13) | Cada fuente = un ícono grande; texto mínimo | **Fila de 3 íconos** |
+| M9 | Cierre con foto de Ilo (B p16) | Foto aérea del lugar cierra la historia | Cierre con foto (sin "Gracias": usar la conclusión o la portada) |
+| M10 | Seguridad (A p6) | Una idea + una imagen grande | **Idea + imagen grande** |
+| M11 | EPP en dos cajas (A p8) | Clasificación en 2 columnas con foto de equipos | **Dos cajas comparativas** |
+| M12 | Plan de muestreo (A p9) | Foto real de la acción (toma de muestra) | Foto de acción (acortar texto a 4 viñetas) |
+| M13 | Movimientos de ladera (D p2) | Definición corta + foto real impactante | **Definición + foto real** |
+| M14 | Factores estructurales (D p5) | 2 viñetas + foto del fenómeno | Concepto + foto |
+| M15-M16 | Caída de bloques / desmoronamiento (D p18-19) | Esquema de línea explica el proceso mejor que el texto | **Esquema técnico grande** |
+| M17 | Volcamiento por flexión (D p52) | Esquema con medidas y ángulos | Esquema con escala |
+| M18-M19 | Estado de actividad: dormido / relicto (D p86, 89) | 1 término + 1 frase + 1 dibujo | **Glosario visual** (1 término por diapositiva) |
+
+Regla que sale de aquí: **si una diapositiva necesita más de 5 líneas, falta una imagen, un esquema, un gráfico o íconos.**
+Aun en las mejores: acortar el texto de M7, M10 y M12 a ≤ 4 viñetas, y alinear a la izquierda (no justificado).
+
 ## Lo que NO hay que copiar (errores visibles)
 - **Muros de texto** (A casi entero, B "Justificación", C "Discusión"): párrafos justificados de 8-12 líneas con letra pequeña.
   → Máximo ~6 líneas, letra ≥ 28 pt; el resto va a las notas del expositor.
@@ -52,7 +78,7 @@ Usar cuando la persona quiera algo más visual/colorido (p. ej. Daniel: poco tex
 - Resultados: gráfico propio en español con la línea de la norma (ECA) y título-conclusión.
 - Todo lo demás (APA 7, letra grande, verificar datos) sigue `estilo-diapositivas.md`.
 
-## Conflictos con las reglas actuales (decidir con la persona)
-- `flujo-canva.md` rechazó Poppins y la paleta verde/hueso/ocre "de IA"; la Ref A usa Poppins y fondo hueso.
-- `estilo-diapositivas.md` dice "logos solo en portada"; las Ref A, C y D ponen logos en todas (estilo UNAM habitual).
-→ Por defecto: sobrio para sbx, temático para Daniel; preguntar si no está claro.
+## Decisiones tomadas (sbx, 2026-12-12)
+- **Estilo UNAM en todas**: franja con logo UNAM + sello de Ing. Ambiental en TODAS las diapositivas (antes: logos solo en portada).
+- **Poppins y fondo hueso (#FFFEF7) permitidos** (antes rechazados). Poppins sirve para títulos y texto.
+- Para todos: priorizar los patrones de la tabla "Las mejores".

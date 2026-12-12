@@ -1,31 +1,25 @@
-# HANDOFF – actualizado 2026-12-07
+# HANDOFF – actualizado 2026-12-12 (persona: sbx)
 
 ## Proyecto activo
-Ninguno en curso. Esta sesión fue de **organización del repositorio** (reglas + carpetas).
+Ninguno en curso. Sesión de reglas y referencias de estilo.
 
 ## Estado en una línea
-Repositorio ordenado y con reglas (`CLAUDE.md`); el proyecto SINANPE tiene deck corto listo en Canva, informe Word y guía de exposición ya hechos.
+Repo ordenado en `main`, con reglas (`CLAUDE.md`) y un análisis de 4 decks de referencia con la lista de "las mejores" diapositivas.
 
 ## Hecho en esta sesión
-- Se importó el zip `diapositivas.zip` y se reorganizó en `proyectos/`, `conocimiento/`, `plantillas/`, `sesiones/`.
-- Se escribieron las 4 reglas base + reglas adicionales en `CLAUDE.md`.
-- Se crearon: `conocimiento/proceso-pedido-corto.md`, `lecciones.md`, `preferencias-por-persona.md`; plantillas de pedido corto, checklist de entrega, handoff y proyecto nuevo.
+- Repo subido a GitHub; `main` creada con todo el contenido.
+- Referencias guardadas en `conocimiento/referencias-de-estilo/ejemplos-de-companeros/` (originales + miniaturas + galería de las mejores).
+- Análisis: `conocimiento/referencias-de-estilo/analisis-referencias-companeros.md` (qué copiar, qué evitar, tabla "Las mejores" M1-M19).
+- Decisiones de sbx: franja UNAM (logos) en TODAS las diapositivas; Poppins y fondo hueso permitidos.
+- Fila de Daniel actualizada: poco texto, más imagen y color, estilo "temático UNAM" por defecto.
 
 ## Falta / NO avanzó
-- No se tocó ninguna diapositiva ni el informe (solo se movieron archivos).
-- Faltan en el repo los PDF/PPTX de Canva (descarga bloqueada con 403): sacarlos a mano desde los enlaces del README del proyecto.
-- Falta llenar la fila del amigo en `conocimiento/preferencias-por-persona.md`.
-- Pendiente de verificar: cifra «3 700 lobos finos» (Andina) en la diapositiva de Punta Coles (ver `proyectos/sinanpe-gestion-ambiental/notas/historial-y-decisiones.md`).
-
-## Decisiones tomadas
-- Las reglas de estilo vienen de sbx; las del amigo se anotan aparte (no se cambian las comunes).
-- No se hace PR ni se toca `main` sin pedirlo.
-
-## Enlaces
-- Canva corta (se usa): https://www.canva.com/d/cQ4qcE9nmbTV09R — Canva larga (respaldo): https://www.canva.com/d/GNmcueJfwRIZv3E
-- Guía de exposición: https://claude.ai/artifact/3mPb354fFYzadPvuDiHiAC
+- Daniel debe confirmar colores/fuente exactos y aclarar qué es «el definitivo».
+- La rama por defecto del repo sigue siendo `claude/invite-user-repository-ihc1je`: el dueño (Daniel) debe ponerla en `main` (Settings → General → Default branch) y borrar ramas `claude/...` viejas.
+- Faltan PDF/PPTX de los decks SINANPE de Canva (descarga bloqueada).
+- Sin verificar: «3 700 lobos finos» (Punta Coles).
 
 ## Siguiente paso EXACTO
-1. Leer `CLAUDE.md` y preguntar quién trabaja hoy y en qué proyecto.
-2. Si es proyecto nuevo: copiar `plantillas/proyecto-nuevo/` y seguir `conocimiento/proceso-pedido-corto.md`.
-3. Al terminar: preguntar si se guarda todo y reescribir este archivo (Regla 2).
+1. `git pull` de `main`, leer `CLAUDE.md` y preguntar quién trabaja.
+2. Para un deck nuevo: `conocimiento/proceso-pedido-corto.md` + patrones de "Las mejores".
+3. Al terminar: preguntar si se guarda todo y reescribir este archivo.
