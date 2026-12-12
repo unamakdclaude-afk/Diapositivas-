@@ -21,6 +21,10 @@ Guía completa (Claude Doc): https://claude.ai/artifact/C7JTMgxxJLGgGfMtysshXu
   citas autor-año pequeñas y DOI en figuras. Detalle en sección 12 de la guía.
 - TikTok útil: transición Transformar con moderación, imagen dentro de forma, combinar formas. Evitar 3D/efectos.
 
+## Referencias de compañeros
+- Hay un segundo estilo, "temático UNAM" (fondo y fotos según el tema, franja UNAM en todas), analizado en
+  `referencias-de-estilo/analisis-referencias-companeros.md`. Elegir sobrio o temático según la persona.
+
 ## Reglas clave
 - Prohibido: línea/barra de color bajo título o en bordes de tarjetas, etiquetas en
   MAYÚSCULAS pequeñas, cursiva serif decorativa en títulos, fondo crema+rojo, dashboards de

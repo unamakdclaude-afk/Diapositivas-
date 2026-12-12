@@ -10,7 +10,7 @@ Trabajo de diapositivas universitarias (Universidad Nacional de Moquegua, Ingeni
 | --- | --- |
 | `CLAUDE.md` | Reglas que Claude lee al empezar cada sesión. |
 | `proyectos/` | Un proyecto por carpeta (`README.md`, `entregables/`, `material-de-apoyo/`, `notas/`). |
-| `conocimiento/` | Estilo, flujo de Canva, proceso del pedido corto, preferencias por persona, lecciones. |
+| `conocimiento/` | Estilo, flujo de Canva, proceso del pedido corto, preferencias por persona, lecciones. Ejemplos de diapositivas de compañeros y su análisis en `conocimiento/referencias-de-estilo/`. |
 | `plantillas/` | Pedido corto, checklist de entrega, handoff de sesión, proyecto nuevo. |
 | `sesiones/` | `HANDOFF.md` (estado actual) e `historial/` (una nota por sesión). |
 

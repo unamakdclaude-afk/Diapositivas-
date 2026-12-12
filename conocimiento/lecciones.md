@@ -7,3 +7,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-07 – Lista de 15 artículos de ChatGPT: un DOI estaba mal (Garner & Alley no tiene DOI) → verificar siempre cada DOI antes de citar.
 - 2026-12-07 – Fotos referenciales (no del lugar real) → decirlo en la nota de la figura y en la guía de exposición.
 - 2026-12-07 – Paletas rechazadas: verde/hueso/ocre y azul+teal; fuente Poppins → usar blanco + azul marino #1F3864, una sola fuente sans.
+- 2026-12-12 – Referencias de compañeros (4 decks) analizadas: gustan el fondo temático, fotos reales del lugar y la franja UNAM; fallan por muros de texto, tablas como imagen borrosa, leyendas en inglés y "Thank you" → ver `referencias-de-estilo/analisis-referencias-companeros.md`.
