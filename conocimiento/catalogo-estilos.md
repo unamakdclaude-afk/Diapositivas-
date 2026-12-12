@@ -1,4 +1,4 @@
-# Catálogo de estilos (27 del formulario «Diapositivas pro hacker smurf»: 6 clásicos, 16 temáticos, 5 informales)
+# Catálogo de estilos (27 del formulario «Diapositivas»: 6 clásicos, 16 temáticos, 5 informales)
 
 Vistas previas: `plantillas/formulario-pedido/estilos/estilo_<clave>.jpg` (generadas con `plantillas/formulario-pedido/generar_estilos.py`).
 Todos cumplen la receta: fotos reales, mínimo 1 imagen por diapositiva, franja UNAM (salvo que el pedido diga logos «no» o «portada»),

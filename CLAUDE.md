@@ -52,7 +52,7 @@ Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el 
 - **Fuente de verdad del estado** = `sesiones/HANDOFF.md`. Si algo contradice al HANDOFF, preguntar.
 - **Lo no verificado se etiqueta** `[SIN VERIFICAR]` en notas y guías para que no se exponga como hecho.
 - **Entregar siempre en el chat**: al terminar o actualizar unas diapositivas, enviar los archivos directamente en la conversación (PDF para verlas + PPTX editable, o el enlace de Canva), además de guardarlos en `proyectos/<p>/entregables/`. No basta con decir dónde quedaron.
-- **Pedidos por formulario**: los pedidos de diapositivas llegan por el artefacto «Diapositivas pro hacker smurf»; seguir `conocimiento/flujo-pedido-formulario.md` (preguntas en el formulario → investigación → diapositivas → entrega en el formato elegido + guía de exposición).
+- **Pedidos por formulario**: los pedidos de diapositivas llegan por el artefacto «Diapositivas»; seguir `conocimiento/flujo-pedido-formulario.md` (preguntas en el formulario → investigación → diapositivas → entrega en el formato elegido + guía de exposición).
 - **Otras universidades**: el formulario tiene una pestaña por universidad; antes de hacer un pedido con `universidad` distinta de `unam`, leer `conocimiento/universidades/<universidad>.md` (logos, citación, datos de portada).
 - **Referencias nuevas**: cuando la persona pase diapositivas de referencia, seguir `conocimiento/proceso-analizar-referencias.md` (evaluar TODAS con la ficha, guardar solo las buenas en `referencias-de-estilo/buenas/`, mejorar la receta).
 - **Mínimo una imagen por diapositiva**; N cosas = N imágenes; si no caben, una por diapositiva.

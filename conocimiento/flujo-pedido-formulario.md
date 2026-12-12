@@ -2,7 +2,7 @@
 
 Pedido de sbx (2026-12-12): así interactuamos para hacer diapositivas.
 
-- **Formulario**: «Diapositivas pro hacker smurf» → https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru
+- **Formulario**: «Diapositivas» → https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru
   (slug `7c35eef2-4cd4-4070-aea0-f0112c951ade`, dueño: sbx). Código: `plantillas/formulario-pedido/index.html`.
 - Capacidades: `db` (pedidos), `assets` (fotos/archivos subidos), `comments` (botón que avisa a Claude en el chat).
 - Si Daniel quiere su propio formulario: su Claude publica `plantillas/formulario-pedido/index.html` como artefacto suyo y declara
