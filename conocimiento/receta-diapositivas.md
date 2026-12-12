@@ -29,6 +29,13 @@ Este es el método por defecto. Si algo mejora, actualizar esta receta (Regla 4)
 - **Caso real con datos** (antes/después, resultados propios) para dar peso.
 - **Tabla de dos columnas** para contrastar dos conceptos parecidos.
 
+## 1c. Patrones extra (referencias G y H, 2026-12-12)
+- **Marcar la imagen**: círculo o flecha sobre lo importante (la lesión, el contaminante, el punto de muestreo). Una foto marcada explica más que un párrafo.
+- **Esquema → imagen real**: dibujo simple del concepto unido con flecha a su foto/imagen real.
+- **Árbol con imagen por rama**: clasificación en 2–4 ramas, cada rama con su imagen.
+- **Ejemplo en flecha** bajo cada imagen: «causa → efecto» en 2–4 palabras (p. ej. «vertimiento → coliformes altos»).
+- **Caso real en el tiempo**: misma vista en dos fechas (antes/después, 2023 → 2025).
+
 ## 2. Qué NO hacer (rechazado)
 Cajas/píldoras redondeadas, círculos con íconos, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
 frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.

@@ -19,3 +19,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
   - Procesos (muestreo → análisis → comparación → acción): una foto real por paso y solo la palabra; nada de frases debajo.
 - 2026-12-12 – v2 de la prueba (fotos reales, tabla ECA APA, gráfico OMS/UNICEF, sin cajas) → sbx: «decente, no al 100 %, mejoró mucho». Método guardado en `receta-diapositivas.md`.
 - 2026-12-12 – sbx: «analiza todas las referencias, quédate solo con las buenas y mejora siempre» → `proceso-analizar-referencias.md` (ficha) + galería `buenas/`. Regla: mínimo 1 imagen por diapositiva; N cosas = N imágenes o dividir.
+- 2026-12-12 – Refs G (279 diapos) y H (34): pasan 13. Lección: incluso las buenas fotos fallan si llevan 12+ líneas de texto; marcar la imagen (círculo/flecha) es lo que más la hace explicar.

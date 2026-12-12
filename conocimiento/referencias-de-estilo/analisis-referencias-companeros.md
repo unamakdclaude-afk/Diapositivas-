@@ -123,3 +123,26 @@ Pasan 16 de 72 (galería en `referencias-de-estilo/buenas/`):
 
 Descartadas (56): índices y portadas de grupo, «¿Qué preguntar?» (listas largas + clipart), fotos de stock posando (hambre, sed),
 frascos de vómito y tratamiento de Bell (IA), náuseas (esquema ilegible), casos con letra diminuta, enlaces subrayados, «Gracias», bibliografía.
+
+## Referencias G y H (2026-12-12)
+| Ref | Qué es | Diapos | Pasan |
+| --- | --- | --- | --- |
+| G | Semiología respiratoria (clase de docente, varias plantillas Canva) | 279 | 11 |
+| H | Trastornos de la sensopercepción (grupo, Canva lila) | 34 | 2 |
+
+| Archivo | Patrón | Por qué pasa |
+| --- | --- | --- |
+| RefG_p076 | **Imagen real marcada** | Rx con la lesión rodeada y una flecha; 4 datos cortos al lado |
+| RefG_p085, p086 | Fila comparativa | Rx AP / PA / lateral; rotación / inspiración / penetración, con pie corto |
+| RefG_p089 | Imágenes rotuladas | Neumonía y atelectasia: Rx grandes con el nombre encima |
+| RefG_p090 | **Fila marcada** | Cardiomegalia / derrame / neumotórax: 3 Rx con flechas que señalan el hallazgo |
+| RefG_p098, p198 | **Esquema → imagen real** | El dibujo del concepto se une con flecha a su imagen real (TC/Rx) |
+| RefG_p023 | **Árbol con imagen por rama** | Causa respiratoria / cardiaca / metabólica, cada una con su imagen |
+| RefG_p223, p225 | Caso real | Fotos de las placas del paciente (2023 → 2025): evolución con evidencia |
+| RefG_p245 | Imagen grande + texto corto | TC a media diapositiva, 5 líneas |
+| RefH_p18 | Esquema rotulado | Áreas cerebrales señaladas sobre el dibujo |
+| RefH_p34 | **Tipos con ejemplo en flecha** | 4 tipos, una imagen cada uno y ejemplo corto «Sombra → persona» (adaptar SIN tarjetas redondeadas) |
+
+Descartadas (300): muros de texto y tablas de letra diminuta (la mayoría de G), plantillas distintas mezcladas en una misma clase,
+clipart y personajes ilustrados (tabaquismo, sueño), fotos de stock posando y texto en cajas de color (agnosias/apraxias de H),
+expectoración y exploración física (buenas fotos pero 12+ líneas de texto), fondos oscuros con texto ilegible (G p241–256).
