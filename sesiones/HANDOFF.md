@@ -1,30 +1,36 @@
-# HANDOFF – actualizado 2026-12-12 (persona: sbx)
+# HANDOFF – actualizado 2026-12-12 (persona: Daniel)
 
 ## Proyecto activo
-Ninguno en curso. Sesión de reglas y referencias de estilo.
+Bioquímica – biomarcadores – carpeta `proyectos/bioquimica-metodos-analisis/`
 
 ## Estado en una línea
-Repo ordenado en `main`, con reglas (`CLAUDE.md`) y un análisis de 4 decks de referencia con la lista de "las mejores" diapositivas.
+Deck de 6 diapositivas «Criterios e interpretación de resultados con biomarcadores» entregado en v2 (fotos Wikimedia, franja UNAM, color); falta verificar contenido, agregar portada/referencias si se piden y revisar 2 fotos flojas.
 
 ## Hecho en esta sesión
-- Repo subido a GitHub; `main` creada con todo el contenido.
-- Referencias guardadas en `conocimiento/referencias-de-estilo/ejemplos-de-companeros/` (originales + miniaturas + galería de las mejores).
-- Análisis: `conocimiento/referencias-de-estilo/analisis-referencias-companeros.md` (qué copiar, qué evitar, tabla "Las mejores" M1-M19).
-- Decisiones de sbx: franja UNAM (logos) en TODAS las diapositivas; Poppins y fondo hueso permitidos.
-- Fila de Daniel actualizada: poco texto, más imagen y color, estilo "temático UNAM" por defecto.
+- Contenido del zip de sbx subido al repo y fusionado con `main`; fila de Daniel llenada en `conocimiento/preferencias-por-persona.md`.
+- v1 y v2 del deck en `proyectos/bioquimica-metodos-analisis/entregables/` (PPTX + PDF), guía de exposición en notas del orador, créditos en `material-de-apoyo/fotos-wikimedia/CREDITOS.md`, generador en `notas/`.
+- Entorno personal «Diapositivas-» con Wikimedia permitido.
+- Notas, historial (`sesiones/historial/2026-12-12_bioquimica-biomarcadores_daniel.md`) y lecciones actualizados.
 
-- Prueba de pedido corto: `proyectos/prueba-monitoreo-agua/` (5 diapositivas PPTX, v1). Faltan fotos reales (Wikimedia 429) y datos de portada.
-- Nuevo flujo documentado: `conocimiento/flujo-pptx.md`; logos en `conocimiento/referencias-de-estilo/logos/`.
+## Falta / NO avanzó (y por qué)
+- Todo el contenido es `[SIN VERIFICAR]` (Crossref y fuentes en línea bloqueadas): tabla de la diap. 5, respuesta bifásica de la 4, criterios de la 2, ECA de la 6. Detalle en `notas/historial-y-decisiones.md`.
+- Sin portada UNAM, sin referencias APA ni guía de exposición en documento aparte (solo notas del orador).
+- Fotos flojas: «Daño» (blanco y negro, 1971) y «Sitio de referencia» (persona en cauce).
+- No se invitó a sbx como colaborador (proxy bloquea el endpoint): Daniel lo hace en Settings → Collaborators.
+- Nada se subió a `main` (Daniel pidió no tocarlo sin que lo pida) aunque `CLAUDE.md` autoriza push a `main`; preguntar a Daniel.
+- Daniel no confirmó colores/fuente exactos ni qué es «el definitivo».
+- La rama por defecto del repo sigue siendo la de trabajo: Daniel debe ponerla en `main` (Settings → General → Default branch).
 
-- v2 de la prueba aprobada como «decente»; método en `conocimiento/receta-diapositivas.md` y scripts en `plantillas/generador-pptx/`.
+## Decisiones tomadas (no re-discutir)
+- v2 con fotos reales, franja UNAM y color (pedido de Daniel); sin personas en laboratorio ni imágenes de IA.
+- Sin PR ni `main` sin que Daniel lo pida.
 
-## Falta / NO avanzó
-- Daniel debe confirmar colores/fuente exactos y aclarar qué es «el definitivo».
-- La rama por defecto del repo sigue siendo `claude/invite-user-repository-ihc1je`: el dueño (Daniel) debe ponerla en `main` (Settings → General → Default branch) y borrar ramas `claude/...` viejas.
-- Faltan PDF/PPTX de los decks SINANPE de Canva (descarga bloqueada).
-- Sin verificar: «3 700 lobos finos» (Punta Coles).
+## Siguiente paso EXACTO para el próximo Claude
+1. `git pull` (rama de trabajo y `main`), leer `CLAUDE.md` y preguntar quién trabaja.
+2. Preguntar a Daniel si quiere portada UNAM, referencias APA y mejor foto para «Daño»/«Referencia».
+3. Verificar el contenido con fuentes (si hay red) y quitar los `[SIN VERIFICAR]` resueltos.
+4. Al terminar: preguntar si se guarda todo y reescribir este archivo.
 
-## Siguiente paso EXACTO
-1. `git pull` de `main`, leer `CLAUDE.md` y preguntar quién trabaja.
-2. Para un deck nuevo: `conocimiento/proceso-pedido-corto.md` + patrones de "Las mejores".
-3. Al terminar: preguntar si se guarda todo y reescribir este archivo.
+## Cuidado con
+- Wikimedia limita las descargas (429): una descarga a la vez y despacio; mirar cada foto antes de usarla.
+- El repo es público y tiene nombres y códigos de estudiante del proyecto SINANPE.

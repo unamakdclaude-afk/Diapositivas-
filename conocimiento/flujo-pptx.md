@@ -17,3 +17,9 @@ Probado el 2026-12-12 (proyecto `proyectos/prueba-monitoreo-agua/`).
 - Ir despacio: una descarga cada 40–90 s, reintentar ante 429. Paréntesis del nombre codificados como %28 %29.
 - Buscar con la API (`generator=search`, `prop=imageinfo`, `extmetadata`) para tener autor, año y licencia (APA).
 - Ejemplo completo: `proyectos/prueba-monitoreo-agua/` (generador v2 + `CREDITOS.md`).
+
+## Wikimedia: más trucos (2026-12-12, deck de biomarcadores)
+- El host debe estar permitido en el entorno (`commons.wikimedia.org`, `upload.wikimedia.org`); si no, 403 del proxy.
+- No lanzar dos búsquedas/descargas a la vez: el 429 se alarga. Una sola copia en segundo plano, 25–45 s entre consultas; a veces una foto tarda 2–6 min.
+- Archivos `.tiff` (escaneos): miniatura en `thumb/<a>/<ab>/<Archivo>.tiff/lossy-page1-1280px-<Archivo>.tiff.jpg`.
+- Las búsquedas «clean river» o «effluent pipe» no devolvieron nada útil: probar términos más específicos o pedir fotos propias.

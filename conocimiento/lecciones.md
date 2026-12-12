@@ -23,3 +23,5 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-12 – Formulario: sbx pidió que NO muestre los pasos, solo las preguntas, y que se llame «Diapositivas pro hacker smurf».
 - 2026-12-12 – sbx: el formulario debe ofrecer al menos 10 estilos, cada uno con una imagen de ejemplo → 12 estilos en `catalogo-estilos.md` con vistas previas.
 - 2026-12-12 – sbx pidió 10 estilos temáticos más y 5 informales → 27 estilos en 3 grupos (clásicos, temáticos, informales).
+- 2026-12-12 – Biomarcadores v1 sin fotos y sobria → Daniel pidió fotos reales, franja UNAM y color: aplicar `receta-diapositivas.md` desde el inicio (mínimo una imagen por diapositiva).
+- 2026-12-12 – Wikimedia: ver la foto ANTES de usarla; en fichas escaneadas (UNESCO) el archivo `...0000.tiff` puede ser el reverso y `...0001.tiff` el anverso; una foto oscura (pez ilegible) se descarta.
