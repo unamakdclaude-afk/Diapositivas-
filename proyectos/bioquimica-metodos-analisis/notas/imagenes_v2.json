@@ -1,0 +1,8 @@
+{
+ "muestra": {"path": "proyectos/bioquimica-metodos-analisis/material-de-apoyo/fotos-wikimedia/muestra.jpg", "corto": "Cirosantilli2 (2019), CC BY-SA 4.0", "focus": [0.5, 0.75]},
+ "placa": {"path": "proyectos/bioquimica-metodos-analisis/material-de-apoyo/fotos-wikimedia/placa.jpg", "corto": "Pdcook (2012), CC BY-SA 3.0", "focus": [0.5, 0.5]},
+ "pez": {"path": "proyectos/bioquimica-metodos-analisis/material-de-apoyo/fotos-wikimedia/pez.jpg", "corto": "Dupin (1971), UNESCO, CC BY-SA 3.0 IGO", "focus": [0.6, 0.5]},
+ "mejillon": {"path": "proyectos/bioquimica-metodos-analisis/material-de-apoyo/fotos-wikimedia/mejillon.jpg", "corto": "Manning (2021), CC BY-SA 4.0", "focus": [0.5, 0.5]},
+ "referencia": {"path": "proyectos/bioquimica-metodos-analisis/material-de-apoyo/fotos-wikimedia/referencia.jpg", "corto": "Mount Rainier National Park (2014), CC BY 2.0", "focus": [0.4, 0.3]},
+ "espectro": {"path": "proyectos/bioquimica-metodos-analisis/material-de-apoyo/fotos-wikimedia/espectro.jpg", "corto": "TimVickers (s. f.), dominio público", "focus": [0.45, 0.5]}
+}

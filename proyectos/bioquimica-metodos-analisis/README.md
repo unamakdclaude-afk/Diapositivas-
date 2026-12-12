@@ -10,3 +10,9 @@
 - Hecho en PPTX (no en Canva: esta sesión no tenía acceso a Canva). Sin portada, índice, referencias ni síntesis (trabajo grupal; agregar la portada UNAM si se pide).
 - `[SIN VERIFICAR]`: no se pudo consultar fuentes en línea. Antes de exponer, verificar las filas de la tabla de la diapositiva 5, la respuesta bifásica de CAT/GST (diapositiva 4, gráfico solo conceptual) y los criterios (p. ej. Van der Oost et al., 2003). Sin fotos: las figuras son esquemas propios.
 - Pedido por Daniel.
+
+### v2 (2026-12-12): con fotos reales, franja UNAM y color
+- `entregables/Biomarcadores_criterios_interpretacion_v2.pptx` (+ `.pdf`): 6 diapositivas, franja UNAM en todas, fotos reales de Wikimedia (créditos en `material-de-apoyo/fotos-wikimedia/CREDITOS.md`), color por criterio, guía de exposición en las notas del orador. Generador: `notas/generador_biomarcadores_v2.py` + `notas/imagenes_v2.json`.
+- Las fotos son ilustrativas (otros lugares). Flojas: «Daño» (foto antigua en blanco y negro) y «Sitio de referencia» (cauce con una persona de campo). Si se consigue mejor foto, cambiarla.
+- Los gráficos de las diapositivas 4 y 6 son esquemas conceptuales, no datos. Sigue `[SIN VERIFICAR]` el contenido (tabla de la diapositiva 5, respuesta bifásica); sin referencias APA todavía.
+- La v1 sigue en `entregables/` como respaldo.
