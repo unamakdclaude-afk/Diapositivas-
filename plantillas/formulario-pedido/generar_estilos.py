@@ -11,8 +11,8 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FOTOS = os.path.join(REPO, "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia")
 UNI = os.environ.get("UNI", "unam")  # unam | ucsg
 if UNI == "ucsg":
-    LOGO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/ucsg/emblema_UCSG.png")).convert("RGBA")
-    SELLO = None
+    LOGO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/ucsg/logo_UCSG.png")).convert("RGBA")
+    SELLO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/ucsg/logo_facultad_ciencias_salud.png")).convert("RGBA")
 else:
     LOGO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/logo_UNAM.png")).convert("RGBA")
     SELLO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/sello_Ingenieria_Ambiental.png")).convert("RGBA")
@@ -67,8 +67,8 @@ LINEAS = ["P1  Puente: 20 NMP/100 mL · cumple", "P2  Desembocadura: 3 500 · no
 CRED = {"sucia.jpg": "Silwal (2021), CC BY-SA 4.0", "portada.jpg": "Erfil (2012), CC BY-SA 4.0", "muestreo.jpg": "Cirosantilli2 (2019), CC BY-SA 4.0"}
 if UNI == "ucsg":
     TITULO = "La hidrocefalia se confirma con imágenes"
-    LINEAS = ["RM  Sagital T1: masa en la placa tectal", "TC  Ventrículos laterales dilatados", "TC  Control tras la derivación"]
-    CRED.update({"sucia.jpg": "Jto410 (2013), CC BY-SA 3.0", "portada.jpg": "Vendiš (2022), CC BY-SA 4.0", "muestreo.jpg": "Vendiš (2022), CC BY-SA 4.0"})
+    LINEAS = ["RM  Sagital T1: masa en la placa tectal", "TC  Ventrículos laterales dilatados", "LAB  Estudios complementarios"]
+    CRED.update({"sucia.jpg": "Jto410 (2013), CC BY-SA 3.0", "portada.jpg": "Vendiš (2022), CC BY-SA 4.0", "muestreo.jpg": "NIOSH (2003), dominio público"})
     if os.environ.get("ECO_REAL"):
         LINEAS[2] = "ECO  Transfontanelar en lactantes"; CRED["muestreo.jpg"] = "Saddala (2007), CC BY-SA 3.0"
 def nota(*fs): return "Nota. Datos de ejemplo. Fotografía: " + "; ".join(CRED[f] for f in fs) + "."
@@ -206,7 +206,7 @@ def pizarra():
     ft = font("caveat", 700, 50); fx = font("caveat", 400, 32)
     y = texto(d, (44, 96), TITULO, ft, "#f4f1e8", 480, 1.0) + 16
     for ln in LINEAS:
-        k, v = ln.split("  ", 1); d.text((44, y), k, font=font("caveat", 700, 32), fill="#ffd54f"); texto(d, (96, y), v, fx, "#f4f1e8", 380, 1.0); y += 70
+        k, v = ln.split("  ", 1); fk = font("caveat", 700, 32); d.text((44, y), k, font=fk, fill="#ffd54f"); texto(d, (max(96, 58 + int(d.textlength(k, font=fk))), y), v, fx, "#f4f1e8", 380, 1.0); y += 70
     ph = foto("sucia.jpg", 380, 300); fr = Image.new("RGB", (396, 316), "#f4f1e8"); fr.paste(ph, (8, 8)); img.paste(fr, (W - 440, 120))
     d.text((44, H - 46), nota("sucia.jpg"), font=font("nunito", 400, 12), fill="#cfd8cc")
     return img
@@ -219,7 +219,7 @@ def cuaderno():
     ft = font("patrick-hand", 400, 46); fx = font("patrick-hand", 400, 28)
     y = texto(d, (88, 92), TITULO, ft, "#1a3a8a", 440, 1.0) + 20
     for ln in LINEAS:
-        k, v = ln.split("  ", 1); d.text((88, y), k, font=fx, fill="#c62828"); texto(d, (134, y), v, fx, "#222222", 340, 1.0); y += 68
+        k, v = ln.split("  ", 1); d.text((88, y), k, font=fx, fill="#c62828"); texto(d, (max(134, 100 + int(d.textlength(k, font=fx))), y), v, fx, "#222222", 340, 1.0); y += 68
     ph = foto("muestreo.jpg", 330, 300); fr = Image.new("RGB", (350, 360), "#ffffff"); fr.paste(ph, (10, 10))
     fr = fr.rotate(3, expand=True, fillcolor="#ffffff"); img.paste(fr, (W - 410, 110))
     d.rectangle([W - 300, 100, W - 220, 122], fill="#f6e58d")
