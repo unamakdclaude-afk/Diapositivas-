@@ -51,4 +51,5 @@ Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el 
 - **Diapositivas en Canva**: las ediciones expiran si no se guardan; commit de la herramienta cada 2–3 diapositivas (ver `conocimiento/flujo-canva.md`). Canva no borra páginas ni diseños: archivar en carpeta y avisar.
 - **Fuente de verdad del estado** = `sesiones/HANDOFF.md`. Si algo contradice al HANDOFF, preguntar.
 - **Lo no verificado se etiqueta** `[SIN VERIFICAR]` en notas y guías para que no se exponga como hecho.
+- **Entregar siempre en el chat**: al terminar o actualizar unas diapositivas, enviar los archivos directamente en la conversación (PDF para verlas + PPTX editable, o el enlace de Canva), además de guardarlos en `proyectos/<p>/entregables/`. No basta con decir dónde quedaron.
 - **Guía de exposición** por cada deck: qué decir por diapositiva, preguntas probables con respuesta y qué recortar si falta tiempo (modelo: guía SINANPE).
