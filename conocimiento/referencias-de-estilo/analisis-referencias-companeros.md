@@ -102,3 +102,24 @@ Usar cuando la persona quiera algo más visual/colorido (p. ej. Daniel: poco tex
 - Enlaces subrayados en las viñetas (E), letra muy pequeña en casos clínicos y tablas.
 - Mezcla Impact + Garamond (F) y «Gracias» al final.
 - Índice en cada grupo (F) cuando no se pidió.
+
+### E y F evaluadas diapositiva por diapositiva (ficha de `proceso-analizar-referencias.md`)
+Pasan 16 de 72 (galería en `referencias-de-estilo/buenas/`):
+| Archivo | Patrón | Por qué pasa |
+| --- | --- | --- |
+| RefE_p02 | Definición + esquema | 3 viñetas cortas + ilustración que señala el nervio inflamado |
+| RefE_p05 | Signos ilustrados | Esquemas rotulados de la cara (caída de boca, debilidad muscular) |
+| RefE_p09 | Caso antes/después | Fotos reales del paciente + conclusión corta |
+| RefE_p10 | Esquema con ramas | V1–V2–V3 numeradas en el dibujo; el texto solo las nombra |
+| RefE_p15 | Caso con imagen médica | Resonancia real como evidencia (texto demasiado chico: mejorar) |
+| RefF_p06 | Fila comparativa | Xerostomía / sialorrea / asialia: 3 fotos reales, nombre y 1 línea |
+| RefF_p14, p16, p20 | Esquema anatómico | Esófago, disfagia, várices: el dibujo explica, viñetas cortas |
+| RefF_p19 | Esquema de proceso | Reflujo con flechas y rótulos |
+| RefF_p25 | Esquema + tabla | Dispepsia: mecanismo + funcional vs. orgánica |
+| RefF_p32 | Tabla + foto real | Contraste de dos tipos con una foto de evidencia |
+| RefF_p37 | Foto real | Melena: una foto grande, 3 características |
+| RefF_p44, p47 | Fotos reales | Endoscopías y lesiones reales junto a la lista de causas |
+| RefF_p49 | Fila comparativa | Fisura / hemorroides / absceso: 3 esquemas, nombre y 1 línea |
+
+Descartadas (56): índices y portadas de grupo, «¿Qué preguntar?» (listas largas + clipart), fotos de stock posando (hambre, sed),
+frascos de vómito y tratamiento de Bell (IA), náuseas (esquema ilegible), casos con letra diminuta, enlaces subrayados, «Gracias», bibliografía.

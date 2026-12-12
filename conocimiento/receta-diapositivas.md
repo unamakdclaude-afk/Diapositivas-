@@ -4,12 +4,15 @@ Probada el 2026-12-12 con `proyectos/prueba-monitoreo-agua/` (v2). Opinión de s
 Este es el método por defecto. Si algo mejora, actualizar esta receta (Regla 4) y anotar la fecha.
 
 ## 0. Antes de diseñar
+0. Mirar la galería `referencias-de-estilo/buenas/` (solo diapositivas que pasaron la ficha) para elegir patrones.
 1. Leer el pedido corto y completar con `proceso-pedido-corto.md` (UNAM, Ilo, APA, etc.).
 2. Ver `lecciones.md` (sobre todo el rechazo «parece IA») y `preferencias-por-persona.md`.
 3. Escribir la **tesis de cada diapositiva** (título = afirmación). Para 5 diapositivas, el esquema que funcionó:
    portada → **qué se mide/hace (fotos)** → **norma en tabla** → **problema: foto grande + gráfico con fuente** → **proceso: fotos en fila**.
 
 ## 1. Qué SÍ hacer (lo que hizo que dejara de parecer IA)
+- **Mínimo una imagen por diapositiva** (foto real, esquema, gráfico o una tabla grande). Si se mencionan N cosas, **una imagen por cosa**;
+  si no caben grandes, **dividir**: una cosa con su imagen por diapositiva (regla de sbx, 2026-12-12).
 - **Fotos reales primero**: una foto por concepto (un parámetro, un paso, un equipo). La foto explica; el texto solo nombra.
 - **Bordes rectos**: fotos recortadas a su caja sin deformar, sin esquinas redondeadas, sin sombras.
 - **Texto mínimo**: bajo cada foto solo la palabra (p. ej. «Muestreo») y, si hace falta, una etiqueta corta en cursiva («in situ»).

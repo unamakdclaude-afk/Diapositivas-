@@ -52,4 +52,6 @@ Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el 
 - **Fuente de verdad del estado** = `sesiones/HANDOFF.md`. Si algo contradice al HANDOFF, preguntar.
 - **Lo no verificado se etiqueta** `[SIN VERIFICAR]` en notas y guías para que no se exponga como hecho.
 - **Entregar siempre en el chat**: al terminar o actualizar unas diapositivas, enviar los archivos directamente en la conversación (PDF para verlas + PPTX editable, o el enlace de Canva), además de guardarlos en `proyectos/<p>/entregables/`. No basta con decir dónde quedaron.
+- **Referencias nuevas**: cuando la persona pase diapositivas de referencia, seguir `conocimiento/proceso-analizar-referencias.md` (evaluar TODAS con la ficha, guardar solo las buenas en `referencias-de-estilo/buenas/`, mejorar la receta).
+- **Mínimo una imagen por diapositiva**; N cosas = N imágenes; si no caben, una por diapositiva.
 - **Guía de exposición** por cada deck: qué decir por diapositiva, preguntas probables con respuesta y qué recortar si falta tiempo (modelo: guía SINANPE).
