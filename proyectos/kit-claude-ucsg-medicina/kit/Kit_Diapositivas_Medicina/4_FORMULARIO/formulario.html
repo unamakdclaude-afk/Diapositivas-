@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedido de diapositivas – Medicina UCSG</title>
+<style>
+:root{--g:#8a1c2b;--ink:#1d1d1f;--mut:#5d6168;--line:#d9dbe0;--field:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--g);color:#fff;padding:24px 20px}
+header h1{margin:0 0 6px;font-size:32px}header p{margin:0;max-width:62ch;color:#f3dfe2}
+main{max-width:1000px;margin:0 auto;padding:20px}
+label{display:block;font-weight:600;margin:16px 0 4px}small{color:var(--mut);font-weight:400}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+textarea{min-height:80px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;gap:8px;align-items:center;margin:0;font-weight:500;border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--field);cursor:pointer}
+.opts input{width:auto}
+.est{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.est label{display:block;margin:0;border:2px solid var(--line);border-radius:8px;padding:5px;cursor:pointer;font-weight:500;font-size:14px;background:var(--field)}
+.est label:has(input:checked){border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
+.est input{position:absolute;opacity:0}
+.est img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:4px}
+.est h3{grid-column:1/-1;margin:12px 0 0;font-size:17px}
+button{font:inherit;font-weight:700;background:var(--g);color:#fff;border:0;border-radius:6px;padding:12px 20px;cursor:pointer;margin-top:20px}
+#out{display:none;margin-top:20px}#out textarea{min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.ok{color:#1b5e20;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pedido de diapositivas</h1>
+  <p>Llena lo que sepas, elige un estilo y toca «Generar pedido». Copia el texto y pégalo en el chat de tu proyecto de Claude. Si tienes fotos de la pizarra, el sílabo o libros, adjúntalas en ese mismo mensaje.</p>
+</header>
+<main>
+  <label for="tema">Tema <small>(obligatorio)</small></label><input id="tema" placeholder="Ej.: Hidrocefalia: diagnóstico y tratamiento">
+  <div class="row">
+    <div><label for="curso">Curso / asignatura</label><input id="curso" placeholder="Ej.: Neuroanatomía"></div>
+    <div><label for="docente">Docente</label><input id="docente" placeholder="Nombre del profesor"></div>
+  </div>
+  <label for="integ">Integrantes <small>(uno por línea)</small></label><textarea id="integ" placeholder="Apellidos, Nombres"></textarea>
+  <label>¿Las diapositivas son de todo el trabajo o de una parte?</label>
+  <div class="opts"><label><input type="radio" name="alc" value="Todo el trabajo" checked> Todo el trabajo</label><label><input type="radio" name="alc" value="Solo una o algunas partes"> Solo una o algunas partes</label></div>
+  <label for="partes">Partes e integrantes <small>(qué hace cada uno y cuál te toca)</small></label><textarea id="partes" placeholder="Ej.: Definición – Ana; Diagnóstico – yo; Tratamiento – Luis"></textarea>
+  <label>¿Ya tienen un índice o estructura?</label>
+  <div class="opts"><label><input type="radio" name="ind" value="no" checked> No, que se arme</label><label><input type="radio" name="ind" value="si"> Sí</label></div>
+  <label for="indice">Índice <small>(si lo hay; o adjunta su foto en el chat)</small></label><textarea id="indice" placeholder="1. Definición&#10;2. Fisiopatología&#10;3. Diagnóstico..."></textarea>
+  <div class="row">
+    <div><label for="cant">Cantidad de diapositivas</label><input id="cant" type="number" min="1" placeholder="Ej.: 12"></div>
+    <div><label for="tiempo">Tiempo de exposición (min)</label><input id="tiempo" type="number" min="1" placeholder="Ej.: 10"></div>
+  </div>
+  <label>¿Usar logos de la UCSG?</label>
+  <div class="opts"><label><input type="radio" name="logos" value="Sí, en todas" checked> Sí, en todas</label><label><input type="radio" name="logos" value="Solo en la portada"> Solo en la portada</label><label><input type="radio" name="logos" value="No"> No</label></div>
+  <label>Normas de citación</label>
+  <div class="opts"><label><input type="radio" name="citas" value="Vancouver" checked> Vancouver</label><label><input type="radio" name="citas" value="APA 7"> APA 7</label></div>
+  <label>Formato de entrega</label>
+  <div class="opts"><label><input type="checkbox" name="fmt" value="PowerPoint (PPTX)" checked> PowerPoint</label><label><input type="checkbox" name="fmt" value="PDF" checked> PDF</label><label><input type="checkbox" name="fmt" value="Texto para pasar a Canva"> Texto para Canva</label></div>
+  <label>Estilo <small>(toca uno)</small></label>
+  <div class="est" id="est"></div>
+  <label for="info">Libros, artículos o información que debe usar</label><textarea id="info" placeholder="Títulos, autores, enlaces, apuntes de clase..."></textarea>
+  <label for="coment">Comentarios extra</label><textarea id="coment" placeholder="Lo que pidió el docente, lo que sí o sí debe ir, lo que no te gustó antes..."></textarea>
+  <button type="button" id="gen">Generar pedido</button>
+  <div id="out">
+    <label for="txt">Tu pedido (cópialo y pégalo en el chat de Claude)</label>
+    <textarea id="txt" readonly></textarea>
+    <button type="button" id="copy">Copiar</button> <span id="msg"></span>
+  </div>
+</main>
+<script>
+{
+const G = [
+ ["Propios de Medicina", [["sobrio_ucsg","Sobrio UCSG"],["clinico","Clínico"],["radiologia","Radiología"]]],
+ ["Clásicos", [["sobrio","Sobrio"],["hueso","Hueso"],["lila","Lila académico"],["noche","Noche"],["editorial","Editorial"],["tecnico","Técnico"],["cobalto","Cobalto"],["esmeralda","Esmeralda"],["grafito","Grafito"],["indigo","Índigo"],["minimal","Minimal"],["arena_carbon","Arena y carbón"]]],
+ ["Temáticos", [["oceano","Océano"],["turquesa","Turquesa"],["desierto","Desierto"],["lomas","Lomas"],["bosque","Bosque (árbol)"],["agricola","Agrícola (comparación)"],["tierra","Tierra (dato grande)"],["glaciar","Glaciar"],["aire","Aire (puntos)"],["solar","Energía solar"],["reciclaje","Reciclaje"],["laboratorio","Laboratorio"],["cartografia","Cartografía"],["salud","Salud pública"],["granate","Granate (árbol)"],["industrial","Industrial"],["humedal","Humedal"],["mineria","Minería"],["pesca","Pesca"],["volcan","Volcán"],["urbano","Urbano"]]],
+ ["Informales", [["pizarra","Pizarra"],["cuaderno","Cuaderno"],["pop","Pop"],["polaroid","Polaroid"],["smurf","Hacker smurf"],["acuarela_mar","Acuarela marina"],["floral","Floral"],["garabatos","Garabatos"],["papel_kraft","Papel kraft"],["manchas_rosa","Manchas rosa"],["marco_pastel","Marco pastel"],["noche_estrellas","Noche estrellada"],["ondas_beige","Ondas beige"],["globulos","Glóbulos"],["cuaderno_rosa","Cuaderno rosa"],["pitch_verde","Pitch verde"],["diagonal","Diagonal"]]]
+];
+const box = document.getElementById("est");
+const mk = (k, n, img, chk) => { const l = document.createElement("label"); const i = document.createElement("input"); i.type = "radio"; i.name = "est"; i.value = n; i.checked = !!chk;
+  l.append(i); if (img){ const im = document.createElement("img"); im.src = "estilos/estilo_" + k + ".jpg"; im.alt = n; l.append(im); } const b = document.createElement("div"); b.textContent = n; l.append(b); return l; };
+box.append(mk("", "Aleatorio (que Claude sortee uno)", false, true));
+G.forEach(([g, l]) => { const h = document.createElement("h3"); h.textContent = g; box.append(h); l.forEach(([k, n]) => box.append(mk(k, n, true))); });
+const v = id => document.getElementById(id).value.trim();
+const r = n => (document.querySelector("input[name=" + n + "]:checked") || {}).value || "";
+document.getElementById("gen").onclick = () => {
+  if (!v("tema")) { alert("Falta el tema"); return; }
+  const fmt = [...document.querySelectorAll("input[name=fmt]:checked")].map(x => x.value).join(", ");
+  const t = [
+    "PEDIDO DE DIAPOSITIVAS (Medicina UCSG)",
+    "Tema: " + v("tema"), "Curso: " + (v("curso") || "-"), "Docente: " + (v("docente") || "-"),
+    "Integrantes:\n" + (v("integ") || "-"),
+    "Alcance: " + r("alc"), "Partes e integrantes: " + (v("partes") || "-"),
+    "¿Ya hay índice?: " + (r("ind") === "si" ? "Sí\n" + (v("indice") || "(ver foto adjunta)") : "No, que se arme"),
+    "Cantidad de diapositivas: " + (v("cant") || "la que convenga"), "Tiempo de exposición: " + (v("tiempo") ? v("tiempo") + " min" : "-"),
+    "Logos UCSG: " + r("logos"), "Citación: " + r("citas"), "Formato de entrega: " + (fmt || "-"),
+    "Estilo: " + r("est"),
+    "Libros / información: " + (v("info") || "-"), "Comentarios: " + (v("coment") || "-"),
+    "", "Sigue la guía del proyecto: pregúntame lo que falte, muéstrame la estructura y luego haz las diapositivas con su guía de exposición y referencias."
+  ].join("\n");
+  document.getElementById("txt").value = t; document.getElementById("out").style.display = "block";
+  document.getElementById("txt").scrollIntoView({behavior: "smooth"});
+};
+document.getElementById("copy").onclick = async () => {
+  const ta = document.getElementById("txt"); const m = document.getElementById("msg");
+  try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); document.execCommand("copy"); }
+  m.textContent = "Copiado. Pégalo en el chat."; m.className = "ok";
+};
+}
+</script>
+</body>
+</html>
