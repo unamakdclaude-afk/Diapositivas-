@@ -8,8 +8,12 @@ Pedido de sbx (2026-12-12): así interactuamos para hacer diapositivas.
 - Si Daniel quiere su propio formulario: su Claude publica `plantillas/formulario-pedido/index.html` como artefacto suyo y declara
   `{db:{}, assets:{}, comments:{}}`; cada artefacto avisa a la sesión de su dueño.
 
+## Pestañas por universidad
+- `#unam` (por defecto): UNAM, Ingeniería Ambiental, Ilo, Perú.
+- `#ucsg`: Universidad Católica de Santiago de Guayaquil, Medicina, Ecuador → leer `universidades/ucsg-medicina.md`.
+
 ## Qué guarda el formulario (`pedidos/<id>` en la base del artefacto)
-tema, curso, profesor, integrantes[], expone, cantidad, tiempo, logos (si/portada/no), formatos[] (pptx/pdf/canva),
+universidad (unam/ucsg), citas (apa7/vancouver), tema, curso, profesor, integrantes[], expone, cantidad, tiempo, logos (si/portada/no), formatos[] (pptx/pdf/canva),
 estilo (auto o una de las 12 claves de `catalogo-estilos.md`), info (libros, artículos, enlaces), archivos[] ({id, name, type} → `read_asset`), comentarios,
 estado, creado, hilo (comentario), preguntas[] ({q, r}), mensajes[] ({texto}).
 

@@ -9,8 +9,13 @@ FONTS, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FOTOS = os.path.join(REPO, "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia")
-LOGO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/logo_UNAM.png")).convert("RGBA")
-SELLO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/sello_Ingenieria_Ambiental.png")).convert("RGBA")
+UNI = os.environ.get("UNI", "unam")  # unam | ucsg
+if UNI == "ucsg":
+    LOGO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/ucsg/emblema_UCSG.png")).convert("RGBA")
+    SELLO = None
+else:
+    LOGO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/logo_UNAM.png")).convert("RGBA")
+    SELLO = Image.open(os.path.join(REPO, "conocimiento/referencias-de-estilo/logos/sello_Ingenieria_Ambiental.png")).convert("RGBA")
 W, H = 960, 540
 
 def font(fam, w=700, size=30):
@@ -18,17 +23,28 @@ def font(fam, w=700, size=30):
     if not os.path.exists(f): f = os.path.join(FONTS, fam, "files", f"{fam}-latin-400-normal.woff")
     return ImageFont.truetype(f, size)
 
+FOTO_MAP = {}
+if UNI == "ucsg":  # contenido médico de ejemplo
+    FOTO_MAP = {"sucia.jpg": "rm.jpg", "portada.jpg": "tc.jpg", "muestreo.jpg": "eco.jpg"}
+    FOTOS_MED = os.environ.get("FOTOS_MED", os.path.join(REPO, "plantillas/formulario-pedido/fotos_medicina"))
+
 def foto(name, w, h, focus=(0.5, 0.5)):
-    im = Image.open(os.path.join(FOTOS, name)).convert("RGB"); sw, sh = im.size; r = w / h
+    ruta = os.path.join(FOTOS_MED, FOTO_MAP[name]) if name in FOTO_MAP else os.path.join(FOTOS, name)
+    im = Image.open(ruta).convert("RGB"); sw, sh = im.size; r = w / h
     if sw / sh > r:
         nw = int(sh * r); x0 = int((sw - nw) * focus[0]); im = im.crop((x0, 0, x0 + nw, sh))
     else:
         nh = int(sw / r); y0 = int((sh - nh) * focus[1]); im = im.crop((0, y0, sw, y0 + nh))
     return im.resize((w, h), Image.LANCZOS)
 
-def logos(img, y=8, h=58, white_bg=True):
-    l = LOGO.copy(); l.thumbnail((200, h)); s = SELLO.copy(); s.thumbnail((200, h))
-    img.paste(l, (24, y), l); img.paste(s, (W - 24 - s.width, y), s)
+def logos(img, y=8, h=58, white_bg=True, x=24):
+    l = LOGO.copy(); l.thumbnail((200, h)); img.paste(l, (x, y), l)
+    if SELLO is not None:
+        s = SELLO.copy(); s.thumbnail((200, h)); img.paste(s, (W - 24 - s.width, y), s)
+    else:  # UCSG: nombre al lado del emblema
+        d = ImageDraw.Draw(img)
+        d.text((x + l.width + 10, y + h / 2 - 18), "Universidad Católica de Santiago de Guayaquil", font=font("source-sans-3", 700, 15), fill="#8a1c2b")
+        d.text((x + l.width + 10, y + h / 2 + 2), "Facultad de Ciencias de la Salud · Medicina", font=font("source-sans-3", 400, 14), fill="#555555")
 
 def wrap(d, text, f, maxw):
     words, lines, cur = text.split(), [], ""
@@ -47,6 +63,10 @@ def texto(d, xy, text, f, fill, maxw, gap=1.15):
 TITULO = "Los coliformes superan el ECA en dos de tres puntos"
 LINEAS = ["P1  Puente: 20 NMP/100 mL · cumple", "P2  Desembocadura: 3 500 · no cumple", "P3  Playa: 2 400 · no cumple"]
 CRED = {"sucia.jpg": "Silwal (2021), CC BY-SA 4.0", "portada.jpg": "Erfil (2012), CC BY-SA 4.0", "muestreo.jpg": "Cirosantilli2 (2019), CC BY-SA 4.0"}
+if UNI == "ucsg":
+    TITULO = "La hidrocefalia obstructiva se confirma con imágenes"
+    LINEAS = ["RM  Sagital T1: masa en la placa tectal", "TC  Ventrículos laterales dilatados", "ECO  Transfontanelar en lactantes"]
+    CRED.update({"sucia.jpg": "Jto410 (2013), CC BY-SA 3.0", "portada.jpg": "Vendiš (2022), CC BY-SA 4.0", "muestreo.jpg": "Saddala (2007), CC BY-SA 3.0"})
 def nota(*fs): return "Nota. Datos de ejemplo. Fotografía: " + "; ".join(CRED[f] for f in fs) + "."
 
 def base(bg):
@@ -63,15 +83,17 @@ def clasico(nombre, bg, titulo_col, texto_col, acento, ftit, ftxt, header="blanc
     img.paste(foto(foto_n, 400, 380), (W - 440, 104))
     y += 30
     for ln in LINEAS:
-        k, v = ln.split("  ", 1); d.text((40, y), k, font=fb, fill=acento); texto(d, (92, y), v, fx, texto_col, 360); y += 64
+        k, v = ln.split("  ", 1); d.text((40, y), k, font=fb, fill=acento); texto(d, (40 + max(52, int(d.textlength(k, font=fb)) + 12), y), v, fx, texto_col, 360); y += 64
     d.text((40, H - 40), nota(foto_n), font=fn, fill=texto_col)
     return img
 
 def editorial():
     img, d = base("#ffffff")
     img.paste(foto("sucia.jpg", 440, H), (0, 0))
-    l = LOGO.copy(); l.thumbnail((200, 58)); s = SELLO.copy(); s.thumbnail((200, 58))
-    img.paste(l, (470, 14), l); img.paste(s, (W - 24 - s.width, 14), s)
+    logos(img, 14, 58, x=470) if SELLO is None else None
+    if SELLO is not None:
+        l = LOGO.copy(); l.thumbnail((200, 58)); s = SELLO.copy(); s.thumbnail((200, 58))
+        img.paste(l, (470, 14), l); img.paste(s, (W - 24 - s.width, 14), s)
     ft = font("lora", 700, 38); fx = font("source-sans-3", 400, 21); fb = font("source-sans-3", 700, 21)
     y = texto(d, (470, 100), TITULO, ft, "#1a1a1a", 450, 1.1); y += 16
     for ln in LINEAS:
@@ -101,7 +123,7 @@ def banda(nombre, bg, banda_col, titulo_col, texto_col, acento, ftit, ftxt):
     img.paste(foto("sucia.jpg", 400, 330), (W - 440, 170))
     y = 190
     for ln in LINEAS:
-        k, v = ln.split("  ", 1); d.text((40, y), k, font=fb, fill=acento); texto(d, (92, y), v, fx, texto_col, 360); y += 70
+        k, v = ln.split("  ", 1); d.text((40, y), k, font=fb, fill=acento); texto(d, (40 + max(52, int(d.textlength(k, font=fb)) + 12), y), v, fx, texto_col, 360); y += 70
     d.text((40, H - 40), nota("sucia.jpg"), font=font(ftxt, 400, 12), fill=texto_col)
     return img
 
@@ -153,7 +175,7 @@ def tematico(fondo, tit, txt, acento, ftit, ftxt, foto_n="sucia.jpg", banda=None
     img.paste(foto(foto_n, 400, fh), (W - 440, fy))
     fx = font(ftxt, 400, 23); fb = font(ftxt, 700, 23)
     for ln in LINEAS:
-        k, v = ln.split("  ", 1); d.text((40, y), k, font=fb, fill=acento); texto(d, (92, y), v, fx, txt, 360); y += 64 if not banda else 70
+        k, v = ln.split("  ", 1); d.text((40, y), k, font=fb, fill=acento); texto(d, (40 + max(52, int(d.textlength(k, font=fb)) + 12), y), v, fx, txt, 360); y += 64 if not banda else 70
     d.text((40, H - 40), nota(foto_n), font=font(ftxt, 400, 12), fill=txt)
     return img
 
@@ -174,7 +196,9 @@ ESTILOS += [
 def pizarra():
     img, d = base("#2f4f3a")
     d.rectangle([0, 0, W, H], outline="#7a5230", width=14)
-    d.rectangle([14, 14, W - 14, 84], fill="#2f4f3a"); d.rectangle([24, 18, 110, 78], fill="#f4f1e8"); d.rectangle([W - 96, 18, W - 24, 78], fill="#f4f1e8"); logos(img, 21, 54)
+    d.rectangle([14, 14, W - 14, 84], fill="#2f4f3a"); d.rectangle([24, 18, 110, 78], fill="#f4f1e8")
+    if SELLO is not None: d.rectangle([W - 96, 18, W - 24, 78], fill="#f4f1e8")
+    logos(img, 21, 54)
     ft = font("caveat", 700, 50); fx = font("caveat", 400, 32)
     y = texto(d, (44, 96), TITULO, ft, "#f4f1e8", 480, 1.0) + 16
     for ln in LINEAS:
@@ -204,7 +228,7 @@ def pop():
     ft = font("bebas-neue", 400, 64); fx = font("nunito", 700, 23)
     y = texto(d, (40, 92), TITULO.upper(), ft, "#111111", 470, 0.95) + 20
     for ln in LINEAS:
-        k, v = ln.split("  ", 1); d.rectangle([40, y + 2, 78, y + 30], fill="#111111"); d.text((46, y + 2), k, font=fx, fill="#ffd23f"); texto(d, (92, y), v, fx, "#111111", 360); y += 64
+        k, v = ln.split("  ", 1); kw = int(d.textlength(k, font=fx)); d.rectangle([40, y + 2, 52 + kw, y + 30], fill="#111111"); d.text((46, y + 2), k, font=fx, fill="#ffd23f"); texto(d, (max(92, 64 + kw), y), v, fx, "#111111", 360); y += 64
     ph = foto("sucia.jpg", 390, 380); d.rectangle([W - 446, 110, W - 34, 502], fill="#111111"); img.paste(ph, (W - 440, 116))
     d.text((40, H - 34), nota("sucia.jpg"), font=font("nunito", 400, 12), fill="#333333")
     return img
@@ -227,7 +251,7 @@ def smurf():
     for y in range(80, H, 4): d.line([0, y, W, y], fill="#0e141b")
     d.rectangle([0, 0, W, 76], fill="#ffffff"); logos(img)
     ft = font("jetbrains-mono", 700, 32); fx = font("jetbrains-mono", 400, 19)
-    d.text((40, 96), "> analisis --rio osmore", font=fx, fill="#39ff14")
+    d.text((40, 96), "> diagnostico --hidrocefalia" if UNI == "ucsg" else "> analisis --rio osmore", font=fx, fill="#39ff14")
     y = texto(d, (40, 128), TITULO, ft, "#4fc3f7", 470, 1.15) + 22
     for ln in LINEAS:
         k, v = ln.split("  ", 1); d.text((40, y), "[" + k + "]", font=font("jetbrains-mono", 700, 19), fill="#39ff14"); texto(d, (104, y), v, fx, "#d8f3ff", 360); y += 58

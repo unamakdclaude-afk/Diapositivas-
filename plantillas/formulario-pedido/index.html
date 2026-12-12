@@ -51,6 +51,16 @@ aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26
 .list button{padding:6px 12px;min-height:36px;font-size:14px}
 .copy{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hide{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tabs button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);display:flex;gap:8px;align-items:baseline}
+.tabs button small{color:#cfe0f0;font-size:13px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+.tabs button[aria-selected=true] small{color:var(--mut)}
+.uni{margin:10px 0 0;font-size:14px;color:#d6e4f2}
+body.ucsg header{background:#8a1c2b}
+body.ucsg h2{color:#8a1c2b}
+body.ucsg aside section{border-top-color:#8a1c2b}
+body.ucsg .tabs button[aria-selected=true]{color:#8a1c2b}
 .estilos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .estilos label{display:block;margin:0;font-weight:500;border:2px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;background:var(--field)}
 .estilos label:has(input:checked){border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
@@ -68,6 +78,11 @@ aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26
 <header><div class="wrap">
   <h1>Diapositivas pro hacker smurf</h1>
   <p>Llena el pedido y envíalo. Si a Claude le falta algo, sus preguntas aparecen aquí.</p>
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-uni="unam">UNAM · Ingeniería Ambiental <small>Perú</small></button>
+    <button type="button" role="tab" data-uni="ucsg">UCSG · Medicina <small>Ecuador</small></button>
+  </nav>
+  <p class="uni" id="uniTxt"></p>
 </div></header>
 
 <main>
@@ -88,11 +103,17 @@ aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26
     <div><label for="tiempo">Tiempo de exposición (min)</label><input id="tiempo" name="tiempo" type="number" min="1" max="120" inputmode="numeric" placeholder="Ej.: 12"></div>
   </div>
 
-  <label>¿Usar logos de la UNAM?</label>
+  <label id="logosLbl">¿Usar logos de la UNAM?</label>
   <div class="opts">
     <label><input type="radio" name="logos" value="si" checked> Sí, en todas</label>
     <label><input type="radio" name="logos" value="portada"> Solo en la portada</label>
     <label><input type="radio" name="logos" value="no"> No</label>
+  </div>
+
+  <label>Normas de citación</label>
+  <div class="opts">
+    <label><input type="radio" name="citas" value="apa7" checked> APA 7</label>
+    <label><input type="radio" name="citas" value="vancouver"> Vancouver</label>
   </div>
 
   <label>Formato de entrega <small>(puedes marcar varios)</small></label>
@@ -142,13 +163,36 @@ aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26
 <script>
 {
 const $ = s => document.querySelector(s);
-let db = null, assets = null, comments = null, files = [], pedidos = [], actual = null, hilos = {};
+let todos = [], db = null, assets = null, comments = null, files = [], pedidos = [], actual = null, hilos = {};
 
 function el(tag, text, cls){ const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
 
+const UNIS = {
+  unam: {txt: "Universidad Nacional de Moquegua · Facultad de Ingeniería y Arquitectura · Escuela de Ingeniería Ambiental · Ilo, Perú",
+    logos: "¿Usar logos de la UNAM?", tema: "Ej.: Monitoreo de la calidad del agua en el río Osmore", curso: "Ej.: Gestión Ambiental",
+    integ: "Apellidos, Nombres – código", citas: "apa7"},
+  ucsg: {txt: "Universidad Católica de Santiago de Guayaquil · Facultad de Ciencias de la Salud · Carrera de Medicina · Guayaquil, Ecuador",
+    logos: "¿Usar logos de la UCSG?", tema: "Ej.: Hidrocefalia: diagnóstico y tratamiento", curso: "Ej.: Neuroanatomía",
+    integ: "Apellidos, Nombres", citas: "vancouver"}
+};
+let UNIV = (location.hash === "#ucsg") ? "ucsg" : "unam";
+function setUni(u, desdeClic){
+  UNIV = u; const c = UNIS[u];
+  document.body.classList.toggle("ucsg", u === "ucsg");
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.uni === u)));
+  $("#uniTxt").textContent = c.txt; $("#logosLbl").textContent = c.logos;
+  $("#tema").placeholder = c.tema; $("#curso").placeholder = c.curso; $("#integrantes").placeholder = c.integ;
+  if (desdeClic){ const r = document.querySelector('input[name=citas][value="' + c.citas + '"]'); if (r) r.checked = true; }
+  document.querySelectorAll("#estilos img").forEach(im => { im.src = (u === "ucsg" ? "estilos_ucsg/estilo_" : "estilos/estilo_") + im.dataset.k + ".jpg"; });
+  if (location.hash !== "#" + u) history.replaceState(null, "", "#" + u);
+  if (typeof render === "function") render();
+}
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => setUni(b.dataset.uni, true)));
+addEventListener("hashchange", () => { const u = location.hash === "#ucsg" ? "ucsg" : "unam"; if (u !== UNIV) setUni(u, true); });
+
 const ESTILOS = [
   ["Clásicos", [
-    ["sobrio","Sobrio UNAM","Blanco y azul marino. Sirve para cualquier curso."],
+    ["sobrio","Sobrio","Blanco y azul marino. Sirve para cualquier curso."],
     ["hueso","Hueso","Fondo hueso y azul petróleo, letra Poppins."],
     ["lila","Lila académico","Fondo lila suave y títulos violeta."],
     ["noche","Noche","Fondo azul oscuro y texto blanco. Luce en salas oscuras."],
@@ -187,11 +231,12 @@ const ESTILOS = [
     box.append(el("h3", grupo + " (" + lista.length + ")", "grupo"));
     lista.forEach(([k, n, d]) => {
       const l = el("label"); const i = el("input"); i.type = "radio"; i.name = "estilo"; i.value = k;
-      const im = el("img"); im.src = "estilos/estilo_" + k + ".jpg"; im.alt = "Vista previa del estilo " + n; im.loading = "lazy";
+      const im = el("img"); im.dataset.k = k; im.onerror = () => { if (!im.src.includes("/estilos/")) im.src = "estilos/estilo_" + k + ".jpg"; }; im.src = (UNIV === "ucsg" ? "estilos_ucsg/estilo_" : "estilos/estilo_") + k + ".jpg"; im.alt = "Vista previa del estilo " + n; im.loading = "lazy";
       l.append(i, im, el("b", n), el("span", d)); box.append(l);
     });
   });
 }
+setUni(UNIV, true);
 // borrador en este navegador
 const DRAFT = "pedido-borrador";
 function draftSave(){ try{ const d = {}; for (const x of $("#f").elements) if (x.name && x.type !== "file") d[x.name + (x.type==="checkbox"||x.type==="radio" ? ":"+x.value : "")] = (x.type==="checkbox"||x.type==="radio") ? x.checked : x.value; localStorage.setItem(DRAFT, JSON.stringify(d)); }catch(e){} }
@@ -224,14 +269,16 @@ function leerForm(){
     tema: v("tema"), curso: v("curso"), profesor: v("profesor"),
     integrantes: v("integrantes").split("\n").map(s => s.trim()).filter(Boolean),
     expone: v("expone"), cantidad: Number(v("cantidad")) || null, tiempo: Number(v("tiempo")) || null,
+    universidad: UNIV,
     logos: (f.querySelector("input[name=logos]:checked") || {}).value || "si",
+    citas: (f.querySelector("input[name=citas]:checked") || {}).value || "apa7",
     formatos: [...f.querySelectorAll("input[name=formato]:checked")].map(x => x.value),
     estilo: (f.querySelector("input[name=estilo]:checked") || {}).value || "auto",
     info: v("info"), comentarios: v("comentarios"), archivos: files.slice()
   };
 }
 function resumen(id, p){
-  return "Nuevo pedido de diapositivas (" + id + "): " + p.tema + ". Integrantes: " + p.integrantes.join("; ") +
+  return "Nuevo pedido de diapositivas [" + (p.universidad === "ucsg" ? "UCSG Medicina, Ecuador" : "UNAM Ing. Ambiental, Perú") + "] (" + id + "): " + p.tema + ". Integrantes: " + p.integrantes.join("; ") +
     (p.cantidad ? ". " + p.cantidad + " diapositivas" : "") + ". Formato: " + (p.formatos.join(", ") || "sin elegir") +
     ". Datos completos en la base de la página, pedidos/" + id + ".";
 }
@@ -275,6 +322,7 @@ $("#f").addEventListener("submit", async ev => {
 $("#copyBtn").addEventListener("click", async () => { try{ await navigator.clipboard.writeText($("#fallbackText").textContent); $("#copyBtn").textContent = "Copiado"; }catch(e){ $("#copyBtn").textContent = "Selecciona y copia a mano"; } });
 
 function render(){
+  pedidos = todos.filter(x => (x.universidad || "unam") === UNIV);
   const p = pedidos.find(x => x.id === actual) || pedidos[0];
   const body = $("#segBody");
   const hist = $("#hist"); hist.replaceChildren();
@@ -323,7 +371,8 @@ function render(){
   clearTimeout(timer);
   if (!db){ $("#hist").replaceChildren(el("li", "Sin base de datos en esta vista: al enviar te daré un texto para pegar en el chat.")); return; }
   db.collection("pedidos").orderBy("creado", "desc").limit(20).onSnapshot(snap => {
-    pedidos = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+    todos = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+    pedidos = todos.filter(x => (x.universidad || "unam") === UNIV);
     render();
   }, err => { $("#hist").replaceChildren(el("li", "No se pudieron leer los pedidos: " + (err && err.message || err))); });
 })();
