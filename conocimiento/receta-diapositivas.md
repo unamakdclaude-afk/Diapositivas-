@@ -20,6 +20,12 @@ Este es el método por defecto. Si algo mejora, actualizar esta receta (Regla 4)
 - **Franja UNAM** en todas: logo UNAM izq., sello Ing. Ambiental der., línea gris fina debajo. Portada: foto a sangre con velo oscuro a la izquierda.
 - **Notas del expositor** en cada diapositiva (qué decir).
 
+## 1b. Patrones extra (referencias E y F, 2026-12-12)
+- **Fila comparativa** para clasificaciones: 3-4 imágenes iguales en tamaño, solo el nombre debajo (tipos de muestra, de contaminante, de tratamiento).
+- **Esquema técnico/anatómico** al lado de 3-4 viñetas cuando no hay foto que lo explique (con fuente).
+- **Caso real con datos** (antes/después, resultados propios) para dar peso.
+- **Tabla de dos columnas** para contrastar dos conceptos parecidos.
+
 ## 2. Qué NO hacer (rechazado)
 Cajas/píldoras redondeadas, círculos con íconos, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
 frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.

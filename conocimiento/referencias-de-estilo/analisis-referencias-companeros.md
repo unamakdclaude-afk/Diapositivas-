@@ -82,3 +82,23 @@ Usar cuando la persona quiera algo más visual/colorido (p. ej. Daniel: poco tex
 - **Estilo UNAM en todas**: franja con logo UNAM + sello de Ing. Ambiental en TODAS las diapositivas (antes: logos solo en portada).
 - **Poppins y fondo hueso (#FFFEF7) permitidos** (antes rechazados). Poppins sirve para títulos y texto.
 - Para todos: priorizar los patrones de la tabla "Las mejores".
+
+## Referencias E y F (2026-12-12) – medicina, hechas en Canva
+| Ref | Qué es | Diapos | Fuentes | Colores |
+| --- | --- | --- | --- | --- |
+| E | Parálisis de Bell y neuralgia del trigémino (casos clínicos) | 18 | Poppins Bold + Raleway | crema + verde petróleo + rosa fucsia |
+| F | Aparato digestivo – interrogatorio (grupos 3, 4 y 5) | 54 | Impact + EB Garamond | rosa pálido + granate |
+
+**Qué copiar**
+- **Fila comparativa con etiqueta** (F: polifagia / hiporexia / anorexia; vómito alimenticio / biliar / fecaloide / hemático): una imagen por tipo y solo el nombre debajo. Es el mismo patrón que funcionó en la v2 (una foto por parámetro). Sirve para clasificaciones.
+- **Esquema anatómico que explica** (E: cara con parálisis, ramas V1-V2-V3 del trigémino; F: esófago, reflujo, dispepsia) junto a 3-4 viñetas.
+- **Caso real con fotos de antes/después y datos** (E: toxina botulínica, resonancia magnética): da credibilidad. En ambiental equivale a datos propios de monitoreo.
+- **Encabezado temático constante** (F: banda granate en diagonal con el título), mismo lugar en todas.
+- **Tabla de dos columnas para contrastar** (F: dispepsia funcional vs. orgánica; pujo vs. tenesmo).
+
+**Qué NO copiar**
+- Imágenes **generadas por IA** (F: frascos de vómito, hambre; E: «Bell's palsy treatment», ejercicios faciales y medicamentos se ven de IA) → la regla sigue: fotos reales o esquemas con fuente.
+- Doodles decorativos repetidos (cerebros rosados en cada título de E), clipart de personas (F).
+- Enlaces subrayados en las viñetas (E), letra muy pequeña en casos clínicos y tablas.
+- Mezcla Impact + Garamond (F) y «Gracias» al final.
+- Índice en cada grupo (F) cuando no se pidió.
