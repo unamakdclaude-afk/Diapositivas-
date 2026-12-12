@@ -2,7 +2,7 @@
 
 Pedido de sbx (2026-12-12): así interactuamos para hacer diapositivas.
 
-- **Formulario**: «Pedido de diapositivas» → https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru
+- **Formulario**: «Diapositivas pro hacker smurf» → https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru
   (slug `7c35eef2-4cd4-4070-aea0-f0112c951ade`, dueño: sbx). Código: `plantillas/formulario-pedido/index.html`.
 - Capacidades: `db` (pedidos), `assets` (fotos/archivos subidos), `comments` (botón que avisa a Claude en el chat).
 - Si Daniel quiere su propio formulario: su Claude publica `plantillas/formulario-pedido/index.html` como artefacto suyo y declara
@@ -10,10 +10,10 @@ Pedido de sbx (2026-12-12): así interactuamos para hacer diapositivas.
 
 ## Qué guarda el formulario (`pedidos/<id>` en la base del artefacto)
 tema, curso, profesor, integrantes[], expone, cantidad, tiempo, logos (si/portada/no), formatos[] (pptx/pdf/canva),
-estilo (auto/sobrio/tematico), info (libros, artículos, enlaces), archivos[] ({id, name, type} → `read_asset`), comentarios,
+estilo (auto o una de las 12 claves de `catalogo-estilos.md`), info (libros, artículos, enlaces), archivos[] ({id, name, type} → `read_asset`), comentarios,
 estado, creado, hilo (comentario), preguntas[] ({q, r}), mensajes[] ({texto}).
 
-Estados que muestra la página: `enviado` → `preguntas` → `respondido` → `investigando` → `armando` → `listo`.
+Estados internos (la página NO muestra pasos, solo las preguntas de Claude): `enviado` → `preguntas` → `respondido` → `investigando` → `armando` → `listo`.
 
 ## Qué hace Claude en cada paso
 1. **Llega el aviso** (comentario «Nuevo pedido…» en el artefacto): `read_comments`, luego `db_get pedidos/<id>`;

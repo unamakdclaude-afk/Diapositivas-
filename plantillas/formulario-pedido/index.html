@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pedido de diapositivas</title>
-<meta name="claude:search" content="Formulario para pedir diapositivas universitarias: tema, curso, docente, integrantes, cantidad de diapositivas, logos, formato de entrega, archivos de apoyo y comentarios. Al enviarlo, Claude responde en la misma página con preguntas y muestra el avance del pedido paso a paso, como una solicitud con seguimiento de estado.">
+<title>Diapositivas pro hacker smurf</title>
+<meta name="claude:search" content="Formulario para pedir diapositivas universitarias: tema, curso, docente, integrantes, cantidad de diapositivas, logos, formato de entrega, archivos de apoyo y comentarios. Al enviarlo, Claude deja sus preguntas en la misma página para que se respondan ahí, como una solicitud con preguntas de seguimiento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -16,12 +16,8 @@ header{background:var(--navy);color:#fff;padding:28px 20px 24px}
 .wrap{max-width:1200px;margin:0 auto}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:700}
 header p{margin:0;max-width:60ch;color:#d6e4f2}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:22px}
-.step{border-top:4px solid rgba(255,255,255,.25);padding-top:8px;font-size:13px;color:#b9cde2}
-.step b{display:block;font-size:15px;color:#fff;font-weight:600}
-.step.on{border-color:var(--teal)}.step.now{border-color:#fff}.step.now b::after{content:" ←";color:var(--teal)}
 main{max-width:1200px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.step{font-size:12px}.step b{font-size:13px}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:22px;margin:0 0 14px;color:var(--navy)}
 :root[data-theme=dark] h2{color:#9cc4ec}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9cc4ec}}
@@ -55,20 +51,23 @@ aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26
 .list button{padding:6px 12px;min-height:36px;font-size:14px}
 .copy{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hide{display:none}
+.estilos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.estilos label{display:block;margin:0;font-weight:500;border:2px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;background:var(--field)}
+.estilos label:has(input:checked){border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.estilos input{position:absolute;opacity:0;width:1px;height:1px}
+.estilos label:has(input:focus-visible){outline:3px solid var(--teal)}
+.estilos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--line)}
+.estilos b{display:block;font-size:15px;margin:6px 2px 0}
+.estilos span{display:block;font-size:13px;color:var(--mut);margin:0 2px 4px;line-height:1.35}
+.estilos h3.grupo{grid-column:1/-1;margin:14px 0 0;font-size:17px}
+.estilos .auto{display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Pedido de diapositivas</h1>
-  <p>Llena el pedido y envíalo. Claude te responde aquí con lo que le falte saber, investiga con fuentes reales, arma las diapositivas y te entrega una guía para exponer.</p>
-  <div class="steps" id="steps">
-    <div class="step"><b>1. Pedido</b>tus datos</div>
-    <div class="step"><b>2. Preguntas</b>lo que falta</div>
-    <div class="step"><b>3. Investigación</b>fuentes reales</div>
-    <div class="step"><b>4. Diapositivas</b>armado y revisión</div>
-    <div class="step"><b>5. Entrega</b>archivos + guía</div>
-  </div>
+  <h1>Diapositivas pro hacker smurf</h1>
+  <p>Llena el pedido y envíalo. Si a Claude le falta algo, sus preguntas aparecen aquí.</p>
 </div></header>
 
 <main>
@@ -103,12 +102,8 @@ aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26
     <label><input type="checkbox" name="formato" value="canva"> Canva</label>
   </div>
 
-  <label>Estilo</label>
-  <div class="opts">
-    <label><input type="radio" name="estilo" value="auto" checked> Que Claude elija</label>
-    <label><input type="radio" name="estilo" value="sobrio"> Sobrio (blanco y azul)</label>
-    <label><input type="radio" name="estilo" value="tematico"> Temático (colores del tema)</label>
-  </div>
+  <label>Estilo <small>(27 estilos: clásicos, temáticos e informales; toca uno para elegirlo)</small></label>
+  <div class="estilos" id="estilos"></div>
 
   <label for="info">Libros, artículos, enlaces o información que debe usar</label>
   <textarea id="info" name="info" placeholder="Títulos, autores, DOI, enlaces, normas, apuntes de clase..."></textarea>
@@ -134,8 +129,8 @@ aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26
 
 <aside>
   <section id="seg">
-    <h2>Seguimiento</h2>
-    <div id="segBody"><p class="msg">Cuando envíes un pedido, aquí verás en qué paso va y las preguntas de Claude.</p></div>
+    <h2>Preguntas de Claude</h2>
+    <div id="segBody"><p class="msg">Cuando envíes un pedido, aquí aparecerán las preguntas de Claude.</p></div>
   </section>
   <section>
     <h2>Pedidos anteriores</h2>
@@ -147,16 +142,56 @@ aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26
 <script>
 {
 const $ = s => document.querySelector(s);
-const ESTADOS = {enviado:0, preguntas:1, respondido:1, investigando:2, armando:3, listo:4};
-const TXT = {enviado:"Enviado: Claude lo está leyendo", preguntas:"Claude tiene preguntas para ti", respondido:"Respuestas enviadas", investigando:"Investigando con fuentes reales", armando:"Armando y revisando las diapositivas", listo:"Listo: revisa el chat"};
 let db = null, assets = null, comments = null, files = [], pedidos = [], actual = null, hilos = {};
 
-function setSteps(estado){
-  const i = estado in ESTADOS ? ESTADOS[estado] : -1;
-  [...$("#steps").children].forEach((el, k) => { el.classList.toggle("on", k <= i); el.classList.toggle("now", k === i); });
-}
 function el(tag, text, cls){ const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
 
+const ESTILOS = [
+  ["Clásicos", [
+    ["sobrio","Sobrio UNAM","Blanco y azul marino. Sirve para cualquier curso."],
+    ["hueso","Hueso","Fondo hueso y azul petróleo, letra Poppins."],
+    ["lila","Lila académico","Fondo lila suave y títulos violeta."],
+    ["noche","Noche","Fondo azul oscuro y texto blanco. Luce en salas oscuras."],
+    ["editorial","Editorial","Foto a media página y título grande. Mucho impacto."],
+    ["tecnico","Técnico","Blanco y negro, fotos numeradas. Datos y monitoreo."]]],
+  ["Temáticos", [
+    ["oceano","Océano","Azules de mar. Agua, costa, pesca."],
+    ["turquesa","Turquesa costero","Banda turquesa. Costa y mar de Ilo."],
+    ["desierto","Desierto costero","Arena y ocre. Costa desértica de Moquegua e Ilo."],
+    ["lomas","Lomas","Verde neblina y gris. Lomas costeras, ecosistemas frágiles."],
+    ["bosque","Bosque","Blanco y verde. Biodiversidad, áreas protegidas."],
+    ["agricola","Agrícola","Verde oliva y trigo. Riego, cultivos, suelos agrícolas."],
+    ["tierra","Tierra","Tonos tierra y títulos con serifa. Suelos, geología, minería."],
+    ["glaciar","Glaciar","Azul hielo. Montaña, glaciares, recursos hídricos."],
+    ["aire","Aire","Celeste cielo. Calidad del aire, atmósfera, clima."],
+    ["solar","Energía solar","Amarillo sol y gris. Energías renovables."],
+    ["reciclaje","Reciclaje","Gris y verde lima. Residuos sólidos, economía circular."],
+    ["laboratorio","Laboratorio","Cuadrícula y azul cobalto. Química, análisis, métodos."],
+    ["cartografia","Cartografía","Curvas de nivel y puntos rojos. SIG, mapas, cuencas."],
+    ["salud","Salud pública","Gris y rojo. Epidemiología, toxicología, riesgos."],
+    ["granate","Granate","Banda granate con el título. Salud, medicina."],
+    ["industrial","Industrial","Carbón y amarillo. Industria, contaminación, seguridad."]]],
+  ["Informales", [
+    ["pizarra","Pizarra","Tiza sobre pizarra verde y letra a mano."],
+    ["cuaderno","Cuaderno","Hoja rayada, margen rojo y foto pegada con cinta."],
+    ["pop","Pop","Amarillo y negro, títulos de póster."],
+    ["polaroid","Polaroid","Fotos instantáneas con su leyenda escrita a mano."],
+    ["smurf","Hacker smurf","Negro, azul pitufo y verde terminal."]]]
+];
+{
+  const box = $("#estilos");
+  const auto = el("label"); const ai = el("input"); ai.type = "radio"; ai.name = "estilo"; ai.value = "auto"; ai.checked = true;
+  const ad = el("div", null, "auto"); ad.append(el("b", "Que Claude elija"), el("span", "Según el tema y las referencias buenas."));
+  auto.append(ai, ad); box.append(auto);
+  ESTILOS.forEach(([grupo, lista]) => {
+    box.append(el("h3", grupo + " (" + lista.length + ")", "grupo"));
+    lista.forEach(([k, n, d]) => {
+      const l = el("label"); const i = el("input"); i.type = "radio"; i.name = "estilo"; i.value = k;
+      const im = el("img"); im.src = "estilos/estilo_" + k + ".jpg"; im.alt = "Vista previa del estilo " + n; im.loading = "lazy";
+      l.append(i, im, el("b", n), el("span", d)); box.append(l);
+    });
+  });
+}
 // borrador en este navegador
 const DRAFT = "pedido-borrador";
 function draftSave(){ try{ const d = {}; for (const x of $("#f").elements) if (x.name && x.type !== "file") d[x.name + (x.type==="checkbox"||x.type==="radio" ? ":"+x.value : "")] = (x.type==="checkbox"||x.type==="radio") ? x.checked : x.value; localStorage.setItem(DRAFT, JSON.stringify(d)); }catch(e){} }
@@ -245,18 +280,15 @@ function render(){
   const hist = $("#hist"); hist.replaceChildren();
   if (!pedidos.length) hist.append(el("li", "Todavía no hay pedidos."));
   pedidos.forEach(x => {
-    const li = el("li"); li.append(el("span", (x.tema || "Sin tema") + " · " + (TXT[x.estado] || x.estado || "")));
+    const li = el("li"); li.append(el("span", x.tema || "Sin tema"));
     const b = el("button", "Ver", "sec"); b.type = "button"; b.onclick = () => { actual = x.id; render(); }; li.append(b); hist.append(li);
   });
-  if (!p){ setSteps(null); return; }
-  setSteps(p.estado);
+  if (!p) return;
   body.replaceChildren();
   body.append(el("p", p.tema, "estado"));
-  body.append(el("p", TXT[p.estado] || p.estado || "", "msg"));
-  (p.mensajes || []).forEach(m => body.append(el("div", m.texto || String(m), "note")));
   const qs = p.preguntas || [];
+  if (!qs.length) body.append(el("p", p.estado === "enviado" ? "Claude está revisando tu pedido." : "Sin preguntas pendientes.", "msg"));
   if (qs.length){
-    body.append(el("h2", "Preguntas de Claude"));
     const pend = p.estado === "preguntas";
     qs.forEach((q, i) => {
       const box = el("div", null, "q"); box.append(el("p", q.q));
@@ -275,7 +307,7 @@ function render(){
         try{ await db.doc("pedidos/" + p.id).update({preguntas: nuevas, estado: "respondido", respondido: Date.now()}); }
         catch(e){ m.textContent = "No se pudo guardar: " + (e && e.message || e); m.className = "msg err"; b.disabled = false; return; }
         const ok = await hiloP;
-        m.textContent = ok ? "Respuestas enviadas. Claude sigue con la investigación." : "Respuestas guardadas. Avisa a Claude en el chat: «respondí las preguntas del pedido " + p.id + "».";
+        m.textContent = ok ? "Respuestas enviadas a Claude." : "Respuestas guardadas. Avisa a Claude en el chat: «respondí las preguntas del pedido " + p.id + "».";
       };
       body.append(b, m);
     }
