@@ -10,3 +10,7 @@
 | espectro.jpg | TimVickers | sin fecha | Dominio público | DU640 spectrophotometer.jpg |
 
 Descargadas el 2026-12-12 como miniaturas de 1280 px. Las fotos son ilustrativas (otros lugares), no del caso de estudio.
+| plaguicida.jpg | John Messina (NARA, Documerica) | 1972 | Dominio público | SPRAYING PESTICIDES - NARA - 544246 (cropped).jpg |
+| minas.jpg | James St. John | 2010 | CC BY 2.0 | Berkeley Pit & Continental Mine & Yankee Doodle Tailings Pond (Butte, Montana, USA).jpg |
+| petroleo.jpg | NIOSH (Instituto Nacional de Seguridad y Salud Ocupacional, EE. UU.) | 2010 | Dominio público | Deepwater Horizon oil spill beach cleanup.jpg |
+| plomo.jpg | NIOSH | 2008 | Dominio público | Recycling lead in a lead-acid battery recovery facility.jpg |

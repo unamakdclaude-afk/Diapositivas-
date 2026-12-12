@@ -16,3 +16,9 @@
 - Las fotos son ilustrativas (otros lugares). Flojas: «Daño» (foto antigua en blanco y negro) y «Sitio de referencia» (cauce con una persona de campo). Si se consigue mejor foto, cambiarla.
 - Los gráficos de las diapositivas 4 y 6 son esquemas conceptuales, no datos. Sigue `[SIN VERIFICAR]` el contenido (tabla de la diapositiva 5, respuesta bifásica); sin referencias APA todavía.
 - La v1 sigue en `entregables/` como respaldo.
+
+### v3 (2026-12-12): 8 diapositivas con el catálogo del repo
+- `entregables/Biomarcadores_8_diapositivas_v3.pptx` (+ `.pdf`): estilo «laboratorio» del catálogo (cuadrícula tenue, #283593 y acento turquesa), franja UNAM, 5 distribuciones (secuencia, tabla+foto, comparación, gráfico+foto, mosaico, dato grande, árbol), 10 fotos reales de Wikimedia (créditos en `material-de-apoyo/fotos-wikimedia/CREDITOS.md`), notas del orador con preguntas probables y qué recortar.
+- Generador: `notas/generador_biomarcadores_v3.py` + `notas/imagenes_v3.json`.
+- `[SIN VERIFICAR]`: relaciones biomarcador–contaminante (diap. 5), respuesta bifásica (4), criterios (2), ECA (8). Gráficos de 4, 7 y 8 son esquemas, no datos. Fotos ilustrativas de otros lugares; la de «Daño» es antigua en blanco y negro; la de «Sitio de referencia» tiene una persona de campo. Sin portada ni referencias APA.
+- Letra: Poppins (instalarla si el PowerPoint muestra otra).
