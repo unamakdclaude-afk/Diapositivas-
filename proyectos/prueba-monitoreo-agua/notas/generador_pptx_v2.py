@@ -98,12 +98,12 @@ s = new()
 s.shapes.add_picture(crop("portada", 13.333, 6.55, dark_left=True, focus=IMGS["portada"].get("focus", (0.5, 0.5))),
                      0, Inches(0.95), SW, SH - Inches(0.95))
 band(s)
-text(s, Inches(0.7), Inches(1.9), Inches(7.6), Inches(2.6),
+text(s, Inches(0.7), Inches(1.75), Inches(9.2), Inches(2.0),
      "Monitorear el agua nos deja actuar antes de que la contaminación llegue a nosotros",
-     size=38, bold=True, color=WHITE, line=1.05)
-text(s, Inches(0.7), Inches(4.55), Inches(7.4), Inches(0.5),
+     size=36, bold=True, color=WHITE, line=1.05)
+text(s, Inches(0.7), Inches(4.05), Inches(9), Inches(0.5),
      "Por qué el monitoreo de la calidad del agua es bueno", size=20, color=SKY)
-text(s, Inches(0.7), Inches(5.3), Inches(7.4), Inches(1.3),
+text(s, Inches(0.7), Inches(4.75), Inches(9), Inches(1.3),
      [[("Curso: ", {"bold": True}), "[por completar]    ", ("Docente: ", {"bold": True}), "[por completar]"],
       [("Integrante: ", {"bold": True}), "Yañez Doroshenko, Sebastián Otto"],
       [("Ilo, 2026  ·  ", {"bold": True}), ("«Año de la Esperanza y el Fortalecimiento de la Democracia»", {"italic": True, "size": 13})]],
@@ -123,7 +123,7 @@ for i, (k, lab, lugar) in enumerate(params):
     x = Inches(x0 + i * (pw + gap))
     s.shapes.add_picture(crop(k, pw, ph, focus=IMGS[k].get("focus", (0.5, 0.5))), x, Inches(y0),
                          Inches(pw), Inches(ph))
-    text(s, x, Inches(y0 + ph + 0.12), Inches(pw), Inches(0.45), lab, size=20, bold=True, color=NAVY)
+    text(s, x, Inches(y0 + ph + 0.12), Inches(pw), Inches(0.45), lab, size=19, bold=True, color=NAVY)
     text(s, x, Inches(y0 + ph + 0.55), Inches(pw), Inches(0.4), lugar, size=16, color=MUTED, italic=True)
 nota(s, Inches(0.6), Inches(6.2), Inches(12.1),
      "Fotografías: " + "; ".join(IMGS[k]["corto"] for k, _, _ in params) + ". Wikimedia Commons.", size=10)
@@ -138,8 +138,8 @@ text(s, Inches(0.6), Inches(1.95), Inches(12), Inches(0.4), "Tabla 1", size=18, 
 text(s, Inches(0.6), Inches(2.35), Inches(12), Inches(0.45),
      "Estándares de calidad ambiental (ECA) para agua según la categoría del cuerpo de agua",
      size=18, italic=True)
-cols = [("Parámetro", 3.3), ("Unidad", 1.9), ("Cat. 1-A1\nAgua para potabilizar", 2.35),
-        ("Cat. 3-D1\nRiego de vegetales", 2.3), ("Cat. 4-E2\nRíos de costa y sierra", 2.3)]
+cols = [("Parámetro", 3.75), ("Unidad", 1.85), (["Cat. 1-A1", "Agua para potabilizar"], 2.2),
+        (["Cat. 3-D1", "Riego de vegetales"], 2.15), (["Cat. 4-E2", "Ríos de costa y sierra"], 2.15)]
 rows = [("pH", "unidad de pH", "6,5 – 8,5", "6,5 – 8,5", "6,5 – 9,0"),
         ("Oxígeno disuelto", "mg/L", "≥ 6", "≥ 4", "≥ 5"),
         ("Conductividad", "µS/cm", "1 500", "2 500", "1 000"),
@@ -148,7 +148,8 @@ tx, ty = Inches(0.6), Inches(2.95); tw = sum(c[1] for c in cols)
 hline(s, tx, ty, Inches(tw), BLACK, 1.5)
 x = 0.6
 for j, (h, cw) in enumerate(cols):
-    text(s, Inches(x), ty + Inches(0.1), Inches(cw - 0.1), Inches(0.8), h, size=17, bold=True,
+    hh = [[(h[0], {"bold": True})], [(h[1], {"bold": False, "size": 15})]] if isinstance(h, list) else h
+    text(s, Inches(x), ty + Inches(0.1), Inches(cw - 0.1), Inches(0.8), hh, size=17, bold=True,
          align=PP_ALIGN.LEFT if j < 2 else PP_ALIGN.CENTER, line=1.0)
     x += cw
 hline(s, tx, ty + Inches(0.95), Inches(tw), BLACK, 0.75)
@@ -181,9 +182,9 @@ cd = CategoryChartData()
 cd.categories = ["Agua superficial", "Fuente no mejorada", "Servicio limitado", "Servicio básico"]
 cd.add_series("Millones de personas", (115, 296, 292, 1500))
 gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(6.25), Inches(3.3), Inches(6.6), Inches(3.0), cd)
-ch = gf.chart; ch.has_legend = False; ch.font.name = FONT; ch.font.size = Pt(14); ch.font.color.rgb = TEXT
+ch = gf.chart; ch.has_legend = False; ch.has_title = False; ch.font.name = FONT; ch.font.size = Pt(14); ch.font.color.rgb = TEXT
 pl = ch.plots[0]; pl.gap_width = 55; pl.has_data_labels = True
-pl.data_labels.number_format = '#,##0'; pl.data_labels.number_format_is_linked = False
+pl.data_labels.number_format = '[>=1000]#" "###;0'; pl.data_labels.number_format_is_linked = False
 pl.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END; pl.data_labels.font.size = Pt(14)
 pl.data_labels.font.bold = True
 ser = pl.series[0]; ser.format.fill.solid(); ser.format.fill.fore_color.rgb = OCEAN
@@ -200,7 +201,7 @@ notes(s, "Según el informe OMS/UNICEF (2023), en 2022 el 73 % del mundo tenía 
 s = new(); band(s, 5)
 title(s, "Así trabaja un monitoreo")
 steps = [("muestreo", "Muestreo"), ("analisis", "Análisis"), ("comparacion", "Comparación"), ("accion", "Acción")]
-pw, ph, gap, x0, y0 = 2.75, 3.4, 0.38, 0.6, 2.0
+pw, ph, gap, x0, y0 = 2.7, 3.4, 0.45, 0.6, 2.0
 for i, (k, lab) in enumerate(steps):
     x = x0 + i * (pw + gap)
     s.shapes.add_picture(crop(k, pw, ph, focus=IMGS[k].get("focus", (0.5, 0.5))), Inches(x), Inches(y0),
@@ -209,7 +210,7 @@ for i, (k, lab) in enumerate(steps):
     if i < 3:
         a = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + pw + 0.06), Inches(y0 + ph / 2),
                                    Inches(x + pw + gap - 0.06), Inches(y0 + ph / 2))
-        a.line.color.rgb = NAVY; a.line.width = Pt(2)
+        a.line.color.rgb = NAVY; a.line.width = Pt(3)
         a.line._get_or_add_ln().append(__import__("lxml.etree", fromlist=["etree"]).fromstring(
             '<a:tailEnd xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" type="triangle"/>'))
 nota(s, Inches(0.6), Inches(6.25), Inches(12.1),

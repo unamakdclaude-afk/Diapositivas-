@@ -1,0 +1,101 @@
+{
+ "ph": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/ph.jpg",
+  "titulo": "PH meter in a glass of slightly alkaline water.jpg",
+  "autor": "AgrisR",
+  "anio": "2016",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/PH_meter_in_a_glass_of_slightly_alkaline_water.jpg",
+  "corto": "AgrisR (2016), CC BY-SA 4.0"
+ },
+ "temp": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/temp_crop.jpg",
+  "titulo": "Bathing ladder with thermometer in Govik 2.jpg",
+  "autor": "W.carter",
+  "anio": "2021",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Bathing_ladder_with_thermometer_in_Govik_2.jpg",
+  "corto": "W.carter (2021), CC BY-SA 4.0"
+ },
+ "od": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/od.jpg",
+  "titulo": "Dissolved oxygen meter.jpg",
+  "autor": "Nuno Nogueira (Nmnogueira)",
+  "anio": "2007",
+  "licencia": "CC BY-SA 2.5",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Dissolved_oxygen_meter.jpg",
+  "corto": "Nogueira (2007), CC BY-SA 2.5"
+ },
+ "cond": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/cond.jpg",
+  "titulo": "Electrical conductivity meter.jpg",
+  "autor": "Nuno Nogueira (Nmnogueira)",
+  "anio": "2007",
+  "licencia": "CC BY-SA 2.5",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Electrical_conductivity_meter.jpg",
+  "corto": "Nogueira (2007), CC BY-SA 2.5"
+ },
+ "coli": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/coli.jpg",
+  "titulo": "E. coli on Eosin-Methylene Blue (EMB) Agar Plate showing growth with green-metallic sheen colonies.jpg",
+  "autor": "Ajay Kumar Chaurasiya",
+  "anio": "2014",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/E._coli_on_Eosin-Methylene_Blue_%28EMB%29_Agar_Plate_showing_growth_with_green-metallic_sheen_colonies.jpg",
+  "corto": "Chaurasiya (2014), CC BY-SA 4.0"
+ },
+ "sucia": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/sucia.jpg",
+  "titulo": "Bagmati river polluted by garbage.png",
+  "autor": "Ashma Silwal",
+  "anio": "2021",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Bagmati_river_polluted_by_garbage.png",
+  "corto": "Silwal (2021), CC BY-SA 4.0"
+ },
+ "muestreo": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/muestreo.jpg",
+  "titulo": "River water sample collection tie rope to bottle.jpg",
+  "autor": "Cirosantilli2",
+  "anio": "2019",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/River_water_sample_collection_tie_rope_to_bottle.jpg",
+  "corto": "Cirosantilli2 (2019), CC BY-SA 4.0"
+ },
+ "analisis": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/analisis.jpg",
+  "titulo": "Microscopic scanner.jpg",
+  "autor": "National Institute for Occupational Safety and Health (NIOSH) from USA",
+  "anio": "2003",
+  "licencia": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Microscopic_scanner.jpg",
+  "corto": "NIOSH (2003), dominio público"
+ },
+ "comparacion": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/comparacion.jpg",
+  "titulo": "2009-03-30 Red pH meter reads 4.96 KS1.jpg",
+  "autor": "Ildar Sagdejev (Specious) – derivative work: Kreuzschnabel",
+  "anio": "2009",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2009-03-30_Red_pH_meter_reads_4.96_KS1.jpg",
+  "corto": "Sagdejev (2009), CC BY-SA 3.0"
+ },
+ "accion": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/accion.jpg",
+  "titulo": "Gresham Wastewater Treatment Plant secondary clarifiers 2025.jpg",
+  "autor": "PortlandAppraisalBlog",
+  "anio": "2025",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Gresham_Wastewater_Treatment_Plant_secondary_clarifiers_2025.jpg",
+  "corto": "PortlandAppraisalBlog (2025), CC BY-SA 4.0"
+ },
+ "portada": {
+  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/portada.jpg",
+  "titulo": "Manu River 2012-1.jpg",
+  "autor": "Erfil",
+  "anio": "2012",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Manu_River_2012-1.jpg",
+  "corto": "Erfil (2012), CC BY-SA 4.0"
+ }
+}
