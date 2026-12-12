@@ -174,3 +174,12 @@ cerebelo), créditos como enlace de YouTube suelto.
 Descartadas (16): texto justificado de 8–15 líneas al lado de buenas imágenes (anencefalia, macrocefalia, paquigiria, agenesia del
 cuerpo calloso), pirámide de SmartArt, portada con caricatura, divisorias de solo texto.
 Lección repetida: la docente tiene buenas imágenes, pero el texto largo las arruina; nuestra versión = la misma imagen + ≤ 4 líneas.
+
+## Ref L – «Sedimentación fluvial» (pitch deck negro/verde, 29 diapositivas) – solo temática informal (2026-12-12, modelo pasado por Daniel)
+Evaluada con la ficha: **ninguna diapositiva pasa** los obligatorios (párrafos de 8–12 líneas, imágenes de stock/posiblemente IA, varias ideas por diapositiva, «THANK YOU VERY MUCH», sin fuentes). Por la regla secundaria **no entra a `buenas/`** y no se copia su estructura.
+Solo se toma como inspiración de **ambientación informal** (sin comprometer las reglas principales):
+- Paleta verde bosque oscuro + verde claro/crema; títulos en blanco sobre verde y en verde oscuro sobre crema.
+- Etiquetas de capítulo («CAP 4») y puntos decorativos pequeños como separador.
+- Fotos recortadas en círculo o con marco tipo cinta/sello (solo si la foto es real y se ve completa).
+- Portadas de sección a página completa con foto y título grande centrado.
+No se guardó el PDF original en el repositorio: la diapositiva 2 trae nombres completos y códigos de estudiante y el repo es público.
