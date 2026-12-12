@@ -51,6 +51,15 @@ aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26
 .list button{padding:6px 12px;min-height:36px;font-size:14px}
 .copy{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hide{display:none}
+.estilos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.estilos label{display:block;margin:0;font-weight:500;border:2px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;background:var(--field)}
+.estilos label:has(input:checked){border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.estilos input{position:absolute;opacity:0;width:1px;height:1px}
+.estilos label:has(input:focus-visible){outline:3px solid var(--teal)}
+.estilos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--line)}
+.estilos b{display:block;font-size:15px;margin:6px 2px 0}
+.estilos span{display:block;font-size:13px;color:var(--mut);margin:0 2px 4px;line-height:1.35}
+.estilos .auto{display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -92,12 +101,8 @@ aside section{border-top:3px solid var(--navy);padding-top:14px;margin-bottom:26
     <label><input type="checkbox" name="formato" value="canva"> Canva</label>
   </div>
 
-  <label>Estilo</label>
-  <div class="opts">
-    <label><input type="radio" name="estilo" value="auto" checked> Que Claude elija</label>
-    <label><input type="radio" name="estilo" value="sobrio"> Sobrio (blanco y azul)</label>
-    <label><input type="radio" name="estilo" value="tematico"> Temático (colores del tema)</label>
-  </div>
+  <label>Estilo <small>(toca uno para elegirlo; todos usan fotos reales y la franja UNAM)</small></label>
+  <div class="estilos" id="estilos"></div>
 
   <label for="info">Libros, artículos, enlaces o información que debe usar</label>
   <textarea id="info" name="info" placeholder="Títulos, autores, DOI, enlaces, normas, apuntes de clase..."></textarea>
@@ -139,6 +144,32 @@ const $ = s => document.querySelector(s);
 let db = null, assets = null, comments = null, files = [], pedidos = [], actual = null, hilos = {};
 
 function el(tag, text, cls){ const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+
+const ESTILOS = [
+  ["sobrio","Sobrio UNAM","Blanco y azul marino. Sirve para cualquier curso."],
+  ["oceano","Océano","Azules de mar. Agua, costa, pesca."],
+  ["noche","Noche","Fondo azul oscuro y texto blanco. Luce en salas oscuras."],
+  ["bosque","Bosque","Blanco y verde. Biodiversidad, áreas protegidas."],
+  ["tierra","Tierra","Tonos tierra y títulos con serifa. Suelos, geología, minería."],
+  ["hueso","Hueso","Fondo hueso y azul petróleo, letra Poppins."],
+  ["editorial","Editorial","Foto a media página y título grande. Mucho impacto."],
+  ["granate","Granate","Banda granate con el título. Salud, toxicología."],
+  ["tecnico","Técnico","Blanco y negro, fotos numeradas. Datos y monitoreo."],
+  ["lila","Lila académico","Fondo lila suave y títulos violeta."],
+  ["turquesa","Turquesa costero","Banda turquesa. Costa y mar de Ilo."],
+  ["industrial","Industrial","Carbón y amarillo. Industria, contaminación, seguridad."]
+];
+{
+  const box = $("#estilos");
+  const auto = el("label"); const ai = el("input"); ai.type = "radio"; ai.name = "estilo"; ai.value = "auto"; ai.checked = true;
+  const ad = el("div", null, "auto"); ad.append(el("b", "Que Claude elija"), el("span", "Según el tema y las referencias buenas."));
+  auto.append(ai, ad); box.append(auto);
+  ESTILOS.forEach(([k, n, d]) => {
+    const l = el("label"); const i = el("input"); i.type = "radio"; i.name = "estilo"; i.value = k;
+    const im = el("img"); im.src = "estilos/estilo_" + k + ".jpg"; im.alt = "Vista previa del estilo " + n; im.loading = "lazy";
+    l.append(i, im, el("b", n), el("span", d)); box.append(l);
+  });
+}
 
 // borrador en este navegador
 const DRAFT = "pedido-borrador";

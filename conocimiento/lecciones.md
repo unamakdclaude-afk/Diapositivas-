@@ -21,3 +21,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-12 – sbx: «analiza todas las referencias, quédate solo con las buenas y mejora siempre» → `proceso-analizar-referencias.md` (ficha) + galería `buenas/`. Regla: mínimo 1 imagen por diapositiva; N cosas = N imágenes o dividir.
 - 2026-12-12 – Refs G (279 diapos) y H (34): pasan 13. Lección: incluso las buenas fotos fallan si llevan 12+ líneas de texto; marcar la imagen (círculo/flecha) es lo que más la hace explicar.
 - 2026-12-12 – Formulario: sbx pidió que NO muestre los pasos, solo las preguntas, y que se llame «Diapositivas pro hacker smurf».
+- 2026-12-12 – sbx: el formulario debe ofrecer al menos 10 estilos, cada uno con una imagen de ejemplo → 12 estilos en `catalogo-estilos.md` con vistas previas.

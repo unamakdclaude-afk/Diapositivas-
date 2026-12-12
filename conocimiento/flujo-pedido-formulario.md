@@ -10,7 +10,7 @@ Pedido de sbx (2026-12-12): así interactuamos para hacer diapositivas.
 
 ## Qué guarda el formulario (`pedidos/<id>` en la base del artefacto)
 tema, curso, profesor, integrantes[], expone, cantidad, tiempo, logos (si/portada/no), formatos[] (pptx/pdf/canva),
-estilo (auto/sobrio/tematico), info (libros, artículos, enlaces), archivos[] ({id, name, type} → `read_asset`), comentarios,
+estilo (auto o una de las 12 claves de `catalogo-estilos.md`), info (libros, artículos, enlaces), archivos[] ({id, name, type} → `read_asset`), comentarios,
 estado, creado, hilo (comentario), preguntas[] ({q, r}), mensajes[] ({texto}).
 
 Estados internos (la página NO muestra pasos, solo las preguntas de Claude): `enviado` → `preguntas` → `respondido` → `investigando` → `armando` → `listo`.
