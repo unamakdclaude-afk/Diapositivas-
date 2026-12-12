@@ -1,5 +1,7 @@
 # Proceso: de un mensaje corto a las mejores diapositivas
 
+Canal normal: el formulario «Pedido de diapositivas» (ver `flujo-pedido-formulario.md`).
+
 Entrada mínima: **tema + integrantes** (idealmente curso y quién expone). Todo lo demás se deduce o se investiga.
 
 ## 1. Leer el pedido y rellenar por defecto (no preguntar lo obvio)

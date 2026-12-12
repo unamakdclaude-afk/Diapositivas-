@@ -21,6 +21,9 @@ Trabajo de diapositivas universitarias (Universidad Nacional de Moquegua, Ingeni
 | Bioquímica – Métodos de análisis | Rehecho en Canva (15 diapositivas) | `proyectos/bioquimica-metodos-analisis/` |
 | Prueba: monitoreo del agua (5 diapositivas) | v2 en PPTX con fotos reales («decente, mejoró mucho») | `proyectos/prueba-monitoreo-agua/` |
 
-## Cómo pedir diapositivas (mensaje corto)
+## Cómo pedir diapositivas
+Usar el formulario: https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru (flujo en `conocimiento/flujo-pedido-formulario.md`).
+
+### Alternativa: mensaje corto
 Ver `plantillas/pedido-corto.md`. Ejemplo:
 > Tema: Sistema Nacional de Información Ambiental (SINIA). Curso: Gestión Ambiental. Integrantes: Ana Pérez y Luis Soto. Expone: Ana (parte II).
