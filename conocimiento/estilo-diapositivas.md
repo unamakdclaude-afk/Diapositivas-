@@ -26,7 +26,7 @@ Guía completa (Claude Doc): https://claude.ai/artifact/C7JTMgxxJLGgGfMtysshXu
   `referencias-de-estilo/analisis-referencias-companeros.md`. Elegir sobrio o temático según la persona. Franja UNAM (logo UNAM + sello Ing. Ambiental) en TODAS las diapositivas en ambos estilos (decidido 2026-12-12).
 
 ## Reglas clave
-- Prohibido: línea/barra de color bajo título o en bordes de tarjetas, etiquetas en
+- Prohibido: cajas o píldoras con esquinas redondeadas, círculos con íconos, tarjetas con sombra (rechazado 2026-12-12 por «se ve IA»); línea/barra de color bajo título o en bordes de tarjetas, etiquetas en
   MAYÚSCULAS pequeñas, cursiva serif decorativa en títulos, fondo crema+rojo, dashboards de
   números, íconos genéricos (foco, engranaje), layouts simétricos repetidos, "¡Gracias!",
   frases vacías ("es fundamental"), imágenes generadas por IA.

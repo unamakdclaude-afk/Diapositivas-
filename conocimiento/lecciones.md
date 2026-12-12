@@ -10,3 +10,10 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-12 – Referencias de compañeros (4 decks) analizadas: gustan el fondo temático, fotos reales del lugar y la franja UNAM; fallan por muros de texto, tablas como imagen borrosa, leyendas en inglés y "Thank you" → ver `referencias-de-estilo/analisis-referencias-companeros.md`.
 - 2026-12-12 – Si una diapositiva necesita más de 5 líneas, le falta imagen/esquema/gráfico/íconos (ver tabla "Las mejores").
 - 2026-12-12 – Primera prueba de pedido corto (monitoreo del agua, 5 diapos) hecha en PPTX con íconos y esquemas propios porque Wikimedia dio 429 → ver `flujo-pptx.md`.
+- 2026-12-12 – **Prueba de monitoreo del agua RECHAZADA por «parece IA»** (sbx): cajas y píldoras con bordes redondeados, círculos con íconos, tarjetas y cero fotos → REGLAS:
+  - **Fotos reales primero.** Íconos solo como apoyo mínimo, nunca como imagen principal.
+  - **Prohibido**: cajas/píldoras con esquinas redondeadas, círculos con íconos, tarjetas con borde/sombra, semáforos de cajas de color.
+  - Parámetros medidos (in situ y laboratorio): **una foto real por parámetro** (pH, temperatura, oxígeno disuelto, conductividad, coliformes...).
+  - Si se habla de normas: **tabla real del ECA** con categorías y valores (estilo APA, solo líneas horizontales).
+  - Datos de salud/impacto: **foto grande** del problema real (agua contaminada) + **gráfico con datos de una fuente citada**.
+  - Procesos (muestreo → análisis → comparación → acción): una foto real por paso y solo la palabra; nada de frases debajo.
