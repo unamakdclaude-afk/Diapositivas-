@@ -40,6 +40,6 @@ foto grande de agua contaminada + gráfico de una fuente, ciclo Muestreo/Anális
 ### Cómo se resolvió (2026-12-12)
 - sbx autorizó identificar el cliente ante Wikimedia con la URL del repo como contacto (User-Agent «DiapositivasUNAM/1.0 (URL del repo)»).
 - La API respondió; las descargas solo funcionan con miniaturas de tamaño estándar (1280/960/1920 px) y despacio (1 cada ~40–90 s, reintentos ante 429).
-- Canva sí sube las miniaturas de 1280 px (), pero ese diseño no deja ver miniaturas («not allowed to export»), por eso se armó en PPTX local.
+- Canva sí sube las miniaturas de 1280 px (`upload-asset-from-url`), pero ese diseño no deja ver miniaturas («not allowed to export»), por eso se armó en PPTX local.
 - v2 entregada: portada con foto del río Manu; 5 fotos de parámetros; tabla ECA APA; foto de río con basura + gráfico JMP; 4 fotos del ciclo.
 - Pendiente: [SIN VERIFICAR] coliformes termotolerantes E2 = 2 000; foto de temperatura es débil (termómetro pequeño): cambiar si aparece una mejor.

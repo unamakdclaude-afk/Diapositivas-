@@ -15,4 +15,4 @@
 | portada | Manu River 2012-1.jpg | Erfil | 2012 | CC BY-SA 4.0 | https://upload.wikimedia.org/wikipedia/commons/e/ed/Manu_River_2012-1.jpg |
 
 Formato en la diapositiva: *Nota.* Fotografía de Autor (año), licencia, Wikimedia Commons.
- es un recorte de  (termómetro naranja en la escalera de baño, Govik).
+`temp_crop.jpg` es un recorte de `temp.jpg` (termómetro naranja en la escalera de baño, Govik).
