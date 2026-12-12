@@ -5,7 +5,7 @@ Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el 
 
 ## Al empezar una sesión (obligatorio)
 1. Leer `sesiones/HANDOFF.md` (dónde quedamos y qué sigue). Si el pedido es de un proyecto existente, leer también `proyectos/<proyecto>/README.md` y `notas/`.
-2. Leer `conocimiento/estilo-diapositivas.md` y `conocimiento/flujo-canva.md` antes de diseñar nada.
+2. Leer `conocimiento/receta-diapositivas.md` (método que funciona) y `conocimiento/estilo-diapositivas.md` antes de diseñar nada.
 3. Preguntar quién está trabajando hoy (cada persona puede tener preferencias propias; ver `conocimiento/preferencias-por-persona.md`).
 
 ## Las 4 reglas base

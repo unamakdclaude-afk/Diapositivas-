@@ -17,3 +17,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
   - Si se habla de normas: **tabla real del ECA** con categorías y valores (estilo APA, solo líneas horizontales).
   - Datos de salud/impacto: **foto grande** del problema real (agua contaminada) + **gráfico con datos de una fuente citada**.
   - Procesos (muestreo → análisis → comparación → acción): una foto real por paso y solo la palabra; nada de frases debajo.
+- 2026-12-12 – v2 de la prueba (fotos reales, tabla ECA APA, gráfico OMS/UNICEF, sin cajas) → sbx: «decente, no al 100 %, mejoró mucho». Método guardado en `receta-diapositivas.md`.

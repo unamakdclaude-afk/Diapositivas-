@@ -11,7 +11,7 @@ Trabajo de diapositivas universitarias (Universidad Nacional de Moquegua, Ingeni
 | `CLAUDE.md` | Reglas que Claude lee al empezar cada sesión. |
 | `proyectos/` | Un proyecto por carpeta (`README.md`, `entregables/`, `material-de-apoyo/`, `notas/`). |
 | `conocimiento/` | Estilo, flujo de Canva, proceso del pedido corto, preferencias por persona, lecciones. Ejemplos de diapositivas de compañeros y su análisis en `conocimiento/referencias-de-estilo/`. |
-| `plantillas/` | Pedido corto, checklist de entrega, handoff de sesión, proyecto nuevo. |
+| `plantillas/` | Pedido corto, checklist de entrega, handoff de sesión, proyecto nuevo y `generador-pptx/` (scripts para fotos y PPTX). |
 | `sesiones/` | `HANDOFF.md` (estado actual) e `historial/` (una nota por sesión). |
 
 ## Proyectos
@@ -19,7 +19,7 @@ Trabajo de diapositivas universitarias (Universidad Nacional de Moquegua, Ingeni
 | --- | --- | --- |
 | SINANPE – Gestión Ambiental (SIGAM), exposición Parte III | Deck corto en Canva listo (31 págs); informe Word y guía de exposición hechos | `proyectos/sinanpe-gestion-ambiental/` |
 | Bioquímica – Métodos de análisis | Rehecho en Canva (15 diapositivas) | `proyectos/bioquimica-metodos-analisis/` |
-| Prueba: monitoreo del agua (5 diapositivas) | v1 en PPTX, faltan fotos reales | `proyectos/prueba-monitoreo-agua/` |
+| Prueba: monitoreo del agua (5 diapositivas) | v2 en PPTX con fotos reales («decente, mejoró mucho») | `proyectos/prueba-monitoreo-agua/` |
 
 ## Cómo pedir diapositivas (mensaje corto)
 Ver `plantillas/pedido-corto.md`. Ejemplo:

@@ -1,6 +1,6 @@
 {
  "ph": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/ph.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/ph.jpg",
   "titulo": "PH meter in a glass of slightly alkaline water.jpg",
   "autor": "AgrisR",
   "anio": "2016",
@@ -9,7 +9,7 @@
   "corto": "AgrisR (2016), CC BY-SA 4.0"
  },
  "temp": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/temp_crop.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/temp_crop.jpg",
   "titulo": "Bathing ladder with thermometer in Govik 2.jpg",
   "autor": "W.carter",
   "anio": "2021",
@@ -18,7 +18,7 @@
   "corto": "W.carter (2021), CC BY-SA 4.0"
  },
  "od": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/od.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/od.jpg",
   "titulo": "Dissolved oxygen meter.jpg",
   "autor": "Nuno Nogueira (Nmnogueira)",
   "anio": "2007",
@@ -27,7 +27,7 @@
   "corto": "Nogueira (2007), CC BY-SA 2.5"
  },
  "cond": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/cond.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/cond.jpg",
   "titulo": "Electrical conductivity meter.jpg",
   "autor": "Nuno Nogueira (Nmnogueira)",
   "anio": "2007",
@@ -36,7 +36,7 @@
   "corto": "Nogueira (2007), CC BY-SA 2.5"
  },
  "coli": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/coli.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/coli.jpg",
   "titulo": "E. coli on Eosin-Methylene Blue (EMB) Agar Plate showing growth with green-metallic sheen colonies.jpg",
   "autor": "Ajay Kumar Chaurasiya",
   "anio": "2014",
@@ -45,7 +45,7 @@
   "corto": "Chaurasiya (2014), CC BY-SA 4.0"
  },
  "sucia": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/sucia.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/sucia.jpg",
   "titulo": "Bagmati river polluted by garbage.png",
   "autor": "Ashma Silwal",
   "anio": "2021",
@@ -54,7 +54,7 @@
   "corto": "Silwal (2021), CC BY-SA 4.0"
  },
  "muestreo": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/muestreo.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/muestreo.jpg",
   "titulo": "River water sample collection tie rope to bottle.jpg",
   "autor": "Cirosantilli2",
   "anio": "2019",
@@ -63,7 +63,7 @@
   "corto": "Cirosantilli2 (2019), CC BY-SA 4.0"
  },
  "analisis": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/analisis.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/analisis.jpg",
   "titulo": "Microscopic scanner.jpg",
   "autor": "National Institute for Occupational Safety and Health (NIOSH) from USA",
   "anio": "2003",
@@ -72,7 +72,7 @@
   "corto": "NIOSH (2003), dominio público"
  },
  "comparacion": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/comparacion.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/comparacion.jpg",
   "titulo": "2009-03-30 Red pH meter reads 4.96 KS1.jpg",
   "autor": "Ildar Sagdejev (Specious) – derivative work: Kreuzschnabel",
   "anio": "2009",
@@ -81,7 +81,7 @@
   "corto": "Sagdejev (2009), CC BY-SA 3.0"
  },
  "accion": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/accion.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/accion.jpg",
   "titulo": "Gresham Wastewater Treatment Plant secondary clarifiers 2025.jpg",
   "autor": "PortlandAppraisalBlog",
   "anio": "2025",
@@ -90,7 +90,7 @@
   "corto": "PortlandAppraisalBlog (2025), CC BY-SA 4.0"
  },
  "portada": {
-  "path": "/tmp/claude-0/s/528749132133/scratchpad/w/sel/portada.jpg",
+  "path": "proyectos/prueba-monitoreo-agua/material-de-apoyo/fotos-wikimedia/portada.jpg",
   "titulo": "Manu River 2012-1.jpg",
   "autor": "Erfil",
   "anio": "2012",
