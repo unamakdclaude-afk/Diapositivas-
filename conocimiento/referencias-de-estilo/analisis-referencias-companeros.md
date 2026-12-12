@@ -183,3 +183,18 @@ Solo se toma como inspiración de **ambientación informal** (sin comprometer la
 - Fotos recortadas en círculo o con marco tipo cinta/sello (solo si la foto es real y se ve completa).
 - Portadas de sección a página completa con foto y título grande centrado.
 No se guardó el PDF original en el repositorio: la diapositiva 2 trae nombres completos y códigos de estudiante y el repo es público.
+
+## Ref M – Recopilación de ~12 presentaciones de grupos (medicina, 213 diapositivas, 2026-12-12): pasan 9
+No se guardó el PDF original: pesa 27 MB (> 25 MB) y trae nombres de estudiantes en las portadas (repo público). Solo se guardan las buenas.
+| Archivo | Patrón | Por qué pasa |
+| --- | --- | --- |
+| RefM_p008, p209 | Caso con imágenes + texto corto | Dos RM/una RM con «Figura 1», diagnóstico y tratamiento en ≤ 4 líneas |
+| RefM_p119, p126 | Imagen grande + 3–4 ideas | Corte histológico grande; viñetas cortas a la izquierda |
+| RefM_p124 | Esquema rotulado | Vías de la sustancia blanca coloreadas y rotuladas, 2 viñetas |
+| RefM_p150 | Esquema sin texto | Sistema de conducción del corazón rotulado; nada más |
+| RefM_p172, p176 | **Secuencia con flechas** | Célula madre → progenitora → receptor → células maduras: el proceso en una fila con flechas |
+| RefM_p207 | **Imagen marcada con nombre** | Ecografías con flechas rojas y el nombre del signo («signo del limón») debajo |
+**Solo temática informal** (regla secundaria de Daniel; en `solo-tematica-informal/`): p045 escala de 5 niveles ilustrada con flecha
+de gradiente (caricaturas), p151 ciclo dibujado a mano con flechas, p211 nota de cuaderno pegada, p081 fondo oscuro ilustrado.
+Descartadas (resto): pastillas redondeadas A/B/C/D con imágenes chicas, títulos dentro de cápsulas, tablas y textos diminutos,
+fondos negros con letra fina ilegible, «Gracias»/«Thank you», índices, caricaturas.

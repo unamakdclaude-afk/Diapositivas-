@@ -41,6 +41,11 @@ Este es el método por defecto. Si algo mejora, actualizar esta receta (Regla 4)
   y poner en una columna el resultado de cada número (p. ej. «P1: pH 7,8 cumple», «P2: coliformes 3 500, no cumple»).
 - **Esquema grande sin texto**: cuando el esquema lo dice todo, la diapositiva es solo el esquema (el expositor explica).
 
+## 1e. Patrones extra (referencia M, 2026-12-12)
+- **Secuencia con flechas**: un proceso en una sola fila (etapa → etapa → resultado), cada etapa con su imagen y una palabra
+  (p. ej. agua cruda → coagulación → filtración → cloración → agua potable).
+- **Imagen marcada con el nombre de lo que se ve**: flecha roja + el nombre del hallazgo debajo («espuma», «mancha de hidrocarburo»).
+
 ## 2. Qué NO hacer (rechazado)
 Cajas/píldoras redondeadas, círculos con íconos, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
 frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.
