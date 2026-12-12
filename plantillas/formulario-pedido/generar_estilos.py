@@ -19,6 +19,8 @@ else:
 W, H = 960, 540
 
 def font(fam, w=700, size=30):
+    if size <= 13:  # notas y créditos: fuente con todos los acentos (š, ł, etc.)
+        return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", size - 1)
     f = os.path.join(FONTS, fam, "files", f"{fam}-latin-{w}-normal.woff")
     if not os.path.exists(f): f = os.path.join(FONTS, fam, "files", f"{fam}-latin-400-normal.woff")
     return ImageFont.truetype(f, size)
@@ -64,9 +66,11 @@ TITULO = "Los coliformes superan el ECA en dos de tres puntos"
 LINEAS = ["P1  Puente: 20 NMP/100 mL · cumple", "P2  Desembocadura: 3 500 · no cumple", "P3  Playa: 2 400 · no cumple"]
 CRED = {"sucia.jpg": "Silwal (2021), CC BY-SA 4.0", "portada.jpg": "Erfil (2012), CC BY-SA 4.0", "muestreo.jpg": "Cirosantilli2 (2019), CC BY-SA 4.0"}
 if UNI == "ucsg":
-    TITULO = "La hidrocefalia obstructiva se confirma con imágenes"
-    LINEAS = ["RM  Sagital T1: masa en la placa tectal", "TC  Ventrículos laterales dilatados", "ECO  Transfontanelar en lactantes"]
-    CRED.update({"sucia.jpg": "Jto410 (2013), CC BY-SA 3.0", "portada.jpg": "Vendiš (2022), CC BY-SA 4.0", "muestreo.jpg": "Saddala (2007), CC BY-SA 3.0"})
+    TITULO = "La hidrocefalia se confirma con imágenes"
+    LINEAS = ["RM  Sagital T1: masa en la placa tectal", "TC  Ventrículos laterales dilatados", "TC  Control tras la derivación"]
+    CRED.update({"sucia.jpg": "Jto410 (2013), CC BY-SA 3.0", "portada.jpg": "Vendiš (2022), CC BY-SA 4.0", "muestreo.jpg": "Vendiš (2022), CC BY-SA 4.0"})
+    if os.environ.get("ECO_REAL"):
+        LINEAS[2] = "ECO  Transfontanelar en lactantes"; CRED["muestreo.jpg"] = "Saddala (2007), CC BY-SA 3.0"
 def nota(*fs): return "Nota. Datos de ejemplo. Fotografía: " + "; ".join(CRED[f] for f in fs) + "."
 
 def base(bg):
@@ -196,7 +200,7 @@ ESTILOS += [
 def pizarra():
     img, d = base("#2f4f3a")
     d.rectangle([0, 0, W, H], outline="#7a5230", width=14)
-    d.rectangle([14, 14, W - 14, 84], fill="#2f4f3a"); d.rectangle([24, 18, 110, 78], fill="#f4f1e8")
+    d.rectangle([14, 14, W - 14, 84], fill="#2f4f3a"); d.rectangle([24, 18, 110 if SELLO is not None else 460, 78], fill="#f4f1e8")
     if SELLO is not None: d.rectangle([W - 96, 18, W - 24, 78], fill="#f4f1e8")
     logos(img, 21, 54)
     ft = font("caveat", 700, 50); fx = font("caveat", 400, 32)
@@ -266,8 +270,7 @@ import disenos_extra
 NUEVOS_UNAM, NUEVOS_UCSG = disenos_extra.instalar(globals())
 if UNI == "ucsg":  # 10 diseños para Medicina: 5 formales + 5 informales
     todos = dict(ESTILOS + NUEVOS_UNAM + NUEVOS_UCSG)
-    ESTILOS = [(k, todos[k]) for k in ["sobrio_ucsg", "clinico", "editorial", "tecnico", "radiologia",
-                                       "pizarra", "cuaderno_rosa", "garabatos", "manchas_rosa", "polaroid"]]
+    ESTILOS = ESTILOS + NUEVOS_UNAM + NUEVOS_UCSG  # mismos 50 diseños (+3 propios), solo cambian logo e imágenes
 else:
     ESTILOS += NUEVOS_UNAM
 

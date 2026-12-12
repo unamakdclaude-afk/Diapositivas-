@@ -26,3 +26,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-12 – Biomarcadores v1 sin fotos y sobria → Daniel pidió fotos reales, franja UNAM y color: aplicar `receta-diapositivas.md` desde el inicio (mínimo una imagen por diapositiva).
 - 2026-12-12 – Wikimedia: ver la foto ANTES de usarla; en fichas escaneadas (UNESCO) el archivo `...0000.tiff` puede ser el reverso y `...0001.tiff` el anverso; una foto oscura (pez ilegible) se descarta.
 - 2026-12-12 – sbx pidió una pestaña para otra universidad (UCSG, Medicina, Ecuador, para su amiga) → pestañas en el formulario y `universidades/ucsg-medicina.md`.
+- 2026-12-12 – sbx: los diseños de la amiga (UCSG) son los mismos que los de la UNAM, solo cambian logo e imágenes → 50 + 3 propios.

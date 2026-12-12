@@ -19,4 +19,6 @@ guardar solo las diapositivas buenas, nunca el archivo original con nombres.
 
 En medicina sirven especialmente: imágenes médicas reales marcadas (RM/TC/ecografía con flecha y nombre del signo), esquemas anatómicos
 rotulados, secuencias con flechas y casos clínicos con figura (ver `referencias-de-estilo/buenas/RefE_*`, `RefG_*`, `RefK_*`, `RefM_*`).
-Las vistas previas de estilos para esta universidad están en `plantillas/formulario-pedido/estilos_ucsg/` (contenido médico de ejemplo).
+Diseños: los mismos 50 de la UNAM + 3 propios (sobrio_ucsg, clinico, radiologia); vistas en `plantillas/formulario-pedido/estilos_ucsg/`
+(emblema UCSG + RM, TC de ejemplo; imágenes en `plantillas/formulario-pedido/fotos_medicina/`, créditos: Jto410 2013 CC BY-SA 3.0; Vendiš 2022 CC BY-SA 4.0).
+`fotos_medicina/eco.jpg` es por ahora otro encuadre del tomógrafo: cambiarlo por la ecografía (Saddala 2007) y regenerar con `ECO_REAL=1`.

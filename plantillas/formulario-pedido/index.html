@@ -224,9 +224,9 @@ const LISTAS = {
   unam: [["Clásicos", ["sobrio","hueso","lila","noche","editorial","tecnico","cobalto","esmeralda","grafito","indigo","minimal","arena_carbon"]],
          ["Temáticos", ["oceano","turquesa","desierto","lomas","bosque","agricola","tierra","glaciar","aire","solar","reciclaje","laboratorio","cartografia","salud","granate","industrial","humedal","mineria","pesca","volcan","urbano"]],
          ["Informales", ["pizarra","cuaderno","pop","polaroid","smurf","acuarela_mar","floral","garabatos","papel_kraft","manchas_rosa","marco_pastel","noche_estrellas","ondas_beige","globulos","cuaderno_rosa","pitch_verde","diagonal"]]],
-  ucsg: [["Formales", ["sobrio_ucsg","clinico","editorial","tecnico","radiologia"]],
-         ["Informales", ["pizarra","cuaderno_rosa","garabatos","manchas_rosa","polaroid"]]]
+  ucsg: null
 };
+LISTAS.ucsg = LISTAS.unam.concat([["Propios de Medicina", ["sobrio_ucsg","clinico","radiologia"]]]);
 function pintarEstilos(){
   const box = $("#estilos"); const prev = (document.querySelector("input[name=estilo]:checked") || {}).value || "auto";
   box.replaceChildren();

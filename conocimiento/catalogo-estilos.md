@@ -76,6 +76,6 @@ Código: `plantillas/formulario-pedido/disenos_extra.py` (motivos y layouts), ll
 | pitch_verde | informal | #12352A / #F1E9D2 / #9CCC65 | Anton (MAYÚSCULAS) / Source Sans 3 | punteado (Ref L, Daniel) |
 | diagonal | informal | #FFF4F5, banda #8E1B2C + #E7A3AD | Oswald / Source Sans 3 | bandas diagonales (Ref F) |
 
-**UCSG Medicina – 10** = 5 formales (sobrio_ucsg #FFFFFF/#8A1C2B Poppins; clinico banda #0D47A1 + #00897B Raleway; editorial;
+**UCSG Medicina** = los mismos 50 diseños (solo cambian el emblema UCSG y las imágenes de ejemplo) + 3 propios. Primera idea (reemplazada): 10 = 5 formales (sobrio_ucsg #FFFFFF/#8A1C2B Poppins; clinico banda #0D47A1 + #00897B Raleway; editorial;
 tecnico; radiologia #0B0F19/blanco/#4FC3F7 con borde celeste en la imagen) + 5 informales (pizarra, cuaderno_rosa, garabatos,
 manchas_rosa, polaroid).
