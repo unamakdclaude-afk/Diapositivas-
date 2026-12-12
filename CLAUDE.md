@@ -45,7 +45,7 @@ Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el 
 
 ## Reglas adicionales (agregadas por iniciativa, regla 4)
 - **Dos personas, una rama sin choques**: antes de trabajar, `git pull`; trabajar en la rama indicada por la sesión; commits pequeños y frecuentes; al terminar, push. Si hay conflicto, no sobrescribir el trabajo del otro: fusionar a mano.
-- **No hacer PR ni tocar `main` salvo que se pida.**
+- **Commit y push siempre, sin preguntar** (autorizado por sbx, 2026-12-12): después de cada cambio, commit + push a la rama de trabajo y a `main`, para que el otro integrante lo vea al instante. Antes, `git pull` de `main`; si hay conflicto, fusionar sin borrar trabajo ajeno. No hacer PR salvo que se pida.
 - **Datos personales**: nombres y códigos de estudiante solo en portadas/informes que los necesiten; nunca contraseñas, tokens ni claves. Si el repo es público, no subir material con datos personales sin avisar.
 - **Archivos pesados**: no subir archivos > 25 MB sin avisar; preferir enlace (Canva/Drive) + nota en el README.
 - **Diapositivas en Canva**: las ediciones expiran si no se guardan; commit de la herramienta cada 2–3 diapositivas (ver `conocimiento/flujo-canva.md`). Canva no borra páginas ni diseños: archivar en carpeta y avisar.
