@@ -13,8 +13,8 @@ Pedido de sbx (2026-12-12): así interactuamos para hacer diapositivas.
 - `#ucsg`: Universidad Católica de Santiago de Guayaquil, Medicina, Ecuador → leer `universidades/ucsg-medicina.md`.
 
 ## Qué guarda el formulario (`pedidos/<id>` en la base del artefacto)
-universidad (unam/ucsg), citas (apa7/vancouver), tema, curso, profesor, integrantes[], expone, cantidad, tiempo, logos (si/portada/no), formatos[] (pptx/pdf/canva),
-estilo (auto o una de las 12 claves de `catalogo-estilos.md`), info (libros, artículos, enlaces), archivos[] ({id, name, type} → `read_asset`), comentarios,
+universidad (unam/ucsg), citas (apa7/vancouver), tema, curso, profesor, integrantes[], alcance (todo/parte), partes (qué parte hace cada integrante y cuál le toca a quien pide), tiene_indice (si/no), indice (texto; si hay foto, viene en archivos), cantidad, tiempo, logos (si/portada/no), formatos[] (pptx/pdf/canva),
+estilo (una clave de `catalogo-estilos.md`; si eligió «Aleatorio», la página ya sorteó una y marca `estilo_aleatorio`=true → usar esa), info (libros, artículos, enlaces), archivos[] ({id, name, type} → `read_asset`), comentarios,
 estado, creado, hilo (comentario), preguntas[] ({q, r}), mensajes[] ({texto}).
 
 Estados internos (la página NO muestra pasos, solo las preguntas de Claude): `enviado` → `preguntas` → `respondido` → `investigando` → `armando` → `listo`.
@@ -34,3 +34,8 @@ Estados internos (la página NO muestra pasos, solo las preguntas de Claude): `e
 6. **Entrega**: en el formato que eligió (PPTX y/o PDF, o Canva). Enviar los archivos **en el chat** y junto con ellos la
    **guía de exposición**: qué decir en cada diapositiva, preguntas probables con respuesta y qué estudiar, qué recortar si falta tiempo.
    `estado: "listo"`, `mensajes` con un resumen corto. Commit + push a la rama y a `main`.
+
+## Reglas para las respuestas nuevas (2026-12-12)
+- `alcance: "parte"` → hacer SOLO la parte de quien pide (ver `partes`), sin portada general ni índice salvo que lo pida; la guía de exposición solo de su parte.
+- `tiene_indice: "si"` → la estructura del índice MANDA (orden y títulos); no inventar otra. Si el índice viene en foto, leerla con `read_asset`.
+- `estilo_aleatorio: true` → el estilo ya viene sorteado en `estilo`; usarlo tal cual.

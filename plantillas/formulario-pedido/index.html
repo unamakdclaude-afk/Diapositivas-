@@ -96,8 +96,23 @@ body.ucsg .tabs button[aria-selected=true]{color:#8a1c2b}
   </div>
   <label for="integrantes">Integrantes <small>(uno por línea; obligatorio)</small></label>
   <textarea id="integrantes" name="integrantes" required placeholder="Apellidos, Nombres – código"></textarea>
-  <label for="expone">¿Quién expone y qué parte? <small>(opcional)</small></label>
-  <input id="expone" name="expone" placeholder="Ej.: yo expongo la parte III (caso práctico)">
+  <label>¿Las diapositivas son de todo el trabajo o de una parte?</label>
+  <div class="opts">
+    <label><input type="radio" name="alcance" value="todo" checked> Todo el trabajo</label>
+    <label><input type="radio" name="alcance" value="parte"> Solo una o algunas partes</label>
+  </div>
+  <label for="partes">Partes e integrantes <small>(qué parte hace cada integrante y cuál te toca a ti)</small></label>
+  <textarea id="partes" name="partes" placeholder="Ej.: Parte I Introducción – Ana; Parte II Normas – Luis; Parte III Caso práctico – yo"></textarea>
+
+  <label>¿Ya tienen un índice o estructura?</label>
+  <div class="opts">
+    <label><input type="radio" name="tiene_indice" value="no" checked> No, que se arme</label>
+    <label><input type="radio" name="tiene_indice" value="si"> Sí, ya hay índice</label>
+  </div>
+  <div id="indiceBox" class="hide">
+    <label for="indice">Pega el índice <small>(o sube una foto de la pizarra o del sílabo más abajo)</small></label>
+    <textarea id="indice" name="indice" placeholder="I. Introducción&#10;II. Marco normativo&#10;III. Caso práctico..."></textarea>
+  </div>
   <div class="row">
     <div><label for="cantidad">Cantidad de diapositivas</label><input id="cantidad" name="cantidad" type="number" min="1" max="80" inputmode="numeric" placeholder="Ej.: 10"></div>
     <div><label for="tiempo">Tiempo de exposición (min)</label><input id="tiempo" name="tiempo" type="number" min="1" max="120" inputmode="numeric" placeholder="Ej.: 12"></div>
@@ -228,10 +243,10 @@ const LISTAS = {
 };
 LISTAS.ucsg = LISTAS.unam.concat([["Propios de Medicina", ["sobrio_ucsg","clinico","radiologia"]]]);
 function pintarEstilos(){
-  const box = $("#estilos"); const prev = (document.querySelector("input[name=estilo]:checked") || {}).value || "auto";
+  const box = $("#estilos"); const prev = (document.querySelector("input[name=estilo]:checked") || {}).value || "aleatorio";
   box.replaceChildren();
-  const auto = el("label"); const ai = el("input"); ai.type = "radio"; ai.name = "estilo"; ai.value = "auto";
-  const ad = el("div", null, "auto"); ad.append(el("b", "Que Claude elija"), el("span", "Según el tema y las referencias buenas."));
+  const auto = el("label"); const ai = el("input"); ai.type = "radio"; ai.name = "estilo"; ai.value = "aleatorio";
+  const ad = el("div", null, "auto"); ad.append(el("b", "Aleatorio"), el("span", "Se sortea uno de los diseños de esta lista al enviar."));
   auto.append(ai, ad); box.append(auto);
   let n = 0, hay = false;
   LISTAS[UNIV].forEach(([grupo, claves]) => {
@@ -248,12 +263,14 @@ function pintarEstilos(){
   if (!hay) ai.checked = true;
   $("#estilosN").textContent = "(" + n + " diseños; toca uno para elegirlo)";
 }
+function verIndice(){ $("#indiceBox").classList.toggle("hide", ((document.querySelector("input[name=tiene_indice]:checked") || {}).value) !== "si"); }
+document.querySelectorAll("input[name=tiene_indice]").forEach(r => r.addEventListener("change", verIndice));
 setUni(UNIV, true);
 // borrador en este navegador
 const DRAFT = "pedido-borrador";
 function draftSave(){ try{ const d = {}; for (const x of $("#f").elements) if (x.name && x.type !== "file") d[x.name + (x.type==="checkbox"||x.type==="radio" ? ":"+x.value : "")] = (x.type==="checkbox"||x.type==="radio") ? x.checked : x.value; localStorage.setItem(DRAFT, JSON.stringify(d)); }catch(e){} }
 function draftLoad(){ try{ const d = JSON.parse(localStorage.getItem(DRAFT) || "null"); if (!d) return; for (const x of $("#f").elements){ if (!x.name || x.type === "file") continue; const k = x.name + (x.type==="checkbox"||x.type==="radio" ? ":"+x.value : ""); if (k in d){ if (x.type==="checkbox"||x.type==="radio") x.checked = d[k]; else x.value = d[k]; } } }catch(e){} }
-draftLoad();
+draftLoad(); verIndice();
 $("#f").addEventListener("input", draftSave);
 
 function renderFiles(){
@@ -280,19 +297,24 @@ function leerForm(){
   return {
     tema: v("tema"), curso: v("curso"), profesor: v("profesor"),
     integrantes: v("integrantes").split("\n").map(s => s.trim()).filter(Boolean),
-    expone: v("expone"), cantidad: Number(v("cantidad")) || null, tiempo: Number(v("tiempo")) || null,
+    alcance: (f.querySelector("input[name=alcance]:checked") || {}).value || "todo", partes: v("partes"),
+    tiene_indice: (f.querySelector("input[name=tiene_indice]:checked") || {}).value || "no", indice: v("indice"), cantidad: Number(v("cantidad")) || null, tiempo: Number(v("tiempo")) || null,
     universidad: UNIV,
     logos: (f.querySelector("input[name=logos]:checked") || {}).value || "si",
     citas: (f.querySelector("input[name=citas]:checked") || {}).value || "apa7",
     formatos: [...f.querySelectorAll("input[name=formato]:checked")].map(x => x.value),
-    estilo: (f.querySelector("input[name=estilo]:checked") || {}).value || "auto",
+    estilo: (() => { const e = (f.querySelector("input[name=estilo]:checked") || {}).value || "aleatorio";
+      if (e !== "aleatorio") return e;
+      const todas = LISTAS[UNIV].flatMap(g => g[1]); return todas[Math.floor(Math.random() * todas.length)]; })(),
+    estilo_aleatorio: ((f.querySelector("input[name=estilo]:checked") || {}).value || "aleatorio") === "aleatorio",
     info: v("info"), comentarios: v("comentarios"), archivos: files.slice()
   };
 }
 function resumen(id, p){
   return "Nuevo pedido de diapositivas [" + (p.universidad === "ucsg" ? "UCSG Medicina, Ecuador" : "UNAM Ing. Ambiental, Perú") + "] (" + id + "): " + p.tema + ". Integrantes: " + p.integrantes.join("; ") +
     (p.cantidad ? ". " + p.cantidad + " diapositivas" : "") + ". Formato: " + (p.formatos.join(", ") || "sin elegir") +
-    ". Datos completos en la base de la página, pedidos/" + id + ".";
+    ". Estilo: " + p.estilo + (p.estilo_aleatorio ? " (sorteado)" : "") + ". Alcance: " + (p.alcance === "parte" ? "solo una parte" : "todo el trabajo") +
+    (p.tiene_indice === "si" ? ". Ya tienen índice" : "") + ". Datos completos en la base de la página, pedidos/" + id + ".";
 }
 
 async function avisarClaude(target, text){

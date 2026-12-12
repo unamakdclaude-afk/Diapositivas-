@@ -28,3 +28,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-12 – sbx pidió una pestaña para otra universidad (UCSG, Medicina, Ecuador, para su amiga) → pestañas en el formulario y `universidades/ucsg-medicina.md`.
 - 2026-12-12 – sbx: los diseños de la amiga (UCSG) son los mismos que los de la UNAM, solo cambian logo e imágenes → 50 + 3 propios.
 - 2026-12-12 – El formulario pasó a llamarse «Diapositivas» (sbx: el nombre anterior era muy meme).
+- 2026-12-12 – Formulario: «Aleatorio» en lugar de «Que Claude elija»; preguntas nuevas: todo el trabajo o una parte (con partes e integrantes) y si ya hay índice.
