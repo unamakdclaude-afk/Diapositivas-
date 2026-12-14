@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diapositivas</title>
-<meta name="claude:search" content="Formulario para pedir diapositivas universitarias: tema, curso, docente, integrantes, cantidad de diapositivas, logos, formato de entrega, archivos de apoyo y comentarios. Al enviarlo, Claude deja sus preguntas en la misma página para que se respondan ahí, como una solicitud con preguntas de seguimiento.">
+<meta name="claude:search" content="Formulario para pedir diapositivas universitarias: tema, curso, docente, integrantes, cantidad de diapositivas, diseño con vista previa y formato de entrega. Claude deja sus preguntas en la misma página y luego una sección de estudio por pasos: investigación con fuentes, guía de estudio con glosario, qué decir en cada diapositiva, preguntas para practicar y notas propias. Funciona como solicitud y cuaderno de estudio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1724);--ink:light-dark(#14202c,#e8eef4);--mut:light-dark(#5a6672,#9fb0c0);--navy:#1e4570;--teal:#2fa596;--line:light-dark(#d5dde5,#2a3a4c);--field:light-dark(#f5f8fb,#132233);--acc:#e0603a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1724);--ink:light-dark(#14202c,#e8eef4);--mut:light-dark(#5a6672,#9fb0c0);--navy:#1e4570;--teal:#2fa596;--line:light-dark(#d5dde5,#2a3a4c);--field:light-dark(#f5f8fb,#132233);--acc:#9b2226}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,system-ui,sans-serif;overflow-x:clip}
 header{background:var(--navy);color:#fff;padding:28px 20px 24px}
 .wrap{max-width:1200px;margin:0 auto}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:700}
@@ -71,6 +71,30 @@ body.ucsg .tabs button[aria-selected=true]{color:#8a1c2b}
 .estilos span{display:block;font-size:13px;color:var(--mut);margin:0 2px 4px;line-height:1.35}
 .estilos h3.grupo{grid-column:1/-1;margin:14px 0 0;font-size:17px}
 .estilos .auto{display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center}
+.estudio{grid-column:1/-1;border-top:3px solid var(--navy);padding-top:16px}
+.pasos{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.pasos button{background:var(--field);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.pasos button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pasos button small{font-weight:400;opacity:.8}
+.blk{border-bottom:1px solid var(--line);padding:12px 0}
+.blk h3{margin:0 0 6px;font-size:19px;color:var(--navy)}
+:root[data-theme=dark] .blk h3{color:#9cc4ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .blk h3{color:#9cc4ec}}
+.blk p{margin:4px 0;max-width:75ch}
+.blk ul{margin:6px 0;padding-left:20px;max-width:75ch}
+.fuente{font-size:14px;color:var(--mut)}
+.sv{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:6px;border:1px solid var(--acc);color:var(--acc)}
+.ok{border-color:#2e6da4;color:#2e6da4}
+.meta{font-size:14px;color:var(--mut)}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0 14px;max-width:420px}
+.prog i{display:block;height:100%;background:#2e6da4}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0;background:var(--field)}
+.card .r{margin-top:8px;border-left:3px solid #2e6da4;padding-left:10px}
+.card .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.card .bt button{padding:8px 14px;min-height:40px;font-size:15px}
+dl.glos{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 14px;margin:8px 0}
+dl.glos dt{font-weight:700}dl.glos dd{margin:0}
+@media(max-width:560px){dl.glos{grid-template-columns:minmax(0,1fr)}dl.glos dd{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -151,6 +175,13 @@ body.ucsg .tabs button[aria-selected=true]{color:#8a1c2b}
   </div>
   <ul class="files" id="fileList"></ul>
 
+  <label>Para estudiar</label>
+  <div class="opts">
+    <label><input type="checkbox" name="quiere_estudio" value="si" checked> Quiero la investigación por pasos y la guía de estudio del tema</label>
+  </div>
+  <label for="parte_mia">¿Qué parte expones tú? <small>(para que la guía de estudio y de exposición se centre en ella)</small></label>
+  <input id="parte_mia" name="parte_mia" placeholder="Ej.: Parte III – Caso práctico">
+
   <label for="comentarios">Comentarios extra</label>
   <textarea id="comentarios" name="comentarios" placeholder="Estructura que pidió el docente, qué no te gustó antes, algo que sí o sí debe ir..."></textarea>
 
@@ -173,6 +204,13 @@ body.ucsg .tabs button[aria-selected=true]{color:#8a1c2b}
     <ul class="list" id="hist"><li>Cargando…</li></ul>
   </section>
 </aside>
+
+<section class="estudio" id="estudio" aria-labelledby="estH">
+  <h2 id="estH">Estudiar el tema</h2>
+  <p class="meta" id="estMeta">Elige un pedido en «Pedidos anteriores». Cuando Claude termine la investigación, aquí aparecen los pasos para estudiar.</p>
+  <nav class="pasos" role="tablist" id="pasos"></nav>
+  <div id="estBody"></div>
+</section>
 </main>
 
 <script>
@@ -307,7 +345,8 @@ function leerForm(){
       if (e !== "aleatorio") return e;
       const todas = LISTAS[UNIV].flatMap(g => g[1]); return todas[Math.floor(Math.random() * todas.length)]; })(),
     estilo_aleatorio: ((f.querySelector("input[name=estilo]:checked") || {}).value || "aleatorio") === "aleatorio",
-    info: v("info"), comentarios: v("comentarios"), archivos: files.slice()
+    info: v("info"), comentarios: v("comentarios"), archivos: files.slice(),
+    quiere_estudio: !!f.querySelector("input[name=quiere_estudio]:checked"), parte_mia: v("parte_mia")
   };
 }
 function resumen(id, p){
@@ -355,6 +394,76 @@ $("#f").addEventListener("submit", async ev => {
 });
 $("#copyBtn").addEventListener("click", async () => { try{ await navigator.clipboard.writeText($("#fallbackText").textContent); $("#copyBtn").textContent = "Copiado"; }catch(e){ $("#copyBtn").textContent = "Selecciona y copia a mano"; } });
 
+
+// ---------- Estudio: investigación → guía → exposición → práctica → notas ----------
+const PASOS = [["inv","1 Investigación","qué se investigó y de dónde"],["guia","2 Guía de estudio","entender el tema"],["expo","3 Exposición","qué decir en cada diapositiva"],["prac","4 Practicar","preguntas probables"],["notas","5 Mis notas","lo que tú anotas"]];
+let paso = "inv";
+function txt(tag, t, cls){ return el(tag, t == null ? "" : String(t), cls); }
+function renderEstudio(p){
+  const nav = $("#pasos"), body = $("#estBody"), meta = $("#estMeta");
+  nav.replaceChildren(); body.replaceChildren();
+  if (!p){ return; }
+  const e = p.estudio;
+  if (!e){ meta.textContent = p.quiere_estudio === false ? "Este pedido no pidió guía de estudio." : "Claude todavía no ha cargado la investigación de «" + (p.tema || "") + "». Aparecerá aquí cuando termine."; return; }
+  meta.textContent = "«" + (p.tema || "") + "»" + (e.parte ? " · tu parte: " + e.parte : "") + (e.actualizado ? " · actualizado " + new Date(e.actualizado).toLocaleDateString("es-PE") : "");
+  PASOS.forEach(([k, nom, sub]) => {
+    const b = el("button"); b.type = "button"; b.setAttribute("role","tab"); b.setAttribute("aria-selected", String(k === paso));
+    b.append(txt("span", nom + " "), txt("small", sub)); b.onclick = () => { paso = k; renderEstudio(p); }; nav.append(b);
+  });
+  const sv = v => v ? txt("span", "verificado", "sv ok") : txt("span", "sin verificar", "sv");
+  if (paso === "inv"){
+    (e.pasos || []).forEach((x, i) => {
+      const d = el("div", null, "blk"); d.append(txt("h3", "Paso " + (i + 1) + ". " + (x.titulo || "")));
+      if (x.pregunta) d.append(txt("p", "Pregunta que responde: " + x.pregunta, "meta"));
+      if (x.resumen) d.append(txt("p", x.resumen));
+      (x.fuentes || []).forEach(f => { const q = el("p", null, "fuente"); q.append(txt("span", f.cita || "")); if (f.url){ q.append(" "); const a = txt("a", "enlace"); a.href = f.url; q.append(a); } q.append(sv(f.verificado)); d.append(q); });
+      body.append(d);
+    });
+    if (!(e.pasos || []).length) body.append(txt("p", "Sin pasos de investigación todavía.", "msg"));
+  }
+  if (paso === "guia"){
+    (e.guia || []).forEach(x => {
+      const d = el("div", null, "blk"); d.append(txt("h3", x.titulo));
+      if (x.explicacion) d.append(txt("p", x.explicacion));
+      if ((x.claves || []).length){ const u = el("ul"); x.claves.forEach(c => u.append(txt("li", c))); d.append(u); }
+      if (x.ejemplo) d.append(txt("p", "Ejemplo: " + x.ejemplo, "meta"));
+      body.append(d);
+    });
+    if ((e.glosario || []).length){
+      body.append(txt("h3", "Glosario"));
+      const dl = el("dl", null, "glos"); e.glosario.forEach(g => dl.append(txt("dt", g.t), txt("dd", g.d))); body.append(dl);
+    }
+  }
+  if (paso === "expo"){
+    (e.exposicion || []).forEach(x => {
+      const d = el("div", null, "blk"); d.append(txt("h3", "Diapositiva " + x.n + (x.titulo ? ". " + x.titulo : "")));
+      if (x.decir) d.append(txt("p", x.decir));
+      const m = []; if (x.tiempo) m.push("Tiempo: " + x.tiempo); if (x.recortar) m.push("Si falta tiempo: " + x.recortar);
+      if (m.length) d.append(txt("p", m.join(" · "), "meta"));
+      body.append(d);
+    });
+  }
+  if (paso === "prac"){
+    const qs = e.preguntas || []; const pr = p.practica || {};
+    const sabe = qs.filter((_, i) => pr[i] === "se").length;
+    body.append(txt("p", sabe + " de " + qs.length + " preguntas marcadas como «Lo sé».", "meta"));
+    const bar = el("div", null, "prog"); const fill = el("i"); fill.style.width = (qs.length ? Math.round(100 * sabe / qs.length) : 0) + "%"; bar.append(fill); body.append(bar);
+    qs.forEach((q, i) => {
+      const c = el("div", null, "card"); c.append(txt("p", q.q)); const r = txt("div", q.r, "r hide"); c.append(r);
+      const bt = el("div", null, "bt"); const ver = txt("button", "Ver respuesta", "sec"); ver.type = "button"; ver.onclick = () => { r.classList.toggle("hide"); ver.textContent = r.classList.contains("hide") ? "Ver respuesta" : "Ocultar"; };
+      const marca = (val, lab) => { const b = txt("button", lab + (pr[i] === val ? " ✓" : ""), pr[i] === val ? "" : "sec"); b.type = "button";
+        b.onclick = async () => { const n = Object.assign({}, pr, {[i]: val}); try{ await db.doc("pedidos/" + p.id).update({practica: n}); }catch(err){ b.textContent = "No se pudo guardar"; } }; return b; };
+      bt.append(ver, marca("se", "Lo sé"), marca("repasar", "Repasar")); c.append(bt); body.append(c);
+    });
+  }
+  if (paso === "notas"){
+    const t = el("textarea"); t.value = p.notas_estudio || ""; t.setAttribute("aria-label", "Mis notas"); t.style.minHeight = "220px";
+    const b = txt("button", "Guardar notas"); b.type = "button"; const m = el("div", null, "msg");
+    b.onclick = async () => { try{ await db.doc("pedidos/" + p.id).update({notas_estudio: t.value}); m.textContent = "Guardado."; }catch(err){ m.textContent = "No se pudo guardar."; m.className = "msg err"; } };
+    body.append(txt("p", "Escribe con tus palabras lo que entendiste o dudas para preguntarle a Claude.", "meta"), t, el("p"), b, m);
+  }
+}
+
 function render(){
   pedidos = todos.filter(x => (x.universidad || "unam") === UNIV);
   const p = pedidos.find(x => x.id === actual) || pedidos[0];
@@ -365,6 +474,7 @@ function render(){
     const li = el("li"); li.append(el("span", x.tema || "Sin tema"));
     const b = el("button", "Ver", "sec"); b.type = "button"; b.onclick = () => { actual = x.id; render(); }; li.append(b); hist.append(li);
   });
+  renderEstudio(p);
   if (!p) return;
   body.replaceChildren();
   body.append(el("p", p.tema, "estado"));

@@ -7,6 +7,9 @@ Pedido de sbx (2026-12-12): así interactuamos para hacer diapositivas.
 - Capacidades: `db` (pedidos), `assets` (fotos/archivos subidos), `comments` (botón que avisa a Claude en el chat).
 - Si Daniel quiere su propio formulario: su Claude publica `plantillas/formulario-pedido/index.html` como artefacto suyo y declara
   `{db:{}, assets:{}, comments:{}}`; cada artefacto avisa a la sesión de su dueño.
+- **Formulario de Daniel** (copia propia, 2026-12-14): https://claude.ai/artifact/64TWSd1875RGhp84XgXr6k
+  (slug `28f942b0-b4ca-4144-b3ff-6f9f0e8a5351`). El de sbx no se ve desde la cuenta de Daniel.
+- **Sección «Estudiar el tema»** (2026-12-14): ver `flujo-estudio.md` (campo `estudio` que llena Claude).
 
 ## Pestañas por universidad
 - `#unam` (por defecto): UNAM, Ingeniería Ambiental, Ilo, Perú.
@@ -33,6 +36,8 @@ Estados internos (la página NO muestra pasos, solo las preguntas de Claude): `e
    revisar cada miniatura, pasar `plantillas/checklist-entrega.md`.
 6. **Entrega**: en el formato que eligió (PPTX y/o PDF, o Canva). Enviar los archivos **en el chat** y junto con ellos la
    **guía de exposición**: qué decir en cada diapositiva, preguntas probables con respuesta y qué estudiar, qué recortar si falta tiempo.
+   Además, si `quiere_estudio` no es `false`, llenar el campo `estudio` según `flujo-estudio.md` (investigación por pasos,
+   guía de estudio, glosario, qué decir, preguntas para practicar).
    `estado: "listo"`, `mensajes` con un resumen corto. Commit + push a la rama y a `main`.
 
 ## Reglas para las respuestas nuevas (2026-12-12)
