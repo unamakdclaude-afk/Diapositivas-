@@ -12,6 +12,13 @@ Docente: Milko Raúl Rivera Campano. Integrantes del informe: Ccama Choquegonza,
 PDF/PPTX: abrir el enlace → Compartir → Descargar. (La descarga automática dio 403 desde el contenedor.)
 Guía en línea: https://claude.ai/artifact/3mPb354fFYzadPvuDiHiAC
 
+## Versión 2 (Daniel, 2026-12-14) – rehecha en PPTX desde el PDF de Canva
+| Archivo | Detalle |
+| --- | --- |
+| `entregables/SINANPE_Gestion_Ambiental_v2.pptx` / `.pdf` | 36 diapositivas: Source Sans 3; una temática por parte (papel institucional, lomas, océano, isla guanera, montes, Ilo urbano y olivar, humedal); casos con pasos y con quién propone, aprueba y gestiona; matriz resumen (diap. 32). |
+| `notas/generador_sinanpe_v2.py` | Regenera el deck: `python3 notas/generador_sinanpe_v2.py entregables/SINANPE_Gestion_Ambiental_v2.pptx`. |
+| `material-de-apoyo/fotos-deck/` | Fotos extraídas del PDF de Canva, con `CREDITOS.json` y `CREDITOS.md`. |
+
 ## Carpetas
 | Carpeta | Contenido |
 | --- | --- |

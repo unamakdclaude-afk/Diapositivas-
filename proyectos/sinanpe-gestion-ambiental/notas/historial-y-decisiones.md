@@ -35,3 +35,17 @@ description: Deck SINANPE de sbx (Gestión Ambiental): estructura, caso de aves,
   R.P.E. 149-2025-SERNANP (15 dic 2025, 3 etapas de asistencia técnica). Ordenanza 638-2018-MPI = olivos Tokunaga (Ilo) y Herrera
   (El Algarrobal), "pasible de monumento natural". D.S. 015-2007-AG derogó las áreas de conservación municipal. Ley 27867 art. 53 incs. d y j.
   El dato "3 700 lobos finos" (Andina) de la diapo no se verificó; el informe usa SERNANP: >5000 lobos chuscos.
+- v2 (Daniel, 14 dic 2026): se rehízo el PDF de Canva (33 págs.) en PPTX con python-pptx (36 diapositivas).
+  - Por qué: Daniel dijo que «aún tiene detalles de IA».
+  - Cambios: Source Sans 3; una temática por parte; flechas sólidas grandes; notas de 12 pt o más; sin bloques vacíos.
+  - Diapositivas nuevas:
+    - 21: pasos para que Punta Coles sea reserva (Ley 28793 de 2006 → D. S. 024-2009-MINAM).
+    - 22: quién gestiona Punta Coles hoy (Plan Maestro, Plan de Sitio R. J. 020-2014, acuerdo con pescadores 2019, contratos de turismo 2021, PRODUCE con el erizo 2023).
+    - 24: cinco pasos de un ACR, con la institución que hace cada uno.
+    - 26: qué puede y qué no puede la municipalidad (TC 2017, D. S. 015-2007-AG).
+    - 32: matriz «quién propone/evalúa/aprueba/gestiona».
+  - Datos quitados por no estar verificados: «3 700 lobos finos» y las 3 365 ha propias de Punta Coles. Se usa el total verificado de la reserva: 140 833 ha.
+  - Sin verificar:
+    - las etapas exactas de la R. P. E. 149-2025;
+    - los n.º del Plan Maestro 2026 y de la resolución de PRODUCE;
+    - si el sector Osmore del ACR incluye la desembocadura.
