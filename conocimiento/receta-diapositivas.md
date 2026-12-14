@@ -60,8 +60,31 @@ Regla práctica: en un deck de 10, como mínimo 4 distribuciones distintas; la �
 - Estilos del catálogo con acento naranja/amarillo (tecnico, industrial, desierto, solar, agricola, pizarra, grafito, indigo, arena_carbon,
   mineria, pesca, volcan, papel_kraft, noche_estrellas, ondas_beige): no usarlos para Daniel; cambiar su acento queda pendiente de acordar con sbx.
 
+## 1h. Aprovechar el espacio, temática por parte, flechas y notas grandes (Daniel, 2026-12-14, SINANPE v2)
+Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
+- **Que no quede nada en blanco**. Si un bloque vacío se ve en la miniatura, hay que llenarlo con:
+  - la foto hasta el borde de la diapositiva (a sangre, de la franja al pie);
+  - un recuadro de dato grande (número de 40 pt o más y una línea);
+  - una tira de fotos;
+  - o un texto más grande.
+  Un bloque vacío es el que ocupa más del ~15 % del área útil. La franja UNAM y el pie temático no cuentan.
+- **Una temática por parte del tema**: el fondo, los colores y el motivo del pie cambian según de qué se habla. En el SINANPE:
+  - mar → océano (azul profundo, olas);
+  - Punta Coles → isla guanera (piedra clara, rocas grises, aves en vuelo);
+  - regional → montes (violeta);
+  - local → Ilo urbano y olivar (verde oliva, ciudad);
+  - humedal → juncos (verde azulado);
+  - marco legal → papel institucional.
+
+  Cada temática usa máximo 2 acentos y nunca naranja ni amarillo. Código de referencia: `T` y `motivo()` en `proyectos/sinanpe-gestion-ambiental/notas/generador_sinanpe_v2.py`.
+- **El motivo del pie mide 0,8 in como máximo** y se mantiene suave, para que no tape las notas. Si una nota cae encima, subir la nota.
+- **Flechas grandes**: flecha sólida (MSO_SHAPE.RIGHT_ARROW o DOWN_ARROW) de 0,6–0,9 in de alto entre pasos, del color del acento. Nunca usar conectores finos.
+- **Notas y créditos legibles**: *Nota.* y pies de foto en 12 pt como mínimo, citas en 13–14 pt y texto de cuerpo en 17–22 pt.
+- **Procesos con quién hace cada paso**: en cada paso escribir debajo la institución que lo hace (SERNANP, Gobierno Regional, MINAM…). Cerrar con una matriz resumen «quién propone / evalúa / aprueba / gestiona».
+- **Divisorias de parte**: foto a sangre con velo del color de la temática y número romano grande.
+
 ## 2. Qué NO hacer (rechazado)
-Cajas/píldoras redondeadas, círculos con íconos, letras o acentos naranja/ámbar/dorado, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
+Espacios en blanco grandes, flechas finas, notas de 8–10 pt, misma plantilla en todo el deck sin importar el tema, Cajas/píldoras redondeadas, círculos con íconos, letras o acentos naranja/ámbar/dorado, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
 frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.
 
 ## 3. Conseguir las fotos (Wikimedia Commons)
