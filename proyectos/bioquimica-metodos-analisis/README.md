@@ -22,3 +22,7 @@
 - Generador: `notas/generador_biomarcadores_v3.py` + `notas/imagenes_v3.json`.
 - `[SIN VERIFICAR]`: relaciones biomarcador–contaminante (diap. 5), respuesta bifásica (4), criterios (2), ECA (8). Gráficos de 4, 7 y 8 son esquemas, no datos. Fotos ilustrativas de otros lugares; la de «Daño» es antigua en blanco y negro; la de «Sitio de referencia» tiene una persona de campo. Sin portada ni referencias APA.
 - Letra: Poppins (instalarla si el PowerPoint muestra otra).
+
+### v4 (2026-12-14): letra Source Sans 3 y colores sin naranja
+- `entregables/Biomarcadores_8_diapositivas_v4.pptx` (+ `.pdf`): mismo contenido que la v3, con letra Source Sans 3 y paleta «Tinta UNAM» (`conocimiento/tipografia/README.md`). Pedido de Daniel: «el naranja es mucha IA». Instalar la letra antes de abrir el PPTX.
+- Generador: `notas/generador_biomarcadores_v4.py` (usa `plantillas/generador-pptx/paleta.py`).

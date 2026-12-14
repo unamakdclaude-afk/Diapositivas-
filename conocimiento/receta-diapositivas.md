@@ -52,8 +52,16 @@ foto completa con banda de texto · árbol (concepto → 3 ramas con foto) · mo
 puntos numerados sobre la foto + leyenda · secuencia de fotos con flechas · comparación de 2 fotos lado a lado · dato grande + foto a media página.
 Regla práctica: en un deck de 10, como mínimo 4 distribuciones distintas; la «texto izquierda + foto derecha» máximo 3 veces.
 
+## 1g. Letra y colores de texto (Daniel, 2026-12-14: «el naranja es mucha IA»)
+- Letra por defecto: **Source Sans 3** (archivos e instrucciones en `conocimiento/tipografia/`); una sola familia; títulos Bold, texto Regular.
+- Colores de letra: títulos #1F3864, texto #222222, secundario #595959; acentos granate #9B2226 y azul #2E6DA4 (máx. 2 por diapositiva).
+- **Nada de naranja, ámbar, dorado, ocre, coral ni amarillo** en letras, etiquetas o barras. Comparar con azul vs. granate (no verde vs. rojo).
+- En los generadores, importar `plantillas/generador-pptx/paleta.py` en vez de escribir colores a mano.
+- Estilos del catálogo con acento naranja/amarillo (tecnico, industrial, desierto, solar, agricola, pizarra, grafito, indigo, arena_carbon,
+  mineria, pesca, volcan, papel_kraft, noche_estrellas, ondas_beige): no usarlos para Daniel; cambiar su acento queda pendiente de acordar con sbx.
+
 ## 2. Qué NO hacer (rechazado)
-Cajas/píldoras redondeadas, círculos con íconos, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
+Cajas/píldoras redondeadas, círculos con íconos, letras o acentos naranja/ámbar/dorado, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
 frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.
 
 ## 3. Conseguir las fotos (Wikimedia Commons)

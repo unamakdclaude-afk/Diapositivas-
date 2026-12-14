@@ -31,3 +31,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-12 – Formulario: «Aleatorio» en lugar de «Que Claude elija»; preguntas nuevas: todo el trabajo o una parte (con partes e integrantes) y si ya hay índice.
 - 2026-12-12 – sbx: los temáticos se veían sosos (todos foto derecha + texto izquierda) → 8 distribuciones (foto completa, árbol, mosaico, panorámica, puntos, secuencia, comparación, dato grande); regla: variar distribución en cada deck.
 - 2026-12-12 – Kit para claude.ai (sin Claude Code) para la amiga de Medicina: `proyectos/kit-claude-ucsg-medicina/`.
+- 2026-12-14 – Daniel: «el naranja es mucha IA» (deck biomarcadores v3 usaba ámbar en etiquetas) → letra Source Sans 3 y paleta «Tinta UNAM» sin naranja/ámbar (`conocimiento/tipografia/README.md`); comparar azul vs. granate.

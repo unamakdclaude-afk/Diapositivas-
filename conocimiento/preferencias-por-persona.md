@@ -5,6 +5,6 @@ Las reglas de `estilo-diapositivas.md` y `flujo-canva.md` nacieron del trabajo d
 | Persona | Preferencias propias | Notas |
 | --- | --- | --- |
 | sbx | Ver `estilo-diapositivas.md` y `flujo-canva.md` (letra grande, APA 7, sin aspecto de IA, sin fotos de personas en laboratorio). | Primer integrante; estudiante en Perú. |
-| Daniel | **Poco texto, más imagen y más color.** Estilo por defecto: "temático UNAM" (fondo y fotos según el tema, franja UNAM en todas), siguiendo los patrones de "Las mejores" en `referencias-de-estilo/analisis-referencias-companeros.md`. Poppins y fondo hueso permitidos. [SIN CONFIRMAR por Daniel: colores y fuente exactos; qué es «el definitivo».] | Segundo integrante. Actualizado 2026-12-12 por sbx. Confirmar con él en su próxima sesión. |
+| Daniel | **Poco texto, más imagen y más color.** Estilo por defecto: "temático UNAM" (fondo y fotos según el tema, franja UNAM en todas), siguiendo los patrones de "Las mejores" en `referencias-de-estilo/analisis-referencias-companeros.md`. Poppins y fondo hueso permitidos. **Desde 2026-12-14: letra Source Sans 3 y colores «Tinta UNAM»; nada de naranja/ámbar («es mucha IA»)** (`conocimiento/tipografia/README.md`). [SIN CONFIRMAR por Daniel: colores y fuente exactos; qué es «el definitivo».] | Segundo integrante. Actualizado 2026-12-12 por sbx. Confirmar con él en su próxima sesión. |
 
 Al comenzar la primera sesión del amigo: preguntar nombre/alias y preferencias de estilo, y llenar su fila.
