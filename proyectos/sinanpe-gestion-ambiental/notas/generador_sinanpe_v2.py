@@ -190,6 +190,32 @@ def tabla(s, t, x, y, w, filas, anchos, size=17, alto=0.5, enc=True):
     hline(s, x, y + alto * len(filas), w, t["tit"], 1.75)
     return sh
 
+
+MAPAS = os.path.join(AQUI, "..", "material-de-apoyo", "mapas")
+def mapa(nombre):
+    p = os.path.join(MAPAS, nombre); return p if os.path.exists(p) else None
+
+def encajar(s, path, x, y, w, h, alinear="centro"):
+    """Coloca una imagen entera (sin recortar) dentro de la caja, centrada."""
+    iw, ih = Image.open(path).size; r = min(w / iw, h / ih); pw, ph = iw * r, ih * r
+    px = x + (w - pw) / 2 if alinear == "centro" else (x if alinear == "izq" else x + w - pw)
+    return s.shapes.add_picture(path, Inches(px), Inches(y + (h - ph) / 2), Inches(pw), Inches(ph))
+
+def proceso(s, t, x, y, w, pasos, alto=0.62, et_size=40, desc_size=15, color=None):
+    """Flecha de proceso: una flecha sólida larga; etiqueta grande arriba de cada tramo,
+    la institución en blanco dentro de la flecha y la explicación debajo. Sin cajas."""
+    col = color or t["a1"]; n = len(pasos); seg = (w - 0.45) / n
+    a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(x), Inches(y), Inches(w), Inches(alto))
+    a.fill.solid(); a.fill.fore_color.rgb = rgb(col); a.line.fill.background(); a.shadow.inherit = False
+    a.adjustments[0] = 0.78; a.adjustments[1] = 0.45
+    for i, (et, tit, desc, quien) in enumerate(pasos):
+        cx = x + i * seg
+        if i: rect(s, cx - 0.03, y + 0.07, 0.06, alto - 0.14, t["bg"])
+        text(s, cx + 0.08, y - 0.92, seg - 0.12, 0.85, et, size=et_size, bold=True, color=rgb(col), anchor=MSO_ANCHOR.BOTTOM, line=0.9)
+        if quien: text(s, cx + 0.12, y + 0.04, seg - 0.2, alto - 0.08, quien, size=14, bold=True, color=BLANCO, anchor=MSO_ANCHOR.MIDDLE, line=0.9)
+        text(s, cx + 0.08, y + alto + 0.12, seg - 0.16, 0.7, tit, size=18, bold=True, color=rgb(t["tit"]), line=0.95)
+        if desc: text(s, cx + 0.08, y + alto + 0.82, seg - 0.16, 1.3, desc, size=desc_size, color=rgb(t["txt"]))
+
 # =====================================================================================
 # 1. PORTADA
 s, t = nueva("inst", franja=False, motivo_pie=False)
@@ -216,18 +242,26 @@ text(s, 3.0, 2.3, 8, 2.2, [[("PARTE I", {"size": 20, "bold": True, "color": rgb(
 text(s, 8.6, 7.1, 4.5, 0.3, CRED["vicunas.jpg"] + ".", size=12, color=rgb("#E4EAE4"), align=PP_ALIGN.RIGHT)
 notes(s, "DECIR: En esta parte explicamos el marco: cuántas áreas hay, qué normas las sostienen y qué le toca al Estado central, a la región y a la municipalidad.")
 
-# 3. 252 áreas
+# 3. 252 áreas – mapa SIG + la ley (Daniel: «más visual, menos IA»)
 s, t = nueva("inst")
-foto(s, "manu.jpg", 6.9, 0.96, 6.433, 6.54, focus=(0.5, 0.5))
-titulo(s, t, "El Perú protege 252 áreas naturales", "Introducción", w=6.1)
-for i, (n, l) in enumerate([("252", "áreas naturales protegidas en total"), ("30 mill. ha", "de superficie del país"), ("1", "sola ley las integra: Ley N.º 26834")]):
-    y = 2.55 + i * 1.3
-    rect(s, 0.55, y, 0.12, 1.05, t["a1"] if i == 0 else t["a2"])
-    text(s, 0.85, y - 0.05, 5.8, 0.7, n, size=44, bold=True, color=rgb(t["a1"] if i == 0 else t["tit"]))
-    text(s, 0.85, y + 0.62, 5.8, 0.4, l, size=19, color=rgb(t["txt"]))
-text(s, 0.55, 6.45, 6.1, 0.4, "Las administra el Estado y también privados (SERNANP, 2025b).", size=16, color=rgb(t["sec"]))
-nota(s, t, 7.05, 7.05, 6.2, CRED["manu.jpg"] + ". Parque Nacional del Manu.", size=12)
-notes(s, "DECIR: El SINANPE es el conjunto de áreas que el Estado protege. Son 252 en total si sumamos las nacionales, regionales y privadas (listado SERNANP al 6 de junio de 2025). PREGUNTA: ¿Todas las administra el Estado? R: No; las ACP las administra su propietario.")
+m = mapa("mapa_peru_anp.png")
+if m:
+    rect(s, 0, 0.96, 6.3, 6.54, "#FFFFFF"); encajar(s, m, 0.15, 1.05, 6.0, 6.35)
+else:
+    foto(s, "manu.jpg", 0, 0.96, 6.3, 6.54)
+titulo(s, t, "El Perú protege 252 áreas naturales", "Introducción", x=6.65, w=6.3)
+text(s, 6.65, 2.5, 6.3, 1.5, [["Nacionales, regionales y privadas suman ", ("252 áreas", {"bold": True, "color": rgb(t["a1"])}),
+                              " y cubren unos ", ("30 millones de hectáreas", {"bold": True, "color": rgb(t["a1"])}), " del país."]], size=21, color=rgb(t["txt"]), line=1.1)
+ley = next((k for k in ("constitucion_peru.jpg", "el_peruano.jpg", "congreso_peru.jpg") if os.path.exists(os.path.join(FOT, k))), None)
+if ley:
+    foto(s, ley, 6.65, 4.1, 2.6, 2.4, focus=(0.5, 0.45))
+    text(s, 9.45, 4.15, 3.5, 2.3, [[("Una sola ley las integra", {"bold": True, "color": rgb(t["tit"])})], ["Ley N.º 26834, Ley de Áreas Naturales Protegidas (1997)"]], size=19, color=rgb(t["txt"]))
+else:
+    foto(s, "manu.jpg", 6.65, 4.1, 2.6, 2.4)
+    text(s, 9.45, 4.15, 3.5, 2.3, [[("Una sola ley las integra", {"bold": True, "color": rgb(t["tit"])})], ["Ley N.º 26834, Ley de Áreas Naturales Protegidas (1997)"]], size=19, color=rgb(t["txt"]))
+cita(s, t, "(SERNANP, 2025b)" + (" Mapa: elaboración propia; fuentes en material-de-apoyo/mapas/FUENTES.md." if m else ""), x=6.65, y=6.65, w=6.3, size=12)
+if ley: nota(s, t, 6.65, 6.95, 6.3, CRED.get(ley, "") + ".", size=11)
+notes(s, "DECIR: Señalar el mapa: cada mancha es un área protegida; el color dice quién la administra (nacional, regional o privada). En total son 252 áreas y unos 30 millones de hectáreas (listado SERNANP al 6 de junio de 2025). Todas se rigen por una sola ley, la 26834. PREGUNTA: ¿Todas las administra el Estado? R: No; las ACP las administra su propietario.")
 
 # 4. Jerarquía de normas – pirámide a lo ancho
 s, t = nueva("inst")
@@ -263,20 +297,14 @@ nota(s, t, 0.55, 6.55, 8.5, "Elaboración propia con base en la normativa peruan
 nota(s, t, 9.45, 7.05, 3.8, CRED["lachay.jpg"] + ".", size=12)
 notes(s, "DECIR: No leer la tabla entera. Señalar tres: la Ley 26834 (la base), la Ley de Gobiernos Regionales (por eso las regiones pueden proponer ACR) y el D. Leg. 1013 (crea el SERNANP en 2008).")
 
-# 6. Línea de tiempo con flechas grandes
+# 6. Línea de tiempo con flecha de proceso
 s, t = nueva("inst")
 titulo(s, t, "Seis décadas de áreas protegidas", "Historia")
-hitos = [("1961", "Se crea el PN de Cutervo"), ("1993", "La Constitución protege las ANP"), ("1997", "Ley N.º 26834; INRENA ente rector"),
-         ("2001", "Reglamento de la ley"), ("2008", "Se crean el MINAM y el SERNANP"), ("2024", "Nuevo Plan Director")]
-for i, (a, b) in enumerate(hitos):
-    x = 0.55 + i * 2.1
-    rect(s, x, 2.6, 1.75, 1.75, t["tit"] if i % 2 == 0 else t["a1"])
-    text(s, x, 2.85, 1.75, 0.8, a, size=40, bold=True, color=BLANCO, align=PP_ALIGN.CENTER)
-    text(s, x + 0.08, 3.6, 1.6, 0.7, b, size=14, color=BLANCO, align=PP_ALIGN.CENTER, line=0.95)
-    if i < 5: flecha(s, x + 1.77, 3.15, 0.32, 0.6, "#595959")
-foto(s, "paracas.jpg", 0.55, 4.6, 6.1, 1.85, focus=(0.5, 0.6)); foto(s, "huascaran.jpg", 6.75, 4.6, 6.03, 1.85, focus=(0.5, 0.45))
-nota(s, t, 0.55, 6.55, 12.2, "Elaboración propia con base en la Ley N.º 13694 (1961), la Ley N.º 26834 (1997, art. 8), el D. Leg. N.º 1013 (2008) y el D. S. N.º 016-2024-MINAM (2024). Fotos: " + cr("paracas.jpg", "huascaran.jpg"), size=12)
-notes(s, "DECIR: El cambio clave es 2008: antes el ente rector era el INRENA (Ministerio de Agricultura); desde 2008 es el SERNANP, adscrito al MINAM. Por eso las normas viejas dicen 'Ministerio de Agricultura' y las nuevas 'MINAM'.")
+proceso(s, t, 0.55, 3.15, 12.25, [("1961", "PN de Cutervo", "", ""), ("1993", "Constitución", "", ""), ("1997", "Ley N.º 26834", "", "INRENA"),
+                                   ("2001", "Reglamento", "", ""), ("2008", "MINAM y SERNANP", "", "SERNANP"), ("2024", "Plan Director", "", "")], et_size=36)
+foto(s, "paracas.jpg", 0.55, 4.45, 6.1, 2.05, focus=(0.5, 0.6)); foto(s, "huascaran.jpg", 6.75, 4.45, 6.05, 2.05, focus=(0.5, 0.45))
+nota(s, t, 0.55, 6.58, 12.2, "Elaboración propia con base en la Ley N.º 13694 (1961), la Ley N.º 26834 (1997, art. 8), el D. Leg. N.º 1013 (2008) y el D. S. N.º 016-2024-MINAM (2024). Fotos: " + cr("paracas.jpg", "huascaran.jpg"), size=12)
+notes(s, "DECIR: Seguir la flecha. 1961: primer parque nacional (Cutervo). 1993: la Constitución. 1997: la Ley 26834 y el INRENA como ente rector. 2001: el reglamento. 2008: se crean el MINAM y el SERNANP, que reemplaza al INRENA. 2024: nuevo Plan Director. Por eso las normas viejas dicen 'Ministerio de Agricultura' y las nuevas 'MINAM'.")
 
 # 7-9. Competencias por nivel
 comp = [("El SERNANP dirige el sistema nacional", "Competencia nacional", "vicunas.jpg",
@@ -296,10 +324,12 @@ for k, (tt, et, im, vi, ci, pie) in enumerate(comp):
         y = 2.75 + i * 1.02
         text(s, 0.55, y, 0.6, 0.6, str(i + 1), size=34, bold=True, color=rgb(t["a1"]))
         text(s, 1.15, y + 0.06, 5.2, 1.0, v, size=21, color=rgb(t["txt"]))
-    dn, dl = [("77", "áreas de administración nacional"), ("34", "áreas de conservación regional"), ("0", "ANP pueden crear las municipalidades")][k]
-    rect(s, 0.55, 5.85, 5.85, 0.95, t["tit"] if k < 2 else t["a1"])
-    text(s, 0.75, 5.87, 1.4, 0.9, dn, size=44, bold=True, color=BLANCO, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, 2.05, 5.9, 4.3, 0.85, dl, size=19, bold=True, color=BLANCO, anchor=MSO_ANCHOR.MIDDLE)
+    ej_im, ej_tx = [("lobos_ilo.jpg", "En Ilo: Punta Coles, parte de una reserva nacional que gestiona el SERNANP"),
+                    ("tara_tacahuay.jpg", "En Moquegua: dos ACR en trámite y ninguno establecido todavía"),
+                    ("malecon_ilo.jpg", "En Ilo: una ordenanza protege los olivos (2018), sin crear un ANP")][k]
+    hline(s, 0.55, 5.78, 5.85, "#C9CCC4", 1)
+    foto(s, ej_im, 0.55, 5.9, 1.55, 0.95)
+    text(s, 2.25, 5.92, 4.15, 0.95, ej_tx, size=17, bold=True, color=rgb(t["a1"]), anchor=MSO_ANCHOR.MIDDLE)
     cita(s, t, ci, y=6.92, w=5.9, size=13)
     nota(s, t, 6.75, 7.05, 6.5, pie + " " + CRED[im] + ".", size=12)
 notes(prs.slides[6], "DECIR: Nivel nacional = SERNANP. Crea jefaturas en cada ANP (por ejemplo, la Jefatura de la Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras, que cuida Punta Coles). También evalúa lo que proponen regiones y privados.")
@@ -324,9 +354,9 @@ bloques = [("In situ: se protege el ecosistema completo", "Las especies siguen d
            ("¿Por qué es mejor in situ?", "Se conservan también los procesos: ciclo del agua, polinización y cadena alimenticia.", t["a2"])]
 for i, (a, b, c) in enumerate(bloques):
     y = 2.6 + i * 1.32
-    rect(s, 6.35, y, 0.14, 1.12, c)
-    text(s, 6.7, y, 6.2, 0.45, a, size=21, bold=True, color=rgb(t["tit"]))
-    text(s, 6.7, y + 0.45, 6.2, 0.7, b, size=18, color=rgb(t["txt"]))
+    hline(s, 6.35, y - 0.08, 6.6, "#C9CCC4", 1)
+    text(s, 6.35, y, 6.6, 0.45, a, size=22, bold=True, color=rgb(c if i == 0 else t["tit"]))
+    text(s, 6.35, y + 0.47, 6.6, 0.7, b, size=19, color=rgb(t["txt"]))
 cita(s, t, "Naciones Unidas (1992), arts. 8 y 9; Ley N.º 26834 (1997), art. 2.", x=6.35, y=6.6, w=6.6, size=14)
 nota(s, t, 0.15, 7.12, 5.8, CRED["lachay.jpg"] + ".", size=12)
 notes(s, "DECIR: In situ = proteger el lugar, no solo la especie. Ejemplo peruano: las lomas de Lachay. PREGUNTA: ¿Un zoológico es conservación? R: Sí, ex situ, de respaldo.")
@@ -334,33 +364,31 @@ notes(s, "DECIR: In situ = proteger el lugar, no solo la especie. Ejemplo peruan
 # 12. Qué es un ANP
 s, t = nueva("lomas")
 titulo(s, t, "Un ANP es tierra o mar que el Estado protege por ley", "Concepto")
-foto(s, "huascaran.jpg", 0.55, 2.45, 4.0, 3.9, focus=(0.5, 0.5))
-text(s, 4.85, 2.45, 8.0, 1.2, "Protege la diversidad biológica y también valores culturales, paisajísticos y científicos.", size=22, color=rgb(t["txt"]))
-for i, (a, b) in enumerate([("Patrimonio de la Nación", "Es de todos los peruanos, no de una persona ni de una empresa."),
-                            ("Protección a perpetuidad", "Solo se permite un uso regulado que no dañe el área."),
-                            ("Zonificación", "Zonas con reglas propias: protección estricta, uso turístico, recuperación…")]):
-    x = 4.85 + i * 2.72
-    rect(s, x, 3.75, 2.55, 2.6, t["a1"] if i != 1 else t["tit"])
-    text(s, x + 0.15, 3.9, 2.25, 0.8, a, size=19, bold=True, color=BLANCO, line=0.95)
-    text(s, x + 0.15, 4.75, 2.25, 1.6, b, size=16, color=BLANCO)
-cita(s, t, "Ley N.º 26834 (1997), arts. 1 y 23. Foto: " + CRED["huascaran.jpg"] + ".", y=6.5, size=13)
+text(s, 0.55, 2.4, 12.2, 0.6, "Protege la diversidad biológica y también valores culturales, paisajísticos y científicos.", size=22, color=rgb(t["txt"]))
+for i, (im, a, b) in enumerate([("vicunas.jpg", "Patrimonio de la Nación", "Es de todos los peruanos, no de una persona ni de una empresa."),
+                                ("huascaran.jpg", "Protección a perpetuidad", "Solo se permite un uso regulado que no dañe el área."),
+                                ("lobos_ilo.jpg", "Zonificación", "Zonas con reglas propias: protección estricta, turismo, recuperación…")]):
+    x = 0.55 + i * 4.15
+    foto(s, im, x, 3.1, 3.95, 2.0, focus=(0.5, 0.5))
+    text(s, x, 5.2, 3.95, 0.45, a, size=21, bold=True, color=rgb(t["a1"]))
+    text(s, x, 5.65, 3.95, 0.8, b, size=17, color=rgb(t["txt"]))
+cita(s, t, "Ley N.º 26834 (1997), arts. 1 y 23. Fotos: " + cr("vicunas.jpg", "huascaran.jpg", "lobos_ilo.jpg"), y=6.6, size=12)
 notes(s, "DECIR: Tres ideas: es patrimonio de la Nación, se protege para siempre y se ordena por zonas. Por eso en Punta Coles hay zonas donde se puede hacer turismo con contrato y otras donde no se entra.")
 
-# 13. Tres niveles 77/34/141
+# 13. Tres niveles (sin tarjetas de número)
 s, t = nueva("lomas")
 titulo(s, t, "Tres niveles de administración, 252 áreas", "Tipos de ANP según quién las administra")
-cols = [("Nacional (SINANPE)", "77", "69 ANP + 8 zonas reservadas", "SERNANP", "Decreto supremo", "vicunas.jpg", t["tit"]),
-        ("Regional (ACR)", "34", "áreas de conservación regional", "Gobierno Regional", "Decreto supremo", "tara_tacahuay.jpg", t["a1"]),
-        ("Privada (ACP)", "141", "áreas de conservación privada", "Dueño del predio", "Resolución ministerial", "chaparri.jpg", t["a2"])]
-for i, (n, num, sub, adm, cre, im, c) in enumerate(cols):
-    x = 0.55 + i * 4.1
-    foto(s, im, x, 2.4, 3.9, 1.55, focus=(0.5, 0.5))
-    rect(s, x, 3.95, 3.9, 2.55, c)
-    text(s, x + 0.2, 4.0, 3.5, 0.4, n, size=19, bold=True, color=BLANCO)
-    text(s, x + 0.2, 4.35, 1.6, 0.9, num, size=52, bold=True, color=BLANCO)
-    text(s, x + 1.85, 4.55, 1.95, 0.7, sub, size=14, color=BLANCO, line=0.95)
-    text(s, x + 0.2, 5.35, 3.5, 1.1, [[("Administra: ", {"bold": True}), adm], [("Se crea por: ", {"bold": True}), cre]], size=17, color=BLANCO)
-cita(s, t, "Ley N.º 26834 (1997), arts. 3 y 7; SERNANP (2025b), listado al 6 de junio de 2025. Fotos: " + cr("vicunas.jpg", "tara_tacahuay.jpg", "chaparri.jpg"), y=6.6, size=12)
+cols = [("Nacional (SINANPE)", "77 áreas: 69 ANP y 8 zonas reservadas", "SERNANP", "Decreto supremo", "vicunas.jpg"),
+        ("Regional (ACR)", "34 áreas de conservación regional", "Gobierno Regional", "Decreto supremo", "tara_tacahuay.jpg"),
+        ("Privada (ACP)", "141 áreas de conservación privada", "Dueño del predio", "Resolución ministerial", "chaparri.jpg")]
+for i, (n, sub, adm, cre, im) in enumerate(cols):
+    x = 0.55 + i * 4.15
+    foto(s, im, x, 2.4, 3.95, 2.25, focus=(0.5, 0.5))
+    text(s, x, 4.75, 3.95, 0.45, n, size=22, bold=True, color=rgb(t["a1"]))
+    text(s, x, 5.2, 3.95, 0.4, sub, size=17, color=rgb(t["txt"]))
+    hline(s, x, 5.68, 3.95, "#C9CCC4", 1)
+    text(s, x, 5.75, 3.95, 0.8, [[("Administra: ", {"bold": True}), adm], [("Se crea por: ", {"bold": True}), cre]], size=17, color=rgb(t["txt"]))
+cita(s, t, "Ley N.º 26834 (1997), arts. 3 y 7; SERNANP (2025b), listado al 6 de junio de 2025. Fotos: " + cr("vicunas.jpg", "tara_tacahuay.jpg", "chaparri.jpg"), y=6.62, size=12)
 notes(s, "DECIR: Esta es la diapositiva central del marco: tres niveles, quién administra y con qué norma se crea. Las nacionales y regionales por decreto supremo; las privadas por resolución ministerial del MINAM.")
 
 # 14. Uso indirecto / directo
@@ -369,10 +397,9 @@ titulo(s, t, "Dos tipos de uso: indirecto y directo", "Según el aprovechamiento
 for i, (im, et, a, b, c, col) in enumerate([("huascaran.jpg", "USO INDIRECTO", "No se extraen recursos", "Investigación, educación y turismo regulado. Parques nacionales y santuarios. Ej.: PN Huascarán.", "", t["tit"]),
                                             ("paracas.jpg", "USO DIRECTO", "Se aprovechan recursos", "Pesca, recolección y otros usos con plan de manejo. Reservas, refugios, bosques de protección, cotos de caza. Ej.: RN Paracas.", "", t["a1"])]):
     x = 0.55 + i * 6.2
-    foto(s, im, x, 2.4, 6.0, 2.35, focus=(0.5, 0.5))
-    rect(s, x, 4.75, 6.0, 1.75, col)
-    text(s, x + 0.2, 4.82, 5.6, 0.4, et + " · " + a, size=19, bold=True, color=BLANCO)
-    text(s, x + 0.2, 5.27, 5.6, 1.2, b, size=17, color=BLANCO)
+    foto(s, im, x, 2.4, 6.0, 2.75, focus=(0.5, 0.5))
+    text(s, x, 5.25, 6.0, 0.45, et + " · " + a, size=21, bold=True, color=rgb(t["a1"] if i else t["tit"]))
+    text(s, x, 5.72, 6.0, 0.8, b, size=17, color=rgb(t["txt"]))
 cita(s, t, "Ley N.º 26834 (1997), art. 21. Fotos: " + cr("huascaran.jpg", "paracas.jpg"), y=6.6, size=12)
 notes(s, "DECIR: Uso indirecto: se mira, no se saca. Uso directo: se aprovecha con plan de manejo. Punta Coles es reserva nacional, es decir, de uso directo: por eso allí se regula la pesca artesanal y el erizo.")
 
@@ -401,17 +428,10 @@ notes(s, "DECIR: Azul oscuro = uso indirecto (28 áreas); verde = uso directo (4
 s, t = nueva("lomas")
 foto(s, "chaparri.jpg", 9.1, 0.96, 4.233, 6.54, focus=(0.5, 0.5))
 titulo(s, t, "Un privado también puede conservar", "Áreas de Conservación Privada (ACP)", w=8.3)
-pasos = [("1", "Solicitud", "El dueño, con título inscrito en Registros Públicos", t["tit"]),
-         ("2", "Evaluación", "SERNANP inicia el trámite y emite informe técnico-legal", t["a1"]),
-         ("3", "Reconocimiento", "Resolución ministerial del MINAM en El Peruano", t["a2"])]
-for i, (n, a, b, c) in enumerate(pasos):
-    x = 0.55 + i * 2.85
-    rect(s, x, 2.5, 2.25, 2.55, c)
-    text(s, x + 0.15, 2.55, 0.8, 0.8, n, size=40, bold=True, color=BLANCO)
-    text(s, x + 0.15, 3.3, 2.0, 0.45, a, size=20, bold=True, color=BLANCO)
-    text(s, x + 0.15, 3.8, 2.0, 1.2, b, size=15, color=BLANCO)
-    if i < 2: flecha(s, x + 2.3, 3.4, 0.5, 0.75, "#595959")
-text(s, 0.55, 5.2, 8.3, 1.3, [[("Después: ", {"bold": True, "color": rgb(t["a1"])}), "SERNANP inscribe las obligaciones en el registro del predio. Vigencia de 10, 20 años o a perpetuidad; se puede renovar."],
+proceso(s, t, 0.55, 3.2, 8.3, [("1", "Solicitud", "El dueño, con título inscrito en Registros Públicos", "Dueño"),
+                                ("2", "Evaluación", "Informe técnico-legal", "SERNANP"),
+                                ("3", "Reconocimiento", "Resolución ministerial en El Peruano", "MINAM")], desc_size=16)
+text(s, 0.55, 5.35, 8.3, 1.2, [[("Después: ", {"bold": True, "color": rgb(t["a1"])}), "SERNANP inscribe las obligaciones en el registro del predio. Vigencia de 10, 20 años o a perpetuidad; se puede renovar."],
                               [("Hay 141 ACP. ", {"bold": True}), "La primera fue Chaparrí, Lambayeque (R. M. N.º 134-2001-AG)."]], size=18, color=rgb(t["txt"]))
 cita(s, t, "Ley N.º 26834 (1997), art. 12; R. P. N.º 162-2021-SERNANP; SERNANP (2025b).", y=6.6, w=8.3, size=14)
 nota(s, t, 9.2, 7.05, 4.0, CRED["chaparri.jpg"] + ". Chaparrí.", size=12)
@@ -426,38 +446,49 @@ text(s, 0.6, 3.4, 4.5, 3.0, [[("PARTE III", {"size": 20, "bold": True, "color": 
 text(s, 5.3, 6.45, 7.9, 0.4, "Desembocadura del río Osmore, Ilo. " + CRED["osmore_desembocadura.jpg"] + ".", size=11, color=rgb("#C3D1CC"))
 notes(s, "DECIR: Ahora todo lo anterior aplicado a nuestra provincia: un caso nacional, uno regional, uno local y uno extra con datos propios.")
 
-# 18. Cuatro casos con flechas grandes
+# 18. Cuatro casos: números en el mapa → explicación al lado
 s, t = nueva("inst")
-titulo(s, t, "Ilo tiene un caso en cada nivel del SINANPE", "Recorrido del caso práctico")
-casos = [("lobos_ilo.jpg", "NACIONAL", "Punta Coles", "Ya protegida · SERNANP", t["a2"]),
-         ("tara_tacahuay.jpg", "REGIONAL", "Lomas y Pasto Grande", "En trámite · Gob. Regional", "#5B4B8A"),
-         ("malecon_ilo.jpg", "LOCAL", "Municipalidad de Ilo", "Protege, no crea · Concejo", "#5E6E2A"),
-         ("osmore_laguna.jpg", "CASO EXTRA", "Humedal del Osmore", "Sin protección", t["a1"])]
-for i, (im, n, a, b, c) in enumerate(casos):
-    x = 0.55 + i * 3.18
-    foto(s, im, x, 2.4, 2.72, 2.6)
-    rect(s, x, 5.0, 2.72, 1.5, c)
-    text(s, x + 0.15, 5.05, 2.5, 0.35, n, size=15, bold=True, color=rgb("#F2F2F2"))
-    text(s, x + 0.15, 5.38, 2.5, 0.5, a, size=20, bold=True, color=BLANCO, line=0.95)
-    text(s, x + 0.15, 5.98, 2.5, 0.45, b, size=15, color=BLANCO)
-    if i < 3: flecha(s, x + 2.74, 3.35, 0.42, 0.75, "#595959")
-nota(s, t, 0.55, 6.6, 12.2, "Fotografías: " + cr("lobos_ilo.jpg", "tara_tacahuay.jpg", "malecon_ilo.jpg") + " La cuarta es propia del grupo de monitoreo (4 de diciembre de 2026).", size=12)
-notes(s, "DECIR: El recorrido va de lo más protegido a lo que no tiene protección. En cada caso voy a responder tres preguntas: qué pasos se siguieron, quién lo autorizó y quién lo gestiona hoy.")
+m = mapa("mapa_moquegua_casos.png")
+titulo(s, t, "Ilo tiene un caso en cada nivel del SINANPE", "Recorrido del caso práctico", x=(6.65 if m else 0.55), w=(6.3 if m else 12.2))
+casos = [("lobos_ilo.jpg", "Nacional · Punta Coles", "Ya protegida; la gestiona el SERNANP"),
+         ("tara_tacahuay.jpg", "Regional · Lomas y Pasto Grande", "En trámite; las propone el Gobierno Regional"),
+         ("malecon_ilo.jpg", "Local · Municipalidad de Ilo", "Protege por ordenanza; no crea ANP"),
+         ("osmore_laguna.jpg", "Extra · Humedal del Osmore", "Sin protección")]
+if m:
+    rect(s, 0, 0.96, 6.3, 6.54, "#FFFFFF"); encajar(s, m, 0.1, 1.02, 6.1, 6.4)
+    for i, (im, a, b) in enumerate(casos):
+        y = 2.5 + i * 1.08
+        text(s, 6.65, y - 0.05, 0.6, 0.9, str(i + 1), size=40, bold=True, color=rgb(t["a1"]))
+        foto(s, im, 7.25, y, 1.45, 0.92)
+        text(s, 8.85, y, 4.2, 0.45, a, size=19, bold=True, color=rgb(t["tit"]))
+        text(s, 8.85, y + 0.45, 4.2, 0.45, b, size=16, color=rgb(t["txt"]))
+    nota(s, t, 6.65, 6.85, 6.4, "Mapa: elaboración propia (fuentes en material-de-apoyo/mapas/FUENTES.md). Fotos: Wikimedia Commons y propias.", size=11)
+else:
+    for i, (im, a, b) in enumerate(casos):
+        x = 0.55 + i * 3.18
+        foto(s, im, x, 2.4, 2.72, 2.6)
+        text(s, x, 5.1, 2.72, 0.5, a, size=18, bold=True, color=rgb(t["a1"]), line=0.95)
+        text(s, x, 5.75, 2.72, 0.6, b, size=15, color=rgb(t["txt"]))
+        if i < 3: flecha(s, x + 2.74, 3.35, 0.42, 0.75, "#4A4F55")
+    nota(s, t, 0.55, 6.6, 12.2, "Fotografías: " + cr("lobos_ilo.jpg", "tara_tacahuay.jpg", "malecon_ilo.jpg") + " La cuarta es propia del grupo de monitoreo (4 de diciembre de 2026).", size=12)
+notes(s, "DECIR: Señalar los números en el mapa. 1 Punta Coles (nacional), 2 las lomas y Pasto Grande (regional, en trámite), 3 Ilo (local), 4 la desembocadura del Osmore (sin protección). En cada caso voy a responder: qué pasos se siguieron, quién lo autorizó y quién lo gestiona hoy.")
 
 # 19. OCÉANO – la reserva es mar
 s, t = nueva("oceano")
-foto(s, "lobos_ilo.jpg", 7.4, 0.96, 5.933, 5.44, focus=(0.5, 0.5))
-titulo(s, t, "El mar frente a Ilo es parte de una reserva nacional", "Caso nacional · el mar", w=6.6)
-for i, (n, l) in enumerate([("140 833 ha", "Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras"),
-                            ("22 + 11", "islas e islotes + puntas guaneras en toda la costa"),
-                            ("2 millas", "de mar alrededor de cada isla y punta también protegidas")]):
-    y = 2.55 + i * 1.25
-    text(s, 0.55, y, 6.6, 0.65, n, size=40, bold=True, color=rgb("#A9C6B8") if i != 1 else BLANCO)
-    text(s, 0.55, y + 0.62, 6.6, 0.5, l, size=18, color=rgb(t["txt"]))
-text(s, 0.55, 6.25, 6.6, 0.4, "Punta Coles es una de las 11 puntas.", size=19, bold=True, color=BLANCO)
+m = mapa("mapa_rnsiipg.png")
+if m:
+    rect(s, 7.1, 0.96, 6.233, 5.6, "#F5F4F0"); encajar(s, m, 7.15, 1.0, 6.13, 5.5)
+else:
+    foto(s, "lobos_ilo.jpg", 7.1, 0.96, 6.233, 5.6, focus=(0.5, 0.5))
+titulo(s, t, "El mar frente a Ilo es parte de una reserva nacional", "Caso nacional · el mar", w=6.3)
+text(s, 0.55, 2.6, 6.3, 3.5, [["Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras: ", ("140 833 ha", {"bold": True, "color": rgb(t["a1"])}), "."],
+                              ["Son ", ("33 sitios", {"bold": True, "color": rgb(t["a1"])}), " en toda la costa: 22 islas e islotes y 11 puntas guaneras."],
+                              ["También protege ", ("2 millas de mar", {"bold": True, "color": rgb(t["a1"])}), " alrededor de cada isla y punta."],
+                              [("Punta Coles es una de las 11 puntas.", {"bold": True, "color": BLANCO})]], size=21, color=rgb(t["txt"]), line=1.15)
+for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(12)
 text(s, 0.55, 6.72, 6.8, 0.3, "(D. S. N.º 024-2009-MINAM, 2009; SERNANP, s. f.-b)", size=13, color=rgb(t["sec"]))
-text(s, 7.5, 6.45, 5.8, 0.3, "Lobos marinos chuscos en Ilo. " + CRED["lobos_ilo.jpg"] + ".", size=10, color=rgb(t["sec"]))
-notes(s, "DECIR: Punta Coles no es una reserva sola: es un sector de una reserva nacional que abarca 33 sitios (22 islas e islotes y 11 puntas) y el mar de 2 millas alrededor, 140 833 ha en total. [SIN VERIFICAR la superficie propia del sector Punta Coles: la versión anterior decía 3 365 ha; confirmarla en el DS antes de citarla.]")
+text(s, 7.2, 6.62, 6.0, 0.3, ("Mapa: elaboración propia (material-de-apoyo/mapas/FUENTES.md)." if m else "Lobos marinos chuscos en Ilo. " + CRED["lobos_ilo.jpg"] + "."), size=12, color=rgb(t["sec"]))
+notes(s, "DECIR: Punta Coles no es una reserva sola: es un sector de una reserva nacional que abarca 33 sitios (22 islas e islotes y 11 puntas) y el mar de 2 millas alrededor, 140 833 ha en total. [SIN VERIFICAR la superficie propia del sector Punta Coles.]")
 
 # 20. GUANERA – fauna
 s, t = nueva("guanera")
@@ -475,19 +506,12 @@ notes(s, "DECIR: Más de 5 000 lobos chuscos según SERNANP; además aves guaner
 # 21. GUANERA – cómo llegó a ser reserva (pasos con flechas grandes)
 s, t = nueva("guanera")
 titulo(s, t, "Cómo Punta Coles llegó a ser reserva nacional", "Caso nacional · pasos y autorización")
-pasos = [("Antes de 2006", "Punta guanera", "Se protegía para extraer guano de aves (PROABONOS)", "#55606A"),
-         ("2006", "Ley N.º 28793", "El Congreso declara de interés nacional protegerla y ordena incorporarla al SINANPE", t["a2"]),
-         ("2006–2009", "Expediente y consultas", "Se arma el expediente y opinan las entidades del sector (entre ellas PROABONOS)", "#4A4F55"),
-         ("2009", "D. S. N.º 024-2009-MINAM", "El Consejo de Ministros aprueba; el MINAM refrenda. Nace la reserva", t["a1"]),
-         ("Desde 2009", "SERNANP gestiona", "Jefatura de la reserva y guardaparques", "#23292E")]
-for i, (a, b, c, col) in enumerate(pasos):
-    x = 0.55 + i * 2.5
-    rect(s, x, 2.45, 2.1, 3.15, col)
-    text(s, x + 0.12, 2.5, 1.9, 0.4, a, size=16, bold=True, color=rgb("#E9E9E9"))
-    text(s, x + 0.12, 2.9, 1.9, 0.9, b, size=20, bold=True, color=BLANCO, line=0.95)
-    text(s, x + 0.12, 3.85, 1.9, 1.7, c, size=15, color=BLANCO)
-    if i < 4: flecha(s, x + 2.12, 3.6, 0.36, 0.8, "#2F5D46")
-text(s, 0.55, 5.75, 12.2, 0.8, [[("Quién autorizó: ", {"bold": True, "color": rgb(t["a1"])}), "el Congreso (la ley) y el Consejo de Ministros (el decreto supremo). ",
+proceso(s, t, 0.55, 3.15, 12.25, [("Antes", "Punta guanera", "Se protegía para extraer guano (PROABONOS, hoy AGRO RURAL)", "Agricultura"),
+                                   ("2006", "Ley N.º 28793", "Ordena incorporar islas y puntas guaneras al SINANPE", "Congreso"),
+                                   ("2006–09", "Expediente y consultas", "Se arma el expediente; opinan las entidades del sector", "Agricultura → MINAM"),
+                                   ("2009", "D. S. N.º 024-2009-MINAM", "Nace la reserva nacional", "Consejo de Ministros"),
+                                   ("Hoy", "Gestión", "Jefatura, guardaparques y Plan Maestro", "SERNANP")], et_size=32, desc_size=15)
+text(s, 0.55, 5.95, 12.2, 0.6, [[("Quién autorizó: ", {"bold": True, "color": rgb(t["a1"])}), "el Congreso (la ley) y el Consejo de Ministros (el decreto supremo). ",
                                 ("Quién propuso y evaluó: ", {"bold": True, "color": rgb(t["a1"])}), "el sector Ambiente (MINAM–SERNANP)."]], size=18, color=rgb(t["txt"]))
 cita(s, t, "Ley N.º 28793 (2006), art. 1; D. S. N.º 024-2009-MINAM (2009); Ley N.º 26834 (1997), art. 7; D. S. N.º 038-2001-AG, art. 43 (consulta).", y=6.6, size=13)
 notes(s, "DECIR: Paso a paso: 1) era una punta guanera, protegida para la extracción de guano; 2) en 2006 la Ley 28793 declaró de interés nacional proteger islas y puntas guaneras y ordenó incorporarlas al SINANPE (en 90 días, plazo que no se cumplió); 3) se preparó el expediente y opinaron las entidades del sector, entre ellas PROABONOS (aparece en los considerandos del decreto); el Reglamento (art. 43) exige consulta transparente con la población local; 4) el 31 de diciembre de 2009 el D. S. 024-2009-MINAM estableció la reserva (decreto aprobado en Consejo de Ministros, art. 7 de la Ley 26834); 5) desde entonces la administra el SERNANP. [SIN VERIFICAR el detalle de los talleres y consultas: no se pudo abrir el texto completo del decreto.]")
@@ -519,11 +543,11 @@ titulo(s, t, "Moquegua tiene dos áreas regionales en camino", "Caso regional", 
 text(s, 5.95, 2.6, 7.0, 0.5, "Ninguna es todavía un ACR establecida.", size=20, italic=True, color=rgb(t["a2"]))
 for i, (a, b, c) in enumerate([("ACR Lomas y Desierto Costero", "Más de 62 000 ha en Mariscal Nieto e Ilo; cinco sectores, uno se llama Osmore.", "Etapa I conforme por SERNANP (oct. 2026)"),
                                ("ACR Huaynaputina – Pasto Grande", "133 923,60 ha propuestas en la zona altoandina.", "Propuesta presentada por el Gobierno Regional (oct. 2025)")]):
-    y = 3.2 + i * 1.6
-    rect(s, 5.95, y, 0.14, 1.4, t["a1"])
-    text(s, 6.3, y, 6.7, 0.45, a, size=22, bold=True, color=rgb(t["tit"]))
-    text(s, 6.3, y + 0.45, 6.7, 0.5, b, size=17, color=rgb(t["txt"]))
-    text(s, 6.3, y + 0.95, 6.7, 0.4, c, size=17, bold=True, color=rgb(t["a1"]))
+    y = 3.15 + i * 1.7
+    hline(s, 5.95, y - 0.1, 7.0, "#C9C6D6", 1)
+    text(s, 5.95, y, 7.0, 0.45, a, size=22, bold=True, color=rgb(t["tit"]))
+    text(s, 5.95, y + 0.45, 7.0, 0.75, b, size=18, color=rgb(t["txt"]))
+    text(s, 5.95, y + 1.17, 7.0, 0.4, c, size=18, bold=True, color=rgb(t["a1"]))
 cita(s, t, "(Conservación Amazónica [ACCA], 2026; Gobierno Regional de Moquegua, 2025)", x=5.95, y=6.55, w=7.0, size=14)
 nota(s, t, 0.1, 7.12, 5.4, CRED["tara_tacahuay.jpg"] + ". Tara en las lomas de Tacahuay.", size=12)
 notes(s, "DECIR: Las dos propuestas son del Gobierno Regional de Moquegua, con apoyo técnico de Conservación Amazónica (ACCA). Lomas y Desierto Costero ya pasó la primera etapa de evaluación del SERNANP (octubre de 2026). Huaynaputina–Pasto Grande se presentó en octubre de 2025.")
@@ -531,21 +555,13 @@ notes(s, "DECIR: Las dos propuestas son del Gobierno Regional de Moquegua, con a
 # 24. REGIÓN – cómo se crea un ACR (flechas grandes)
 s, t = nueva("region")
 titulo(s, t, "Crear un ACR toma cinco pasos y tres instituciones", "Caso regional · pasos y autorización")
-pasos = [("1", "Asistencia técnica", "SERNANP orienta a la región", "SERNANP", "#5A5870"),
-         ("2", "Expediente técnico", "Estudios, mapas y participación de la población", "Gobierno Regional", t["a1"]),
-         ("3", "Evaluación por etapas", "Revisa y da conformidad (R. P. E. 149-2025)", "SERNANP", "#5A5870"),
-         ("4", "Decreto supremo", "Aprobado en Consejo de Ministros, refrendo del MINAM", "MINAM", t["a2"]),
-         ("5", "Gestión e inscripción", "Plan maestro, jefe del ACR e inscripción registral", "Gobierno Regional", t["a1"])]
-for i, (n, a, b, q, col) in enumerate(pasos):
-    x = 0.55 + i * 2.5
-    rect(s, x, 2.45, 2.1, 2.85, col)
-    text(s, x + 0.12, 2.48, 0.8, 0.7, n, size=38, bold=True, color=BLANCO)
-    text(s, x + 0.12, 3.15, 1.9, 0.8, a, size=19, bold=True, color=BLANCO, line=0.95)
-    text(s, x + 0.12, 3.95, 1.9, 1.3, b, size=15, color=BLANCO)
-    text(s, x, 5.38, 2.1, 0.4, q, size=16, bold=True, color=rgb(col), align=PP_ALIGN.CENTER)
-    if i < 4: flecha(s, x + 2.12, 3.45, 0.36, 0.8, "#3A2F66")
-rect(s, 0.55, 5.85, 12.25, 0.65, "#FFFFFF", line="#5B4B8A")
-text(s, 0.75, 5.92, 11.9, 0.5, [[("Moquegua hoy: ", {"bold": True, "color": rgb(t["a1"])}), "Lomas y Desierto Costero, en el paso 3 (Etapa I conforme) · Huaynaputina–Pasto Grande, en el paso 2–3"]], size=17, color=rgb(t["txt"]))
+proceso(s, t, 0.55, 3.15, 12.25, [("1", "Asistencia técnica", "Orienta a la región desde el inicio", "SERNANP"),
+                                   ("2", "Expediente técnico", "Estudios, mapas y participación de la población", "Gob. Regional"),
+                                   ("3", "Evaluación por etapas", "Revisa y da conformidad (R. P. E. 149-2025)", "SERNANP"),
+                                   ("4", "Decreto supremo", "Aprobado en Consejo de Ministros", "MINAM refrenda"),
+                                   ("5", "Gestión", "Plan maestro, jefe del ACR e inscripción", "Gob. Regional")], desc_size=15)
+hline(s, 0.55, 5.9, 12.25, "#5B4B8A", 1.5)
+text(s, 0.55, 5.98, 12.25, 0.5, [[("Moquegua hoy: ", {"bold": True, "color": rgb(t["a1"])}), "Lomas y Desierto Costero, en el paso 3 (Etapa I conforme) · Huaynaputina–Pasto Grande, en el paso 2–3"]], size=17, color=rgb(t["txt"]))
 cita(s, t, "Ley N.º 26834 (1997), arts. 7 y 11; SERNANP (2025a), R. P. E. N.º 149-2025-SERNANP/PE.", y=6.6, size=13)
 notes(s, "DECIR: Quién propone: el Gobierno Regional. Quién acompaña y evalúa: el SERNANP, con sus disposiciones complementarias (R. P. E. 149-2025-SERNANP, que reemplazó a la R. P. 200-2021-SERNANP). Quién aprueba: el Consejo de Ministros por decreto supremo, refrendado por el MINAM. Quién gestiona después: el Gobierno Regional, con plan maestro. [SIN VERIFICAR el contenido exacto de cada etapa de la R. P. E. 149-2025: no se pudo abrir el PDF.]")
 
@@ -595,10 +611,9 @@ notes(s, "DECIR: Abrir el caso extra: un problema real de Ilo. Cuatro amenazas o
 # 28. HUMEDAL – 377 aves
 s, t = nueva("humedal")
 titulo(s, t, "En octubre se contaron 377 aves de 17 taxones", "Caso extra · lo que hay")
-text(s, 0.55, 2.5, 4.0, 0.9, "377 aves", size=54, bold=True, color=rgb(t["a1"]))
-text(s, 0.55, 3.35, 4.0, 0.5, "294 en la mañana y 83 en la tarde", size=19, color=rgb(t["txt"]))
-text(s, 0.55, 4.1, 4.0, 0.8, "1,94 → 1,41", size=44, bold=True, color=rgb(t["a2"]))
-text(s, 0.55, 4.85, 4.0, 0.8, "diversidad de Shannon (H′) de la mañana a la tarde", size=18, color=rgb(t["txt"]))
+foto(s, "osmore_laguna.jpg", 0.55, 2.35, 4.0, 2.6, focus=(0.5, 0.6))
+text(s, 0.55, 5.05, 4.0, 1.5, [[("294", {"bold": True, "color": rgb(t["a1"])}), " aves en la mañana y ", ("83", {"bold": True, "color": rgb(t["a2"])}), " en la tarde."],
+                              ["La diversidad (H′) bajó de ", ("1,94 a 1,41", {"bold": True}), "."]], size=18, color=rgb(t["txt"]))
 cd = CategoryChartData(); cd.categories = ["Garza nívea", "Gallineta y gallareta", "Gaviota gris", "Pato colorado", "Gaviotas dominicana y de Belcher"]
 cd.add_series("Mañana", (30, 43, 46, 70, 77)); cd.add_series("Tarde", (10, 27, 0, 1, 19))
 gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(4.7), Inches(2.3), Inches(8.1), Inches(4.25), cd); ch = gf.chart

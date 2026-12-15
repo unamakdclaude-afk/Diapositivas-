@@ -92,6 +92,17 @@ Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
 
   Las preguntas del balotario mezclan concepto, diferencia con ejemplo, proceso con actores, trampa («¿puede X…?») y caso local.
 
+## 1j. Mostrar, no «tarjetear» (Daniel, 2026-12-15: «este tipo de letra es el problema con los rectángulos verdes»)
+- **Prohibidas las tarjetas de dato**: una barra o caja de color, un número enorme y una línea chica debajo. Es el patrón más «IA».
+- **Cada dato se convierte en algo visible**:
+  - cantidad de áreas o lugares → **mapa SIG** (`plantillas/mapas-sig/`);
+  - superficie → **delimitación en el mapa**;
+  - una ley o norma → **el objeto** (foto de la Constitución, de El Peruano o del documento);
+  - un conteo → **foto de lo contado** + gráfico.
+- **Procesos y líneas de tiempo**: una **flecha sólida larga**, con la etiqueta grande arriba (número o año), la institución en blanco dentro de la flecha y la explicación debajo. Nada de una caja de color por paso. Código: `proceso()` en `generador_sinanpe_v2.py`.
+- **Listas**: número grande en color, sin caja, con una línea fina gris entre ítems.
+- **Colores**: solo para el dato o la palabra clave, nunca como fondo de cajas de texto.
+
 ## 1i. Reglas tomadas de universidades extranjeras (2026-12-15)
 Detalle y fuentes en `referencias-de-estilo/universidades-extranjeras.md` (MIT, Harvard, Stanford, Oxford, Cambridge, CMU, Penn State, ETH, TU Delft).
 1. **Titular-oración** (Penn State / Alley):
@@ -121,7 +132,7 @@ Detalle y fuentes en `referencias-de-estilo/universidades-extranjeras.md` (MIT, 
 12. **Fotos propias del lugar y del trabajo de campo primero**. Las de Commons solo si no hay propias.
 
 ## 2. Qué NO hacer (rechazado)
-Espacios en blanco grandes, azul + granate/naranja como pareja de acentos, recuadros de números alternando colores, flechas finas, notas de 8–10 pt, misma plantilla en todo el deck sin importar el tema, Cajas/píldoras redondeadas, círculos con íconos, letras o acentos naranja/ámbar/dorado, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
+Tarjetas de dato (barra/caja de color + número grande + texto chico), cajas de color por cada paso, Espacios en blanco grandes, azul + granate/naranja como pareja de acentos, recuadros de números alternando colores, flechas finas, notas de 8–10 pt, misma plantilla en todo el deck sin importar el tema, Cajas/píldoras redondeadas, círculos con íconos, letras o acentos naranja/ámbar/dorado, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
 frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.
 
 ## 3. Conseguir las fotos (Wikimedia Commons)
