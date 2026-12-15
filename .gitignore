@@ -8,3 +8,4 @@ Thumbs.db
 credenciales*
 node_modules/
 repo_para_subir_a_mano.zip
+__pycache__/

@@ -54,8 +54,9 @@ Regla práctica: en un deck de 10, como mínimo 4 distribuciones distintas; la �
 
 ## 1g. Letra y colores de texto (Daniel, 2026-12-14: «el naranja es mucha IA»)
 - Letra por defecto: **Source Sans 3** (archivos e instrucciones en `conocimiento/tipografia/`); una sola familia; títulos Bold, texto Regular.
-- Colores de letra: títulos #1F3864, texto #222222, secundario #595959; acentos granate #9B2226 y azul #2E6DA4 (máx. 2 por diapositiva).
-- **Nada de naranja, ámbar, dorado, ocre, coral ni amarillo** en letras, etiquetas o barras. Comparar con azul vs. granate (no verde vs. rojo).
+- Colores (2026-12-15, «Grafito y bosque»): títulos grafito #1E1E1E, texto #222222, secundario #5A5A5A; acento verde bosque #2F5D46 y gris pizarra #4A4F55 (máx. 2 por diapositiva).
+- **Casi nunca azul (ni marino) ni rojo/granate/naranja/ámbar/dorado/amarillo**; Daniel los ve «de IA». Comparar verde vs. gris pizarra.
+- Listas numeradas: número grande verde sin recuadro + línea fina gris; nada de cuadros alternando dos colores.
 - En los generadores, importar `plantillas/generador-pptx/paleta.py` en vez de escribir colores a mano.
 - Estilos del catálogo con acento naranja/amarillo (tecnico, industrial, desierto, solar, agricola, pizarra, grafito, indigo, arena_carbon,
   mineria, pesca, volcan, papel_kraft, noche_estrellas, ondas_beige): no usarlos para Daniel; cambiar su acento queda pendiente de acordar con sbx.
@@ -92,7 +93,7 @@ Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
   Las preguntas del balotario mezclan concepto, diferencia con ejemplo, proceso con actores, trampa («¿puede X…?») y caso local.
 
 ## 2. Qué NO hacer (rechazado)
-Espacios en blanco grandes, flechas finas, notas de 8–10 pt, misma plantilla en todo el deck sin importar el tema, Cajas/píldoras redondeadas, círculos con íconos, letras o acentos naranja/ámbar/dorado, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
+Espacios en blanco grandes, azul + granate/naranja como pareja de acentos, recuadros de números alternando colores, flechas finas, notas de 8–10 pt, misma plantilla en todo el deck sin importar el tema, Cajas/píldoras redondeadas, círculos con íconos, letras o acentos naranja/ámbar/dorado, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
 frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.
 
 ## 3. Conseguir las fotos (Wikimedia Commons)

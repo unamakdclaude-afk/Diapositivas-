@@ -30,14 +30,14 @@ def rgb(h): h = h.lstrip("#"); return RGBColor(int(h[:2], 16), int(h[2:4], 16), 
 def tup(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 # ---------- Temáticas (sin naranja/ámbar/amarillo; máx. 2 acentos) ----------
-T = {
- "inst":    dict(bg="#F6F4EF", tit="#1F3864", txt="#222222", sec="#595959", a1="#9B2226", a2="#2E6DA4", motivo="archivo"),
- "lomas":   dict(bg="#EEF2EF", tit="#24412F", txt="#1E2A22", sec="#4F5F55", a1="#3D6B4F", a2="#9B2226", motivo="colinas"),
- "oceano":  dict(bg="#0B3954", tit="#FFFFFF", txt="#E8F0F5", sec="#B9CFDD", a1="#8EC3E6", a2="#FFFFFF", motivo="olas"),
- "guanera": dict(bg="#ECEAE5", tit="#23292E", txt="#23292E", sec="#55606A", a1="#9B2226", a2="#3E5566", motivo="rocas"),
- "region":  dict(bg="#EFEEF4", tit="#3A2F66", txt="#22212B", sec="#5A5870", a1="#5B4B8A", a2="#9B2226", motivo="montes"),
- "local":   dict(bg="#F3F4EE", tit="#33401A", txt="#22261A", sec="#585E4A", a1="#5E6E2A", a2="#9B2226", motivo="ciudad"),
- "humedal": dict(bg="#F1F6F5", tit="#174448", txt="#1B2A2B", sec="#4C6163", a1="#2F6F73", a2="#9B2226", motivo="juncos"),
+T = {  # Paleta «Grafito y bosque» (Daniel, 2026-12-15): sin azul ni granate/naranja
+ "inst":    dict(bg="#F5F4F0", tit="#1E1E1E", txt="#222222", sec="#5A5A5A", a1="#2F5D46", a2="#4A4F55", motivo="archivo"),
+ "lomas":   dict(bg="#EEF1EC", tit="#1F2A22", txt="#1E2A22", sec="#4F5F55", a1="#3D6B4F", a2="#4A4F55", motivo="colinas"),
+ "oceano":  dict(bg="#1F3B38", tit="#FFFFFF", txt="#EEF2EF", sec="#C3D1CC", a1="#A9C6B8", a2="#FFFFFF", motivo="olas"),
+ "guanera": dict(bg="#ECEAE5", tit="#1E1E1E", txt="#23292E", sec="#55606A", a1="#4A4F55", a2="#2F5D46", motivo="rocas"),
+ "region":  dict(bg="#EFEEF3", tit="#2B2540", txt="#22212B", sec="#5A5870", a1="#5B4B8A", a2="#4A4F55", motivo="montes"),
+ "local":   dict(bg="#F3F4EE", tit="#2A3317", txt="#22261A", sec="#585E4A", a1="#5E6E2A", a2="#4A4F55", motivo="ciudad"),
+ "humedal": dict(bg="#F0F4F1", tit="#1D3A33", txt="#1B2A2B", sec="#4C6163", a1="#3F6B5A", a2="#4A4F55", motivo="juncos"),
 }
 
 prs = Presentation(); prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
@@ -131,7 +131,7 @@ def rect(s, x, y, w, h, fill, line=None):
     else: r.line.fill.background()
     r.shadow.inherit = False; return r
 
-def flecha(s, x, y, w=0.9, h=0.75, color="#9B2226", dir="der"):
+def flecha(s, x, y, w=0.9, h=0.75, color="#2F5D46", dir="der"):
     shp = {"der": MSO_SHAPE.RIGHT_ARROW, "aba": MSO_SHAPE.DOWN_ARROW}[dir]
     a = s.shapes.add_shape(shp, Inches(x), Inches(y), Inches(w), Inches(h))
     a.fill.solid(); a.fill.fore_color.rgb = rgb(color); a.line.fill.background(); a.shadow.inherit = False; return a
@@ -146,7 +146,7 @@ def nueva(tema, franja=True, motivo_pie=True):
     s = prs.slides.add_slide(BLANK); NUM[0] += 1; t = T[tema]
     s.background.fill.solid(); s.background.fill.fore_color.rgb = rgb(t["bg"])
     if motivo_pie:
-        col = {"oceano": "#8EC3E6", "guanera": "#55606A"}.get(tema, t["a1"])
+        col = {"oceano": "#A9C6B8", "guanera": "#55606A"}.get(tema, t["a1"])
         s.shapes.add_picture(motivo(t["motivo"], col, 0.8), 0, SH - Inches(0.8), SW, Inches(0.8))
     if franja:
         rect(s, 0, 0, 13.333, 0.9, "#FFFFFF")
@@ -193,27 +193,27 @@ def tabla(s, t, x, y, w, filas, anchos, size=17, alto=0.5, enc=True):
 # =====================================================================================
 # 1. PORTADA
 s, t = nueva("inst", franja=False, motivo_pie=False)
-foto(s, "manu.jpg", 0, 0, 13.333, 7.5, velo="#0B1F33")
+foto(s, "manu.jpg", 0, 0, 13.333, 7.5, velo="#151A17")
 s.shapes.add_picture(LOGO_UNAM, Inches(0.6), Inches(0.45), height=Inches(0.95))
 s.shapes.add_picture(LOGO_SELLO, Inches(1.75), Inches(0.42), height=Inches(1.0))
-text(s, 0.6, 1.75, 8.2, 0.5, "UNIVERSIDAD NACIONAL DE MOQUEGUA · INGENIERÍA AMBIENTAL", size=16, bold=True, color=rgb("#C9D8E6"))
+text(s, 0.6, 1.75, 8.2, 0.5, "UNIVERSIDAD NACIONAL DE MOQUEGUA · INGENIERÍA AMBIENTAL", size=16, bold=True, color=rgb("#E4EAE4"))
 text(s, 0.6, 2.2, 9.6, 1.6, "Sistema Nacional de Áreas Naturales Protegidas por el Estado", size=40, bold=True, color=BLANCO, line=0.92)
-text(s, 0.6, 3.55, 9.0, 1.1, "SINANPE", size=64, bold=True, color=rgb("#E7B9BB"))
-text(s, 0.6, 4.65, 9.6, 0.5, "Nacional, regional, privado y local: quién propone, quién aprueba y quién gestiona", size=21, italic=True, color=rgb("#E8EEF3"))
+text(s, 0.6, 3.55, 9.0, 1.1, "SINANPE", size=64, bold=True, color=rgb("#C9DCCD"))
+text(s, 0.6, 4.65, 9.6, 0.5, "Nacional, regional, privado y local: quién propone, quién aprueba y quién gestiona", size=21, italic=True, color=rgb("#E4EAE4"))
 text(s, 0.6, 5.55, 10.5, 1.5, [[("Curso: ", {"bold": True}), "Gestión Ambiental   ", ("Docente: ", {"bold": True}), "Milko Raúl Rivera Campano"],
                              [("Integrantes: ", {"bold": True}), "Sebastián Otto Yañez Doroshenko · Daniel Paul Pinto Sotomayor · Yordan Edy Ccama Choquegonza"],
                              ["Ilo, 2026 · «Año de la Esperanza y el Fortalecimiento de la Democracia»"]], size=16, color=BLANCO, line=1.15)
-text(s, 9.3, 7.1, 3.8, 0.3, CRED["manu.jpg"] + ".", size=12, color=rgb("#D5DEE6"), align=PP_ALIGN.RIGHT)
+text(s, 9.3, 7.1, 3.8, 0.3, CRED["manu.jpg"] + ".", size=12, color=rgb("#E4EAE4"), align=PP_ALIGN.RIGHT)
 notes(s, "DECIR: Presentación del grupo y del tema. Una frase guía: «Vamos a ver cómo el Perú protege su naturaleza en tres niveles y cómo se ve eso aquí en Ilo». Foto: Parque Nacional del Manu.")
 
 # 2. DIVISORIA PARTE I
 s, t = nueva("inst", franja=False, motivo_pie=False)
-foto(s, "vicunas.jpg", 0, 0, 13.333, 7.5, velo="#1F3864")
-text(s, 0.7, 1.6, 4, 2.6, "I", size=200, bold=True, color=rgb("#E7B9BB"), line=0.8)
-text(s, 3.0, 2.3, 8, 2.2, [[("PARTE I", {"size": 20, "bold": True, "color": rgb("#C9D8E6")})],
+foto(s, "vicunas.jpg", 0, 0, 13.333, 7.5, velo="#1E1E1E")
+text(s, 0.7, 1.6, 4, 2.6, "I", size=200, bold=True, color=rgb("#C9DCCD"), line=0.8)
+text(s, 3.0, 2.3, 8, 2.2, [[("PARTE I", {"size": 20, "bold": True, "color": rgb("#E4EAE4")})],
                           [("Introducción y normas legales", {"size": 46, "bold": True})],
                           [("Qué protege el Perú, con qué leyes y quién manda en cada nivel", {"size": 22, "italic": True})]], color=BLANCO)
-text(s, 8.6, 7.1, 4.5, 0.3, CRED["vicunas.jpg"] + ".", size=12, color=rgb("#D5DEE6"), align=PP_ALIGN.RIGHT)
+text(s, 8.6, 7.1, 4.5, 0.3, CRED["vicunas.jpg"] + ".", size=12, color=rgb("#E4EAE4"), align=PP_ALIGN.RIGHT)
 notes(s, "DECIR: En esta parte explicamos el marco: cuántas áreas hay, qué normas las sostienen y qué le toca al Estado central, a la región y a la municipalidad.")
 
 # 3. 252 áreas
@@ -238,11 +238,11 @@ niveles = [("Constitución Política (1993)", "Art. 68: el Estado promueve la co
            ("Resoluciones", "Resoluciones ministeriales del MINAM y resoluciones del SERNANP (ACP, ACR, planes maestros)", 12.2)]
 for i, (a, b, w) in enumerate(niveles):
     x = (13.333 - w) / 2; y = 2.35 + i * 1.12
-    rect(s, x, y, w, 1.0, ["#1F3864", "#2E5B8A", "#5D7FA3", "#D9E1EA"][i])
+    rect(s, x, y, w, 1.0, ["#1E1E1E", "#2F5D46", "#7E9C83", "#E3E8E2"][i])
     col = BLANCO if i < 3 else rgb(t["tit"])
     text(s, x + 0.2, y + 0.08, w - 0.4, 0.4, a, size=21, bold=True, color=col, align=PP_ALIGN.CENTER)
     text(s, x + 0.2, y + 0.5, w - 0.4, 0.45, b, size=15, color=col, align=PP_ALIGN.CENTER)
-flecha(s, 0.55, 2.4, 0.75, 4.3, "#9B2226", "aba")
+flecha(s, 0.55, 2.4, 0.75, 4.3, "#2F5D46", "aba")
 text(s, 0.35, 6.75, 2.2, 0.3, "de mayor a menor", size=13, italic=True, color=rgb(t["a1"]))
 nota(s, t, 2.3, 6.95, 10.5, "Elaboración propia. La Constitución prevalece sobre la ley y la ley sobre las normas de menor jerarquía (Constitución Política del Perú, 1993, art. 51).")
 notes(s, "DECIR: Leer de arriba abajo. Arriba la Constitución (art. 68); luego las leyes que reparten funciones; luego los decretos que las reglamentan; abajo las resoluciones que aplican todo a cada área (por ejemplo, la resolución que reconoce un ACP o aprueba un plan maestro). PREGUNTA: ¿Una ordenanza municipal puede contradecir la Ley 26834? R: No, está por debajo.")
@@ -420,10 +420,10 @@ notes(s, "DECIR: Quién pide: el dueño del predio. Quién evalúa: SERNANP (sus
 # 17. DIVISORIA PARTE III (océano)
 s, t = nueva("oceano", franja=False, motivo_pie=True)
 foto(s, "osmore_desembocadura.jpg", 5.2, 0, 8.133, 6.4, focus=(0.5, 0.5))
-text(s, 0.6, 1.2, 4.4, 2.2, "III", size=170, bold=True, color=rgb("#8EC3E6"), line=0.8)
-text(s, 0.6, 3.4, 4.5, 3.0, [[("PARTE III", {"size": 20, "bold": True, "color": rgb("#8EC3E6")})], [("Caso práctico: Moquegua e Ilo", {"size": 40, "bold": True})],
+text(s, 0.6, 1.2, 4.4, 2.2, "III", size=170, bold=True, color=rgb("#A9C6B8"), line=0.8)
+text(s, 0.6, 3.4, 4.5, 3.0, [[("PARTE III", {"size": 20, "bold": True, "color": rgb("#A9C6B8")})], [("Caso práctico: Moquegua e Ilo", {"size": 40, "bold": True})],
                             [("Un caso por cada nivel y un humedal de Ilo que todavía no tiene protección", {"size": 20, "italic": True})]], color=BLANCO, line=0.98)
-text(s, 5.3, 6.45, 7.9, 0.4, "Desembocadura del río Osmore, Ilo. " + CRED["osmore_desembocadura.jpg"] + ".", size=11, color=rgb("#B9CFDD"))
+text(s, 5.3, 6.45, 7.9, 0.4, "Desembocadura del río Osmore, Ilo. " + CRED["osmore_desembocadura.jpg"] + ".", size=11, color=rgb("#C3D1CC"))
 notes(s, "DECIR: Ahora todo lo anterior aplicado a nuestra provincia: un caso nacional, uno regional, uno local y uno extra con datos propios.")
 
 # 18. Cuatro casos con flechas grandes
@@ -452,7 +452,7 @@ for i, (n, l) in enumerate([("140 833 ha", "Reserva Nacional Sistema de Islas, I
                             ("22 + 11", "islas e islotes + puntas guaneras en toda la costa"),
                             ("2 millas", "de mar alrededor de cada isla y punta también protegidas")]):
     y = 2.55 + i * 1.25
-    text(s, 0.55, y, 6.6, 0.65, n, size=40, bold=True, color=rgb("#8EC3E6") if i != 1 else BLANCO)
+    text(s, 0.55, y, 6.6, 0.65, n, size=40, bold=True, color=rgb("#A9C6B8") if i != 1 else BLANCO)
     text(s, 0.55, y + 0.62, 6.6, 0.5, l, size=18, color=rgb(t["txt"]))
 text(s, 0.55, 6.25, 6.6, 0.4, "Punta Coles es una de las 11 puntas.", size=19, bold=True, color=BLANCO)
 text(s, 0.55, 6.72, 6.8, 0.3, "(D. S. N.º 024-2009-MINAM, 2009; SERNANP, s. f.-b)", size=13, color=rgb(t["sec"]))
@@ -477,7 +477,7 @@ s, t = nueva("guanera")
 titulo(s, t, "Cómo Punta Coles llegó a ser reserva nacional", "Caso nacional · pasos y autorización")
 pasos = [("Antes de 2006", "Punta guanera", "Se protegía para extraer guano de aves (PROABONOS)", "#55606A"),
          ("2006", "Ley N.º 28793", "El Congreso declara de interés nacional protegerla y ordena incorporarla al SINANPE", t["a2"]),
-         ("2006–2009", "Expediente y consultas", "Se arma el expediente y opinan las entidades del sector (entre ellas PROABONOS)", "#3E5566"),
+         ("2006–2009", "Expediente y consultas", "Se arma el expediente y opinan las entidades del sector (entre ellas PROABONOS)", "#4A4F55"),
          ("2009", "D. S. N.º 024-2009-MINAM", "El Consejo de Ministros aprueba; el MINAM refrenda. Nace la reserva", t["a1"]),
          ("Desde 2009", "SERNANP gestiona", "Jefatura de la reserva y guardaparques", "#23292E")]
 for i, (a, b, c, col) in enumerate(pasos):
@@ -486,7 +486,7 @@ for i, (a, b, c, col) in enumerate(pasos):
     text(s, x + 0.12, 2.5, 1.9, 0.4, a, size=16, bold=True, color=rgb("#E9E9E9"))
     text(s, x + 0.12, 2.9, 1.9, 0.9, b, size=20, bold=True, color=BLANCO, line=0.95)
     text(s, x + 0.12, 3.85, 1.9, 1.7, c, size=15, color=BLANCO)
-    if i < 4: flecha(s, x + 2.12, 3.6, 0.36, 0.8, "#9B2226")
+    if i < 4: flecha(s, x + 2.12, 3.6, 0.36, 0.8, "#2F5D46")
 text(s, 0.55, 5.75, 12.2, 0.8, [[("Quién autorizó: ", {"bold": True, "color": rgb(t["a1"])}), "el Congreso (la ley) y el Consejo de Ministros (el decreto supremo). ",
                                 ("Quién propuso y evaluó: ", {"bold": True, "color": rgb(t["a1"])}), "el sector Ambiente (MINAM–SERNANP)."]], size=18, color=rgb(t["txt"]))
 cita(s, t, "Ley N.º 28793 (2006), art. 1; D. S. N.º 024-2009-MINAM (2009); Ley N.º 26834 (1997), art. 7; D. S. N.º 038-2001-AG, art. 43 (consulta).", y=6.6, size=13)
@@ -502,11 +502,11 @@ rad = [(0.55, 2.4, "Plan Maestro 2026–2031", "La hoja de ruta de toda la reser
        (0.55, 4.75, "Pescadores artesanales de Ilo", "Primer acuerdo de conservación (2019)"),
        (9.0, 4.75, "Operadores turísticos", "Contratos para formalizar el turismo (2021)")]
 for (x, y, a, b) in rad:
-    rect(s, x, y, 3.8, 1.55, "#FFFFFF", line="#3E5566")
+    rect(s, x, y, 3.8, 1.55, "#FFFFFF", line="#4A4F55")
     text(s, x + 0.15, y + 0.12, 3.5, 0.5, a, size=19, bold=True, color=rgb(t["tit"]))
     text(s, x + 0.15, y + 0.72, 3.5, 0.8, b, size=16, color=rgb(t["txt"]))
-flecha(s, 4.38, 2.9, 0.55, 0.65, "#3E5566"); flecha(s, 8.4, 2.9, 0.55, 0.65, "#3E5566")
-flecha(s, 4.38, 4.95, 0.55, 0.65, "#3E5566"); flecha(s, 8.4, 4.95, 0.55, 0.65, "#3E5566")
+flecha(s, 4.38, 2.9, 0.55, 0.65, "#4A4F55"); flecha(s, 8.4, 2.9, 0.55, 0.65, "#4A4F55")
+flecha(s, 4.38, 4.95, 0.55, 0.65, "#4A4F55"); flecha(s, 8.4, 4.95, 0.55, 0.65, "#4A4F55")
 foto(s, "lobos_ilo.jpg", 4.9, 4.95, 3.5, 1.5, focus=(0.5, 0.3))
 text(s, 4.9, 2.4, 3.5, 0.9, "PRODUCE fija reglas para el erizo dentro de la reserva (2023)", size=15, italic=True, color=rgb(t["sec"]), align=PP_ALIGN.CENTER)
 cita(s, t, "SERNANP (2026), Plan Maestro; R. J. N.º 020-2014-SERNANP-RNSIIPG; Actualidad Ambiental (2019); Andina (2021); PRODUCE (2023).", y=6.6, size=13)
@@ -644,7 +644,7 @@ for i, (im, a, b, q) in enumerate(ruta):
     text(s, x, 4.7, 3.6, 0.45, a, size=19, bold=True, color=rgb(t["tit"]))
     text(s, x, 5.15, 3.6, 0.6, b, size=16, color=rgb(t["txt"]))
     text(s, x, 5.8, 3.6, 0.6, q, size=15, bold=True, color=rgb(t["a2"]))
-    if i < 2: flecha(s, x + 3.6, 3.05, 0.55, 0.9, "#2F6F73")
+    if i < 2: flecha(s, x + 3.6, 3.05, 0.55, 0.9, "#3F6B5A")
 nota(s, t, 0.55, 6.6, 12.2, "La ruta es una propuesta de este trabajo; el informe de monitoreo no la plantea. Fotografías propias del grupo (4/12/2026).", size=13)
 notes(s, "DECIR: Es una propuesta nuestra. Paso 1: que el humedal figure en el inventario nacional. Paso 2: que la municipalidad lo ordene con un plan local. Paso 3 (la meta): que el Gobierno Regional lo incluya en el ACR que ya está en trámite, cuyo sector se llama justamente Osmore. [SIN VERIFICAR si el sector Osmore del ACR incluye la desembocadura: revisar el mapa del expediente.]")
 
@@ -693,21 +693,22 @@ foto(s_, "lobos_ilo.jpg", 10.1, 0.96, 3.233, 2.15, focus=(0.5, 0.4)); foto(s_, "
 foto(s_, "malecon_ilo.jpg", 10.1, 5.36, 3.233, 2.14)
 titulo(s_, t, "Balotario: 5 preguntas para el examen", "Para estudiar", w=9.3)
 for i, (q, _) in enumerate(BAL):
-    y = 2.45 + i * 0.92
-    rect(s_, 0.55, y, 0.75, 0.75, t["a1"] if i % 2 else t["tit"])
-    text(s_, 0.55, y, 0.75, 0.75, str(i + 1), size=30, bold=True, color=BLANCO, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    text(s_, 1.5, y, 8.3, 0.78, q, size=20, bold=True, color=rgb(t["tit"]), anchor=MSO_ANCHOR.MIDDLE, line=0.95)
+    y = 2.35 + i * 0.93
+    text(s_, 0.55, y - 0.08, 0.9, 0.9, str(i + 1), size=44, bold=True, color=rgb(t["a1"]))
+    text(s_, 1.45, y + 0.04, 8.35, 0.8, q, size=21, bold=True, color=rgb(t["tit"]), line=0.95)
+    if i < 4: hline(s_, 0.55, y + 0.88, 9.25, "#C9CCC4", 1)
 notes(s_, "DECIR: Dejar este balotario a la vista al final para que el salón repase. Las respuestas están en la diapositiva siguiente y en la guía de estudio.")
 s_, t = nueva("inst")
 titulo(s_, t, "Balotario: respuestas modelo", "Para estudiar")
 for i, (q, r) in enumerate(BAL):
     col, fila = i % 2, i // 2
-    x = 0.55 + col * 6.2 if i < 4 else 0.55; w = 6.0 if i < 4 else 12.2
-    y = 2.35 + fila * 1.55
-    rect(s_, x, y, 0.12, 1.35 if i < 4 else 0.95, t["a1"] if i % 2 else t["tit"])
-    text(s_, x + 0.3, y - 0.02, w - 0.3, 1.4, [[(f"{i + 1}. ", {"bold": True, "color": rgb(t["a1"])}), (q, {"bold": True, "color": rgb(t["tit"])})], [r]], size=14.5 if i < 4 else 16, color=rgb(t["txt"]), line=1.0)
-rect(s_, 0.55, 6.35, 12.2, 0.6, t["tit"])
-text(s_, 0.75, 6.38, 11.8, 0.55, "Más preguntas con respuesta: guía de estudio y formulario «Diapositivas» → Estudiar el tema → Practicar", size=17, bold=True, color=BLANCO, anchor=MSO_ANCHOR.MIDDLE)
+    x = 0.55 + col * 6.25 if i < 4 else 0.55; w = 5.95 if i < 4 else 12.2
+    y = 2.2 + fila * 1.75
+    text(s_, x, y - 0.05, 0.6, 0.7, str(i + 1), size=34, bold=True, color=rgb(t["a1"]))
+    text(s_, x + 0.6, y, w - 0.6, 1.5, [[(q, {"bold": True, "color": rgb(t["tit"])})], [r]], size=14 if i < 4 else 15, color=rgb(t["txt"]), line=0.98)
+    if i < 4 and col == 0: hline(s_, 0.55, y + 1.66, 12.2, "#C9CCC4", 1)
+hline(s_, 0.55, 6.68, 12.2, t["a1"], 1.5)
+text(s_, 0.55, 6.74, 12.2, 0.45, "Más preguntas con respuesta: guía de estudio y formulario «Diapositivas» → Estudiar el tema → Practicar", size=14, italic=True, color=rgb(t["sec"]))
 notes(s_, "Respuestas modelo del balotario. Ampliación en la guía de estudio (sección Balotario).")
 
 # 34-36. REFERENCIAS
