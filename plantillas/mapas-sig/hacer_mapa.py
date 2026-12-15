@@ -3,7 +3,7 @@
 
 Uso (desde la raíz del repo):
     pip install geopandas matplotlib
-    python3 plantillas/mapas-sig/hacer_mapa.py descargar            # baja los datos (~40 MB) a ~/.cache/mapas-sig
+    python3 plantillas/mapas-sig/hacer_mapa.py descargar            # baja los datos (~45 MB) a ~/.cache/mapas-sig
     python3 plantillas/mapas-sig/hacer_mapa.py peru_anp      --salida <carpeta>
     python3 plantillas/mapas-sig/hacer_mapa.py moquegua_casos --salida <carpeta>
     python3 plantillas/mapas-sig/hacer_mapa.py rnsiipg       --salida <carpeta>
@@ -31,7 +31,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.patches import Patch, FancyArrow, Rectangle  # noqa: E402
+from matplotlib.patches import ConnectionPatch, Patch, FancyArrow, Rectangle  # noqa: E402
 import pandas as pd  # noqa: E402
 from shapely.geometry import Point, box  # noqa: E402
 
@@ -43,6 +43,9 @@ PERUGEOPKG_COMMIT = "dde38f172e62292723a5567d413c3ced9f75f9d9"  # PaulESantos/pe
 PERUGEOPKG_RAW = f"https://raw.githubusercontent.com/PaulESantos/perugeopkg/{PERUGEOPKG_COMMIT}/"
 NATURAL_EARTH_RAW = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
 NE_ARCHIVOS = ["ne_10m_admin_0_countries.geojson"]
+# Departamentos con límite completo (para mapas de detalle). Agregar aquí los que haga falta, en minúsculas y sin tildes
+# tal como aparecen en metadata_peru_gpkg.csv de perugeopkg (p. ej. "la_libertad", "madre_de_dios").
+DEPARTAMENTOS_DETALLE = ["moquegua", "tacna", "arequipa", "puno"]
 
 FUENTES = {
     "anp": "SERNANP, límites de ANP, ACR, ACP y zonas reservadas; copia en GeoPackage de "
@@ -110,6 +113,8 @@ def descargar(datos=DATOS_POR_DEFECTO):
         if i % 50 == 0:
             print(f"  {i}/{len(filas)}")
     _bajar(PERUGEOPKG_RAW + "geo/nan_peru.gpkg", datos / "perugeopkg" / "geo" / "nan_peru.gpkg")
+    for d in DEPARTAMENTOS_DETALLE:  # límites completos (nan_peru está simplificado)
+        _bajar(PERUGEOPKG_RAW + f"geo/dep_{d}.gpkg", datos / "perugeopkg" / "geo" / f"dep_{d}.gpkg")
     for ne in NE_ARCHIVOS:
         _bajar(NATURAL_EARTH_RAW + ne, datos / "natural-earth" / ne)
     print("Datos listos en", datos)
@@ -143,7 +148,7 @@ def cargar_anp(datos=DATOS_POR_DEFECTO):
 def contar_anp(anp):
     """Cuenta áreas (no polígonos). Las 25 piezas de la RN Sistema de Islas, Islotes y Puntas Guaneras = 1 área."""
     archivos = anp.drop_duplicates("archivo").copy()
-    es_rnsiipg = archivos.archivo.str.match(r"rn_(isla|islote|punta)_")
+    es_rnsiipg = archivos.archivo.str.match(r"rn_(islas?|islote|punta)_")
     archivos.loc[es_rnsiipg, "archivo"] = "rn_sistema_islas_islotes_puntas_guaneras"
     archivos = archivos.drop_duplicates("archivo")
     nac = archivos[archivos.nivel == "nacional"]
@@ -158,6 +163,12 @@ def cargar_distritos(datos=DATOS_POR_DEFECTO):
     return gpd.read_file(Path(datos) / "perugeopkg" / "geo" / "nan_peru.gpkg")
 
 
+def cargar_departamentos_detalle(datos, nombres):
+    """Departamentos con límite completo (archivos dep_<nombre>.gpkg de perugeopkg), disueltos a un polígono."""
+    partes = [gpd.read_file(Path(datos) / "perugeopkg" / "geo" / f"dep_{n}.gpkg") for n in nombres]
+    return departamentos(pd.concat(partes, ignore_index=True))
+
+
 def departamentos(distritos):
     d = distritos[["departamento", "geometry"]].copy()
     d["geometry"] = d.geometry.make_valid().buffer(0)
@@ -169,14 +180,14 @@ def cargar_paises(datos=DATOS_POR_DEFECTO):
 
 
 # ---------------------------------------------------------------- elementos cartográficos
-def escala_grafica(ax, x0, y0, largo_km, tramos=4, alto=None, color=PIZARRA, tam=12):
+def escala_grafica(ax, x0, y0, largo_km, tramos=4, alto=None, color=PIZARRA, tam=12, etiqueta_media=True):
     """Escala gráfica en un mapa proyectado en metros; (x0, y0) = esquina inferior izquierda."""
     alto = alto or largo_km * 1000 * 0.04
     paso = largo_km * 1000 / tramos
     for i in range(tramos):
         ax.add_patch(Rectangle((x0 + i * paso, y0), paso, alto, facecolor=color if i % 2 == 0 else "white",
                                edgecolor=color, linewidth=0.8, zorder=20))
-    for i in (0, tramos // 2, tramos):
+    for i in ((0, tramos // 2, tramos) if etiqueta_media else (0, tramos)):
         km = largo_km * i / tramos
         txt = f"{km:g}" + (" km" if i == tramos else "")
         ax.text(x0 + i * paso, y0 + alto * 1.6, txt, ha="center", va="bottom", fontsize=tam, color=color, zorder=20)
@@ -214,7 +225,8 @@ def dibujar_anp(ax, anp, crs, simplificar_m=0, borde=0.25):
             continue
         col = COLOR_NIVEL[nivel]
         normal = sub[~sub.zona_reservada]
-        normal.plot(ax=ax, facecolor=col, edgecolor=col, linewidth=borde, zorder=z)
+        lw = borde * (2.5 if nivel == "privada" else 1)  # las ACP son pequeñas: borde más grueso para que se vean
+        normal.plot(ax=ax, facecolor=col, edgecolor=col, linewidth=lw, zorder=z)
         zr = sub[sub.zona_reservada]
         if not zr.empty:  # zonas reservadas: mismo verde, con trama
             zr.plot(ax=ax, facecolor=TIERRA, edgecolor=col, linewidth=borde, hatch="////", zorder=z)
@@ -252,6 +264,9 @@ def etiquetas_en_columna(ax, xy, textos, normal, separacion, desplazamiento, est
 def guardar(fig, salida, nombre):
     salida = Path(salida)
     salida.mkdir(parents=True, exist_ok=True)
+    for ax in fig.axes:  # geopandas pone «Easting [metre]» en los ejes proyectados
+        ax.set_xlabel("")
+        ax.set_ylabel("")
     fig.savefig(salida / f"{nombre}.png", dpi=300)
     fig.savefig(salida / f"{nombre}_150dpi.png", dpi=150)
     plt.close(fig)
@@ -271,7 +286,8 @@ PUNTOS = {
     "osmore": (-71.342582, -17.62225),
     # Moquegua (ciudad): Natural Earth populated places 1:10 m.
     "moquegua": (-70.939996, -17.189973),
-    # Volcán Huaynaputina: Global Volcanism Program, Smithsonian (volcán 354030): 16.608 S, 70.85 W.
+    # Volcán Huaynaputina: Global Volcanism Program, Smithsonian (volcán 354030): 16.608 S, 70.85 W. [SIN VERIFICAR: no se
+    # pudo abrir la fuente en la sesión del 2026-12-15; revisar]. Es solo la marca referencial de la propuesta de ACR (n.º 2).
     "huaynaputina": (-70.85, -16.608),
 }
 
@@ -300,12 +316,12 @@ def mapa_peru_anp(datos, salida):
     vecinos = paises[paises.ADM0_A3 != "PER"].clip(box(-90, -25, -60, 8)).to_crs(UTM18S)
 
     fig = plt.figure(figsize=(6.5, 6.5))
-    ax = fig.add_axes([0.01, 0.085, 0.98, 0.905])
+    ax = fig.add_axes([0.01, 0.115, 0.98, 0.875])
     xmin, ymin, xmax, ymax = dep.total_bounds
-    alto = (ymax - ymin) * 1.04
-    ancho = alto * 0.98 / 0.905  # mismo aspecto que los ejes
-    x1 = xmax + 40e3
-    marco(ax, x1 - ancho, x1, ymin - alto * 0.02, ymin - alto * 0.02 + alto)
+    alto = (ymax - ymin) * 1.05
+    ancho = alto * 0.98 / 0.875  # mismo aspecto que los ejes
+    x1 = xmax + 270e3  # espacio a la derecha para el nombre de Bolivia
+    marco(ax, x1 - ancho, x1, ymin - alto * 0.035, ymin - alto * 0.035 + alto)
 
     vecinos.plot(ax=ax, facecolor=VECINOS, edgecolor="white", linewidth=0.6, zorder=1)
     gpd.GeoSeries([peru], crs=UTM18S).plot(ax=ax, facecolor=TIERRA, edgecolor="none", zorder=2)
@@ -314,11 +330,13 @@ def mapa_peru_anp(datos, salida):
     gpd.GeoSeries([peru], crs=UTM18S).boundary.plot(ax=ax, color=PIZARRA, linewidth=0.8, zorder=9)
 
     # países y océano
-    for nombre, lon, lat in (("ECUADOR", -78.6, -1.2), ("COLOMBIA", -72.4, -1.0), ("BRASIL", -69.6, -7.6),
-                             ("BOLIVIA", -68.9, -14.6), ("CHILE", -69.6, -18.35)):
+    for nombre, lon, lat in (("ECUADOR", -78.6, -1.2), ("COLOMBIA", -72.4, -1.0), ("BRASIL", -69.2, -7.6),
+                             ("CHILE", -69.4, -18.45)):
         x, y = _proy(lon, lat, UTM18S)
         ax.text(x, y, nombre, ha="center", va="center", fontsize=12, color=SECUNDARIO, zorder=12)
-    x, y = _proy(-80.0, -8.4, UTM18S)
+    ax.text(ax.get_xlim()[1] - 15e3, _proy(-68, -13.4, UTM18S)[1], "BOLIVIA", ha="right", va="center", fontsize=12,
+            color=SECUNDARIO, zorder=12)
+    x, y = _proy(-80.6, -8.6, UTM18S)
     ax.text(x, y, "Océano\nPacífico", ha="center", va="center", fontsize=13, style="italic", color=SECUNDARIO)
 
     # Ilo, para enlazar con el caso
@@ -346,7 +364,8 @@ def mapa_peru_anp(datos, salida):
 
     nota_fuente(fig, "Fuente: SERNANP, límites de ANP (copia en GeoPackage de github.com/PaulESantos/perugeopkg, "
                      "versión del 01-04-2024, CC BY-SA 4.0); límites: INEI; países: Natural Earth. "
-                     "UTM 18S, WGS 84. Elaboración propia.", tam=10)
+                     "UTM 18S, WGS 84. Elaboración propia. Listado oficial SERNANP al 06-06-2025: 77 nacionales "
+                     "(incl. 8 zonas reservadas), 34 ACR y 141 ACP = 252.", tam=10)
     guardar(fig, salida, "mapa_peru_anp")
     return n
 
@@ -355,95 +374,98 @@ def mapa_peru_anp(datos, salida):
 def mapa_moquegua_casos(datos, salida):
     crs = UTM19S
     anp = cargar_anp(datos)
-    dist = cargar_distritos(datos)
-    dep = departamentos(dist).to_crs(crs)
+    # límites detallados (nan_peru está simplificado: la costa de Ilo sale recta)
+    det = cargar_departamentos_detalle(datos, ["moquegua", "tacna", "arequipa", "puno"]).to_crs(crs)
     paises = cargar_paises(datos)
     vecinos = paises[paises.ADM0_A3 != "PER"].clip(box(-75, -22, -65, -12)).to_crs(crs)
-    moq = dep[dep.departamento == "MOQUEGUA"]
-    ilo_prov = dist[(dist.departamento == "MOQUEGUA") & (dist.provincia == "ILO")].to_crs(crs)
+    moq = det[det.departamento == "MOQUEGUA"]
 
     fig = plt.figure(figsize=(6.5, 6.5))
-    ax = fig.add_axes([0.01, 0.075, 0.98, 0.915])
-    bx = moq.total_bounds
-    cx, cy = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
-    alto = (bx[3] - bx[1]) * 1.22
-    ancho = alto * 0.98 / 0.915
-    cx -= ancho * 0.06
-    cy -= alto * 0.02
+    pos_ax = [0.01, 0.085, 0.98, 0.905]
+    ax = fig.add_axes(pos_ax)
+    alto = 300e3
+    ancho = alto * (pos_ax[2] / pos_ax[3])
+    cx, cy = _proy(-71.33, -17.03, crs)
     marco(ax, cx - ancho / 2, cx + ancho / 2, cy - alto / 2, cy + alto / 2)
 
     vecinos.plot(ax=ax, facecolor=VECINOS, edgecolor="white", linewidth=0.8, zorder=1)
-    dep.plot(ax=ax, facecolor=VECINOS, edgecolor="white", linewidth=1.0, zorder=2)
+    det.plot(ax=ax, facecolor=VECINOS, edgecolor="white", linewidth=1.2, zorder=2)
     moq.plot(ax=ax, facecolor=TIERRA, edgecolor="none", zorder=3)
     dibujar_anp(ax, anp, crs, simplificar_m=30, borde=0.4)
     moq.boundary.plot(ax=ax, color=GRAFITO, linewidth=1.3, zorder=9)
 
-    def tx(lon, lat, texto, **kw):
+    def tx(eje, lon, lat, texto, **kw):
         x, y = _proy(lon, lat, crs)
         est = dict(ha="center", va="center", fontsize=12, color=SECUNDARIO, zorder=12)
         est.update(kw)
-        ax.text(x, y, texto, **est)
+        eje.text(x, y, texto, **est)
 
-    tx(-70.80, -16.95, "MOQUEGUA", fontsize=15, fontweight="bold", color=GRAFITO)
-    tx(-71.55, -16.20, "AREQUIPA")
-    tx(-70.15, -16.15, "PUNO")
-    tx(-70.30, -17.80, "TACNA")
-    tx(-71.85, -17.55, "Océano\nPacífico", fontsize=13, style="italic")
-    tx(-71.20, -16.30, "RN Salinas y\nAguada Blanca", fontsize=12, color=BOSQUE, ha="left")
-    tx(-69.95, -17.38, "ACR Vilacota\nMaure", fontsize=12, color=VIOLETA)
+    def burbuja(eje, x, y, k, color, tam=20):
+        eje.text(x, y, str(k), ha="center", va="center", fontsize=tam, fontweight="bold", color=color, zorder=26,
+                 bbox=dict(boxstyle="circle,pad=0.2", facecolor=PAPEL, edgecolor=color, linewidth=1.6))
 
-    # ciudad de Moquegua
+    tx(ax, -70.72, -16.98, "MOQUEGUA", fontsize=15, fontweight="bold", color=GRAFITO)
+    tx(ax, -72.15, -16.35, "AREQUIPA")
+    tx(ax, -69.98, -16.78, "PUNO")
+    tx(ax, -70.35, -17.95, "TACNA")
+    tx(ax, -71.75, -15.86, "RN Salinas y Aguada Blanca", color=BOSQUE, fontweight="bold",
+       bbox=dict(boxstyle="round,pad=0.15", facecolor=PAPEL, edgecolor="none", alpha=0.85))
+    tx(ax, -70.02, -17.74, "ACR Vilacota\nMaure", color=VIOLETA, fontweight="bold")
+    tx(ax, -72.45, -16.80, "Océano\nPacífico", fontsize=13, style="italic")
+
     x, y = _proy(*PUNTOS["moquegua"], crs)
-    ax.plot(x, y, "s", ms=5, mfc=GRAFITO, mec="white", mew=0.8, zorder=22)
-    ax.text(x + 5e3, y - 3e3, "Moquegua", ha="left", va="top", fontsize=12, color=GRAFITO, zorder=22)
-
-    def numero(x, y, k, color, dx=0, dy=0, tam=20):
-        ax.plot(x, y, "o", ms=8, mfc=color, mec="white", mew=1.2, zorder=23)
-        ax.text(x + dx, y + dy, str(k), ha="center", va="center", fontsize=tam, fontweight="bold", color=color,
-                zorder=24, bbox=dict(boxstyle="circle,pad=0.18", facecolor=PAPEL, edgecolor=color, linewidth=1.4))
+    ax.plot(x, y, "s", ms=5.5, mfc=GRAFITO, mec="white", mew=0.8, zorder=22)
+    ax.text(x + 4e3, y - 3e3, "Moquegua", ha="left", va="top", fontsize=12, color=GRAFITO, zorder=22)
 
     # 2: propuesta de ACR Huaynaputina–Pasto Grande (sin límites oficiales publicados → punto referencial)
     x, y = _proy(*PUNTOS["huaynaputina"], crs)
-    ax.plot(x, y, "^", ms=9, mfc=PIZARRA, mec="white", mew=0.8, zorder=22)
-    numero(x, y, 2, VIOLETA, dx=-17e3, dy=8e3)
-    ax.text(x + 6e3, y - 4e3, "Volcán\nHuaynaputina", ha="left", va="top", fontsize=12, color=PIZARRA, zorder=22)
+    ax.plot(x, y, "^", ms=10, mfc=PIZARRA, mec="white", mew=0.8, zorder=22)
+    burbuja(ax, x - 15e3, y + 8e3, 2, VIOLETA)
+    ax.text(x, y - 7e3, "Volcán Huaynaputina", ha="center", va="top", fontsize=12, color=PIZARRA, zorder=22)
 
     # recuadro del detalle de Ilo
-    dx0, dx1 = _proy(-71.47, -17.77, crs), _proy(-71.27, -17.575, crs)
-    ax.add_patch(Rectangle((dx0[0], dx0[1]), dx1[0] - dx0[0], dx1[1] - dx0[1], fill=False, edgecolor=GRAFITO,
-                           linewidth=1.0, zorder=25))
+    (dx0, dy0), (dx1, dy1) = _proy(-71.48, -17.80, crs), _proy(-71.25, -17.585, crs)
+    ax.add_patch(Rectangle((dx0, dy0), dx1 - dx0, dy1 - dy0, fill=False, edgecolor=GRAFITO, linewidth=1.1, zorder=25))
 
-    # ---- detalle de Ilo (recuadro en el océano)
-    axi = fig.add_axes([0.035, 0.105, 0.43, 0.40])
-    marco(axi, dx0[0], dx1[0], dx0[1], dx1[1])
-    for s in axi.spines.values():
-        s.set_linewidth(1.2)
-        s.set_edgecolor(GRAFITO)
-    dep.plot(ax=axi, facecolor=TIERRA, edgecolor="none", zorder=1)
-    ilo_prov.boundary.plot(ax=axi, color=LINEA, linewidth=0.6, zorder=2)
+    # ---- detalle de Ilo (en el océano, abajo a la izquierda)
+    pos_in = [0.035, 0.11, 0.40, 0.40]
+    axi = fig.add_axes(pos_in)
+    w = dx1 - dx0
+    h = w * (pos_in[3] / pos_in[2])
+    mx, my = (dx0 + dx1) / 2, (dy0 + dy1) / 2
+    marco(axi, mx - w / 2, mx + w / 2, my - h / 2, my + h / 2)
+    for sp in axi.spines.values():
+        sp.set_linewidth(1.3)
+        sp.set_edgecolor(GRAFITO)
+    det.plot(ax=axi, facecolor=TIERRA, edgecolor="none", zorder=1)
     dibujar_anp(axi, anp, crs, simplificar_m=0, borde=0.6)
+    axi.set_xlim(mx - w / 2, mx + w / 2)
+    axi.set_ylim(my - h / 2, my + h / 2)
 
     pc = anp[anp.archivo == "rn_punta_coles"].to_crs(crs).geometry.union_all()
-    px, py = pc.representative_point().x, pc.representative_point().y
-    axi.text(px - 2.2e3, py - 2.6e3, "1", ha="center", va="center", fontsize=22, fontweight="bold", color=BOSQUE,
-             zorder=24, bbox=dict(boxstyle="circle,pad=0.18", facecolor=PAPEL, edgecolor=BOSQUE, linewidth=1.4))
-    axi.text(px + 1.4e3, py - 3.4e3, "Punta Coles", ha="left", va="center", fontsize=12, color=BOSQUE, zorder=24)
+    c = pc.centroid
+    burbuja(axi, c.x - 6.5e3, c.y + 1.0e3, 1, BOSQUE, tam=22)
+    axi.text(c.x - 6.5e3, c.y - 1.6e3, "Punta Coles", ha="center", va="top", fontsize=13, color=BOSQUE,
+             fontweight="bold", zorder=24)
 
     x, y = _proy(*PUNTOS["ilo"], crs)
-    axi.plot(x, y, "o", ms=8, mfc=PIZARRA, mec="white", mew=1.2, zorder=23)
-    axi.text(x + 3.4e3, y - 1.6e3, "3", ha="center", va="center", fontsize=22, fontweight="bold", color=PIZARRA,
-             zorder=24, bbox=dict(boxstyle="circle,pad=0.18", facecolor=PAPEL, edgecolor=PIZARRA, linewidth=1.4))
-    axi.text(x + 5.6e3, y - 1.6e3, "Ilo", ha="left", va="center", fontsize=13, fontweight="bold", color=GRAFITO, zorder=24)
+    axi.plot(x, y, "o", ms=9, mfc=PIZARRA, mec="white", mew=1.3, zorder=23)
+    burbuja(axi, x + 3.3e3, y - 0.4e3, 3, PIZARRA, tam=22)
+    axi.text(x + 3.3e3, y - 3.0e3, "Ilo", ha="center", va="top", fontsize=14, fontweight="bold", color=GRAFITO,
+             zorder=24)
 
     x, y = _proy(*PUNTOS["osmore"], crs)
-    axi.plot(x, y, "o", ms=8, mfc=GRAFITO, mec="white", mew=1.2, zorder=23)
-    axi.text(x - 2.6e3, y + 1.4e3, "4", ha="center", va="center", fontsize=22, fontweight="bold", color=GRAFITO,
-             zorder=24, bbox=dict(boxstyle="circle,pad=0.18", facecolor=PAPEL, edgecolor=GRAFITO, linewidth=1.4))
-    axi.text(x - 2.6e3, y + 3.6e3, "Desembocadura\ndel Osmore", ha="center", va="bottom", fontsize=12,
+    axi.plot(x, y, "o", ms=9, mfc=GRAFITO, mec="white", mew=1.3, zorder=23)
+    burbuja(axi, x - 5.0e3, y + 0.6e3, 4, GRAFITO, tam=22)
+    axi.text(x - 2.0e3, y - 1.9e3, "Desembocadura\ndel río Osmore", ha="right", va="top", fontsize=12,
              color=GRAFITO, zorder=24)
-    escala_grafica(axi, dx0[0] + 1.0e3, dx0[1] + 1.0e3, 5, tramos=2, alto=0.35e3, tam=12)
-    ax.text(0.03, 0.515, "Detalle: Ilo", transform=ax.transAxes, fontsize=12, fontweight="bold", color=GRAFITO,
-            zorder=30)
+    for (xa, ya), (xb, yb) in (((dx0, dy1), (1, 1)), ((dx0, dy0), (1, 0))):  # líneas recuadro → detalle
+        fig.add_artist(ConnectionPatch(xyA=(xa, ya), coordsA=ax.transData, xyB=(xb, yb), coordsB=axi.transAxes,
+                                       color=GRAFITO, linewidth=0.7, zorder=24))
+    axi.text(0.97, 0.03, "Detalle: Ilo", transform=axi.transAxes, ha="right", va="bottom", fontsize=12,
+             fontweight="bold", color=GRAFITO, zorder=30)
+    ex0, ey0 = axi.get_xlim()[1] - 6.6e3, axi.get_ylim()[1] - 2.6e3
+    escala_grafica(axi, ex0, ey0, 5, tramos=2, alto=0.35e3, tam=12, etiqueta_media=False)
 
     # leyenda
     manejos = [
@@ -456,9 +478,9 @@ def mapa_moquegua_casos(datos, salida):
                     edgecolor=LINEA, framealpha=0.95, borderpad=0.6, labelspacing=0.4)
     ley.set_zorder(30)
     x0, y0 = ax.get_xlim()[0], ax.get_ylim()[0]
-    escala_grafica(ax, ax.get_xlim()[1] - ancho * 0.36, y0 + alto * 0.035, 50, tramos=2, alto=2.2e3)
+    escala_grafica(ax, ax.get_xlim()[1] - ancho * 0.40, y0 + alto * 0.035, 50, tramos=2, alto=2.2e3)
     flecha_norte(ax, ax.get_xlim()[1] - ancho * 0.06, y0 + alto * 0.04, alto * 0.06)
-    nota_fuente(fig, "Fuente: SERNANP (vía perugeopkg, 01-04-2024, CC BY-SA 4.0); INEI; Natural Earth; "
+    nota_fuente(fig, "Fuente: SERNANP (vía perugeopkg, 01-04-2024, CC BY-SA 4.0); límites: INEI; Natural Earth; "
                      "puntos: Wikimedia Commons/Wikidata y Smithsonian GVP. 2 = ubicación referencial "
                      "(propuesta sin límites publicados). UTM 19S.", tam=10)
     guardar(fig, salida, "mapa_moquegua_casos")
@@ -468,7 +490,7 @@ def mapa_moquegua_casos(datos, salida):
 def mapa_rnsiipg(datos, salida):
     crs = UTM18S
     anp = cargar_anp(datos)
-    r = anp[anp.archivo.str.match(r"rn_(isla|islote|punta)_")].copy()
+    r = anp[anp.archivo.str.match(r"rn_(islas?|islote|punta)_")].copy()
     r["clave"] = r.archivo.str[3:]
     faltan = set(RNSIIPG_CODIGOS) - set(r.clave)
     if faltan:
@@ -486,11 +508,12 @@ def mapa_rnsiipg(datos, salida):
     fig = plt.figure(figsize=(12, 6.75))
     ax = fig.add_axes([0.01, 0.075, 0.54, 0.915])
     xmin, ymin, xmax, ymax = r.total_bounds
-    alto = (ymax - ymin) * 1.10
-    ancho = alto * (0.54 * 12) / (0.915 * 6.75)
-    cy = (ymin + ymax) / 2
-    x1 = xmax + ancho * 0.30
-    marco(ax, x1 - ancho, x1, cy - alto / 2, cy + alto / 2)
+    aspecto = (0.54 * 12) / (0.915 * 6.75)  # ancho/alto de los ejes en pulgadas
+    ancho = max((xmax - xmin) * 1.75, (ymax - ymin) * 1.12 * aspecto)  # deja sitio a las etiquetas (oeste)
+    alto = ancho / aspecto
+    izq = xmin - ancho * 0.30
+    cy = (ymin + ymax) / 2 - alto * 0.01
+    marco(ax, izq, izq + ancho, cy - alto / 2, cy + alto / 2)
     vecinos.plot(ax=ax, facecolor=VECINOS, edgecolor="white", linewidth=0.6, zorder=1)
     gpd.GeoSeries([peru], crs=crs).plot(ax=ax, facecolor=TIERRA, edgecolor=PIZARRA, linewidth=0.7, zorder=2)
     dep.boundary.plot(ax=ax, color=LINEA, linewidth=0.4, zorder=3)
@@ -504,36 +527,38 @@ def mapa_rnsiipg(datos, salida):
     sep = alto / (0.915 * 6.75) * 0.205  # ~0,2 in entre etiquetas
     etiquetas_en_columna(ax, cent, list(r.codigo), normal=(-0.83, -0.56), separacion=sep,
                          desplazamiento=ancho * 0.11, estilos=estilos)
-    x, y = _proy(-79.2, -15.6, crs)
-    ax.text(x, y, "Océano Pacífico", ha="center", va="center", fontsize=13, style="italic", color=SECUNDARIO)
+    ax.text(0.17, 0.20, "Océano\nPacífico", transform=ax.transAxes, ha="center", va="center", fontsize=13,
+            style="italic", color=SECUNDARIO)
     x, y = _proy(-73.2, -9.0, crs)
     ax.text(x, y, "PERÚ", ha="center", va="center", fontsize=15, fontweight="bold", color=PIZARRA, zorder=12)
     x0, y0 = ax.get_xlim()[0], ax.get_ylim()[0]
-    escala_grafica(ax, x0 + ancho * 0.05, y0 + alto * 0.04, 200, tramos=2, alto=9e3)
+    escala_grafica(ax, x0 + ancho * 0.05, y0 + alto * 0.04, 200, tramos=2, alto=9e3, etiqueta_media=False)
     flecha_norte(ax, x0 + ancho * 0.08, ax.get_ylim()[1] - alto * 0.13, alto * 0.065)
 
-    # lista al costado
-    fig.text(0.585, 0.955, "Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras",
-             fontsize=15, fontweight="bold", color=GRAFITO, va="top")
-    fig.text(0.585, 0.905, "33 sitios en 25 sectores; cada uno con 2 millas de mar alrededor",
+    # lista al costado (números del mapa → nombre del sitio)
+    fig.text(0.585, 0.965, "Reserva Nacional Sistema de Islas,\nIslotes y Puntas Guaneras (RNSIIPG)",
+             fontsize=15, fontweight="bold", color=GRAFITO, va="top", linespacing=1.05)
+    fig.text(0.585, 0.865, "33 sitios (22 islas e islotes, 11 puntas) en 25 sectores",
              fontsize=12, color=SECUNDARIO, va="top")
     filas = list(zip(r.codigo, r.clave))
-    nombres = anp[anp.archivo.str.match(r"rn_(isla|islote|punta)_")].drop_duplicates("archivo")
+    nombres = anp[anp.archivo.str.match(r"rn_(islas?|islote|punta)_")].drop_duplicates("archivo")
     nombre_de = dict(zip(nombres.archivo.str[3:], nombres.nombre))
+    cortos = {", Isla Huampanú e Isla Mazorca": ",\nI. Huampanú e I. Mazorca", " e Islotes Palominos": "\ne Islotes Palominos",
+              " Norte, Centro y Sur": " N., C. y S.", " Norte y Guañape Sur": " N. y S."}
     mitad = math.ceil(len(filas) / 2)
-    for k, (cod, clave) in enumerate(filas):
-        col, fila = divmod(k, mitad)
-        x = 0.585 + col * 0.21
-        y = 0.845 - fila * 0.058
-        es_coles = cod == "33"
-        c = BOSQUE if es_coles else GRAFITO
-        fig.text(x, y, cod, fontsize=12, fontweight="bold", color=BOSQUE if es_coles else PIZARRA, va="top")
-        nombre = nombre_de.get(clave, clave)
-        nombre = nombre.replace(", Isla Huampanú e Isla Mazorca", ",\nHuampanú y Mazorca")
-        nombre = nombre.replace(" e Islotes Palominos", " y\nPalominos").replace(" Norte, Centro y Sur", " N., C. y S.")
-        nombre = nombre.replace(" Norte y Guañape Sur", " N. y S.")
-        fig.text(x + 0.042, y, nombre, fontsize=12, color=c, va="top", linespacing=1.0,
-                 fontweight="bold" if es_coles else "normal")
+    linea = 0.0305  # alto de una línea de 12 pt en fracción de figura (6,75 in)
+    for col in (0, 1):
+        x = 0.585 + col * 0.215
+        y = 0.80
+        for cod, clave in filas[col * mitad:(col + 1) * mitad]:
+            es_coles = cod == "33"
+            nombre = nombre_de.get(clave, clave)
+            for k, v in cortos.items():
+                nombre = nombre.replace(k, v)
+            fig.text(x, y, cod, fontsize=12, fontweight="bold", color=BOSQUE if es_coles else PIZARRA, va="top")
+            fig.text(x + 0.045, y, nombre, fontsize=12, color=BOSQUE if es_coles else GRAFITO, va="top",
+                     linespacing=1.0, fontweight="bold" if es_coles else "normal")
+            y -= linea * (nombre.count("\n") + 1) + 0.022
     nota_fuente(fig, "Fuente: SERNANP, límites de la RNSIIPG (vía github.com/PaulESantos/perugeopkg, 01-04-2024, CC BY-SA 4.0); "
                      "numeración: códigos SERNANP RN13.01–RN13.33; límites: INEI; países: Natural Earth. UTM 18S. Elaboración propia.",
                 tam=10)

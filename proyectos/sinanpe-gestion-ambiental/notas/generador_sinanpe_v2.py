@@ -254,11 +254,11 @@ text(s, 6.65, 2.5, 6.3, 1.5, [["Nacionales, regionales y privadas suman ", ("252
                               " y cubren unos ", ("30 millones de hectáreas", {"bold": True, "color": rgb(t["a1"])}), " del país."]], size=21, color=rgb(t["txt"]), line=1.1)
 ley = next((k for k in ("constitucion_peru.jpg", "el_peruano.jpg", "congreso_peru.jpg") if os.path.exists(os.path.join(FOT, k))), None)
 if ley:
-    foto(s, ley, 6.65, 4.1, 2.6, 2.4, focus=(0.5, 0.45))
-    text(s, 9.45, 4.15, 3.5, 2.3, [[("Una sola ley las integra", {"bold": True, "color": rgb(t["tit"])})], ["Ley N.º 26834, Ley de Áreas Naturales Protegidas (1997)"]], size=19, color=rgb(t["txt"]))
+    foto(s, ley, 6.65, 3.85, 2.75, 2.75, focus=(0.5, 0.45))
+    text(s, 9.6, 3.9, 3.4, 2.6, [[("Una sola ley las integra", {"bold": True, "color": rgb(t["tit"])})], ["Ley N.º 26834, Ley de Áreas Naturales Protegidas (1997)"]], size=19, color=rgb(t["txt"]))
 else:
-    foto(s, "manu.jpg", 6.65, 4.1, 2.6, 2.4)
-    text(s, 9.45, 4.15, 3.5, 2.3, [[("Una sola ley las integra", {"bold": True, "color": rgb(t["tit"])})], ["Ley N.º 26834, Ley de Áreas Naturales Protegidas (1997)"]], size=19, color=rgb(t["txt"]))
+    foto(s, "manu.jpg", 6.65, 3.85, 2.75, 2.75)
+    text(s, 9.6, 3.9, 3.4, 2.6, [[("Una sola ley las integra", {"bold": True, "color": rgb(t["tit"])})], ["Ley N.º 26834, Ley de Áreas Naturales Protegidas (1997)"]], size=19, color=rgb(t["txt"]))
 cita(s, t, "(SERNANP, 2025b)" + (" Mapa: elaboración propia; fuentes en material-de-apoyo/mapas/FUENTES.md." if m else ""), x=6.65, y=6.65, w=6.3, size=12)
 if ley: nota(s, t, 6.65, 6.95, 6.3, CRED.get(ley, "") + ".", size=11)
 notes(s, "DECIR: Señalar el mapa: cada mancha es un área protegida; el color dice quién la administra (nacional, regional o privada). En total son 252 áreas y unos 30 millones de hectáreas (listado SERNANP al 6 de junio de 2025). Todas se rigen por una sola ley, la 26834. PREGUNTA: ¿Todas las administra el Estado? R: No; las ACP las administra su propietario.")
@@ -457,12 +457,12 @@ casos = [("lobos_ilo.jpg", "Nacional · Punta Coles", "Ya protegida; la gestiona
 if m:
     rect(s, 0, 0.96, 6.3, 6.54, "#FFFFFF"); encajar(s, m, 0.1, 1.02, 6.1, 6.4)
     for i, (im, a, b) in enumerate(casos):
-        y = 2.5 + i * 1.08
+        y = 2.88 + i * 0.98
         text(s, 6.65, y - 0.05, 0.6, 0.9, str(i + 1), size=40, bold=True, color=rgb(t["a1"]))
-        foto(s, im, 7.25, y, 1.45, 0.92)
+        foto(s, im, 7.25, y, 1.45, 0.86)
         text(s, 8.85, y, 4.2, 0.45, a, size=19, bold=True, color=rgb(t["tit"]))
         text(s, 8.85, y + 0.45, 4.2, 0.45, b, size=16, color=rgb(t["txt"]))
-    nota(s, t, 6.65, 6.85, 6.4, "Mapa: elaboración propia (fuentes en material-de-apoyo/mapas/FUENTES.md). Fotos: Wikimedia Commons y propias.", size=11)
+    nota(s, t, 6.65, 6.93, 6.4, "Mapa: elaboración propia (fuentes en material-de-apoyo/mapas/FUENTES.md). Fotos: Wikimedia Commons y propias.", size=11)
 else:
     for i, (im, a, b) in enumerate(casos):
         x = 0.55 + i * 3.18
@@ -473,22 +473,22 @@ else:
     nota(s, t, 0.55, 6.6, 12.2, "Fotografías: " + cr("lobos_ilo.jpg", "tara_tacahuay.jpg", "malecon_ilo.jpg") + " La cuarta es propia del grupo de monitoreo (4 de diciembre de 2026).", size=12)
 notes(s, "DECIR: Señalar los números en el mapa. 1 Punta Coles (nacional), 2 las lomas y Pasto Grande (regional, en trámite), 3 Ilo (local), 4 la desembocadura del Osmore (sin protección). En cada caso voy a responder: qué pasos se siguieron, quién lo autorizó y quién lo gestiona hoy.")
 
-# 19. OCÉANO – la reserva es mar
+# 19. OCÉANO – la reserva es mar (mapa SIG de los 33 sitios)
 s, t = nueva("oceano")
 m = mapa("mapa_rnsiipg.png")
+titulo(s, t, "El mar frente a Ilo es parte de una reserva nacional", "Caso nacional · el mar", w=12.2)
 if m:
-    rect(s, 7.1, 0.96, 6.233, 5.6, "#F5F4F0"); encajar(s, m, 7.15, 1.0, 6.13, 5.5)
+    pic = encajar(s, m, 0.45, 2.3, 8.75, 4.95, alinear="izq")
+    tx = 9.45
 else:
-    foto(s, "lobos_ilo.jpg", 7.1, 0.96, 6.233, 5.6, focus=(0.5, 0.5))
-titulo(s, t, "El mar frente a Ilo es parte de una reserva nacional", "Caso nacional · el mar", w=6.3)
-text(s, 0.55, 2.6, 6.3, 3.5, [["Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras: ", ("140 833 ha", {"bold": True, "color": rgb(t["a1"])}), "."],
-                              ["Son ", ("33 sitios", {"bold": True, "color": rgb(t["a1"])}), " en toda la costa: 22 islas e islotes y 11 puntas guaneras."],
-                              ["También protege ", ("2 millas de mar", {"bold": True, "color": rgb(t["a1"])}), " alrededor de cada isla y punta."],
-                              [("Punta Coles es una de las 11 puntas.", {"bold": True, "color": BLANCO})]], size=21, color=rgb(t["txt"]), line=1.15)
-for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(12)
-text(s, 0.55, 6.72, 6.8, 0.3, "(D. S. N.º 024-2009-MINAM, 2009; SERNANP, s. f.-b)", size=13, color=rgb(t["sec"]))
-text(s, 7.2, 6.62, 6.0, 0.3, ("Mapa: elaboración propia (material-de-apoyo/mapas/FUENTES.md)." if m else "Lobos marinos chuscos en Ilo. " + CRED["lobos_ilo.jpg"] + "."), size=12, color=rgb(t["sec"]))
-notes(s, "DECIR: Punta Coles no es una reserva sola: es un sector de una reserva nacional que abarca 33 sitios (22 islas e islotes y 11 puntas) y el mar de 2 millas alrededor, 140 833 ha en total. [SIN VERIFICAR la superficie propia del sector Punta Coles.]")
+    foto(s, "lobos_ilo.jpg", 7.1, 2.3, 6.233, 4.3); tx = 0.55
+text(s, tx, 2.35, 3.6, 4.4, [["Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras: ", ("140 833 ha", {"bold": True, "color": rgb(t["a1"])}), "."],
+                             ["Son ", ("33 sitios", {"bold": True, "color": rgb(t["a1"])}), ": 22 islas e islotes y 11 puntas guaneras."],
+                             ["Protege también ", ("2 millas de mar", {"bold": True, "color": rgb(t["a1"])}), " alrededor de cada sitio."],
+                             [("Punta Coles es el sitio 33: 3 365 ha con su mar.", {"bold": True, "color": BLANCO})]], size=19, color=rgb(t["txt"]), line=1.1)
+for p_ in s.shapes[-1].text_frame.paragraphs: p_.space_after = Pt(10)
+text(s, tx, 6.85, 3.8, 0.3, "(D. S. N.º 024-2009-MINAM; SERNANP, s. f.-b)", size=12, color=rgb(t["sec"]))
+notes(s, "DECIR: Señalar el mapa: cada punto es un sitio de la misma reserva nacional; son 33 (22 islas e islotes y 11 puntas) agrupados en 25 sectores, con el mar de 2 millas alrededor: 140 833 ha en total. El 33 es Punta Coles, frente a Ilo: 3 365 ha contando su mar (superficie medida del polígono del SERNANP). Mapa: elaboración propia con límites del SERNANP (copia de abril de 2024).")
 
 # 20. GUANERA – fauna
 s, t = nueva("guanera")
