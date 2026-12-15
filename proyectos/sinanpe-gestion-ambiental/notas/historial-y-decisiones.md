@@ -49,3 +49,18 @@ description: Deck SINANPE de sbx (Gestión Ambiental): estructura, caso de aves,
     - las etapas exactas de la R. P. E. 149-2025;
     - los n.º del Plan Maestro 2026 y de la resolución de PRODUCE;
     - si el sector Osmore del ACR incluye la desembocadura.
+- v2 final (Daniel, 15 dic 2026): 40 diapositivas.
+  - Pedido de Daniel: «menos IA, más visual». Se quitaron las tarjetas de cifras y los rectángulos verdes, y se cambió la paleta a «Grafito y bosque» (sin azul ni naranja).
+  - Mapas SIG reales: polígonos del SERNANP vía perugeopkg, CC BY-SA 4.0. Con ellos se verificaron las 3 365 ha de Punta Coles (sitio 33, incluye su mar).
+  - Diap. 3: la ley se muestra con la foto de la Constitución y la de El Peruano (art. 109).
+  - Diap. 20: fotos de especies (lobo, guanay, piquero, pingüino) de Wikimedia; no son de Punta Coles.
+  - Diap. 34: video de 30 s.
+  - Diap. 35–36: balotario.
+  - Diap. 40: créditos de fotos (no cabían en las referencias).
+  - Chaparrí se corrigió a R. M. 134-2001-AG.
+  - Se añadieron la Ley 32099 (humedales, 2024) y el D. S. 002-2025-MINAM.
+  - Sigue [SIN VERIFICAR]:
+    - si la Ley 32099 derogó el D. S. 006-2021-MINAM;
+    - la coordenada del Huaynaputina en el mapa;
+    - las etapas de la R. P. E. 149-2025;
+    - el año de 3 fotos (s. f.).

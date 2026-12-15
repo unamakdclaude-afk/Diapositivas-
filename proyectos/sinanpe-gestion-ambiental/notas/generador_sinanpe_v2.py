@@ -255,12 +255,14 @@ text(s, 6.65, 2.5, 6.3, 1.5, [["Nacionales, regionales y privadas suman ", ("252
 ley = next((k for k in ("constitucion_peru.jpg", "el_peruano.jpg", "congreso_peru.jpg") if os.path.exists(os.path.join(FOT, k))), None)
 if ley:
     foto(s, ley, 6.65, 3.85, 2.75, 2.75, focus=(0.5, 0.45))
-    text(s, 9.6, 3.9, 3.4, 2.6, [[("Una sola ley las integra", {"bold": True, "color": rgb(t["tit"])})], ["Ley N.º 26834, Ley de Áreas Naturales Protegidas (1997)"]], size=19, color=rgb(t["txt"]))
+    text(s, 9.6, 3.8, 3.4, 1.5, [[("Una sola ley las integra", {"bold": True, "color": rgb(t["tit"])})], ["Ley N.º 26834, Ley de Áreas Naturales Protegidas (1997)"]], size=18, color=rgb(t["txt"]))
+    if os.path.exists(os.path.join(FOT, "el_peruano.jpg")) and ley != "el_peruano.jpg":
+        foto(s, "el_peruano.jpg", 9.6, 5.3, 3.4, 1.3, focus=(0.5, 0.5))
+        text(s, 9.6, 5.0, 3.4, 0.3, "Rige al publicarse en El Peruano", size=13, italic=True, color=rgb(t["sec"]))
 else:
     foto(s, "manu.jpg", 6.65, 3.85, 2.75, 2.75)
     text(s, 9.6, 3.9, 3.4, 2.6, [[("Una sola ley las integra", {"bold": True, "color": rgb(t["tit"])})], ["Ley N.º 26834, Ley de Áreas Naturales Protegidas (1997)"]], size=19, color=rgb(t["txt"]))
-cita(s, t, "(SERNANP, 2025b)" + (" Mapa: elaboración propia; fuentes en material-de-apoyo/mapas/FUENTES.md." if m else ""), x=6.65, y=6.65, w=6.3, size=12)
-if ley: nota(s, t, 6.65, 6.95, 6.3, CRED.get(ley, "") + ".", size=11)
+cita(s, t, "(SERNANP, 2025b; Constitución Política del Perú, 1993, art. 109). Fotos: " + (cr(ley, "el_peruano.jpg") if ley and ley != "el_peruano.jpg" and "el_peruano.jpg" in CRED else (CRED.get(ley, "") + "." if ley else "")), x=6.65, y=6.7, w=6.3, size=12)
 notes(s, "DECIR: Señalar el mapa: cada mancha es un área protegida; el color dice quién la administra (nacional, regional o privada). En total son 252 áreas y unos 30 millones de hectáreas (listado SERNANP al 6 de junio de 2025). Todas se rigen por una sola ley, la 26834. PREGUNTA: ¿Todas las administra el Estado? R: No; las ACP las administra su propietario.")
 
 # 4. Jerarquía de normas – pirámide a lo ancho
@@ -493,14 +495,16 @@ notes(s, "DECIR: Señalar el mapa: cada punto es un sitio de la misma reserva na
 # 20. GUANERA – fauna
 s, t = nueva("guanera")
 titulo(s, t, "Punta Coles protege mucho más que lobos", "Caso nacional · Punta Coles")
-foto(s, "lobos_ilo.jpg", 0.55, 2.45, 3.0, 3.9, focus=(0.45, 0.5)); foto(s, "pelicano_osmore.jpg", 3.7, 2.45, 3.0, 3.9, focus=(0.5, 0.5))
-text(s, 0.65, 5.85, 2.9, 0.4, "Lobo chusco", size=17, bold=True, color=BLANCO); text(s, 3.8, 5.85, 2.9, 0.4, "Pelícano peruano", size=17, bold=True, color=BLANCO)
+for k_, (im_, et_) in enumerate([("lobos_ilo.jpg", "Lobo chusco"), ("guanay.jpg", "Guanay"), ("piquero.jpg", "Piquero peruano"), ("pinguino_humboldt.jpg", "Pingüino de Humboldt")]):
+    x_ = 0.55 + (k_ % 2) * 3.15; y_ = 2.4 + (k_ // 2) * 1.85
+    foto(s, im_, x_, y_, 3.0, 1.45, focus=(0.5, 0.45))
+    text(s, x_, y_ + 1.46, 3.0, 0.36, et_, size=15, bold=True, color=rgb(t["tit"]))
 text(s, 7.0, 2.45, 5.8, 0.6, [[("Tabla 2", {"bold": True})], [("Fauna registrada en Punta Coles", {"italic": True})]], size=16, color=rgb(t["txt"]))
 tabla(s, t, 7.0, 3.1, 5.8, [["Grupo", "Especies"], ["Mamíferos", "Lobo chusco, lobo fino, nutria marina (chungungo)"],
       ["Aves guaneras", "Guanay, piquero, pelícano peruano"], ["Otras aves", "Pingüino de Humboldt, gaviota peruana"],
       ["Visitantes", "Elefante marino, lobo fino de Juan Fernández"]], [1.75, 4.05], size=16, alto=0.6)
 nota(s, t, 7.0, 6.2, 5.8, "Las aves guaneras producen el guano de isla. Elaboración propia con base en SERNANP (s. f.-b).", size=13)
-nota(s, t, 0.55, 6.45, 6.2, "Fotos: " + CRED["lobos_ilo.jpg"] + "; pelícano: foto propia del grupo (4/12/2026).", size=12)
+nota(s, t, 0.55, 6.05, 6.2, "Fotos (especies; guanay y piquero en Islas Ballestas, pingüino en Chiloé): " + cr("lobos_ilo.jpg", "guanay.jpg", "piquero.jpg", "pinguino_humboldt.jpg"), size=12)
 notes(s, "DECIR: Más de 5 000 lobos chuscos según SERNANP; además aves guaneras, pingüino de Humboldt y nutria marina. Las aves guaneras explican la historia del lugar: era una punta guanera antes de ser reserva. (Se retiró el dato de 3 700 lobos finos porque no se pudo verificar.)")
 
 # 21. GUANERA – cómo llegó a ser reserva (pasos con flechas grandes)
@@ -531,9 +535,9 @@ for (x, y, a, b) in rad:
     text(s, x + 0.15, y + 0.72, 3.5, 0.8, b, size=16, color=rgb(t["txt"]))
 flecha(s, 4.38, 2.9, 0.55, 0.65, "#4A4F55"); flecha(s, 8.4, 2.9, 0.55, 0.65, "#4A4F55")
 flecha(s, 4.38, 4.95, 0.55, 0.65, "#4A4F55"); flecha(s, 8.4, 4.95, 0.55, 0.65, "#4A4F55")
-foto(s, "lobos_ilo.jpg", 4.9, 4.95, 3.5, 1.5, focus=(0.5, 0.3))
+foto(s, "pelicanos_puerto_ilo.jpg", 4.9, 4.95, 3.5, 1.4, focus=(0.5, 0.5))
 text(s, 4.9, 2.4, 3.5, 0.9, "PRODUCE fija reglas para el erizo dentro de la reserva (2023)", size=15, italic=True, color=rgb(t["sec"]), align=PP_ALIGN.CENTER)
-cita(s, t, "R. P. E. N.º 102-2026-SERNANP/PE (Plan Maestro); R. J. N.º 020-2014-SERNANP-RNSIIPG; Actualidad Ambiental (2019); Andina (2021); R. M. N.º 254-2023-PRODUCE.", y=6.6, size=13)
+cita(s, t, "R. P. E. N.º 102-2026-SERNANP/PE (Plan Maestro); R. J. N.º 020-2014-SERNANP-RNSIIPG; Actualidad Ambiental (2019); Andina (2021); R. M. N.º 254-2023-PRODUCE. Foto: " + CRED["pelicanos_puerto_ilo.jpg"] + ", puerto de Ilo.", y=6.42, size=12)
 notes(s, "DECIR: El SERNANP gestiona con dos instrumentos (Plan Maestro de toda la reserva y Plan de Sitio de Punta Coles) y con acuerdos con quienes usan el lugar: los pescadores artesanales de Ilo (acuerdo de conservación de 2019) y cinco operadores turísticos de Moquegua (contratos de 2021). PRODUCE regula recursos como el erizo. [SIN VERIFICAR: número exacto de la resolución del Plan Maestro 2026–2031 y de la de PRODUCE; si existe comité de gestión con actores de Ilo.]")
 
 # 23. REGIÓN – dos ACR en camino
@@ -739,7 +743,7 @@ refs = [
  "Andina. (2021, 13 de diciembre). Sernanp y operadores turísticos de Ilo promueven formalización de turismo en Punta Coles. https://andina.pe/agencia/noticia-sernanp-y-operadores-turisticos-ilo-promueven-formalizacion-turismo-punta-coles-873240.aspx",
  "Actualidad Ambiental. (2019). Moquegua: Pescadores artesanales y Sernanp suscriben acuerdo de conservación. https://www.actualidadambiental.pe/?p=54056",
  "Conservación Amazónica–ACCA. (2026, 14 de octubre). Moquegua avanza hacia la creación del Área de Conservación Regional Lomas y Desierto Costero. https://acca.org.pe/moquegua-avanza-hacia-la-creacion-del-area-de-conservacion-regional-lomas-y-desierto-costero/",
- "Constitución Política del Perú. (1993). Artículos 51 y 68.",
+ "Constitución Política del Perú. (1993). Artículos 51, 68 y 109.",
  "Decreto Legislativo N.º 1013. (2008). Ley de Creación, Organización y Funciones del Ministerio del Ambiente.",
  "Decreto Supremo N.º 004-2014-MINAGRI. (2014). Actualización de la lista de especies amenazadas de fauna silvestre.",
  "Decreto Supremo N.º 004-2015-MINAM. (2015). Estrategia Nacional de Humedales.",
@@ -771,13 +775,24 @@ refs = [
  "Servicio Nacional de Áreas Naturales Protegidas por el Estado. (2025b). Listado de áreas naturales protegidas [al 6 de junio de 2025]. https://cdn.www.gob.pe/uploads/document/file/2622831/2560580-listado-anp-06-06-2025.pdf",
  "Tribunal Constitucional. (2017). Sentencia del Expediente N.º 03932-2015-PA/TC. https://www.tc.gob.pe/jurisprudencia/2017/03932-2015-AA.pdf",
 ]
-fotos_refs = ["Fotografías (Wikimedia Commons): " + "; ".join(sorted(set(v for k, v in CRED.items() if "propia" not in v))) + "."]
-bloques = [refs[:11], refs[11:22], refs[22:] + fotos_refs]
+fotos_refs = sorted(set(v for k, v in CRED.items() if "propia" not in v))
+bloques = [refs[:11], refs[11:22], refs[22:]]
 for k, bl in enumerate(bloques):
     s, t = nueva("inst")
     titulo(s, t, "Referencias" + ("" if k == 0 else " (cont.)"))
     text(s, 0.55, 1.95, 12.2, 5.1, [[r] for r in bl], size=13.5, color=rgb(t["txt"]), line=1.0)
     for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(5)
     notes(s, "Referencias en APA 7. Las marcadas [SIN VERIFICAR] en la guía no deben leerse como hecho.")
+# Créditos de fotografías (Wikimedia Commons) en dos columnas
+s, t = nueva("inst")
+titulo(s, t, "Créditos de las fotografías")
+tercio = (len(fotos_refs) + 2) // 3
+for c_, grupo in enumerate([fotos_refs[:tercio], fotos_refs[tercio:2 * tercio], fotos_refs[2 * tercio:]]):
+    text(s, 0.55 + c_ * 4.1, 1.9, 4.0, 3.0, [[r] for r in grupo], size=12.5, color=rgb(t["txt"]), line=1.0)
+    for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(3)
+for k_, im_ in enumerate(["manu.jpg", "vicunas.jpg", "lachay.jpg", "isla_guanera.jpg", "guanay_colonia.jpg", "pelicanos_puerto_ilo.jpg", "tara_tacahuay.jpg", "malecon_ilo.jpg"]):
+    foto(s, im_, 0.55 + k_ * 1.54, 4.45, 1.46, 2.3, focus=(0.5, 0.5))
+cita(s, t, "Todas de Wikimedia Commons, con la licencia indicada. Las fotos del humedal del Osmore son propias del grupo de monitoreo de aves (2026). Mapas: elaboración propia (SERNANP, INEI, Natural Earth).", y=6.9, w=12.2, size=12)
+notes(s, "Créditos de las fotos usadas en el deck (archivo CREDITOS.json en material-de-apoyo/fotos-deck).")
 
 prs.save(OUT); print("OK", OUT, len(prs.slides), "diapositivas")

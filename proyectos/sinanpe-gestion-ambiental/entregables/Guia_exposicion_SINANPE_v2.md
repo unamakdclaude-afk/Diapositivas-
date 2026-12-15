@@ -1,4 +1,4 @@
-# Guía de exposición y de estudio – SINANPE v2 (38 diapositivas)
+# Guía de exposición y de estudio – SINANPE v2 (40 diapositivas)
 
 Curso: Gestión Ambiental (UNAM, Ilo) · Docente: Milko Raúl Rivera Campano · Expositor: Daniel Paul Pinto Sotomayor.
 Deck: generado por `notas/generador_sinanpe_v2.py` (33 diapositivas de contenido + 2 de balotario + 3 de referencias).
@@ -70,7 +70,7 @@ Tiempo total estimado: **unos 27 minutos** (sin contar preguntas). Si te dan 15 
 
 **2. Divisoria Parte I (15 s).** «Primero, el marco: cuántas áreas hay, qué normas las sostienen y qué le toca a cada nivel de gobierno.» *Recortar:* pasarla sin hablar.
 
-**3. El Perú protege 252 áreas (45 s).** «El Perú tiene 252 áreas naturales protegidas, con unos 30 millones de hectáreas. Todas se rigen por una sola ley, la Ley 26834 de Áreas Naturales Protegidas, de 1997. El dato es del listado oficial del SERNANP al 6 de junio de 2025. Ojo: no todas las administra el Estado; las privadas las administra su dueño.» *Recortar:* decir solo «252 áreas, una ley».
+**3. El Perú protege 252 áreas (45 s).** Señalar el mapa SIG: cada mancha es un área; verde = nacional, violeta = regional, verde claro = privada (el mapa usa los límites de abril de 2024: 248 áreas; el listado oficial de 2025 suma 252). Luego señalar la foto de la Constitución y la de El Peruano. «El Perú tiene 252 áreas naturales protegidas, con unos 30 millones de hectáreas. Todas se rigen por una sola ley, la Ley 26834 de Áreas Naturales Protegidas, de 1997. El dato es del listado oficial del SERNANP al 6 de junio de 2025. Ojo: no todas las administra el Estado; las privadas las administra su dueño. Y toda norma rige desde que se publica en el diario oficial El Peruano (Constitución, art. 109).» *Recortar:* decir solo «252 áreas, una ley».
 
 **4. Jerarquía de normas (1 min).** «Las normas se leen de arriba abajo. Arriba, la Constitución: su artículo 68 obliga al Estado a promover la conservación de las ANP. Luego las leyes que reparten funciones; después los decretos supremos que las reglamentan; y abajo las resoluciones que aplican todo a cada área, por ejemplo la que reconoce un ACP o aprueba un plan maestro. Una norma de abajo no puede contradecir a una de arriba (art. 51 de la Constitución): por eso una ordenanza municipal no puede ir contra la Ley 26834.» *Recortar:* solo la última frase.
 
@@ -104,11 +104,11 @@ Tiempo total estimado: **unos 27 minutos** (sin contar preguntas). Si te dan 15 
 
 **17. Divisoria Parte III (15 s).** «Ahora todo lo anterior aplicado a nuestra provincia: un caso nacional, uno regional, uno local y uno extra con datos propios.»
 
-**18. Ilo tiene un caso en cada nivel (30 s).** «El recorrido va de lo más protegido a lo que no tiene protección. En cada caso voy a responder tres preguntas: qué pasos se siguieron, quién lo autorizó y quién lo gestiona hoy.» *Recortar:* nada; es el mapa de la Parte III.
+**18. Ilo tiene un caso en cada nivel (30 s).** Señalar en el mapa de Moquegua los números 1–4. «El recorrido va de lo más protegido a lo que no tiene protección. En cada caso voy a responder tres preguntas: qué pasos se siguieron, quién lo autorizó y quién lo gestiona hoy.» *Recortar:* nada; es el mapa de la Parte III.
 
-**19. El mar frente a Ilo es parte de una reserva nacional (45 s).** «Punta Coles no es una reserva sola: es uno de los 33 sectores de la Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras: 22 islas e islotes y 11 puntas a lo largo de toda la costa, con el mar de dos millas alrededor de cada una. En total, 140 833 hectáreas.» *No decir* la superficie propia del sector Punta Coles: [SIN VERIFICAR]. *Recortar:* juntar con la 20.
+**19. El mar frente a Ilo es parte de una reserva nacional (45 s).** «Punta Coles no es una reserva sola: es uno de los 33 sectores de la Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras: 22 islas e islotes y 11 puntas a lo largo de toda la costa, con el mar de dos millas alrededor de cada una. En total, 140 833 hectáreas.» Señalar en el mapa el punto 33 (Punta Coles): «El sector Punta Coles mide unas 3 365 hectáreas contando su mar» (superficie medida sobre el polígono del SERNANP, copia de abril de 2024). *Recortar:* juntar con la 20.
 
-**20. Fauna de Punta Coles (45 s).** «Punta Coles protege mucho más que lobos: según el SERNANP, más de 5 000 lobos chuscos, además lobo fino y nutria marina; aves guaneras como el guanay, el piquero y el pelícano peruano; pingüino de Humboldt y gaviota peruana. Las aves guaneras explican la historia del lugar: era una punta guanera antes de ser reserva.» *Recortar:* decir solo «lobos, aves guaneras y pingüino».
+**20. Fauna de Punta Coles (45 s).** Las cuatro fotos son de las especies (guanay y piquero en las Islas Ballestas, pingüino en Chiloé): no son fotos de Punta Coles; si preguntan, decirlo. «Punta Coles protege mucho más que lobos: según el SERNANP, más de 5 000 lobos chuscos, además lobo fino y nutria marina; aves guaneras como el guanay, el piquero y el pelícano peruano; pingüino de Humboldt y gaviota peruana. Las aves guaneras explican la historia del lugar: era una punta guanera antes de ser reserva.» *Recortar:* decir solo «lobos, aves guaneras y pingüino».
 
 **21. Cómo Punta Coles llegó a ser reserva (1 min 30 s).** «Cinco pasos. Uno: era una punta guanera, protegida para extraer guano de aves; la manejaba PROABONOS, hoy AGRO RURAL. Dos: en 2006 el Congreso dio la Ley 28793, que declaró de interés nacional proteger las islas y puntas guaneras y encargó al Ministerio de Agricultura incorporarlas al SINANPE en 90 días; ese plazo no se cumplió. Tres: entre 2006 y 2009 se armó el expediente y opinaron las entidades del sector, entre ellas PROABONOS. Cuatro: a fines de diciembre de 2009, el D. S. 024-2009-MINAM, aprobado en Consejo de Ministros y refrendado por el MINAM, creó la reserva. Cinco: desde entonces la administra el SERNANP. Entonces, quién autorizó: el Congreso con la ley y el Poder Ejecutivo con el decreto supremo.» *Recortar:* nunca; es lo que pidió el profesor.
 
@@ -136,13 +136,13 @@ Tiempo total estimado: **unos 27 minutos** (sin contar preguntas). Si te dan 15 
 
 **33. Conclusiones (45 s).** «Seis ideas: el SINANPE protege 252 áreas en tres niveles; nacionales y regionales se crean por decreto supremo y las privadas por resolución ministerial; Punta Coles llegó a reserva por ley y decreto supremo y la gestiona el SERNANP; Moquegua tiene dos ACR en trámite; Ilo protege olivos por ordenanza pero no puede crear un ANP; y el Osmore queda fuera aunque lo usa un pelícano En Peligro. La ley ya tiene el camino; falta que alguien lo empiece.»
 
-**Video de repaso (30 s) – si se incluye, va entre Conclusiones y el Balotario, sin número fijo.** «Un repaso visual de 30 segundos de lo que vimos.» Dejarlo correr sin hablar encima. *Recortar:* es lo primero que se quita si falta tiempo.
+**34. Video de repaso (30 s).** «Un repaso visual de 30 segundos: cómo nace un área protegida, con el ejemplo de Punta Coles.» Hacer clic en el video y dejarlo correr sin hablar encima (en PowerPoint se reproduce dentro de la diapositiva; en el PDF solo se ve la imagen fija, así que llevar también el archivo .mp4). *Recortar:* es lo primero que se quita si falta tiempo.
 
-**34. Balotario – preguntas (30 s).** «Dejamos cinco preguntas que resumen el tema, como las de un examen. Pueden intentar responderlas antes de ver la siguiente diapositiva.» Leer solo los enunciados.
+**35. Balotario – preguntas (30 s).** «Dejamos cinco preguntas que resumen el tema, como las de un examen. Pueden intentar responderlas antes de ver la siguiente diapositiva.» Leer solo los enunciados.
 
-**35. Balotario – respuestas (1 min).** Leer las respuestas en una línea cada una (ver la sección «Balotario» al final). *Recortar:* responder solo la 3 (pasos del ACR) y la 4 (la municipalidad no puede).
+**36. Balotario – respuestas (1 min).** Leer las respuestas en una línea cada una (ver la sección «Balotario» al final). *Recortar:* responder solo la 3 (pasos del ACR) y la 4 (la municipalidad no puede).
 
-**36–38. Referencias (sin tiempo).** Mostrarlas, no leerlas. Decir: «Todas las fuentes están en APA 7; lo que no pudimos verificar lo marcamos en nuestras notas.»
+**37–39. Referencias y 40. Créditos de fotos (sin tiempo).** Mostrarlas, no leerlas. Decir: «Todas las fuentes están en APA 7; las fotos son de Wikimedia Commons con su licencia, y lo que no pudimos verificar lo marcamos en nuestras notas.»
 
 ### Plan de 15 minutos (qué recortar)
 - **Pasar sin hablar:** 2, 10, 17, video.
@@ -366,7 +366,7 @@ Para cada caso responde siempre en este orden: **qué pasos → qué norma regul
 
 ## Balotario: 5 preguntas para el examen
 
-(Son las de las diapositivas 34 y 35. La respuesta modelo va primero en una línea y luego ampliada.)
+(Son las de las diapositivas 35 y 36. La respuesta modelo va primero en una línea y luego ampliada.)
 
 **1) ¿Qué es el SINANPE y qué institución es su ente rector?**
 *Respuesta modelo:* Es el sistema de ANP de administración nacional que el Estado protege por ley (Ley 26834); las ACR y ACP lo complementan. Ente rector: SERNANP, adscrito al MINAM (D. Leg. 1013, 2008).

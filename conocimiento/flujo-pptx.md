@@ -23,3 +23,9 @@ Probado el 2026-12-12 (proyecto `proyectos/prueba-monitoreo-agua/`).
 - No lanzar dos búsquedas/descargas a la vez: el 429 se alarga. Una sola copia en segundo plano, 25–45 s entre consultas; a veces una foto tarda 2–6 min.
 - Archivos `.tiff` (escaneos): miniatura en `thumb/<a>/<ab>/<Archivo>.tiff/lossy-page1-1280px-<Archivo>.tiff.jpg`.
 - Las búsquedas «clean river» o «effluent pipe» no devolvieron nada útil: probar términos más específicos o pedir fotos propias.
+
+## Wikimedia: lección del deck SINANPE (2026-12-15)
+- Con el límite activo, la API a veces responde **vacío** aunque haya resultados: reintentar también los resultados vacíos, una búsqueda por término y 45–90 s entre peticiones.
+- Commons no tiene fotos de todos los lugares (p. ej., Punta Coles): usar fotos de la especie o de un lugar parecido y decirlo en el pie («guanay en Islas Ballestas»), o pedir fotos propias.
+- Si los créditos no caben en las referencias, van en una diapositiva propia de «Créditos de las fotografías» (3 columnas y una tira de miniaturas, para no dejar espacio vacío).
+- Guía en Word: `pandoc guia.md -o guia.docx --reference-doc=plantillas/generador-pptx/referencia_pandoc_SourceSans3.docx`.

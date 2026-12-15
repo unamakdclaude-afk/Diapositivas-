@@ -15,9 +15,13 @@ Guía en línea: https://claude.ai/artifact/3mPb354fFYzadPvuDiHiAC
 ## Versión 2 (Daniel, 2026-12-14) – rehecha en PPTX desde el PDF de Canva
 | Archivo | Detalle |
 | --- | --- |
-| `entregables/SINANPE_Gestion_Ambiental_v2.pptx` / `.pdf` | 36 diapositivas: Source Sans 3; una temática por parte (papel institucional, lomas, océano, isla guanera, montes, Ilo urbano y olivar, humedal); casos con pasos y con quién propone, aprueba y gestiona; matriz resumen (diap. 32). |
+| `entregables/SINANPE_Gestion_Ambiental_v2.pptx` / `.pdf` | **40 diapositivas** (versión final del 15 dic). Usa Source Sans 3 y la paleta «Grafito y bosque», con una temática por parte. Incluye mapas SIG reales (diap. 3, 18 y 19) y casos con pasos y con quién propone, aprueba y gestiona; la matriz resumen está en la diap. 32. Cierre: conclusiones (33), video (34), balotario (35–36), referencias (37–39) y créditos de fotos (40). |
+| `entregables/Guia_exposicion_SINANPE_v2.md` / `.docx` | Qué decir en cada diapositiva, casos paso a paso (nacional, regional, privado, local y extra), preguntas probables y balotario. |
+| `entregables/Video_SINANPE_como_se_crea_un_area_v1.mp4` | Video de 29,5 s en estilo papel recortado sobre cómo nace un área protegida (ejemplo: Punta Coles). Va dentro de la diap. 34; motor en `plantillas/video-papel/`. |
 | `notas/generador_sinanpe_v2.py` | Regenera el deck: `python3 notas/generador_sinanpe_v2.py entregables/SINANPE_Gestion_Ambiental_v2.pptx`. |
-| `material-de-apoyo/fotos-deck/` | Fotos extraídas del PDF de Canva, con `CREDITOS.json` y `CREDITOS.md`. |
+| `notas/estudio_sinanpe.json` | Material de «Estudiar el tema» cargado en el formulario «Diapositivas» (`pedidos/sinanpe-2026-12`). |
+| `material-de-apoyo/fotos-deck/` | Fotos del PDF de Canva y de Wikimedia Commons, con `CREDITOS.json` y `CREDITOS.md` (42 entradas). Commons no tiene fotos de Punta Coles. |
+| `material-de-apoyo/mapas/` | Mapas SIG: Perú con ANP, Moquegua con los 4 casos y RNSIIPG con 33 sitios. Fuentes en `FUENTES.md`; se rehacen con `plantillas/mapas-sig/hacer_mapa.py`. |
 
 ## Carpetas
 | Carpeta | Contenido |
