@@ -692,6 +692,14 @@ for i, c in enumerate(["El SINANPE protege 252 áreas en tres niveles: nacional,
 nota(s, t, 9.3, 7.05, 4.0, "Garza azul en el Osmore. Foto propia del grupo.", size=12)
 notes(s, "DECIR: Cerrar con la idea: la ley ya tiene el camino para proteger el Osmore; falta que alguien lo empiece (la región, con apoyo de la municipalidad).")
 
+# VIDEO DE REPASO (≤ 30 s, estilo papel) – Daniel, 2026-12-14
+VIDEO = os.path.join(AQUI, "..", "entregables", "Video_SINANPE_como_se_crea_un_area_v1.mp4")
+if os.path.exists(VIDEO):
+    s_, t = nueva("inst")
+    titulo(s_, t, "Video de repaso: ¿cómo nace un área protegida?", "30 segundos para recordar")
+    s_.shapes.add_movie(VIDEO, Inches(2.58), Inches(2.3), Inches(8.18), Inches(4.6), poster_frame_image=os.path.join(FOT, "video_poster.jpg"), mime_type="video/mp4")
+    notes(s_, "Reproducir el video (29 s, sin audio). Mientras corre, señalar quién hace cada paso: ANP (Consejo de Ministros por decreto supremo), ACR (Gobierno Regional propone, SERNANP evalúa) y ACP (el dueño solicita, MINAM reconoce). Archivo: entregables/Video_SINANPE_como_se_crea_un_area_v1.mp4.")
+
 # BALOTARIO (5 preguntas de examen) – Daniel, 2026-12-14
 BAL = [("¿Qué es el SINANPE y qué institución es su ente rector?",
         "Es el sistema de ANP de administración nacional que el Estado protege por ley (Ley N.º 26834); las ACR y las ACP lo complementan. Su ente rector es el SERNANP, adscrito al MINAM (D. Leg. N.º 1013, 2008)."),
