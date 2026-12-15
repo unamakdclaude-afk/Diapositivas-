@@ -92,6 +92,34 @@ Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
 
   Las preguntas del balotario mezclan concepto, diferencia con ejemplo, proceso con actores, trampa («¿puede X…?») y caso local.
 
+## 1i. Reglas tomadas de universidades extranjeras (2026-12-15)
+Detalle y fuentes en `referencias-de-estilo/universidades-extranjeras.md` (MIT, Harvard, Stanford, Oxford, Cambridge, CMU, Penn State, ETH, TU Delft).
+1. **Titular-oración** (Penn State / Alley):
+   - Source Sans 3 Bold de 28–34 pt, alineado a la izquierda y de 2 líneas como máximo.
+   - Si no cabe, se acorta la frase.
+   - Las portadas y separadores pueden ir de 36 a 44 pt.
+2. **Tamaños de letra**:
+   - cuerpo: 20–24 pt;
+   - rótulos: 18–20 pt;
+   - nada de lectura por debajo de 18 pt;
+   - créditos y citas: 12 pt Regular gris.
+3. **Viñetas**: 4 como máximo (lo ideal es 2–3), de 2 líneas como máximo. Si hay más, se divide la diapositiva.
+4. **Color**: lo que se aprende de MIT, Harvard, Oxford y Stanford es el esquema, no sus tonos: **un color dominante + neutros**.
+   - Un acento por diapositiva por defecto, que solo marca 1–3 palabras o un dato.
+   - Los titulares van en grafito, nunca en el color de acento.
+5. **Contraste medido** (≥ 4,5:1). Texto sobre foto: solo blanco sobre velo oscuro o sobre una banda sólida.
+6. **Gráficos legibles en blanco y negro**: rótulo directo en cada serie. Con dos series, verde vs. gris pizarra más un patrón o marcador distinto.
+7. **Interlineado**: títulos 0,9–1,0; cuerpo 1,15–1,25.
+8. **Rejilla fija**, igual en todas las diapositivas:
+   - márgenes laterales de ~1,5 cm;
+   - la caja del título siempre en la misma posición bajo la franja;
+   - zona de créditos abajo.
+9. **Estilos de gráfico y de tabla definidos una vez** (`paleta.py` y tabla APA) y reutilizados en cada deck.
+10. **Una sola familia en todo el archivo**. Si no se puede instalar Source Sans 3, todo en Arial, nunca mezclado.
+    Opcional: Source Serif 4 (la pareja libre de Stanford), solo en la portada, los separadores o una cita.
+11. **Cursiva solo donde APA la exige**: título de tabla o figura, *Nota.* y nombres científicos.
+12. **Fotos propias del lugar y del trabajo de campo primero**. Las de Commons solo si no hay propias.
+
 ## 2. Qué NO hacer (rechazado)
 Espacios en blanco grandes, azul + granate/naranja como pareja de acentos, recuadros de números alternando colores, flechas finas, notas de 8–10 pt, misma plantilla en todo el deck sin importar el tema, Cajas/píldoras redondeadas, círculos con íconos, letras o acentos naranja/ámbar/dorado, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
 frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.
