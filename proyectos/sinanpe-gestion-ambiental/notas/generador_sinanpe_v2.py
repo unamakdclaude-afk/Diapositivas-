@@ -677,6 +677,39 @@ for i, c in enumerate(["El SINANPE protege 252 áreas en tres niveles: nacional,
 nota(s, t, 9.3, 7.05, 4.0, "Garza azul en el Osmore. Foto propia del grupo.", size=12)
 notes(s, "DECIR: Cerrar con la idea: la ley ya tiene el camino para proteger el Osmore; falta que alguien lo empiece (la región, con apoyo de la municipalidad).")
 
+# BALOTARIO (5 preguntas de examen) – Daniel, 2026-12-14
+BAL = [("¿Qué es el SINANPE y qué institución es su ente rector?",
+        "Es el sistema de ANP de administración nacional que el Estado protege por ley (Ley N.º 26834); las ACR y las ACP lo complementan. Su ente rector es el SERNANP, adscrito al MINAM (D. Leg. N.º 1013, 2008)."),
+       ("¿Qué diferencia hay entre un ANP de uso directo y uno de uso indirecto? Dé un ejemplo de cada uno.",
+        "En el indirecto no se extraen recursos (investigación, educación, turismo regulado): PN Huascarán. En el directo se aprovechan con plan de manejo: RN Paracas o la RN de Islas, Islotes y Puntas Guaneras (Ley N.º 26834, art. 21)."),
+       ("¿Qué pasos se siguen para crear un ACR y quién interviene en cada uno?",
+        "El Gobierno Regional propone y arma el expediente; el SERNANP asiste y evalúa por etapas (R. P. E. 149-2025); el Consejo de Ministros lo aprueba por decreto supremo con refrendo del MINAM; el Gobierno Regional lo administra."),
+       ("¿Puede la Municipalidad Provincial de Ilo crear un ANP en el humedal del Osmore? Justifique.",
+        "No: crear ANP es competencia nacional. Las áreas de conservación municipal se eliminaron (D. S. 015-2007-AG) y el TC lo confirmó (Exp. 03932-2015-PA/TC). Sí puede dar ordenanzas, un plan de gestión del humedal y pedir un ACR a la región."),
+       ("¿Cómo llegó Punta Coles a formar parte de una reserva nacional y quién la gestiona hoy?",
+        "La Ley N.º 28793 (2006) ordenó incorporar las puntas guaneras al SINANPE; el D. S. N.º 024-2009-MINAM creó la reserva (140 833 ha). La gestiona el SERNANP con su jefatura, Plan Maestro, Plan de Sitio y acuerdos con pescadores y operadores turísticos.")]
+s_, t = nueva("inst")
+foto(s_, "lobos_ilo.jpg", 10.1, 0.96, 3.233, 2.15, focus=(0.5, 0.4)); foto(s_, "tara_tacahuay.jpg", 10.1, 3.16, 3.233, 2.15)
+foto(s_, "malecon_ilo.jpg", 10.1, 5.36, 3.233, 2.14)
+titulo(s_, t, "Balotario: 5 preguntas para el examen", "Para estudiar", w=9.3)
+for i, (q, _) in enumerate(BAL):
+    y = 2.45 + i * 0.92
+    rect(s_, 0.55, y, 0.75, 0.75, t["a1"] if i % 2 else t["tit"])
+    text(s_, 0.55, y, 0.75, 0.75, str(i + 1), size=30, bold=True, color=BLANCO, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    text(s_, 1.5, y, 8.3, 0.78, q, size=20, bold=True, color=rgb(t["tit"]), anchor=MSO_ANCHOR.MIDDLE, line=0.95)
+notes(s_, "DECIR: Dejar este balotario a la vista al final para que el salón repase. Las respuestas están en la diapositiva siguiente y en la guía de estudio.")
+s_, t = nueva("inst")
+titulo(s_, t, "Balotario: respuestas modelo", "Para estudiar")
+for i, (q, r) in enumerate(BAL):
+    col, fila = i % 2, i // 2
+    x = 0.55 + col * 6.2 if i < 4 else 0.55; w = 6.0 if i < 4 else 12.2
+    y = 2.35 + fila * 1.55
+    rect(s_, x, y, 0.12, 1.35 if i < 4 else 0.95, t["a1"] if i % 2 else t["tit"])
+    text(s_, x + 0.3, y - 0.02, w - 0.3, 1.4, [[(f"{i + 1}. ", {"bold": True, "color": rgb(t["a1"])}), (q, {"bold": True, "color": rgb(t["tit"])})], [r]], size=14.5 if i < 4 else 16, color=rgb(t["txt"]), line=1.0)
+rect(s_, 0.55, 6.35, 12.2, 0.6, t["tit"])
+text(s_, 0.75, 6.38, 11.8, 0.55, "Más preguntas con respuesta: guía de estudio y formulario «Diapositivas» → Estudiar el tema → Practicar", size=17, bold=True, color=BLANCO, anchor=MSO_ANCHOR.MIDDLE)
+notes(s_, "Respuestas modelo del balotario. Ampliación en la guía de estudio (sección Balotario).")
+
 # 34-36. REFERENCIAS
 refs = [
  "Andina. (2021, 13 de diciembre). Sernanp y operadores turísticos de Ilo promueven formalización de turismo en Punta Coles. https://andina.pe/agencia/noticia-sernanp-y-operadores-turisticos-ilo-promueven-formalizacion-turismo-punta-coles-873240.aspx",

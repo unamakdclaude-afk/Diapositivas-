@@ -82,6 +82,14 @@ Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
 - **Notas y créditos legibles**: *Nota.* y pies de foto en 12 pt como mínimo, citas en 13–14 pt y texto de cuerpo en 17–22 pt.
 - **Procesos con quién hace cada paso**: en cada paso escribir debajo la institución que lo hace (SERNANP, Gobierno Regional, MINAM…). Cerrar con una matriz resumen «quién propone / evalúa / aprueba / gestiona».
 - **Divisorias de parte**: foto a sangre con velo del color de la temática y número romano grande.
+- **Cierre del deck**, en este orden:
+  1. Conclusiones.
+  2. Video de repaso de 30 s (`flujo-video-papel.md`).
+  3. Balotario: 5 preguntas de examen.
+  4. Balotario: respuestas modelo.
+  5. Referencias.
+
+  Las preguntas del balotario mezclan concepto, diferencia con ejemplo, proceso con actores, trampa («¿puede X…?») y caso local.
 
 ## 2. Qué NO hacer (rechazado)
 Espacios en blanco grandes, flechas finas, notas de 8–10 pt, misma plantilla en todo el deck sin importar el tema, Cajas/píldoras redondeadas, círculos con íconos, letras o acentos naranja/ámbar/dorado, tarjetas con sombra, semáforos de cajas de colores, íconos como imagen principal,
