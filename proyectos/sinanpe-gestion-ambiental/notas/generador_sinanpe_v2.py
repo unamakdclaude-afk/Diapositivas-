@@ -412,7 +412,7 @@ for i, (n, a, b, c) in enumerate(pasos):
     text(s, x + 0.15, 3.8, 2.0, 1.2, b, size=15, color=BLANCO)
     if i < 2: flecha(s, x + 2.3, 3.4, 0.5, 0.75, "#595959")
 text(s, 0.55, 5.2, 8.3, 1.3, [[("Después: ", {"bold": True, "color": rgb(t["a1"])}), "SERNANP inscribe las obligaciones en el registro del predio. Vigencia de 10, 20 años o a perpetuidad; se puede renovar."],
-                              [("Hay 141 ACP. ", {"bold": True}), "La primera fue Chaparrí, Lambayeque (R. M. N.º 1324-2001-AG)."]], size=18, color=rgb(t["txt"]))
+                              [("Hay 141 ACP. ", {"bold": True}), "La primera fue Chaparrí, Lambayeque (R. M. N.º 134-2001-AG)."]], size=18, color=rgb(t["txt"]))
 cita(s, t, "Ley N.º 26834 (1997), art. 12; R. P. N.º 162-2021-SERNANP; SERNANP (2025b).", y=6.6, w=8.3, size=14)
 nota(s, t, 9.2, 7.05, 4.0, CRED["chaparri.jpg"] + ". Chaparrí.", size=12)
 notes(s, "DECIR: Quién pide: el dueño del predio. Quién evalúa: SERNANP (sus disposiciones complementarias, R. P. 162-2021-SERNANP). Quién aprueba: el MINAM por resolución ministerial. El reconocimiento queda ligado al predio, no a la persona. PREGUNTA: ¿Por qué el humedal del Osmore no puede ser ACP? R: Porque no es un predio privado con dueño que lo pida.")
@@ -509,7 +509,7 @@ flecha(s, 4.38, 2.9, 0.55, 0.65, "#4A4F55"); flecha(s, 8.4, 2.9, 0.55, 0.65, "#4
 flecha(s, 4.38, 4.95, 0.55, 0.65, "#4A4F55"); flecha(s, 8.4, 4.95, 0.55, 0.65, "#4A4F55")
 foto(s, "lobos_ilo.jpg", 4.9, 4.95, 3.5, 1.5, focus=(0.5, 0.3))
 text(s, 4.9, 2.4, 3.5, 0.9, "PRODUCE fija reglas para el erizo dentro de la reserva (2023)", size=15, italic=True, color=rgb(t["sec"]), align=PP_ALIGN.CENTER)
-cita(s, t, "SERNANP (2026), Plan Maestro; R. J. N.º 020-2014-SERNANP-RNSIIPG; Actualidad Ambiental (2019); Andina (2021); PRODUCE (2023).", y=6.6, size=13)
+cita(s, t, "R. P. E. N.º 102-2026-SERNANP/PE (Plan Maestro); R. J. N.º 020-2014-SERNANP-RNSIIPG; Actualidad Ambiental (2019); Andina (2021); R. M. N.º 254-2023-PRODUCE.", y=6.6, size=13)
 notes(s, "DECIR: El SERNANP gestiona con dos instrumentos (Plan Maestro de toda la reserva y Plan de Sitio de Punta Coles) y con acuerdos con quienes usan el lugar: los pescadores artesanales de Ilo (acuerdo de conservación de 2019) y cinco operadores turísticos de Moquegua (contratos de 2021). PRODUCE regula recursos como el erizo. [SIN VERIFICAR: número exacto de la resolución del Plan Maestro 2026–2031 y de la de PRODUCE; si existe comité de gestión con actores de Ilo.]")
 
 # 23. REGIÓN – dos ACR en camino
@@ -573,10 +573,10 @@ rect(s, 0.55, 3.25, 2.3, 0.45, t["a1"]); rect(s, 6.8, 3.25, 2.3, 0.45, t["a2"])
 text(s, 0.7, 3.28, 2.1, 0.4, "SÍ PUEDE", size=20, bold=True, color=BLANCO)
 text(s, 6.95, 3.28, 2.1, 0.4, "NO PUEDE", size=20, bold=True, color=BLANCO)
 text(s, 0.75, 3.85, 5.6, 2.6, [["• Dar ordenanzas de protección (olivos, áreas verdes)"], ["• Ordenar el uso del suelo en su territorio"],
-                              ["• Pedir al Gobierno Regional que proponga un ACR"], ["• Gestionar los humedales de su ámbito (D. S. 006-2021-MINAM)"]], size=18, color=rgb(t["txt"]), line=1.2)
+                              ["• Pedir al Gobierno Regional que proponga un ACR"], ["• Cuidar los humedales de su ámbito (Ley N.º 32099)"]], size=18, color=rgb(t["txt"]), line=1.2)
 text(s, 7.0, 3.85, 5.6, 2.6, [["• Crear un área natural protegida"], ["• Crear «áreas de conservación municipal» (ya no existen desde el D. S. 015-2007-AG)"],
                              ["• Recortar derechos ya otorgados con una ordenanza"]], size=18, color=rgb(t["txt"]), line=1.2)
-cita(s, t, "Ley N.º 27972 (2003), art. 73; Tribunal Constitucional (2017), Exp. N.º 03932-2015-PA/TC; D. S. N.º 006-2021-MINAM.", y=6.6, size=13)
+cita(s, t, "Ley N.º 27972 (2003), art. 73; Tribunal Constitucional (2017), Exp. N.º 03932-2015-PA/TC; Ley N.º 32099 (2024).", y=6.6, size=13)
 notes(s, "DECIR: El caso del TC: en 2017 el Tribunal Constitucional declaró inaplicable a Minera Yanacocha una ordenanza de la Municipalidad Provincial de San Pablo (Cajamarca) que había creado un área de conservación municipal. Conclusión: crear ANP es competencia nacional y regional, siguiendo la Ley 26834. Lo que sí hace la municipalidad: proteger con ordenanzas, ordenar el suelo y empujar una propuesta ante la región.")
 
 # 27. HUMEDAL – amenazas (4 fotos)
@@ -626,16 +626,16 @@ s, t = nueva("humedal")
 foto(s, "laguna_ciudad.jpg", 8.4, 0.96, 4.933, 6.54, focus=(0.5, 0.5))
 titulo(s, t, "El humedal no es un ANP, pero la ley lo protege", "Caso extra · normas aplicables", w=7.6)
 tabla(s, t, 0.55, 2.6, 7.6, [["Norma", "Qué establece"], ["Ley N.º 28611", "Los humedales son ecosistemas frágiles"], ["Ley N.º 29763", "Conservación de la fauna silvestre"],
-      ["D. S. N.º 004-2015-MINAM", "Estrategia Nacional de Humedales"], ["D. S. N.º 006-2021-MINAM", "Gestión multisectorial y descentralizada; inventario nacional"]], [2.9, 4.7], size=17, alto=0.62)
+      ["D. S. N.º 004-2015-MINAM", "Estrategia Nacional de Humedales"], ["Ley N.º 32099 (2024)", "Protección de los humedales en todo el territorio"], ["D. S. N.º 002-2025-MINAM", "Reglamento de la Ley N.º 32099"]], [2.9, 4.7], size=17, alto=0.55)
 nota(s, t, 0.55, 5.85, 7.6, "Ninguna de estas normas declara ANP al humedal del Osmore.", size=15)
-cita(s, t, "(Ley N.º 28611, 2005; D. S. N.º 006-2021-MINAM, 2021)", y=6.6, w=7.6, size=13)
+cita(s, t, "(Ley N.º 28611, 2005; Ley N.º 32099, 2024; D. S. N.º 002-2025-MINAM, 2025)", y=6.6, w=7.6, size=13)
 nota(s, t, 8.5, 7.05, 4.8, "Foto propia del grupo (4/12/2026).", size=12)
-notes(s, "DECIR: Pivote del caso: el humedal está protegido como ecosistema frágil, pero no tiene categoría de ANP ni un responsable de gestión definido.")
+notes(s, "[SIN VERIFICAR si la Ley 32099 y el D. S. 002-2025-MINAM derogaron el D. S. 006-2021-MINAM.] DECIR: Pivote del caso: el humedal está protegido como ecosistema frágil, pero no tiene categoría de ANP ni un responsable de gestión definido.")
 
 # 31. HUMEDAL – ruta propuesta (flechas grandes)
 s, t = nueva("humedal")
 titulo(s, t, "Tres pasos podrían llevar el humedal al SINANPE", "Caso extra · propuesta del grupo")
-ruta = [("ruta1.jpg", "1  Inventario de humedales", "Se registra el sitio en el inventario nacional", "MINAM / autoridades del D. S. 006-2021"),
+ruta = [("ruta1.jpg", "1  Inventario de humedales", "Se registra el sitio en el inventario nacional", "MINAM (Ley N.º 32099)"),
         ("ruta2.jpg", "2  Plan de gestión local", "Se ordena el uso: maquinaria, residuos, perros", "Municipalidad Provincial de Ilo"),
         ("ruta3.jpg", "3  Entrar a un ACR", "Sumarlo al sector Osmore del ACR Lomas y Desierto Costero", "Gobierno Regional → SERNANP → MINAM")]
 for i, (im, a, b, q) in enumerate(ruta):
@@ -720,6 +720,7 @@ refs = [
  "Decreto Legislativo N.º 1013. (2008). Ley de Creación, Organización y Funciones del Ministerio del Ambiente.",
  "Decreto Supremo N.º 004-2014-MINAGRI. (2014). Actualización de la lista de especies amenazadas de fauna silvestre.",
  "Decreto Supremo N.º 004-2015-MINAM. (2015). Estrategia Nacional de Humedales.",
+ "Decreto Supremo N.º 002-2025-MINAM. (2025). Reglamento de la Ley N.º 32099.",
  "Decreto Supremo N.º 006-2021-MINAM. (2021). Disposiciones generales para la gestión multisectorial y descentralizada de los humedales.",
  "Decreto Supremo N.º 015-2007-AG. (2007). Modifica el Reglamento de la Ley de Áreas Naturales Protegidas.",
  "Decreto Supremo N.º 016-2024-MINAM. (2024). Plan Director de las Áreas Naturales Protegidas.",
@@ -733,12 +734,15 @@ refs = [
  "Ley N.º 28611. (2005). Ley General del Ambiente.",
  "Ley N.º 28793. (2006). Ley de Protección, Conservación y Repoblamiento de las Islas, Rocas y Puntas Guaneras del País.",
  "Ley N.º 29763. (2011). Ley Forestal y de Fauna Silvestre.",
+ "Ley N.º 32099. (2024, 20 de julio). Ley para la protección, conservación y uso sostenible de los humedales.",
  "Municipalidad Provincial de Ilo. (2018, 23 de marzo). Ordenanza Municipal N.º 638-2018-MPI. https://sinia.minam.gob.pe/normas/ordenanza-municipal-que-promueve-identificacion-reconocimiento-especies",
  "Naciones Unidas. (1992). Convenio sobre la Diversidad Biológica.",
  "Pinto Sotomayor, D. P., Yañez Doroshenko, S. O., Ccama Choquegonza, Y. E., & Huaraya Mamani, C. E. (2026). Monitoreo de la riqueza, abundancia y diversidad de aves en la desembocadura del río Osmore, Ilo, Moquegua [Informe de curso]. Universidad Nacional de Moquegua.",
  "Resolución de Presidencia Ejecutiva N.º 149-2025-SERNANP/PE. (2025). Disposiciones complementarias para la evaluación de propuestas de creación de ACR (SERNANP, 2025a). https://cdn.www.gob.pe/uploads/document/file/9158354/7512123-disposiciones-complementarias-para-la-evaluacion-de-propuestas-de-creacion-de-acr.pdf",
+ "Resolución de Presidencia Ejecutiva N.º 102-2026-SERNANP/PE. (2026, 13 de mayo). Plan Maestro 2026–2031 de la RN Sistema de Islas, Islotes y Puntas Guaneras.",
+ "Resolución Ministerial N.º 254-2023-PRODUCE. (2023). Medidas de ordenamiento del recurso erizo en Punta Coles.",
  "Resolución Jefatural N.º 020-2014-SERNANP-RNSIIPG. (2014). Aprobación del Plan de Sitio de Punta Coles.",
- "Resolución Ministerial N.º 1324-2001-AG. (2001, 19 de diciembre). Reconocimiento del Área de Conservación Privada Chaparrí.",
+ "Resolución Ministerial N.º 134-2001-AG. (2001, 19 de diciembre). Reconocimiento del Área de Conservación Privada Chaparrí.",
  "Resolución Presidencial N.º 162-2021-SERNANP. (2021). Disposiciones complementarias para el reconocimiento de las áreas de conservación privada.",
  "Servicio Nacional de Áreas Naturales Protegidas por el Estado. (s. f.-b). Reserva Nacional SIIPG – Punta Coles. https://visitaareasnaturales.sernanp.gob.pe/anps/reserva-nacional-siipg-punta-coles/",
  "Servicio Nacional de Áreas Naturales Protegidas por el Estado. (2025b). Listado de áreas naturales protegidas [al 6 de junio de 2025]. https://cdn.www.gob.pe/uploads/document/file/2622831/2560580-listado-anp-06-06-2025.pdf",
