@@ -1,0 +1,81 @@
+{
+  "titulo": "SINANPE: ¿cómo nace un área protegida?",
+  "fondo": "papel",
+  "camara": 1.0,
+  "musica": null,
+  "escenas": [
+    {
+      "tipo": "portada",
+      "dur": 3.0,
+      "titulo": "¿Cómo nace un área protegida?",
+      "subtitulo": "Nacional · Regional · Privada",
+      "acento": "bosque",
+      "mapa": {
+        "x": 250, "y": 140, "alto": 820,
+        "mar": "mar",
+        "montanas": [[-78.9, -6.8, 100], [-77.5, -9.3, 125], [-75.9, -11.5, 140], [-74.0, -13.5, 130], [-72.0, -15.0, 115]],
+        "alfiler": {"lon": -71.34, "lat": -17.64, "texto": "Ilo"}
+      }
+    },
+    {
+      "tipo": "proceso",
+      "dur": 8.0,
+      "etiqueta": "NACIONAL",
+      "titulo": "Área Natural Protegida (ANP)",
+      "color": "bosque",
+      "color_flecha": "salvia",
+      "color_ejemplo": "pizarra",
+      "pasos": [
+        {"texto": "Expediente técnico", "icono": "expediente"},
+        {"texto": "Consulta a la población", "icono": "personas"},
+        {"texto": "SERNANP evalúa", "icono": "lupa"},
+        {"texto": "Decreto supremo", "nota": "Consejo de Ministros", "icono": "decreto"},
+        {"texto": "SERNANP gestiona", "icono": "arbol"}
+      ],
+      "ejemplo": {"titulo": "Punta Coles, Ilo · 2009", "detalle": "RN Islas, Islotes y Puntas Guaneras · D. S. 024-2009-MINAM"},
+      "fuente": "Ley 26834, art. 7"
+    },
+    {
+      "tipo": "proceso",
+      "dur": 8.0,
+      "etiqueta": "REGIONAL",
+      "titulo": "Área de Conservación Regional (ACR)",
+      "color": "oliva",
+      "color_flecha": "salvia",
+      "color_ejemplo": "pizarra",
+      "pasos": [
+        {"texto": "Gobierno Regional propone", "icono": "edificio"},
+        {"texto": "SERNANP evalúa por etapas", "icono": "etapas"},
+        {"texto": "Decreto supremo", "icono": "decreto"},
+        {"texto": "Gobierno Regional gestiona", "icono": "arbol"}
+      ],
+      "ejemplo": {"titulo": "Lomas y Desierto Costero, Moquegua", "detalle": "Propuesta de ACR · en trámite"},
+      "fuente": "Ley 26834, art. 11 · R. P. E. 149-2025-SERNANP"
+    },
+    {
+      "tipo": "proceso",
+      "dur": 6.0,
+      "etiqueta": "PRIVADA",
+      "titulo": "Área de Conservación Privada (ACP)",
+      "color": "pizarra",
+      "color_flecha": "salvia",
+      "color_ejemplo": "bosque",
+      "pasos": [
+        {"texto": "El dueño solicita", "icono": "casa"},
+        {"texto": "SERNANP evalúa", "icono": "lupa"},
+        {"texto": "Resolución ministerial", "nota": "MINAM la reconoce", "icono": "decreto"}
+      ],
+      "ejemplo": {"titulo": "Chaparrí · 2001", "detalle": "R. M. 1324-2001-AG"},
+      "fuente": "R. P. 162-2021-SERNANP"
+    },
+    {
+      "tipo": "cierre",
+      "dur": 4.5,
+      "acento": "bosque",
+      "icono": "edificio",
+      "linea1": "La municipalidad no crea ANP",
+      "linea2": "Protege por ordenanza y propone",
+      "pie": "SINANPE · Gestión Ambiental · UNAM"
+    }
+  ]
+}
