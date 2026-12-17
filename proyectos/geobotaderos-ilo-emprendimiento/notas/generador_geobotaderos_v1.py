@@ -30,14 +30,21 @@ FUENTE_INF = "Informe técnico y de factibilidad GeoBotaderos Ilo (2026)"
 
 
 def f1(*nombres):
-    """Primera foto que exista de la lista (las fotos de Commons pueden faltar)."""
-    return next((n for n in nombres if existe(n)), None)
+    """Primera imagen que exista de la lista: nombre en fotos-deck o ruta absoluta (mapas, figuras propias)."""
+    return next((n for n in nombres if (os.path.isabs(n) and os.path.exists(n)) or existe(n)), None)
 
 
 def foto_o(s, nombres, x, y, w, h, focus=(0.5, 0.5), velo=None):
     n = f1(*nombres)
-    if n: foto(s, n, x, y, w, h, focus, velo)
+    if n and os.path.isabs(n): foto(s, os.path.basename(n), x, y, w, h, focus, velo, ruta=n)
+    elif n: foto(s, n, x, y, w, h, focus, velo)
     return n
+
+
+ESQ_TOPO = os.path.join(MAP, "esquema_topografia.png")
+LAM1 = os.path.join(MAP, "lamina_01_piloto_64_150dpi.png")
+PTS = os.path.join(MAP, "mapa_piloto_64_150dpi.png")
+INF = os.path.join(BASE, "material-de-apoyo", "figuras-informe", "informe_portada.png")
 
 
 def barras(s, t, x, y, w, h, cats, vals, color=None, size=13, resalta=None, horizontal=True, fmt='0'):
@@ -137,11 +144,11 @@ E = CORTO[1]
 s, t = nueva("inst")
 titulo(s, t, "Un punto medio entre mirar el botadero y hacer topografía", "Parte II · Oportunidad y propuesta de valor")
 fila = [(["botadero_1.jpg", "residuos_eriazo.jpg", "ciudad_ilo.jpg"], "Inspección visual", "Aislada, sin datos comparables"),
-        (["smartphone_mapa.jpg", "gps_mano.jpg", "qgis_captura.jpg"], "GeoBotaderos Ilo", "Inventario, mapas y prioridades"),
-        (["estacion_total.jpg", "dron_topografia.jpg", "gnss_tripode.jpg"], "Topografía", "Linderos y curvas de nivel, más cara")]
+        ([LAM1], "GeoBotaderos Ilo", "Inventario, mapas y prioridades"),
+        (["estacion_total.jpg", ESQ_TOPO], "Topografía", "Linderos y curvas de nivel, más cara")]
 for i, (ims, a, b) in enumerate(fila):
     x = 0.55 + i * 4.2
-    foto_o(s, ims, x, 2.35, 3.75, 2.05)
+    foto_o(s, ims, x, 2.35, 3.75, 2.05, focus=(0.3, 0.4) if ims[0] == LAM1 else (0.5, 0.5))
     text(s, x, 4.45, 3.75, 0.4, a, size=19, bold=True, color=rgb(t["a1"] if i == 1 else t["tit"]))
     text(s, x, 4.85, 3.75, 0.4, b, size=15, color=rgb(t["sec"]))
     if i < 2: D.flecha(s, x + 3.78, 3.05, 0.38, 0.6, t["a2"])
@@ -150,7 +157,7 @@ niv = [("Diagnóstico inicial", "Hasta 20 puntos, base y mapas: S/ 1 400"), ("Di
 for i, (a, b) in enumerate(niv):
     x = 0.55 + i * 4.2
     text(s, x, 5.5, 3.9, 0.9, [[(a, {"bold": True, "color": rgb(t["tit"])})], [b]], size=15, color=rgb(t["txt"]), line=1.0)
-cita(s, t, f"{FUENTE_INF}, secciones 2.2, 2.3 y 3.1.4. Fotos: ver créditos.", y=6.68)
+cita(s, t, f"{FUENTE_INF}, secciones 2.2, 2.3 y 3.1.4. Foto: {D.CRED.get('botadero_1.jpg', '')}; lámina 01 y esquema: elaboración propia.", y=6.68)
 notes(s, "DECIR: La oportunidad está entre una inspección visual aislada y un levantamiento topográfico: un inventario ambiental de acumulaciones, con coordenadas, categorías, entorno, cartografía y prioridades. Propuesta de valor: «información espacial local, verificable y actualizable». Ofrecemos tres niveles. Lo que NO prometemos: eliminar botaderos ni reducir la contaminación; eso depende de quien limpia. El geoportal de la Municipalidad de Ilo sirve como capa de contexto.")
 
 # 7. FODA
@@ -181,7 +188,7 @@ tabla(s, t, 4.85, 2.45, 8.0, [["Riesgo", "Cómo se previene"],
       ["Salirse del alcance legal", "Solo inventario SIG; estudios del SEIA a consultoras RNCA"]], [2.6, 5.4], size=15, alto=0.62)
 text(s, 4.85, 5.75, 8.0, 0.8, [[("Ley 29783: ", {"bold": True, "color": rgb(t["a1"])}), "EPP gratuito y supervisor de SST.  ", ("Ley 29733: ", {"bold": True, "color": rgb(t["a1"])}), "sin rostros ni placas en las fotos."]], size=15, color=rgb(t["txt"]))
 n_ = f1("chaleco_epp.jpg", "guardaparques_sernanp.jpg")
-cita(s, t, f"{FUENTE_INF}, tabla 3 y secciones 2.6.6 y 3.2.7. Foto: {D.CRED.get(n_, '')}.", x=4.85, y=6.6, w=8.0)
+cita(s, t, f"{FUENTE_INF}, tabla 3 y secciones 2.6.6 y 3.2.7. Foto referencial de brigada con EPP (no es Ilo): {D.CRED.get(n_, '')}.", x=4.85, y=6.6, w=8.0)
 notes(s, "DECIR: El riesgo más serio es el de campo: jeringas, químicos, humo, animales o taludes. Regla: trabajar por parejas, de día, con IPERC y ATS antes de salir, chaleco y calzado de seguridad; NO se manipulan residuos: se registran desde lejos y se avisa a la autoridad. Con menos de 20 trabajadores, la Ley 29783 pide un supervisor de seguridad. Las fotos y coordenadas pueden revelar datos personales: Ley 29733 (reglamento D. S. 016-2024-JUS).")
 
 # 9. Formalización
@@ -225,10 +232,10 @@ tabla(s, t, 0.55, 2.45, 8.75, [["Proveedor", "Qué entrega", "Precio (S/)"],
       ["Fotogrametría (Ilo)", "Fotogrametría y geodesia", "1 500–3 000*"],
       ["Ingenieros CSG (Ilo)", "Planos y asesoría técnica", "800–1 500*"]], [2.55, 3.85, 2.35], size=14, alto=0.55)
 nota(s, t, 0.55, 5.85, 8.75, "* Estimación del equipo, sin cotización [SIN VERIFICAR]. Geonova publica precios «desde» en su web (consulta del 16/12/2026). No son servicios equivalentes: no se comparan solo por precio.", size=12)
-foto_o(s, ["estacion_total.jpg", "gnss_tripode.jpg"], 9.6, 0.96, 3.733, 3.25, focus=(0.5, 0.5))
-foto_o(s, ["dron_topografia.jpg", "gps_mano.jpg"], 9.6, 4.25, 3.733, 3.25, focus=(0.5, 0.5))
-text(s, 9.75, 3.75, 3.4, 0.4, "Estación total", size=15, bold=True, color=BLANCO)
-text(s, 9.75, 7.0, 3.4, 0.4, "Dron topográfico", size=15, bold=True, color=BLANCO)
+foto_o(s, [ESQ_TOPO], 9.6, 0.96, 3.733, 3.25, focus=(0.5, 0.5))
+foto_o(s, ["gps_mano_recorte.jpg", "gps_mano.jpg"], 9.6, 4.25, 3.733, 3.25, focus=(0.5, 0.5))
+text(s, 9.75, 3.78, 3.4, 0.4, "Topografía: lindero y curvas", size=15, bold=True, color=rgb(t["tit"]))
+text(s, 9.75, 7.0, 3.4, 0.4, "GeoBotaderos: GPS de mano", size=15, bold=True, color=BLANCO)
 cita(s, t, f"{FUENTE_INF}, tabla 4; Geonova Perú (s. f.); Vásquez Castillo (2022).", y=6.6, w=8.75)
 notes(s, "DECIR: Comparamos por alcance, no solo por precio. Los topógrafos definen linderos, áreas y curvas de nivel; nosotros caracterizamos acumulaciones y priorizamos. Geonova publica precios desde S/ 800 (urbano básico) hasta planes Pro desde S/ 4 000 (rústico). La tesis de la UPN estimó S/ 2 800 para 100 ha con dron, pero es un costo académico, no una tarifa. Los precios con asterisco son estimaciones del equipo sin cotización. En la Av. Pedro Huilca Tecse se vieron negocios de planos y ploteo, pero ningún proveedor especializado en botaderos (búsqueda no exhaustiva).")
 
@@ -240,13 +247,10 @@ proceso(s, t, 0.55, 3.1, 12.25, [("1", "Planificación", "Zona, alcance, rutas, 
                                   ("3", "Control de datos", "Depurar, revisar duplicados y pasar a UTM 19S", "Gabinete"),
                                   ("4", "Análisis SIG", "Matriz de criticidad, mapas e informe", "QGIS"),
                                   ("5", "Entrega", "PDF, GeoPackage, acta y fecha de actualización", "Equipo → cliente")], et_size=40, desc_size=14)
-tira = [["muni_ilo.jpg"], ["smartphone_mapa.jpg", "gps_mano.jpg"], ["qgis_captura.jpg"], [os.path.join(MAP, "mapa_piloto_64_150dpi.png")], [os.path.join(MAP, "lamina_01_piloto_64_150dpi.png")]]
+tira = [(["muni_ilo.jpg"], (0.5, 0.5)), (["gps_mano_recorte.jpg"], (0.5, 0.5)), ([PTS], (0.75, 0.4)), ([LAM1], (0.3, 0.4)), ([INF], (0.5, 0.15))]
 seg_w = (12.25 - 0.45) / 5
-for i, ims in enumerate(tira):
-    x = 0.55 + i * seg_w + 0.08
-    n = ims[0] if os.path.isabs(ims[0]) else f1(*ims)
-    if n and os.path.isabs(n): foto(s, os.path.basename(n), x, 5.25, seg_w - 0.16, 1.3, ruta=n)
-    elif n: foto(s, n, x, 5.25, seg_w - 0.16, 1.3)
+for i, (ims, fc) in enumerate(tira):
+    foto_o(s, ims, 0.55 + i * seg_w + 0.08, 5.25, seg_w - 0.16, 1.3, focus=fc)
 cita(s, t, f"{FUENTE_INF}, tabla 9 y figura 7. Fotos: ver créditos; mapas: elaboración propia.", y=6.62)
 notes(s, "DECIR: Uno, planificación con el cliente: zona, alcance, rutas, permisos y riesgos. Dos, campo: cada punto se registra en Survey123 (QField como alternativa) con coordenadas, atributos y fotos autorizadas. Tres, control: exportar, depurar, revisar vacíos y duplicados y transformar a WGS 84 / UTM 19S. Cuatro, análisis SIG en QGIS: distancias, matriz de criticidad y mapas. Cinco, entrega: PDF, GeoPackage, acta de conformidad y programación de la actualización. La validación y el respaldo van en todas las etapas.")
 
@@ -262,7 +266,7 @@ for i, (b, r_) in enumerate([("Alta", "70–100"), ("Media", "40–69"), ("Baja"
     text(s, 9.3, y + 0.05, 3.6, 0.6, r_ + " puntos", size=20, color=rgb(t["txt"]))
     hline(s, 7.4, y + 0.66, 5.4, "#C9CCC4", 1)
 text(s, 7.4, 4.65, 5.4, 1.0, [[("Control de calidad: ", {"bold": True, "color": rgb(t["a1"])}), "precisión objetivo ±5 m; se revisa el 100 % de campos críticos y se reverifica el 10 % en campo (7 de 64)."]], size=15, color=rgb(t["txt"]))
-foto_o(s, ["gnss_tripode.jpg", "gps_mano.jpg", "smartphone_mapa.jpg"], 7.4, 5.75, 5.4, 0.8)
+foto_o(s, ["gps_mano_recorte.jpg"], 7.4, 5.75, 5.4, 0.8, focus=(0.5, 0.45))
 nota(s, t, 0.55, 5.75, 6.5, "Matriz propuesta, todavía no aplicada a los 64 registros: faltan volumen y distancias. Puntaje = Σ (puntaje del criterio / 5 × peso).", size=13)
 cita(s, t, f"{FUENTE_INF}, tabla 8 y sección 3.2.6.", y=6.62)
 notes(s, "DECIR: Cinco criterios con escala de 1 a 5: volumen (25 %), cercanía a receptores como viviendas, el río Osmore o el litoral (25 %), tipo de residuo (20 %), superficie (20 %) y afectación visible (10 %). El total va de 0 a 100: alta 70–100, media 40–69, baja 0–39 (umbrales provisionales). Un registro sin datos queda como «criticidad no calculable», nunca con un puntaje inventado. Control de calidad: ±5 m es un objetivo; hoy no se puede afirmar porque el Excel no trae precisión ni HDOP.")
@@ -435,7 +439,7 @@ fotos_refs = sorted(set(v for k, v in D.CRED.items() if "propia" not in v))
 tercio = (len(fotos_refs) + 2) // 3
 for c_, grupo in enumerate([fotos_refs[:tercio], fotos_refs[tercio:2 * tercio], fotos_refs[2 * tercio:]]):
     text(s, 0.55 + c_ * 4.1, 3.55, 4.0, 2.3, [[r] for r in grupo], size=12, color=rgb(t["txt"]), line=1.0)
-tira = [k for k in D.CRED if k.endswith(".jpg") and k != "video_poster.jpg"][:8]
+tira = [k for k in D.CRED if k.endswith(".jpg") and k not in ("video_poster.jpg", "gps_mano.jpg") and existe(k)][:8]
 for k_, im_ in enumerate(tira):
     foto(s, im_, 0.55 + k_ * 1.54, 5.75, 1.46, 0.95)
 cita(s, t, "Fotos: Wikimedia Commons, con la licencia indicada.", y=6.85)
