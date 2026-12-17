@@ -90,6 +90,8 @@ Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
   4. Balotario: respuestas modelo.
   5. Referencias.
 
+  **Excepción (Daniel, 2026-12-17)**: en la exposición de un informe o proyecto propio no van el balotario ni la diapositiva de créditos de fotos. Los créditos van en el pie de cada diapositiva y las fuentes de datos, en Referencias.
+
   Las preguntas del balotario mezclan concepto, diferencia con ejemplo, proceso con actores, trampa («¿puede X…?») y caso local.
 
 ## 1j. Mostrar, no «tarjetear» (Daniel, 2026-12-15: «este tipo de letra es el problema con los rectángulos verdes»)
@@ -104,6 +106,17 @@ Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
 - **Colores**: solo para el dato o la palabra clave, nunca como fondo de cajas de texto.
 
 ## 1k. Mapas en lámina UNAM con rótulo (Daniel, 2026-12-17)
+**Actualización del mismo día (Daniel: «no es nada creíble, eso no es ArcGIS… ArcGIS PRO»)**: la lámina debe verse como una de ArcGIS Pro:
+- fondo **World Imagery de Esri**; el entorno ya permite `server.arcgisonline.com`; en Ilo llega hasta el nivel 17, unos 1,2 m por píxel;
+- **letra Arial**, en negro;
+- **doble marco**;
+- grilla UTM con cruces blancas;
+- **rosa de los vientos** y escala alternada en metros;
+- mapas de ubicación con un recuadro de la zona;
+- calles rotuladas en blanco con halo negro;
+- rótulo en tabla blanca con texto en cursiva, como el modelo.
+
+La **zona de estudio** se dibuja como la indique el grupo (croquis o captura). Nunca un rectángulo envolvente presentado como «zona».
 Modelo de la universidad: `referencias-de-estilo/modelo_mapa_rotulo_unam.jpg`. Todo mapa que muestre «dónde» (zona de estudio, puntos de muestreo,
 clientes) va como **lámina** con `plantillas/mapas-sig/lamina_unam.py`:
 - mapa principal con coordenadas UTM en el marco (los 4 lados);

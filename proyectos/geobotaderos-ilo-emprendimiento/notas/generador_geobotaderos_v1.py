@@ -116,12 +116,13 @@ notes(s, "DECIR: Señalar la lámina: la provincia de Ilo tiene tres distritos, 
 s, t = nueva("ciudad")
 encajar(s, os.path.join(MAP, "lamina_01_piloto_64.png"), 0.2, 1.05, 8.9, 6.3, alinear="izq")
 titulo(s, t, "El piloto registró 64 observaciones en un día", "Parte I · Piloto con Survey123", x=9.15, w=4.0, size=26)
-text(s, 9.15, 2.75, 3.95, 3.7, [[("16 de diciembre de 2026: ", {"bold": True, "color": rgb(t["a1"])}), "64 puntos con coordenadas, tipo de residuo, nivel, superficie y entorno."],
+text(s, 9.15, 2.75, 3.95, 3.7, [[("Zona de muestreo: ", {"bold": True, "color": rgb(t["a1"])}), "corredor de la Av. Bolognesi, del óvalo Nuevo Ilo a la Plaza de la Bandera."],
+                               [("16 de diciembre de 2026: ", {"bold": True, "color": rgb(t["a1"])}), "64 puntos con tipo de residuo, nivel, superficie y entorno."],
                                [("Son observaciones, no botaderos: ", {"bold": True, "color": rgb(t["a1"])}), "la ficha no tiene ID de sitio ni polígono; varios puntos pueden ser la misma acumulación."],
-                               [("Faltan: ", {"bold": True, "color": rgb(t["a1"])}), "volumen, precisión GPS, distancias y fotos."]], size=16, color=rgb(t["txt"]), line=1.05)
+                               [("Faltan: ", {"bold": True, "color": rgb(t["a1"])}), "volumen, precisión GPS y fotos."]], size=15, color=rgb(t["txt"]), line=1.05)
 for p_ in s.shapes[-1].text_frame.paragraphs: p_.space_after = Pt(9)
 cita(s, t, f"{FUENTE_INF}, secciones 1.5 y 3.1.5; tablas 6 y 7. Lámina 01: elaboración propia.", x=9.15, y=6.55, w=3.95)
-notes(s, "DECIR: Señalar la lámina: cada punto verde es una observación de Survey123; el rectángulo punteado mide 332,52 m por 283,15 m, pero NO es el área afectada, solo encierra los puntos. Coordenadas en WGS 84 / UTM 19S (EPSG:32719). Ojo: decimos «observaciones» y no «botaderos» porque no hay identificador de sitio. Nota técnica: las posiciones se tomaron de la Figura 6 del informe; para el mapa final hay que usar la capa original de Survey123.")
+notes(s, "DECIR: Señalar la lámina: cada punto verde es una observación de Survey123; la línea verde es nuestra zona de muestreo: el corredor de la Av. Francisco Bolognesi, desde el óvalo Nuevo Ilo hasta la Plaza de la Bandera (unas 7,4 ha); NO es el área afectada, es el área que recorrimos. Los puntos se concentran sobre la avenida, donde están los comercios y puestos (38 de 64). Coordenadas en WGS 84 / UTM 19S (EPSG:32719). Ojo: decimos «observaciones» y no «botaderos» porque no hay identificador de sitio. Nota técnica: las posiciones se tomaron de la Figura 6 del informe; para el mapa final hay que usar la capa original de Survey123.")
 
 # 5. Resultados del piloto: 4 gráficos
 s, t = nueva("ciudad")
@@ -360,47 +361,13 @@ cita(s, t, f"{FUENTE_INF}, secciones 4.1–4.7 y 5.1.", y=6.62, w=8.5)
 notes(s, "DECIR: Juicio final: viabilidad condicionada. Técnicamente funciona en piloto. Comercial y económicamente depende de cuatro condiciones: (a) corregir y validar la ficha y la calidad espacial; (b) confirmar demanda, precio y frecuencia con clientes reales; (c) formalizarse, elegir el régimen MYPE y habilitar facturación y RNP; (d) verificar costos de equipos, licencias, seguridad y transporte. El piloto de 64 registros es un avance, no reemplaza estas condiciones.")
 
 # =====================================================================================
-# CIERRE: video, balotario, referencias
+# CIERRE: video y referencias (Daniel, 2026-12-17: sin balotario ni diapositiva de créditos en este deck)
 VIDEO = os.path.join(BASE, "entregables", "Video_GeoBotaderos_como_trabaja_v1.mp4")
 if os.path.exists(VIDEO):
     s, t = nueva("inst")
     titulo(s, t, "Video de repaso: ¿cómo trabaja GeoBotaderos Ilo?", "30 segundos para recordar")
     s.shapes.add_movie(VIDEO, Inches(2.58), Inches(2.3), Inches(8.18), Inches(4.6), poster_frame_image=os.path.join(FOT, "video_poster.jpg"), mime_type="video/mp4")
     notes(s, "Reproducir el video (29,5 s, sin audio). Las cinco etapas: planificar, registrar, depurar, analizar con la matriz de criticidad y entregar. Idea final: la empresa entrega información; la limpieza la hace la autoridad.")
-
-BAL = [("¿Qué vende GeoBotaderos Ilo y qué NO incluye su servicio?",
-        "Vende información: inventario georreferenciado y diagnóstico SIG (base, mapas, matriz de priorización, informe). No recoge, transporta ni dispone residuos, ni certifica instrumentos ambientales."),
-       ("¿Por qué el informe habla de «64 observaciones» y no de «64 botaderos»?",
-        "Porque la ficha no tiene ID de sitio ni polígonos: varias coordenadas pueden ser la misma acumulación. El rectángulo de 332,52 × 283,15 m solo encierra los puntos."),
-       ("Calcule el margen de contribución y el punto de equilibrio mensual del servicio.",
-        "Margen = 1 400 − 880 = S/ 520 (37,1 %). Punto de equilibrio = 481 ÷ 520 = 0,925 servicios ≈ S/ 1 295: en la práctica, 1 servicio al mes."),
-       ("¿Puede GeoBotaderos Ilo acogerse al RER? ¿Qué régimen y registros necesita para venderle a una municipalidad?",
-        "No: el RER excluye la consultoría técnica. Se evalúa el Régimen MYPE Tributario; además, sociedad en SUNARP, RUC, factura electrónica y RNP como proveedor de servicios (OECE)."),
-       ("¿Es viable GeoBotaderos Ilo? Dé el juicio final y sus condiciones.",
-        "Viabilidad condicionada: técnica favorable en piloto; comercial y económica sujetas a (a) corregir la ficha, (b) validar demanda y precio, (c) formalizarse y (d) verificar costos.")]
-s, t = nueva("inst")
-foto_o(s, ["botadero_1.jpg", "ciudad_ilo.jpg"], 10.1, 0.96, 3.233, 2.15, focus=(0.5, 0.5))
-foto(s, "mapa", 10.1, 3.16, 3.233, 2.15, ruta=os.path.join(MAP, "lamina_01_piloto_64_150dpi.png"), focus=(0.3, 0.35))
-foto_o(s, ["soles_peruanos.jpg", "muni_ilo.jpg"], 10.1, 5.36, 3.233, 2.14)
-titulo(s, t, "Balotario: 5 preguntas para el examen", "Para estudiar", w=9.3)
-for i, (q, _) in enumerate(BAL):
-    y = 2.35 + i * 0.93
-    text(s, 0.55, y - 0.08, 0.9, 0.9, str(i + 1), size=44, bold=True, color=rgb(t["a1"]))
-    text(s, 1.45, y + 0.04, 8.35, 0.8, q, size=19, bold=True, color=rgb(t["tit"]), line=0.95)
-    if i < 4: hline(s, 0.55, y + 0.88, 9.25, "#C9CCC4", 1)
-notes(s, "DECIR: Dejamos cinco preguntas tipo examen; intenten responderlas antes de la siguiente diapositiva.")
-s, t = nueva("inst")
-titulo(s, t, "Balotario: respuestas modelo", "Para estudiar")
-for i, (q, r) in enumerate(BAL):
-    col, fila = i % 2, i // 2
-    x = 0.55 + col * 6.25 if i < 4 else 0.55; w = 5.95 if i < 4 else 12.2
-    y = 2.2 + fila * 1.75
-    text(s, x, y - 0.05, 0.6, 0.7, str(i + 1), size=34, bold=True, color=rgb(t["a1"]))
-    text(s, x + 0.6, y, w - 0.6, 1.5, [[(q, {"bold": True, "color": rgb(t["tit"])})], [r]], size=14 if i < 4 else 15, color=rgb(t["txt"]), line=0.98)
-    if i < 4 and col == 0: hline(s, 0.55, y + 1.66, 12.2, "#C9CCC4", 1)
-hline(s, 0.55, 6.68, 12.2, t["a1"], 1.5)
-text(s, 0.55, 6.74, 12.2, 0.45, "Respuestas ampliadas: guía de exposición y formulario «Diapositivas» → Estudiar el tema", size=14, italic=True, color=rgb(t["sec"]))
-notes(s, "Respuestas modelo del balotario. Ampliación en la guía de exposición (sección Balotario).")
 
 refs = [
  "Congreso de la República. (2011). Ley N.º 29783, Ley de Seguridad y Salud en el Trabajo.",
@@ -426,23 +393,12 @@ datos = ["Datos de los mapas (elaboración propia):",
          "European Space Agency. (2026). Copernicus Sentinel-2 L2A, mosaico 19KBA, enero–abril de 2026 [Imágenes satelitales]. Registro abierto en AWS.",
          "Overture Maps Foundation. (2026). Overture Maps, versión 2026-11-18.0: vías y edificaciones [Datos geográficos]. © colaboradores de OpenStreetMap, ODbL.",
          "Santos, P. E. (2024). perugeopkg: límites distritales del INEI [Datos geográficos]. GitHub. CC BY-SA 4.0."]
-for k, bl in enumerate([refs[:9], refs[9:]]):
+refs += datos[1:]
+refs.sort(key=lambda r: r.lower())
+for k, bl in enumerate([refs[:11], refs[11:]]):
     s, t = nueva("inst")
     titulo(s, t, "Referencias" + ("" if k == 0 else " (cont.)"))
     text(s, 0.55, 1.95, 12.2, 5.0, [[r] for r in bl], size=13.5, color=rgb(t["txt"]), line=1.0)
     for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(5)
     notes(s, "Referencias en APA 7, tomadas del informe del grupo.")
-s, t = nueva("inst")
-titulo(s, t, "Créditos de mapas y fotografías")
-text(s, 0.55, 1.9, 12.2, 1.6, [[(datos[0], {"bold": True})]] + [[d] for d in datos[1:]], size=13, color=rgb(t["txt"]), line=1.0)
-fotos_refs = sorted(set(v for k, v in D.CRED.items() if "propia" not in v))
-tercio = (len(fotos_refs) + 2) // 3
-for c_, grupo in enumerate([fotos_refs[:tercio], fotos_refs[tercio:2 * tercio], fotos_refs[2 * tercio:]]):
-    text(s, 0.55 + c_ * 4.1, 3.55, 4.0, 2.3, [[r] for r in grupo], size=12, color=rgb(t["txt"]), line=1.0)
-tira = [k for k in D.CRED if k.endswith(".jpg") and k not in ("video_poster.jpg", "gps_mano.jpg") and existe(k)][:8]
-for k_, im_ in enumerate(tira):
-    foto(s, im_, 0.55 + k_ * 1.54, 5.75, 1.46, 0.95)
-cita(s, t, "Fotos: Wikimedia Commons, con la licencia indicada.", y=6.85)
-notes(s, "Créditos (archivo CREDITOS.json en material-de-apoyo/fotos-deck).")
-
 prs.save(OUT); print("OK", OUT, len(prs.slides), "diapositivas")

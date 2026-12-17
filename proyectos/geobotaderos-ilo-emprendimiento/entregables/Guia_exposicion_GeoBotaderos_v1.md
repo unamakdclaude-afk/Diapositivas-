@@ -1,4 +1,4 @@
-# Guía de exposición y de estudio – GeoBotaderos Ilo v1 (23 diapositivas)
+# Guía de exposición y de estudio – GeoBotaderos Ilo v1 (20 diapositivas)
 
 Curso: Emprendimiento Empresarial (Universidad Nacional de Moquegua, Escuela Profesional de Ingeniería Ambiental, Ilo).
 Tema: *GeoBotaderos Ilo: mapeo SIG de botaderos informales* (informe técnico y de factibilidad con resultados piloto de Survey123).
@@ -97,7 +97,7 @@ Tiempo total estimado: **unos 17 min 30 s** sin preguntas (cada Celene Ripas min
 | Parte II – Justificación y estrategia | 6–9 | **Melida Chambilla** | 3 min 40 s | «Ya estamos formalizados en el papel. Pero ¿alguien lo compraría y cómo lo haríamos? Eso lo explica **Celene**.» |
 | Parte III – Mercado y estudio técnico | 10–13 | **Celene Ripas** | 3 min 45 s | «Sabemos a quién venderle y cómo producirlo. Ahora la pregunta clave: ¿da plata? **Diego** les muestra los números.» |
 | Parte IV – Evaluación económica y viabilidad | 14–17 | **Diego Zuni** | 3 min 55 s | «Para cerrar, un video de 30 segundos que resume cómo trabajamos.» |
-| Cierre | 18–22 | Sugerido: **Diego Zuni** pone el video; **Daniel** lee el balotario (abre y cierra el grupo) | 2 min 10 s | «Gracias. Quedamos atentos a sus preguntas.» |
+| Cierre | 18–20 | Sugerido: **Diego Zuni** pone el video; **Daniel** cierra y abre preguntas | 1 min | «Gracias. Quedamos atentos a sus preguntas.» |
 
 Reglas del grupo para el día:
 - Cada uno **anuncia su nombre y su parte** en una frase al empezar («Soy …, y les voy a explicar …»).
@@ -117,9 +117,9 @@ Reglas del grupo para el día:
 
 **2. Qué es GeoBotaderos Ilo (50 s).** «GeoBotaderos Ilo es un **servicio de información**, no de limpieza. Inventariamos y diagnosticamos con SIG los puntos de acumulación informal de residuos. Entregamos seis cosas: (a) una base de datos geográfica editable, (b) mapa de ubicación y mapas temáticos, (c) fichas de caracterización con fotos cuando se tomen, (d) una matriz de priorización con advertencias de datos faltantes, (e) un informe técnico en PDF y (f) una sesión de presentación de resultados. Lo que **no** hacemos: recolectar, transportar, tratar, valorizar ni disponer residuos, ni certificar instrumentos ambientales.» *Recortar:* nombrar solo base, mapas e informe, y la frase «no limpiamos».
 
-**3. El problema en Ilo y quiénes lo usan (45 s).** Señalar en la lámina 02 (imagen Sentinel-2) los tres distritos y el punto de la zona piloto. «En Ilo hay acumulaciones en zonas urbanas y periurbanas, eriazos, vías, quebradas, riberas y cerca del litoral; deterioran el paisaje, afectan el suelo y generan riesgos sanitarios, sobre todo cuando reaparecen después de la limpieza. Nuestros clientes directos son las tres municipalidades: la Provincial de Ilo y las distritales de Pacocha y El Algarrobal, en sus áreas de gestión ambiental, limpieza pública, fiscalización y planificación. También empresas, instituciones educativas, ONG, juntas vecinales y consultoras. Los beneficiarios indirectos son los vecinos y los ecosistemas urbanos y costeros, **siempre que la autoridad actúe**: el mapa solo no elimina residuos.» *Recortar:* los clientes secundarios.
+**3. El problema en Ilo y quiénes lo usan (45 s).** Señalar en la lámina 02 (imagen World Imagery de Esri) los tres distritos y el punto de la zona piloto. «En Ilo hay acumulaciones en zonas urbanas y periurbanas, eriazos, vías, quebradas, riberas y cerca del litoral; deterioran el paisaje, afectan el suelo y generan riesgos sanitarios, sobre todo cuando reaparecen después de la limpieza. Nuestros clientes directos son las tres municipalidades: la Provincial de Ilo y las distritales de Pacocha y El Algarrobal, en sus áreas de gestión ambiental, limpieza pública, fiscalización y planificación. También empresas, instituciones educativas, ONG, juntas vecinales y consultoras. Los beneficiarios indirectos son los vecinos y los ecosistemas urbanos y costeros, **siempre que la autoridad actúe**: el mapa solo no elimina residuos.» *Recortar:* los clientes secundarios.
 
-**4. El piloto: 64 observaciones (1 min).** Señalar la lámina 01 (formato UNAM con rótulo): cada punto verde es una observación sobre las calles y edificaciones reales de Ilo; a la derecha, la ubicación en el Perú y en Moquegua. «Probamos el flujo con un formulario de Survey123 el 16 de diciembre de 2026: 64 registros, todos con coordenadas. Las coordenadas venían en grados; las interpretamos como longitud y latitud WGS 84 y las pasamos a UTM 19 Sur. Los puntos caben en un rectángulo de 332,52 por 283,15 metros, unas 9,4 hectáreas; ojo, ese rectángulo **no es el área contaminada**, solo encierra los puntos. Y hablamos de **observaciones, no de botaderos**: el formulario no tenía un código de sitio ni polígonos, así que dos filas podrían ser la misma acumulación.» *Recortar:* nunca la frase «observaciones, no botaderos». Si preguntan por el sistema de coordenadas: la interpretación está [SIN VERIFICAR] hasta revisar los metadatos de Survey123.
+**4. El piloto: 64 observaciones (1 min).** Señalar la lámina 01 (formato UNAM, ArcGIS Pro): cada punto blanco es una observación; la línea verde es la zona de muestreo, el corredor de la Av. Bolognesi del óvalo Nuevo Ilo a la Plaza de la Bandera (≈ 7,4 ha); a la derecha, la ubicación en el Perú y en Moquegua. «Probamos el flujo con un formulario de Survey123 el 16 de diciembre de 2026: 64 registros, todos con coordenadas. Las coordenadas venían en grados; las interpretamos como longitud y latitud WGS 84 y las pasamos a UTM 19 Sur. Los puntos caben en un rectángulo de 332,52 por 283,15 metros, unas 9,4 hectáreas; ojo, ese rectángulo **no es el área contaminada**, solo encierra los puntos. Y hablamos de **observaciones, no de botaderos**: el formulario no tenía un código de sitio ni polígonos, así que dos filas podrían ser la misma acumulación.» *Recortar:* nunca la frase «observaciones, no botaderos». Si preguntan por el sistema de coordenadas: la interpretación está [SIN VERIFICAR] hasta revisar los metadatos de Survey123.
 
 **5. Resultados del piloto (1 min).** Recorrer los 4 gráficos en sentido horario. «Tipo de residuo: 49 registros como ‘residuos mixtos’ —la etiqueta salió cortada en la exportación y no la completamos— y 15 domiciliarios. Nivel de acumulación: bajo 35, medio 21, alto 7 y uno sin dato. Superficie: 50 menores de 1 m² y 14 entre 3 y 5 m²; son clases aproximadas, no mediciones. Entorno: 38 junto a locales comerciales o puestos, 15 en eriazos o vías y 11 junto a viviendas. Que 38 estén cerca de comercios **no prueba** que los comercios generen el residuo. Conclusión: el piloto demuestra que sabemos capturar y procesar datos; **no** es una línea base provincial ni valida la demanda.» *Recortar:* decir solo «la mayoría: residuos mixtos, acumulación baja, menos de 1 m² y cerca de comercios».
 → *Transición:* «Ya vieron qué hacemos y qué encontramos en campo. Ahora Melida les explica por qué tiene sentido como negocio y qué necesitamos para operar legalmente.»
@@ -185,11 +185,9 @@ Reglas del grupo para el día:
 
 **18. Video «¿Cómo trabaja GeoBotaderos Ilo?» (30 s).** «Un repaso de 30 segundos de las cinco etapas del servicio.» Darle clic y dejarlo correr sin hablar encima (en el PDF solo se ve la imagen fija: llevar también el .mp4). *Recortar:* es lo primero que se quita.
 
-**19. Balotario – preguntas (30 s).** «Dejamos cinco preguntas tipo examen que resumen el informe; pueden intentar responderlas antes de la siguiente diapositiva.» Leer solo los enunciados.
 
-**20. Balotario – respuestas (1 min).** Leer la respuesta de una línea de cada pregunta (ver «Balotario» abajo). *Recortar:* responder solo la 2 (observaciones) y la 3 (margen y punto de equilibrio).
 
-**21–22. Referencias y 23. Créditos de mapas y fotos (10 s).** Mostrarlas, no leerlas: «Las fuentes están en APA 7, son las mismas del informe, y lo que es estimación está marcado.»
+**19–20. Referencias (10 s).** Mostrarlas, no leerlas: «Las fuentes están en APA 7, son las mismas del informe más los datos de los mapas, y lo que es estimación está marcado.»
 
 ### Plan de 12 minutos (qué recortar)
 - **Pasar sin hablar:** video (18), referencias.
@@ -231,7 +229,7 @@ Reglas del grupo para el día:
 
 ## Balotario: 5 preguntas para el examen
 
-(Son las de las diapositivas 19 y 20. La respuesta modelo va primero en una línea y luego ampliada.)
+(Solo para estudiar: no van en las diapositivas. La respuesta modelo va primero en una línea y luego ampliada.)
 
 **1) ¿Qué vende GeoBotaderos Ilo y qué NO incluye su servicio?**
 *Respuesta modelo:* Vende información: un inventario georreferenciado y un diagnóstico SIG de acumulaciones informales de residuos; no incluye recolección, transporte, tratamiento, valorización ni disposición final de residuos, ni la certificación de instrumentos ambientales.

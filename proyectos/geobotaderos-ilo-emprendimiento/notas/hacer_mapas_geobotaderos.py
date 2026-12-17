@@ -12,7 +12,7 @@ Datos:
   respecto de la figura; NO reemplazan la capa original de Survey123 (`puntos64.json`).
 Uso: python3 hacer_mapas_geobotaderos.py <carpeta_salida> [<puntos64.json>]
 """
-import json, os, sys
+import json, math, os, sys
 from pathlib import Path
 import numpy as np
 import geopandas as gpd
@@ -151,50 +151,73 @@ def mapa_piloto(salida, puntos):
 
 
 
-# ===================== Láminas con rótulo UNAM (modelo de la universidad, 2026-12-17) =====================
+# ===================== Láminas UNAM con maquetación de ArcGIS Pro (Daniel, 2026-12-17) =====================
 import lamina_unam as L  # noqa: E402
-OVERTURE = Path(hm.DATOS_POR_DEFECTO) / "overture"  # capas bajadas con notas/bajar_overture.py
-ROTULO = dict(elaborado="Chambilla, M. M.; Pinto, D. P.; Ripas, C. S.; Zuni, D. L.", docente="[por completar]",
+import esri_imagen as ESRI  # noqa: E402
+from shapely.geometry import MultiPoint, LineString  # noqa: E402
+OVERTURE = Path(hm.DATOS_POR_DEFECTO) / "overture"  # vías con nombre (Overture Maps 2026-11-18.0)
+ROTULO = dict(elaborado="Chambilla, M. M.; Pinto, D. P.; Ripas, C. S.; Zuni, D. L.", docente="Ing. Katherine Tamayo Tejada",
               curso="Emprendimiento Empresarial", fecha="Diciembre de 2026")
-ANCHO_VIA = {"trunk": 3.2, "primary": 2.8, "secondary": 2.4, "tertiary": 1.8, "residential": 1.2, "service": 0.8}
+VERDE_POL = "#3DDC97"   # polígono de muestreo (como el croquis del grupo)
+CALLES = {"Avenida Principal Francisco Bolognesi": "Av. Francisco Bolognesi", "Avenida Pedro Huilca Tecse": "Av. Pedro Huilca Tecse",
+          "Calle 7 Comercio": "C. Comercio", "Calle 13 Panduro": "C. Panduro", "Calle 12 Suecia": "C. Suecia",
+          "Calle 1 Aviación": "C. Aviación", "Calle 20 Chile": "C. Chile", "Avenida Miguel Grau": "Av. Miguel Grau",
+          "Calle 3 Ecuador": "C. Ecuador", "Calle 18 Argentina": "C. Argentina", "Calle 11 Turquía": "C. Turquía"}
 
 
 def _capa(nombre, crs=32719):
     return gpd.read_file(OVERTURE / f"{nombre}.gpkg").to_crs(crs)
 
 
+def poligono_muestreo(utm):
+    """Zona de muestreo: rectángulo mínimo orientado que contiene las 64 observaciones, con 22 m de holgura y esquinas
+    redondeadas. Sigue el croquis del grupo: corredor de la Av. Bolognesi del óvalo Nuevo Ilo a la C. Filandia."""
+    return MultiPoint([tuple(p) for p in utm]).minimum_rotated_rectangle.buffer(22, join_style=1)
+
+
+def rotular_calles(ax, seg, ext, tam=7.5):
+    x0, x1, y0, y1 = ext
+    vis = seg.cx[x0 + 90:x1 - 90, y0 + 60:y1 - 60]
+    for nombre, corto in CALLES.items():
+        sub = vis[vis["nombre"] == nombre]
+        if sub.empty:
+            continue
+        g = max(sub.geometry, key=lambda q: q.length)
+        if g.length < 70:
+            continue
+        c = g.interpolate(0.5, normalized=True); a = g.interpolate(0.42, normalized=True); b = g.interpolate(0.58, normalized=True)
+        ang = math.degrees(math.atan2(b.y - a.y, b.x - a.x))
+        ang = ang + 180 if ang > 90 else (ang - 180 if ang < -90 else ang)
+        ax.text(c.x, c.y, corto, fontsize=tam, color="white", rotation=ang, rotation_mode="anchor", ha="center", va="center",
+                fontweight="bold", path_effects=L.HALO, zorder=12)
+
+
 def lamina_piloto(salida, puntos):
     utm = json.load(open(puntos))["utm"]
     xs, ys = np.array([p[0] for p in utm]), np.array([p[1] for p in utm])
-    cx, cy = (E0 + E1) / 2, (N0 + N1) / 2
-    wx = 760; wy = wx / 1.233
+    pol = poligono_muestreo(utm)
+    cx, cy = pol.centroid.x, pol.centroid.y
+    wx = 640; wy = wx * 0.675 * 8.27 / (0.64 * 11.69)
     ext = (cx - wx / 2, cx + wx / 2, cy - wy / 2, cy + wy / 2)
-    seg = _capa("segment"); edi = _capa("building"); uso = _capa("land_use")
+    img, e = ESRI.mosaico_utm(ext[0], ext[2], ext[1], ext[3], zoom=17, res=0.6)
+    seg = _capa("segment")
 
     def dibujar(ax):
-        ax.set_facecolor("#F1EEE6")
-        uso[uso["class"].isin(["park", "grass", "garden", "pitch"])].plot(ax=ax, color="#C9D8CC", edgecolor="none", zorder=1)
-        edi.plot(ax=ax, color="#D9D5CC", edgecolor="#BDB7AA", lw=0.3, zorder=2)
-        for clase, lw in sorted(ANCHO_VIA.items(), key=lambda kv: kv[1]):
-            sub = seg[seg["class"] == clase]
-            if len(sub):
-                sub.plot(ax=ax, color="#A39E92", lw=lw * 2.2 + 1.2, zorder=3)
-                sub.plot(ax=ax, color="white", lw=lw * 2.2, zorder=4)
-        ax.add_patch(Rectangle((E0, N0), E1 - E0, N1 - N0, fill=False, ec=hm.GRAFITO, lw=1.4, ls=(0, (5, 3)), zorder=6))
-        ax.scatter(xs, ys, s=46, facecolor=hm.BOSQUE, edgecolor="white", linewidth=1.3, zorder=8)
-        ax.text(E0, N1 + 8, "Rectángulo envolvente: 332,52 m × 283,15 m", fontsize=9, color=hm.GRAFITO, va="bottom",
-                zorder=9, bbox=dict(boxstyle="square,pad=0.2", fc="white", ec="none", alpha=0.85))
+        ax.imshow(img, extent=e, zorder=0)
+        gpd.GeoSeries([pol]).boundary.plot(ax=ax, color="black", lw=4.2, zorder=5)
+        gpd.GeoSeries([pol]).boundary.plot(ax=ax, color=VERDE_POL, lw=2.4, zorder=6)
+        rotular_calles(ax, seg, ext)
+        ax.scatter(xs, ys, s=34, facecolor="white", edgecolor="black", linewidth=1.0, zorder=10)
 
     L.lamina(Path(salida) / "lamina_01_piloto_64.png", ext, dibujar,
-             leyenda=[("punto", dict(facecolor=hm.BOSQUE, edgecolor="white", linewidth=1), "Observación (64)"),
-                      ("rect", dict(fill=False, ec=hm.GRAFITO, lw=1.2, ls="--"), "Rectángulo envolvente"),
-                      ("linea", dict(color="#A39E92", lw=3), "Vías"),
-                      ("area", dict(fc="#D9D5CC", ec="#BDB7AA", lw=0.5), "Edificaciones")],
-             rotulo=dict(ROTULO, titulo="Observaciones de residuos registradas en Survey123 – Ilo", lamina="01",
-                         fuente="Survey123 del grupo, 16-12-2026 (posiciones tomadas de la Figura 6 del informe); vías y "
-                                "edificaciones: Overture Maps Foundation (2026-11-18), © colaboradores de OpenStreetMap (ODbL); "
-                                "límites: INEI vía perugeopkg (CC BY-SA 4.0)."),
-             zona_xy=(cx, cy), paso_grilla=100, escala_km=0.2)
+             leyenda=[("punto", dict(facecolor="white", edgecolor="black", linewidth=1), "Observación Survey123 (64)"),
+                      ("linea", dict(color=VERDE_POL, lw=2.4, path_effects=[L.pe.withStroke(linewidth=4, foreground="black")]),
+                       f"Zona de muestreo (≈ {pol.area / 10000:.1f} ha)".replace(".", ",")),
+                      ("area", dict(fc="#8C8C8C", ec="black", lw=0.4), "Imagen World Imagery (Esri)")],
+             rotulo=dict(ROTULO, titulo="Observaciones de residuos sólidos registradas con Survey123 – Nuevo Ilo", lamina="01",
+                         fuente="Survey123 del grupo, 16-12-2026 (Figura 6 del informe); vías: Overture Maps (2026), © OpenStreetMap; "
+                                "imagen: Esri, Maxar, Earthstar Geographics (World Imagery); límites: INEI."),
+             paso_grilla=100, escala_m=200, recuadro_ubicacion=(cx - 6000, cx + 6000, cy - 6000, cy + 6000))
 
 
 def lamina_clientes(salida):
@@ -202,38 +225,34 @@ def lamina_clientes(salida):
     ilo = dist[dist.provincia == "ILO"].to_crs(32719)
     bx0, by0, bx1, by1 = ilo.total_bounds
     cxm, cym = (bx0 + bx1) / 2, (by0 + by1) / 2
-    wy = (by1 - by0) + 5000; wx = wy * 1.233
+    wy = (by1 - by0) + 6000; wx = wy * 0.64 * 11.69 / (0.675 * 8.27)
     ext = (cxm - wx / 2, cxm + wx / 2, cym - wy / 2, cym + wy / 2)
-    img = realce(leer_s2(ext[0], ext[2], ext[1], ext[3], 40))
-    cx, cy = (E0 + E1) / 2, (N0 + N1) / 2
-    from shapely.geometry import box as _box
+    img, e = ESRI.mosaico_utm(ext[0], ext[2], ext[1], ext[3], zoom=12, res=40)
+    pol = poligono_muestreo(json.load(open(Path(salida) / "puntos64_digitalizados.json"))["utm"])
+    cx, cy = pol.centroid.x, pol.centroid.y
 
     def dibujar(ax):
-        ax.imshow(img, extent=(ext[0], ext[1], ext[2], ext[3]), zorder=0)
-        caja = gpd.GeoDataFrame(geometry=[_box(ext[0], ext[2], ext[1], ext[3])], crs=32719)
-        gpd.overlay(caja, ilo[["geometry"]].dissolve(), how="difference").plot(ax=ax, fc="white", ec="none", alpha=0.5, zorder=1)
-        ilo.boundary.plot(ax=ax, color="white", lw=2.4, zorder=2)
-        ilo.boundary.plot(ax=ax, color=hm.BOSQUE, lw=1.0, zorder=3)
-        pos = {"PACOCHA": (0, 0), "EL ALGARROBAL": (0, 0), "ILO": (cx + 9000, cy - 7500)}
+        ax.imshow(img, extent=e, zorder=0)
+        ilo.boundary.plot(ax=ax, color="black", lw=3.0, zorder=2)
+        ilo.boundary.plot(ax=ax, color="white", lw=1.4, zorder=3)
         for _, r in ilo.iterrows():
-            p = r.geometry.representative_point(); x, y = pos[r.distrito] if r.distrito == "ILO" else (p.x, p.y)
-            ax.text(x, y, r.distrito.title(), fontsize=13, fontweight="bold", color="white", ha="center", va="center", zorder=6,
-                    bbox=dict(boxstyle="square,pad=0.25", fc=hm.GRAFITO, ec="none", alpha=0.75))
-        ax.scatter([cx], [cy], s=120, facecolor="white", edgecolor=hm.BOSQUE, lw=2.5, zorder=7)
-        ax.annotate("Zona piloto (64 obs.)", (cx, cy), xytext=(cx - 9000, cy + 11000), fontsize=11, fontweight="bold",
-                    ha="center", zorder=8, bbox=dict(boxstyle="square,pad=0.3", fc="white", ec=hm.BOSQUE, lw=1.2),
-                    arrowprops=dict(arrowstyle="-|>", color="white", lw=2))
-        ax.text(ext[0] + 2500, cy - 15000, "Océano\nPacífico", fontsize=12, style="italic", color="white", zorder=6)
+            p = r.geometry.representative_point()
+            x, y = (cx + 9000, cy - 7500) if r.distrito == "ILO" else (p.x, p.y)
+            ax.text(x, y, r.distrito.upper(), fontsize=11, fontweight="bold", color="white", ha="center", va="center",
+                    path_effects=L.HALO, zorder=6)
+        ax.scatter([cx], [cy], s=60, marker="s", facecolor=VERDE_POL, edgecolor="black", lw=1.2, zorder=7)
+        ax.annotate("Zona de muestreo", (cx, cy), xytext=(cx - 13000, cy + 6500), fontsize=9, fontweight="bold",
+                    color="white", path_effects=L.HALO, zorder=8, arrowprops=dict(arrowstyle="-", color="white", lw=1.2))
+        ax.text(ext[0] + 3000, cy - 16000, "OCÉANO PACÍFICO", fontsize=9, style="italic", color="white", path_effects=L.HALO,
+                rotation=60, zorder=6)
 
     L.lamina(Path(salida) / "lamina_02_clientes_provincia_ilo.png", ext, dibujar,
-             leyenda=[("linea", dict(color=hm.BOSQUE, lw=2), "Límite distrital"),
-                      ("punto", dict(facecolor="white", edgecolor=hm.BOSQUE, linewidth=2), "Zona piloto"),
-                      ("area", dict(fc="#ECEAE4", ec="#B9B4A8", lw=0.6), "Fuera de la provincia"),
-                      ("area", dict(fc="#C9A27A", ec="none"), "Imagen Sentinel-2")],
+             leyenda=[("linea", dict(color="white", lw=1.4, path_effects=[L.pe.withStroke(linewidth=3, foreground="black")]), "Límite distrital"),
+                      ("punto", dict(marker="s", facecolor=VERDE_POL, edgecolor="black", linewidth=1), "Zona de muestreo"),
+                      ("area", dict(fc="#8C8C8C", ec="black", lw=0.4), "Imagen World Imagery (Esri)")],
              rotulo=dict(ROTULO, titulo="Ámbito del servicio: provincia de Ilo y sus tres distritos", lamina="02",
-                         fuente="Límites: INEI vía perugeopkg (CC BY-SA 4.0). Imagen: contiene datos modificados de Copernicus "
-                                "Sentinel (2026), mediana de 5 escenas ene.–abr. 2026 (ESA; registro abierto en AWS)."),
-             zona_xy=(cx, cy), paso_grilla=10000, escala_km=20)
+                         fuente="Límites distritales: INEI vía perugeopkg (CC BY-SA 4.0); imagen: " + ESRI.ATRIBUCION + "."),
+             paso_grilla=10000, escala_m=20000, recuadro_ubicacion=(ext[0], ext[1], ext[2], ext[3]))
 
 
 if __name__ == "__main__":
@@ -241,5 +260,5 @@ if __name__ == "__main__":
     puntos = str(Path(salida) / "puntos64_digitalizados.json")
     lamina_piloto(salida, puntos)
     lamina_clientes(salida)
-    if "--simples" in sys.argv:  # mapas sin rótulo (versión anterior)
+    if "--simples" in sys.argv:  # mapas sin rótulo (versión anterior, con Sentinel-2)
         mapa_clientes(salida); mapa_piloto(salida, puntos)
