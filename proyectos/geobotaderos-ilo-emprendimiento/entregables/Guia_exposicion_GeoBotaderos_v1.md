@@ -2,7 +2,7 @@
 
 Curso: Emprendimiento Empresarial (Universidad Nacional de Moquegua, Escuela Profesional de Ingeniería Ambiental, Ilo).
 Tema: *GeoBotaderos Ilo: mapeo SIG de botaderos informales* (informe técnico y de factibilidad con resultados piloto de Survey123).
-Expositores: Daniel Paul Pinto Sotomayor (Integrante 1), Integrante 2, Integrante 3 e Integrante 4.
+Expositores: Daniel Paul Pinto Sotomayor (Parte I), Melida Mirtha Chambilla Vizcarra (Parte II), Celene Suemy Ripas Lanza (Parte III) y Diego Luis Zuni Tarqui (Parte IV).
 Fuente única de datos: el informe del grupo (`material-de-apoyo/Informe_Completo_GeoBotaderos_Ilo_APA7.docx`). No se añadieron fuentes externas.
 Actualizada: 17 de diciembre de 2026.
 
@@ -88,21 +88,21 @@ Frase salvavidas si te pierdes: **«No limpiamos botaderos: los ubicamos, los de
 
 ## (c) Reparto: quién dice qué, transiciones y tiempo
 
-Tiempo total estimado: **unos 17 min 30 s** sin preguntas (cada integrante 3 min 35 s – 3 min 55 s).
+Tiempo total estimado: **unos 17 min 30 s** sin preguntas (cada Celene Ripas min 35 s – 3 min 55 s).
 
 | Bloque | Diapositivas | Quién | Tiempo | Frase de transición al siguiente |
 | --- | --- | --- | --- | --- |
 | Apertura | 1 | Daniel | 30 s | (sigue él mismo) |
-| Parte I – El proyecto y el piloto | 2–5 | **Daniel** (Integrante 1) | 3 min 35 s | «Ya vieron qué hacemos y qué encontramos en campo. Ahora **[Integrante 2]** les explica por qué tiene sentido como negocio y qué necesitamos para operar legalmente.» |
-| Parte II – Justificación y estrategia | 6–9 | **Integrante 2** | 3 min 40 s | «Ya estamos formalizados en el papel. Pero ¿alguien lo compraría y cómo lo haríamos? Eso lo explica **[Integrante 3]**.» |
-| Parte III – Mercado y estudio técnico | 10–13 | **Integrante 3** | 3 min 45 s | «Sabemos a quién venderle y cómo producirlo. Ahora la pregunta clave: ¿da plata? **[Integrante 4]** les muestra los números.» |
-| Parte IV – Evaluación económica y viabilidad | 14–17 | **Integrante 4** | 3 min 55 s | «Para cerrar, un video de 30 segundos que resume cómo trabajamos.» |
-| Cierre | 18–22 | Sugerido: **Integrante 4** pone el video; **Daniel** lee el balotario (abre y cierra el grupo) | 2 min 10 s | «Gracias. Quedamos atentos a sus preguntas.» |
+| Parte I – El proyecto y el piloto | 2–5 | **Daniel** | 3 min 35 s | «Ya vieron qué hacemos y qué encontramos en campo. Ahora **Melida** les explica por qué tiene sentido como negocio y qué necesitamos para operar legalmente.» |
+| Parte II – Justificación y estrategia | 6–9 | **Melida Chambilla** | 3 min 40 s | «Ya estamos formalizados en el papel. Pero ¿alguien lo compraría y cómo lo haríamos? Eso lo explica **Celene**.» |
+| Parte III – Mercado y estudio técnico | 10–13 | **Celene Ripas** | 3 min 45 s | «Sabemos a quién venderle y cómo producirlo. Ahora la pregunta clave: ¿da plata? **Diego** les muestra los números.» |
+| Parte IV – Evaluación económica y viabilidad | 14–17 | **Diego Zuni** | 3 min 55 s | «Para cerrar, un video de 30 segundos que resume cómo trabajamos.» |
+| Cierre | 18–22 | Sugerido: **Diego Zuni** pone el video; **Daniel** lee el balotario (abre y cierra el grupo) | 2 min 10 s | «Gracias. Quedamos atentos a sus preguntas.» |
 
 Reglas del grupo para el día:
 - Cada uno **anuncia su nombre y su parte** en una frase al empezar («Soy …, y les voy a explicar …»).
 - El que termina **dice la transición** y nombra al siguiente; el siguiente no repite lo anterior.
-- Preguntas del profesor: responde **el dueño de la parte** (ver bloques «Si el profesor te pregunta…»). Si no sabe, Daniel o Integrante 4 (números) apoyan.
+- Preguntas del profesor: responde **el dueño de la parte** (ver bloques «Si el profesor te pregunta…»). Si no sabe, Daniel o Diego Zuni (números) apoyan.
 - Nunca decir «64 botaderos» ni «somos más baratos que la competencia».
 
 ---
@@ -113,7 +113,7 @@ Reglas del grupo para el día:
 
 **1. Portada – GeoBotaderos Ilo (30 s) · Daniel.** «Buenos días. Somos el grupo de Emprendimiento Empresarial y les presentamos GeoBotaderos Ilo: un microemprendimiento de mapeo SIG de botaderos informales. Somos cuatro y cada uno expondrá una parte: el proyecto y el piloto; la estrategia; el mercado y el estudio técnico; y la evaluación económica.» *Recortar:* no leer los nombres; el docente los ve.
 
-### PARTE I – Integrante 1 (Daniel): El proyecto y el piloto
+### PARTE I – Daniel Pinto: El proyecto y el piloto
 
 **2. Qué es GeoBotaderos Ilo (50 s).** «GeoBotaderos Ilo es un **servicio de información**, no de limpieza. Inventariamos y diagnosticamos con SIG los puntos de acumulación informal de residuos. Entregamos seis cosas: (a) una base de datos geográfica editable, (b) mapa de ubicación y mapas temáticos, (c) fichas de caracterización con fotos cuando se tomen, (d) una matriz de priorización con advertencias de datos faltantes, (e) un informe técnico en PDF y (f) una sesión de presentación de resultados. Lo que **no** hacemos: recolectar, transportar, tratar, valorizar ni disponer residuos, ni certificar instrumentos ambientales.» *Recortar:* nombrar solo base, mapas e informe, y la frase «no limpiamos».
 
@@ -122,7 +122,7 @@ Reglas del grupo para el día:
 **4. El piloto: 64 observaciones (1 min).** Señalar la lámina 01 (formato UNAM con rótulo): cada punto verde es una observación sobre las calles y edificaciones reales de Ilo; a la derecha, la ubicación en el Perú y en Moquegua. «Probamos el flujo con un formulario de Survey123 el 16 de diciembre de 2026: 64 registros, todos con coordenadas. Las coordenadas venían en grados; las interpretamos como longitud y latitud WGS 84 y las pasamos a UTM 19 Sur. Los puntos caben en un rectángulo de 332,52 por 283,15 metros, unas 9,4 hectáreas; ojo, ese rectángulo **no es el área contaminada**, solo encierra los puntos. Y hablamos de **observaciones, no de botaderos**: el formulario no tenía un código de sitio ni polígonos, así que dos filas podrían ser la misma acumulación.» *Recortar:* nunca la frase «observaciones, no botaderos». Si preguntan por el sistema de coordenadas: la interpretación está [SIN VERIFICAR] hasta revisar los metadatos de Survey123.
 
 **5. Resultados del piloto (1 min).** Recorrer los 4 gráficos en sentido horario. «Tipo de residuo: 49 registros como ‘residuos mixtos’ —la etiqueta salió cortada en la exportación y no la completamos— y 15 domiciliarios. Nivel de acumulación: bajo 35, medio 21, alto 7 y uno sin dato. Superficie: 50 menores de 1 m² y 14 entre 3 y 5 m²; son clases aproximadas, no mediciones. Entorno: 38 junto a locales comerciales o puestos, 15 en eriazos o vías y 11 junto a viviendas. Que 38 estén cerca de comercios **no prueba** que los comercios generen el residuo. Conclusión: el piloto demuestra que sabemos capturar y procesar datos; **no** es una línea base provincial ni valida la demanda.» *Recortar:* decir solo «la mayoría: residuos mixtos, acumulación baja, menos de 1 m² y cerca de comercios».
-→ *Transición:* «Ya vieron qué hacemos y qué encontramos en campo. Ahora [Integrante 2] les explica por qué tiene sentido como negocio y qué necesitamos para operar legalmente.»
+→ *Transición:* «Ya vieron qué hacemos y qué encontramos en campo. Ahora Melida les explica por qué tiene sentido como negocio y qué necesitamos para operar legalmente.»
 
 > **Si el profesor te pregunta… (Daniel)**
 > 1. **¿Por qué no ofrecen también la limpieza?** Porque la limpieza, el transporte y la disposición son competencia de las municipalidades o de los titulares (D. Leg. 1278). Nosotros damos la información para que prioricen; prometer limpieza o «reducción de contaminación» sería prometer algo que no controlamos ni medimos.
@@ -130,7 +130,7 @@ Reglas del grupo para el día:
 > 3. **¿El rectángulo de 332 × 283 m es el área afectada?** No. Es la caja que encierra los puntos (≈ 0,094 km²). El área real exige polígonos trazados en campo; la superficie de la ficha es una clase aproximada.
 > 4. **¿Quién hizo el levantamiento?** El usuario «NiltonRojasB» figura como creador/editor en 30 registros y 34 están vacíos; por eso no atribuimos los registros a una sola persona. La hora exportada (03:40–04:28) no trae zona horaria. [SIN VERIFICAR: si es hora local o UTC]
 
-### PARTE II – Integrante 2: Justificación y estrategia
+### PARTE II – Melida Chambilla: Justificación y estrategia
 
 **6. Oportunidad y propuesta de valor (50 s).** «Nuestra oportunidad es un **producto intermedio**: más que una inspección visual suelta, menos que un levantamiento topográfico; un inventario ambiental con coordenadas, categorías, entorno, mapas y prioridades. En la avenida Pedro Huilca Tecse vimos negocios de planos, ploteo y fotogrametría, pero no un proveedor especializado en botaderos; fue una búsqueda exploratoria, no prueba que no haya competidores. Propuesta de valor: ‘información espacial local, verificable y actualizable para que el cliente sepa dónde se concentran las acumulaciones y organice sus intervenciones con criterios claros’. Tres niveles de oferta: diagnóstico inicial (puntos, base y mapas), diagnóstico ampliado (polígonos, distancias y verificación) y actualización (¿el punto sigue, fue atendido o reapareció?).» *Recortar:* la anécdota de Pedro Huilca Tecse.
 
@@ -139,15 +139,15 @@ Reglas del grupo para el día:
 **8. Riesgos y seguridad en campo (50 s).** «La matriz tiene seis riesgos: demora de contratos públicos, accidentes en campo, datos incompletos, pérdida o filtración de información, desviación de costos y confusión sobre el alcance regulatorio; cada uno con prevención e indicador. En campo: IPERC y un ATS antes de cada salida, trabajo de día y en parejas, ruta comunicada y EPP: chaleco, calzado antideslizante, guantes, lentes y respirador si hay polvo; el EPP lo paga la empresa, como exige la Ley 29783, y con menos de 20 trabajadores elegimos un supervisor de seguridad. Regla de oro: **no tocamos residuos**; ante jeringas, químicos, humo o animales peligrosos, registramos a distancia, nos retiramos y avisamos. Y por la Ley 29733 de datos personales no fotografiamos rostros ni placas.» *Recortar:* la lista de EPP.
 
 **9. Formalización paso a paso (1 min 10 s).** Seguir la flecha. «Paso 1, **SUNARP**: comparar S.A.C.S. y S.A.C. La S.A.C.S. es digital, sin notario, para 2 a 20 accionistas personas naturales, pero todos necesitan firma digital o DNIe; si no, S.A.C. La E.I.R.L. no sirve porque es de un solo titular. Paso 2, **RUC** en SUNAT con el CIIU del servicio real. Paso 3, régimen: **no el RER**, porque SUNAT excluye la ingeniería y la consultoría técnica; evaluamos el **Régimen MYPE Tributario**, con pagos a cuenta de 1 % si los ingresos no pasan de 300 UIT; el Nuevo RUS no sirve porque no da facturas. Paso 4, **comprobantes electrónicos** desde la inscripción, e **IGV de 18 %**: cada cotización debe decir si los S/ 1 400 incluyen IGV. Paso 5, para venderle a una municipalidad: **RNP como proveedor de servicios** ante el OECE, según la Ley 32069; la excepción es para contratos de hasta una UIT. Y **no** necesitamos el RNCA, porque no elaboramos estudios del SEIA.» *Recortar:* el detalle de tasas del RMT.
-→ *Transición:* «Ya estamos formalizados en el papel. Pero ¿alguien lo compraría y cómo lo haríamos? Eso lo explica [Integrante 3].»
+→ *Transición:* «Ya estamos formalizados en el papel. Pero ¿alguien lo compraría y cómo lo haríamos? Eso lo explica Celene.»
 
-> **Si el profesor te pregunta… (Integrante 2)**
+> **Si el profesor te pregunta… (Melida Chambilla)**
 > 1. **¿Por qué no se acogen al RER, que es más simple?** Porque SUNAT excluye del RER las actividades de arquitectura, ingeniería y consultoría técnica conexa, y nuestro servicio es consultoría técnica SIG/ambiental. Se evalúa el RMT, confirmando el CIIU con SUNAT o un contador.
 > 2. **¿Necesitan inscribirse en el RNCA del Senace?** No para el servicio inicial: el RNCA es para elaborar estudios del SEIA que buscan certificación ambiental. Si algún día hacemos EIA o similares, debemos inscribirnos o aliarnos con una consultora habilitada (y hoy no tenemos el equipo mínimo de seis especialistas por subsector).
 > 3. **¿Cuándo es obligatorio el RNP?** Como regla, para ser proveedor del Estado. En contratos menores, el RNP vigente se exige para montos de más de una UIT y hasta ocho UIT; para montos de hasta una UIT se accede con Clave SOL (excepción).
 > 4. **¿Qué pasa si encuentran residuos peligrosos?** No los tocamos ni clasificamos: registramos a distancia, nos retiramos y avisamos al responsable competente. El EPP no autoriza a entrar en zonas con humo, taludes inestables o animales agresivos.
 
-### PARTE III – Integrante 3: Mercado y estudio técnico
+### PARTE III – Celene Ripas: Mercado y estudio técnico
 
 **10. Mercado: segmentos y validación pendiente (45 s).** «Segmento principal: las áreas ambientales, de limpieza pública y fiscalización de las tres municipalidades; necesitan inventariar puntos, programar rutas, priorizar zonas y sustentar presupuestos. Secundarios: industrias, operadores logísticos, administradores de predios, colegios, ONG, juntas vecinales y consultoras. Siendo honestos: **la demanda no está validada**; el piloto no incluyó encuestas a clientes. Plan: entrevistar a los 3 municipios y al menos a 5 organizaciones, mostrar un prototipo y conseguir como mínimo 3 evidencias de interés: solicitudes de cotización, reuniones documentadas o cartas de intención. Comercialización: producto por zona; precio S/ 1 400; plaza directa en Ilo con entrega digital; promoción con prototipo, brochure y redes, sin exponer personas.» *Recortar:* la mezcla comercial (4P).
 
@@ -156,15 +156,15 @@ Reglas del grupo para el día:
 **12. El servicio en 5 etapas (50 s).** Señalar cada etapa del flujo. «Uno, **planificación**: reunión con el cliente, área, alcance, rutas, permisos, riesgos; producto: plan de trabajo y mapa de cobertura. Dos, **campo**: registrar cada observación con Survey123 o QField, fotos autorizadas y precisión; producto: registros con ID de sitio y visita. Tres, **control de datos**: depurar faltantes, duplicados y transformar el sistema de coordenadas; producto: base validada y bitácora. Cuatro, **análisis SIG**: áreas y distancias si hay datos, matriz de criticidad y mapas. Cinco, **entrega y seguimiento**: presentación, acta de conformidad y cronograma de actualización. Validar y respaldar se hace en todas las etapas.» *Recortar:* las herramientas de cada etapa.
 
 **13. Matriz de criticidad y control de calidad (1 min 10 s).** «Para priorizar proponemos un índice de 0 a 100 con cinco criterios: volumen 25 %, tipo de residuo 20 %, superficie 20 %, cercanía a receptores sensibles —viviendas, río Osmore, litoral— 25 %, y afectación visible 10 %. Cada criterio se califica de 1 a 5; puntaje = suma de (puntaje ÷ 5 × peso). Bandas: alta 70–100, media 40–69, baja 0–39. Importante: es **una propuesta**, **no se aplicó a los 64** porque faltan volumen y distancias; un registro sin datos queda como ‘criticidad no calculable’. Calidad: un segundo integrante revisa el 100 % de los campos críticos y se reverifica en campo al menos el 10 %: con 64, son **7 observaciones**. El objetivo de exactitud es ±5 m, pero **no está verificado** porque el Excel no trae precisión ni HDOP. Todo se trabaja en EPSG:32719, UTM 19 Sur.» *Recortar:* la fórmula del puntaje.
-→ *Transición:* «Sabemos a quién venderle y cómo producirlo. Ahora la pregunta clave: ¿da plata? [Integrante 4] les muestra los números.»
+→ *Transición:* «Sabemos a quién venderle y cómo producirlo. Ahora la pregunta clave: ¿da plata? Diego les muestra los números.»
 
-> **Si el profesor te pregunta… (Integrante 3)**
+> **Si el profesor te pregunta… (Celene Ripas)**
 > 1. **¿Son más baratos que la competencia?** No se puede afirmar: los servicios no son equivalentes (topografía predial vs. diagnóstico ambiental) y la mayoría de precios locales son estimaciones sin cotización. Nos diferenciamos por alcance: residuos, base editable, priorización y seguimiento.
 > 2. **¿Cómo saben que hay demanda?** Todavía no lo sabemos: no hay entrevistas, cartas de intención ni cotizaciones. La meta es entrevistar a los 3 municipios y 5 organizaciones y obtener 3 evidencias de interés.
 > 3. **¿Por qué no aplicaron la matriz a los 64 registros?** Porque faltan volumen, distancias medidas y niveles graduados de afectación; poner puntaje sin esos datos sería inventar.
 > 4. **¿Por qué 7 puntos de reverificación?** Es el 10 % de 64 = 6,4, redondeado hacia arriba; repartidos entre categorías, sectores y condiciones de señal.
 
-### PARTE IV – Integrante 4: Evaluación económica y viabilidad
+### PARTE IV – Diego Zuni: Evaluación económica y viabilidad
 
 **14. Inversión inicial y aportes (45 s).** «La inversión inicial es S/ 1 625: S/ 200 de capital inmovilizado (un disco duro de 1 TB; laptops y GPS se alquilan y los celulares son nuestros), S/ 1 075 de capital de trabajo (4 kits de EPP S/ 320, costos del piloto S/ 280 y el primer mes de fijos en efectivo S/ 475) y S/ 350 de formalización, brochure e imprevistos. Cada integrante aporta S/ 410: 4 × 410 = S/ 1 640, y quedan S/ 15 de reserva. Sin crédito bancario. El aporte no define el porcentaje de acciones: eso va en el estatuto.» *Recortar:* el desglose del capital de trabajo.
 
@@ -175,7 +175,7 @@ Reglas del grupo para el día:
 **17. Viabilidad y conclusiones (1 min).** «Técnica: **favorable en fase piloto**; tenemos un flujo reproducible con QGIS, pero falta confirmar el sistema de coordenadas y la precisión. Comercial: **condicionada**, no hay clientes validados. Económica: **condicionada**, débil a moderada; un solo servicio deja apenas S/ 39. Juicio final: **viabilidad condicionada** a cuatro condiciones: (a) corregir y validar el instrumento de campo y la calidad espacial; (b) confirmar demanda, precio y periodicidad con clientes reales; (c) formalizar, elegir régimen tributario y habilitar facturación y RNP; y (d) verificar costos de equipos, licencias, seguridad y transporte. El piloto es un avance, no reemplaza estas condiciones.» *Recortar:* nunca las 4 condiciones.
 → *Transición:* «Para cerrar, un video de 30 segundos que resume cómo trabajamos.»
 
-> **Si el profesor te pregunta… (Integrante 4)**
+> **Si el profesor te pregunta… (Diego Zuni)**
 > 1. **¿Qué pasa si la municipalidad paga S/ 1 400 con IGV incluido?** El ingreso neto sería S/ 1 186,44 (IGV S/ 213,56); el margen de S/ 520 ya no vale y el mes con un servicio daría −S/ 174,56. Por eso cotizamos S/ 1 400 + IGV = S/ 1 652.
 > 2. **¿Los S/ 620 del año 1 son ganancia?** No. Es saldo operativo en efectivo, sin inversión inicial, IGV ni impuesto a la renta; después de S/ 67 de depreciación queda un resultado contable de S/ 553, antes de impuestos.
 > 3. **¿Por qué no compran laptops si ahorran S/ 240 al mes?** Porque el ahorro es teórico: falta sumar el precio de compra, mantenimiento, reemplazo y vida útil. Hay que comparar antes de comprar.
@@ -219,11 +219,11 @@ Reglas del grupo para el día:
 
 **El piloto (Daniel):** 16/12/2026 · **64 observaciones** · 49 mixtos / 15 domiciliarios · bajo 35 / medio 21 / alto 7 / sin dato 1 · < 1 m² 50 / 3–5 m² 14 · comercios 38 / eriazos-vías 15 / viviendas 11 · afectación «visual y del suelo» 63 + 1 sin dato · rectángulo **332,52 × 283,15 m** (≈ 0,094 km²) · EPSG:4326 → **EPSG:32719**.
 
-**Estrategia y legal (Integrante 2):** 3 niveles de oferta · FODA → FO/DO/FA/DA · IPERC + ATS + EPP · Ley 29783 (SST) · Ley 29733 (datos) · **SUNARP (S.A.C.S. o S.A.C.) → RUC → RMT (no RER) → comprobantes + IGV 18 % → RNP (OECE, Ley 32069)** · no RNCA.
+**Estrategia y legal (Melida Chambilla):** 3 niveles de oferta · FODA → FO/DO/FA/DA · IPERC + ATS + EPP · Ley 29783 (SST) · Ley 29733 (datos) · **SUNARP (S.A.C.S. o S.A.C.) → RUC → RMT (no RER) → comprobantes + IGV 18 % → RNP (OECE, Ley 32069)** · no RNCA.
 
-**Mercado y técnica (Integrante 3):** 3 municipios + 5 organizaciones → 3 evidencias de interés · Geonova desde S/ 800 / desde S/ 4 000 · Norte Urbano 2 200–3 500 · fotogrametría Ilo 1 500–3 000 · CSG 800–1 500 · nosotros **S/ 1 400** (+ S/ 50/punto, S/ 350 actualización) · 5 etapas · pesos **25/20/20/25/10** · bandas **70–100 / 40–69 / 0–39** · reverificar **7** · objetivo **±5 m** (no verificado).
+**Mercado y técnica (Celene Ripas):** 3 municipios + 5 organizaciones → 3 evidencias de interés · Geonova desde S/ 800 / desde S/ 4 000 · Norte Urbano 2 200–3 500 · fotogrametría Ilo 1 500–3 000 · CSG 800–1 500 · nosotros **S/ 1 400** (+ S/ 50/punto, S/ 350 actualización) · 5 etapas · pesos **25/20/20/25/10** · bandas **70–100 / 40–69 / 0–39** · reverificar **7** · objetivo **±5 m** (no verificado).
 
-**Números (Integrante 4):** inversión **1 625 = 200 + 1 075 + 350** · aportes **4 × 410 = 1 640** (reserva 15) · **1 400 − 880 = 520 (37,1 %)** · fijos **481** (475 efectivo) · PE **0,925** servicios ≈ **S/ 1 295** · 1/2/3 servicios → **39 / 559 / 1 079** (laptops propias 279 / 799 / 1 319) · años 1–3 → **620 / 4 380 / 7 860** · con IGV incluido → **−174,56** · trimestre: −755 / +45 / +565 → acumulado **−145**.
+**Números (Diego Zuni):** inversión **1 625 = 200 + 1 075 + 350** · aportes **4 × 410 = 1 640** (reserva 15) · **1 400 − 880 = 520 (37,1 %)** · fijos **481** (475 efectivo) · PE **0,925** servicios ≈ **S/ 1 295** · 1/2/3 servicios → **39 / 559 / 1 079** (laptops propias 279 / 799 / 1 319) · años 1–3 → **620 / 4 380 / 7 860** · con IGV incluido → **−174,56** · trimestre: −755 / +45 / +565 → acumulado **−145**.
 
 **Veredicto:** técnica preliminar favorable; comercial y económica condicionadas; condiciones **(a) instrumento y calidad, (b) demanda y precio, (c) formalización y RNP, (d) costos reales**.
 
@@ -273,7 +273,7 @@ Reglas del grupo para el día:
 
 **Criterio.** La fuente única de los datos es el informe del grupo (leído completo para esta guía). Las demás referencias son las del propio informe, copiadas tal como figuran; **no se reabrieron en esta sesión** (verificado = no).
 
-- Pinto Sotomayor, D. P., [Integrante 2], [Integrante 3] y [Integrante 4]. (2026). *GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123* [Informe de curso, Emprendimiento Empresarial]. Universidad Nacional de Moquegua.
+- Chambilla Vizcarra, M. M., Pinto Sotomayor, D. P., Ripas Lanza, C. S., y Zuni Tarqui, D. L. (2026). *GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123* [Informe de curso, Emprendimiento Empresarial]. Universidad Nacional de Moquegua.
 - Congreso de la República. (2011). *Ley N.º 29783, Ley de Seguridad y Salud en el Trabajo*. https://www.sat.gob.pe/transparenciav2/Normas/descargar/Ley_29783.pdf
 - Geonova Perú. (s. f.). *¿Cuánto cuesta un levantamiento topográfico en Perú?* https://geonovaperu.com/precio-de-levantamiento-topografico/
 - Ministerio de Economía y Finanzas. (2025, 22 de enero). *Decreto Supremo N.º 009-2025-EF, que aprueba el Reglamento de la Ley N.º 32069, Ley General de Contrataciones Públicas*. https://mef.gob.pe/es/por-instrumento/decreto-supremo/34044-decreto-supremo-n-009-2025-ef/file

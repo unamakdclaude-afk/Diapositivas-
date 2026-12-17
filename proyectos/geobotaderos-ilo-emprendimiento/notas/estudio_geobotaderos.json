@@ -1,6 +1,6 @@
 {
  "actualizado": 1797510471371,
- "parte": "Deck completo (1–22) de GeoBotaderos Ilo, 4 integrantes: Parte I Daniel (diap. 2–5, proyecto y piloto), Parte II Integrante 2 (6–9, estrategia y formalización), Parte III Integrante 3 (10–13, mercado y estudio técnico), Parte IV Integrante 4 (14–17, evaluación económica y viabilidad); cierre 18–22.",
+ "parte": "Deck completo (1–22) de GeoBotaderos Ilo, 4 integrantes: Parte I Daniel (diap. 2–5, proyecto y piloto), Parte II Melida Chambilla (6–9, estrategia y formalización), Parte III Celene Ripas (10–13, mercado y estudio técnico), Parte IV Diego Zuni (14–17, evaluación económica y viabilidad); cierre 18–22.",
  "pasos": [
   {
    "titulo": "1. Qué es GeoBotaderos Ilo y qué problema atiende",
@@ -8,7 +8,7 @@
    "resumen": "Servicio de información (inventario georreferenciado y diagnóstico SIG) de acumulaciones informales de residuos en la provincia de Ilo. Clientes directos: Municipalidad Provincial de Ilo y distritales de Pacocha y El Algarrobal. Entregables (a)–(f): base editable, mapas, fichas, matriz de priorización, informe PDF y presentación. No incluye recolección, transporte, tratamiento, valorización, disposición final ni certificación ambiental. Marco: D. Leg. 1278.",
    "fuentes": [
     {
-     "cita": "Pinto Sotomayor, D. P., [Integrante 2], [Integrante 3] y [Integrante 4]. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
+     "cita": "Pinto Sotomayor, D. P., Melida, Celene y Diego. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
      "url": "",
      "verificado": true
     },
@@ -25,7 +25,7 @@
    "resumen": "64 observaciones con coordenadas: 49 residuos mixtos (etiqueta truncada) y 15 domiciliarios; acumulación baja 35, media 21, alta 7, sin dato 1; superficie < 1 m² 50 y 3–5 m² 14; entorno comercial 38, eriazos/vías 15, viviendas 11. Rectángulo envolvente 332,52 × 283,15 m (≈ 0,094 km²), no es área afectada. Son observaciones, no botaderos: falta id_sitio, polígonos, precisión GNSS, volumen y fotos. CRS interpretado (EPSG:4326 → EPSG:32719) sin confirmar.",
    "fuentes": [
     {
-     "cita": "Pinto Sotomayor, D. P., [Integrante 2], [Integrante 3] y [Integrante 4]. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
+     "cita": "Pinto Sotomayor, D. P., Melida, Celene y Diego. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
      "url": "",
      "verificado": true
     }
@@ -37,7 +37,7 @@
    "resumen": "Producto intermedio entre inspección visual y topografía; 3 niveles de oferta; FODA con estrategias FO/DO/FA/DA. Riesgos: matriz de 6 riesgos, IPERC/ATS, EPP (Ley 29783), datos personales (Ley 29733). Formalización: S.A.C.S. o S.A.C. (SUNARP) → RUC → RMT, no RER (SUNAT excluye ingeniería y consultoría técnica) → comprobantes electrónicos e IGV 18 % → RNP como proveedor de servicios (OECE, Ley 32069). No requiere RNCA mientras no elabore estudios del SEIA.",
    "fuentes": [
     {
-     "cita": "Pinto Sotomayor, D. P., [Integrante 2], [Integrante 3] y [Integrante 4]. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
+     "cita": "Pinto Sotomayor, D. P., Melida, Celene y Diego. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
      "url": "",
      "verificado": true
     },
@@ -79,7 +79,7 @@
    "resumen": "Segmento principal: áreas ambientales, limpieza pública y fiscalización de las 3 municipalidades; secundarios: empresas, II. EE., ONG, juntas vecinales, consultoras. Demanda no validada: plan de entrevistar 3 municipios + 5 organizaciones y lograr 3 evidencias de interés. Referencias: Geonova desde S/ 800 hasta desde S/ 4 000 (precio web); Norte Urbano 2 200–3 500, fotogrametría Ilo 1 500–3 000 y CSG 800–1 500 [SIN VERIFICAR: estimaciones sin cotización]. GeoBotaderos S/ 1 400. No son servicios equivalentes.",
    "fuentes": [
     {
-     "cita": "Pinto Sotomayor, D. P., [Integrante 2], [Integrante 3] y [Integrante 4]. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
+     "cita": "Pinto Sotomayor, D. P., Melida, Celene y Diego. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
      "url": "",
      "verificado": true
     },
@@ -101,7 +101,7 @@
    "resumen": "5 etapas: planificación, campo, control de datos, análisis SIG, entrega y seguimiento. Matriz de criticidad propuesta (volumen 25 %, tipo 20 %, superficie 20 %, cercanía a receptores 25 %, afectación 10 %; bandas 70–100, 40–69, 0–39), no aplicada a los 64. Calidad: revisión del 100 % de campos críticos, reverificar ≥ 10 % (7 de 64), objetivo ±5 m no verificado, trabajo en EPSG:32719.",
    "fuentes": [
     {
-     "cita": "Pinto Sotomayor, D. P., [Integrante 2], [Integrante 3] y [Integrante 4]. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
+     "cita": "Pinto Sotomayor, D. P., Melida, Celene y Diego. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
      "url": "",
      "verificado": true
     }
@@ -113,7 +113,7 @@
    "resumen": "Inversión S/ 1 625 (200 + 1 075 + 350) = 4 × S/ 410 (reserva S/ 15). Precio 1 400 − variable 880 = margen 520 (37,1 %); fijos 481; PE 0,925 servicios ≈ S/ 1 295. 1/2/3 servicios → 39/559/1 079 (laptops propias 279/799/1 319). Años 1–3: 620/4 380/7 860. Si los S/ 1 400 incluyen IGV, el mes con un servicio da −S/ 174,56. Juicio: viabilidad condicionada a (a) instrumento y calidad, (b) demanda y precio, (c) formalización y RNP, (d) costos reales.",
    "fuentes": [
     {
-     "cita": "Pinto Sotomayor, D. P., [Integrante 2], [Integrante 3] y [Integrante 4]. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
+     "cita": "Pinto Sotomayor, D. P., Melida, Celene y Diego. (2026). GeoBotaderos Ilo: mapeo SIG de botaderos informales. Informe técnico y de factibilidad con resultados piloto de Survey123 [Informe de curso]. Universidad Nacional de Moquegua.",
      "url": "",
      "verificado": true
     },
@@ -423,84 +423,84 @@
   },
   {
    "n": 6,
-   "titulo": "Oportunidad y propuesta de valor – Integrante 2",
+   "titulo": "Oportunidad y propuesta de valor – Melida Chambilla",
    "decir": "«Nuestra oportunidad es un producto intermedio: más que una inspección visual suelta, menos que un levantamiento topográfico; un inventario ambiental con coordenadas, categorías, entorno, mapas y prioridades. En la avenida Pedro Huilca Tecse vimos negocios de planos, ploteo y fotogrametría, pero no un proveedor especializado en botaderos; fue una búsqueda exploratoria, no prueba que no haya competidores. Propuesta de valor: ‘información espacial local, verificable y actualizable para que el cliente sepa dónde se concentran las acumulaciones y organice sus intervenciones con criterios claros’. Tres niveles de oferta: diagnóstico inicial (puntos, base y mapas), diagnóstico ampliado (polígonos, distancias y verificación) y actualización (¿el punto sigue, fue atendido o reapareció?).»",
    "tiempo": "50 s",
    "recortar": "la anécdota de Pedro Huilca Tecse."
   },
   {
    "n": 7,
-   "titulo": "FODA y estrategias – Integrante 2",
+   "titulo": "FODA y estrategias – Melida Chambilla",
    "decir": "«Fortalezas: conocimientos de SIG y gestión ambiental, cuatro integrantes que conocen Ilo, el piloto de 64 registros y QGIS/QField. Debilidades: demanda y tarifa no validadas, faltan volumen, precisión, distancias y polígonos, poca experiencia en contratación pública, dependencia de alquileres. Oportunidades: necesidad de información territorial, el Geoportal municipal, alianzas con universidad, ONG y empresas, y monitoreo de puntos recurrentes. Amenazas: demoras presupuestarias, competidores indirectos en topografía y fotogrametría, riesgos de campo y cambios de normas o herramientas. Estrategias: FO, usar el piloto como demostración; DO, completar la ficha y capacitarnos; FA, diferenciarnos por especialización y seguimiento, aliándonos con topógrafos si se necesita más precisión; DA, no prometer plazos ni exactitudes que no podemos cumplir y guardar liquidez.»",
    "tiempo": "50 s",
    "recortar": "leer solo una idea por cuadrante y las 4 estrategias."
   },
   {
    "n": 8,
-   "titulo": "Riesgos y seguridad en campo – Integrante 2",
+   "titulo": "Riesgos y seguridad en campo – Melida Chambilla",
    "decir": "«La matriz tiene seis riesgos: demora de contratos públicos, accidentes en campo, datos incompletos, pérdida o filtración de información, desviación de costos y confusión sobre el alcance regulatorio; cada uno con prevención e indicador. En campo: IPERC y un ATS antes de cada salida, trabajo de día y en parejas, ruta comunicada y EPP: chaleco, calzado antideslizante, guantes, lentes y respirador si hay polvo; el EPP lo paga la empresa, como exige la Ley 29783, y con menos de 20 trabajadores elegimos un supervisor de seguridad. Regla de oro: no tocamos residuos; ante jeringas, químicos, humo o animales peligrosos, registramos a distancia, nos retiramos y avisamos. Y por la Ley 29733 de datos personales no fotografiamos rostros ni placas.»",
    "tiempo": "50 s",
    "recortar": "la lista de EPP."
   },
   {
    "n": 9,
-   "titulo": "Formalización paso a paso – Integrante 2",
+   "titulo": "Formalización paso a paso – Melida Chambilla",
    "decir": "Seguir la flecha. «Paso 1, SUNARP: comparar S.A.C.S. y S.A.C. La S.A.C.S. es digital, sin notario, para 2 a 20 accionistas personas naturales, pero todos necesitan firma digital o DNIe; si no, S.A.C. La E.I.R.L. no sirve porque es de un solo titular. Paso 2, RUC en SUNAT con el CIIU del servicio real. Paso 3, régimen: no el RER, porque SUNAT excluye la ingeniería y la consultoría técnica; evaluamos el Régimen MYPE Tributario, con pagos a cuenta de 1 % si los ingresos no pasan de 300 UIT; el Nuevo RUS no sirve porque no da facturas. Paso 4, comprobantes electrónicos desde la inscripción, e IGV de 18 %: cada cotización debe decir si los S/ 1 400 incluyen IGV. Paso 5, para venderle a una municipalidad: RNP como proveedor de servicios ante el OECE, según la Ley 32069; la excepción es para contratos de hasta una UIT. Y no necesitamos el RNCA, porque no elaboramos estudios del SEIA.»",
    "tiempo": "1 min 10 s",
    "recortar": "el detalle de tasas del RMT."
   },
   {
    "n": 10,
-   "titulo": "Mercado: segmentos y validación pendiente – Integrante 3",
+   "titulo": "Mercado: segmentos y validación pendiente – Celene Ripas",
    "decir": "«Segmento principal: las áreas ambientales, de limpieza pública y fiscalización de las tres municipalidades; necesitan inventariar puntos, programar rutas, priorizar zonas y sustentar presupuestos. Secundarios: industrias, operadores logísticos, administradores de predios, colegios, ONG, juntas vecinales y consultoras. Siendo honestos: la demanda no está validada; el piloto no incluyó encuestas a clientes. Plan: entrevistar a los 3 municipios y al menos a 5 organizaciones, mostrar un prototipo y conseguir como mínimo 3 evidencias de interés: solicitudes de cotización, reuniones documentadas o cartas de intención. Comercialización: producto por zona; precio S/ 1 400; plaza directa en Ilo con entrega digital; promoción con prototipo, brochure y redes, sin exponer personas.»",
    "tiempo": "45 s",
    "recortar": "la mezcla comercial (4P)."
   },
   {
    "n": 11,
-   "titulo": "Competencia y sustitutos – Integrante 3",
+   "titulo": "Competencia y sustitutos – Celene Ripas",
    "decir": "«Comparamos por alcance, no solo por precio. Geonova publica en su web precios desde S/ 800 (urbano básico) hasta desde S/ 4 000 (rústico Pro), pero es topografía predial en Lima. Norte Urbano, S/ 2 200 a 3 500 por hasta una hectárea, dato del borrador sin verificar. Fotogrametría en Ilo, S/ 1 500 a 3 000 para 5 a 20 hectáreas, y CSG, S/ 800 a 1 500, son estimaciones nuestras sin cotización. Nosotros: S/ 1 400 por zona de hasta 20 observaciones, más S/ 50 por punto adicional y S/ 350 por actualización. No son servicios equivalentes: ellos delimitan predios y hacen planos; nosotros caracterizamos residuos y priorizamos. Por eso no podemos decir ‘somos más baratos’.»",
    "tiempo": "1 min",
    "recortar": "la tesis de la UPN y Plotter Cad. [SIN VERIFICAR: Norte Urbano, CSG, fotogrametría Ilo y Plotter Cad son estimaciones sin cotización; Geonova es precio web «desde», consultado el 16/12/2026, no una cotización.]"
   },
   {
    "n": 12,
-   "titulo": "El servicio en 5 etapas – Integrante 3",
+   "titulo": "El servicio en 5 etapas – Celene Ripas",
    "decir": "Señalar cada etapa del flujo. «Uno, planificación: reunión con el cliente, área, alcance, rutas, permisos, riesgos; producto: plan de trabajo y mapa de cobertura. Dos, campo: registrar cada observación con Survey123 o QField, fotos autorizadas y precisión; producto: registros con ID de sitio y visita. Tres, control de datos: depurar faltantes, duplicados y transformar el sistema de coordenadas; producto: base validada y bitácora. Cuatro, análisis SIG: áreas y distancias si hay datos, matriz de criticidad y mapas. Cinco, entrega y seguimiento: presentación, acta de conformidad y cronograma de actualización. Validar y respaldar se hace en todas las etapas.»",
    "tiempo": "50 s",
    "recortar": "las herramientas de cada etapa."
   },
   {
    "n": 13,
-   "titulo": "Matriz de criticidad y control de calidad – Integrante 3",
+   "titulo": "Matriz de criticidad y control de calidad – Celene Ripas",
    "decir": "«Para priorizar proponemos un índice de 0 a 100 con cinco criterios: volumen 25 %, tipo de residuo 20 %, superficie 20 %, cercanía a receptores sensibles —viviendas, río Osmore, litoral— 25 %, y afectación visible 10 %. Cada criterio se califica de 1 a 5; puntaje = suma de (puntaje ÷ 5 × peso). Bandas: alta 70–100, media 40–69, baja 0–39. Importante: es una propuesta, no se aplicó a los 64 porque faltan volumen y distancias; un registro sin datos queda como ‘criticidad no calculable’. Calidad: un segundo integrante revisa el 100 % de los campos críticos y se reverifica en campo al menos el 10 %: con 64, son 7 observaciones. El objetivo de exactitud es ±5 m, pero no está verificado porque el Excel no trae precisión ni HDOP. Todo se trabaja en EPSG:32719, UTM 19 Sur.»",
    "tiempo": "1 min 10 s",
    "recortar": "la fórmula del puntaje."
   },
   {
    "n": 14,
-   "titulo": "Inversión inicial y aportes – Integrante 4",
+   "titulo": "Inversión inicial y aportes – Diego Zuni",
    "decir": "«La inversión inicial es S/ 1 625: S/ 200 de capital inmovilizado (un disco duro de 1 TB; laptops y GPS se alquilan y los celulares son nuestros), S/ 1 075 de capital de trabajo (4 kits de EPP S/ 320, costos del piloto S/ 280 y el primer mes de fijos en efectivo S/ 475) y S/ 350 de formalización, brochure e imprevistos. Cada integrante aporta S/ 410: 4 × 410 = S/ 1 640, y quedan S/ 15 de reserva. Sin crédito bancario. El aporte no define el porcentaje de acciones: eso va en el estatuto.»",
    "tiempo": "45 s",
    "recortar": "el desglose del capital de trabajo."
   },
   {
    "n": 15,
-   "titulo": "Precio, costos y punto de equilibrio – Integrante 4",
+   "titulo": "Precio, costos y punto de equilibrio – Diego Zuni",
    "decir": "«Precio: S/ 1 400 por zona de hasta 20 observaciones, más IGV. Costo variable: S/ 880 = 12 jornadas a S/ 50 (S/ 600; nuestras horas no son gratis) + transporte 120 + impresión 100 + útiles y EPP 60. Margen de contribución: 1 400 − 880 = S/ 520, el 37,1 %. Costos fijos: S/ 481 al mes (laptops 240, GPS 100, internet 50, publicidad 50, mantenimiento 20, útiles 15 y depreciación 6). Punto de equilibrio: 481 ÷ 520 = 0,925 servicios al mes, unos S/ 1 295 de ventas. Como no se vende 0,925 de servicio, el mínimo práctico es un servicio al mes. El precio salió de costo variable más fijos asignados en un escenario de dos servicios (880 + 240 = 1 120) con un recargo de 25 %.»",
    "tiempo": "1 min 10 s",
    "recortar": "el desglose de los fijos."
   },
   {
    "n": 16,
-   "titulo": "Sensibilidad y proyección – Integrante 4",
+   "titulo": "Sensibilidad y proyección – Diego Zuni",
    "decir": "«Con 1, 2 y 3 servicios al mes el resultado es S/ 39, S/ 559 y S/ 1 079 alquilando laptops; con laptops propias sube a S/ 279, 799 y 1 319, pero ese escenario no incluye el costo de comprarlas. Proyección de flujo operativo: año 1, S/ 620 (12 mapeos, 4 actualizaciones y un piloto sin cobro); año 2, S/ 4 380; año 3, S/ 7 860; son escenarios, no ventas aseguradas, y no incluyen la inversión ni impuestos. Y el riesgo más importante: si los S/ 1 400 se entienden con IGV incluido, el ingreso neto baja a S/ 1 186,44 y el resultado del mes con un servicio cae a −S/ 174,56. Por eso toda cotización debe decir ‘más IGV’.»",
    "tiempo": "1 min",
    "recortar": "la columna de laptops propias."
   },
   {
    "n": 17,
-   "titulo": "Viabilidad y conclusiones – Integrante 4",
+   "titulo": "Viabilidad y conclusiones – Diego Zuni",
    "decir": "«Técnica: favorable en fase piloto; tenemos un flujo reproducible con QGIS, pero falta confirmar el sistema de coordenadas y la precisión. Comercial: condicionada, no hay clientes validados. Económica: condicionada, débil a moderada; un solo servicio deja apenas S/ 39. Juicio final: viabilidad condicionada a cuatro condiciones: (a) corregir y validar el instrumento de campo y la calidad espacial; (b) confirmar demanda, precio y periodicidad con clientes reales; (c) formalizar, elegir régimen tributario y habilitar facturación y RNP; y (d) verificar costos de equipos, licencias, seguridad y transporte. El piloto es un avance, no reemplaza estas condiciones.»",
    "tiempo": "1 min",
    "recortar": "nunca las 4 condiciones."
@@ -579,51 +579,51 @@
    "r": "El usuario «NiltonRojasB» figura como creador/editor en 30 registros y 34 están vacíos; por eso no atribuimos los registros a una sola persona. La hora exportada (03:40–04:28) no trae zona horaria. [SIN VERIFICAR: si es hora local o UTC]"
   },
   {
-   "q": "[Integrante 2] ¿Por qué no se acogen al RER, que es más simple?",
+   "q": "Melida ¿Por qué no se acogen al RER, que es más simple?",
    "r": "Porque SUNAT excluye del RER las actividades de arquitectura, ingeniería y consultoría técnica conexa, y nuestro servicio es consultoría técnica SIG/ambiental. Se evalúa el RMT, confirmando el CIIU con SUNAT o un contador."
   },
   {
-   "q": "[Integrante 2] ¿Necesitan inscribirse en el RNCA del Senace?",
+   "q": "Melida ¿Necesitan inscribirse en el RNCA del Senace?",
    "r": "No para el servicio inicial: el RNCA es para elaborar estudios del SEIA que buscan certificación ambiental. Si algún día hacemos EIA o similares, debemos inscribirnos o aliarnos con una consultora habilitada (y hoy no tenemos el equipo mínimo de seis especialistas por subsector)."
   },
   {
-   "q": "[Integrante 2] ¿Cuándo es obligatorio el RNP?",
+   "q": "Melida ¿Cuándo es obligatorio el RNP?",
    "r": "Como regla, para ser proveedor del Estado. En contratos menores, el RNP vigente se exige para montos de más de una UIT y hasta ocho UIT; para montos de hasta una UIT se accede con Clave SOL (excepción)."
   },
   {
-   "q": "[Integrante 2] ¿Qué pasa si encuentran residuos peligrosos?",
+   "q": "Melida ¿Qué pasa si encuentran residuos peligrosos?",
    "r": "No los tocamos ni clasificamos: registramos a distancia, nos retiramos y avisamos al responsable competente. El EPP no autoriza a entrar en zonas con humo, taludes inestables o animales agresivos."
   },
   {
-   "q": "[Integrante 3] ¿Son más baratos que la competencia?",
+   "q": "Celene ¿Son más baratos que la competencia?",
    "r": "No se puede afirmar: los servicios no son equivalentes (topografía predial vs. diagnóstico ambiental) y la mayoría de precios locales son estimaciones sin cotización. Nos diferenciamos por alcance: residuos, base editable, priorización y seguimiento."
   },
   {
-   "q": "[Integrante 3] ¿Cómo saben que hay demanda?",
+   "q": "Celene ¿Cómo saben que hay demanda?",
    "r": "Todavía no lo sabemos: no hay entrevistas, cartas de intención ni cotizaciones. La meta es entrevistar a los 3 municipios y 5 organizaciones y obtener 3 evidencias de interés."
   },
   {
-   "q": "[Integrante 3] ¿Por qué no aplicaron la matriz a los 64 registros?",
+   "q": "Celene ¿Por qué no aplicaron la matriz a los 64 registros?",
    "r": "Porque faltan volumen, distancias medidas y niveles graduados de afectación; poner puntaje sin esos datos sería inventar."
   },
   {
-   "q": "[Integrante 3] ¿Por qué 7 puntos de reverificación?",
+   "q": "Celene ¿Por qué 7 puntos de reverificación?",
    "r": "Es el 10 % de 64 = 6,4, redondeado hacia arriba; repartidos entre categorías, sectores y condiciones de señal."
   },
   {
-   "q": "[Integrante 4] ¿Qué pasa si la municipalidad paga S/ 1 400 con IGV incluido?",
+   "q": "Diego ¿Qué pasa si la municipalidad paga S/ 1 400 con IGV incluido?",
    "r": "El ingreso neto sería S/ 1 186,44 (IGV S/ 213,56); el margen de S/ 520 ya no vale y el mes con un servicio daría −S/ 174,56. Por eso cotizamos S/ 1 400 + IGV = S/ 1 652."
   },
   {
-   "q": "[Integrante 4] ¿Los S/ 620 del año 1 son ganancia?",
+   "q": "Diego ¿Los S/ 620 del año 1 son ganancia?",
    "r": "No. Es saldo operativo en efectivo, sin inversión inicial, IGV ni impuesto a la renta; después de S/ 67 de depreciación queda un resultado contable de S/ 553, antes de impuestos."
   },
   {
-   "q": "[Integrante 4] ¿Por qué no compran laptops si ahorran S/ 240 al mes?",
+   "q": "Diego ¿Por qué no compran laptops si ahorran S/ 240 al mes?",
    "r": "Porque el ahorro es teórico: falta sumar el precio de compra, mantenimiento, reemplazo y vida útil. Hay que comparar antes de comprar."
   },
   {
-   "q": "[Integrante 4] ¿Cuánto tienen al cierre del primer trimestre?",
+   "q": "Diego ¿Cuánto tienen al cierre del primer trimestre?",
    "r": "Mes 1: −755 (piloto gratis); mes 2: +45; mes 3: +565. El acumulado operativo es −S/ 145; los S/ 565 son solo del mes 3."
   },
   {

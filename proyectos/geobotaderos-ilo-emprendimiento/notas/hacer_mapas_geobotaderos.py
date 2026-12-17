@@ -154,7 +154,7 @@ def mapa_piloto(salida, puntos):
 # ===================== Láminas con rótulo UNAM (modelo de la universidad, 2026-12-17) =====================
 import lamina_unam as L  # noqa: E402
 OVERTURE = Path(hm.DATOS_POR_DEFECTO) / "overture"  # capas bajadas con notas/bajar_overture.py
-ROTULO = dict(elaborado="Pinto Sotomayor, D. P.; Integrantes 2, 3 y 4", docente="[por completar]",
+ROTULO = dict(elaborado="Chambilla, M. M.; Pinto, D. P.; Ripas, C. S.; Zuni, D. L.", docente="[por completar]",
               curso="Emprendimiento Empresarial", fecha="Diciembre de 2026")
 ANCHO_VIA = {"trunk": 3.2, "primary": 2.8, "secondary": 2.4, "tertiary": 1.8, "residential": 1.2, "service": 0.8}
 

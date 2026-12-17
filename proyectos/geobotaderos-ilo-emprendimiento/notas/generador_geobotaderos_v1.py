@@ -23,9 +23,9 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "GeoBotaderos_v1.pptx"
 D.iniciar(FOT, curso="Escuela Profesional de Ingeniería Ambiental · Emprendimiento Empresarial", tmp="/tmp/recortes_geobot")
 prs = D.prs
 
-# Integrantes (Daniel es el 1; los otros tres faltan: el informe trae marcadores)
-INT = ["Daniel Paul Pinto Sotomayor", "Integrante 2", "Integrante 3", "Integrante 4"]
-CORTO = ["Daniel Pinto", "Integrante 2", "Integrante 3", "Integrante 4"]
+# Integrantes (orden alfabético en la portada). Reparto: I Daniel, II Melida, III Celene, IV Diego.
+INT = ["Chambilla Vizcarra, Melida Mirtha", "Pinto Sotomayor, Daniel Paul", "Ripas Lanza, Celene Suemy", "Zuni Tarqui, Diego Luis"]
+CORTO = ["Daniel Pinto", "Melida Chambilla", "Celene Ripas", "Diego Zuni"]  # quién expone cada parte (I–IV)
 FUENTE_INF = "Informe técnico y de factibilidad GeoBotaderos Ilo (2026)"
 
 
@@ -77,7 +77,7 @@ notes(s, "DECIR (Daniel): Buenos días. Somos el grupo de GeoBotaderos Ilo: un m
 # PARTE I – Integrante 1: el proyecto y el piloto (temática «ciudad»: Ilo urbano)
 E = CORTO[0]
 # 2. Qué es
-s, t = nueva("ciudad", expone=E)
+s, t = nueva("ciudad")
 foto_o(s, ["botadero_2.jpg", "botadero_1.jpg", "residuos_eriazo.jpg", "ciudad_ilo.jpg"], 0, 0.96, 5.3, 6.54, focus=(0.5, 0.5))
 titulo(s, t, "GeoBotaderos Ilo vende información, no limpieza", "Parte I · Qué es el proyecto", x=5.75, w=7.2)
 items = [("Inventario georreferenciado", "Cada acumulación con coordenadas, tipo de residuo, nivel y entorno."),
@@ -95,7 +95,7 @@ cita(s, t, f"{FUENTE_INF}, sección 1.2. Foto: {D.CRED.get(n_, '')}.", x=5.75, y
 notes(s, "DECIR: GeoBotaderos no limpia: convierte observaciones de campo en información geográfica verificable para que la municipalidad programe la limpieza, asigne recursos y haga seguimiento. Entregables: base de datos geográfica, mapas, fichas, matriz de priorización, informe en PDF y una sesión de presentación. La limpieza, el transporte y la disposición final son de la autoridad competente (D. Leg. 1278).")
 
 # 3. Clientes: lámina 02
-s, t = nueva("ciudad", expone=E)
+s, t = nueva("ciudad")
 encajar(s, os.path.join(MAP, "lamina_02_clientes_provincia_ilo.png"), 0.2, 1.05, 8.9, 6.3, alinear="izq")
 titulo(s, t, "Tres municipalidades son los primeros clientes", "Parte I · Problema y clientes", x=9.15, w=4.0, size=26)
 text(s, 9.15, 2.75, 3.95, 3.6, [[("El problema: ", {"bold": True, "color": rgb(t["a1"])}), "residuos acumulados en calles, eriazos, quebradas y cerca del litoral, que vuelven después de cada limpieza."],
@@ -106,7 +106,7 @@ cita(s, t, f"{FUENTE_INF}, secciones 1.3–1.5. Lámina 02: elaboración propia.
 notes(s, "DECIR: Señalar la lámina: la provincia de Ilo tiene tres distritos, y cada municipalidad es un cliente posible (áreas de gestión ambiental, limpieza pública, fiscalización y planificación). El punto blanco es la zona del piloto, en la ciudad de Ilo. Los beneficiarios indirectos son los vecinos y los espacios públicos; pero el mapa por sí solo no elimina residuos: depende de que la autoridad actúe.")
 
 # 4. Piloto: lámina 01
-s, t = nueva("ciudad", expone=E)
+s, t = nueva("ciudad")
 encajar(s, os.path.join(MAP, "lamina_01_piloto_64.png"), 0.2, 1.05, 8.9, 6.3, alinear="izq")
 titulo(s, t, "El piloto registró 64 observaciones en un día", "Parte I · Piloto con Survey123", x=9.15, w=4.0, size=26)
 text(s, 9.15, 2.75, 3.95, 3.7, [[("16 de diciembre de 2026: ", {"bold": True, "color": rgb(t["a1"])}), "64 puntos con coordenadas, tipo de residuo, nivel, superficie y entorno."],
@@ -117,8 +117,8 @@ cita(s, t, f"{FUENTE_INF}, secciones 1.5 y 3.1.5; tablas 6 y 7. Lámina 01: elab
 notes(s, "DECIR: Señalar la lámina: cada punto verde es una observación de Survey123; el rectángulo punteado mide 332,52 m por 283,15 m, pero NO es el área afectada, solo encierra los puntos. Coordenadas en WGS 84 / UTM 19S (EPSG:32719). Ojo: decimos «observaciones» y no «botaderos» porque no hay identificador de sitio. Nota técnica: las posiciones se tomaron de la Figura 6 del informe; para el mapa final hay que usar la capa original de Survey123.")
 
 # 5. Resultados del piloto: 4 gráficos
-s, t = nueva("ciudad", expone=E)
-titulo(s, t, "Predominan residuos mixtos en acumulaciones bajas y pequeñas", "Parte I · Resultados del piloto (N = 64)")
+s, t = nueva("ciudad")
+titulo(s, t, "Predominan residuos mixtos en acumulaciones bajas y pequeñas", "Parte I · Resultados del piloto (N = 64)", size=28)
 G = [("Tipo de residuo", ["Mixtos (plásticos, org…)", "Domiciliarios"], [49, 15]),
      ("Nivel de acumulación", ["Bajo", "Medio", "Alto", "Sin dato"], [35, 21, 7, 1]),
      ("Superficie aproximada", ["Menos de 1 m²", "Entre 3 y 5 m²"], [50, 14]),
@@ -134,7 +134,7 @@ notes(s, "DECIR: De 64 registros: 49 de residuos mixtos (76,6 %) y 15 domiciliar
 # PARTE II – Integrante 2: justificación y estrategia (temática «inst»: papel)
 E = CORTO[1]
 # 6. Oportunidad y propuesta de valor
-s, t = nueva("inst", expone=E)
+s, t = nueva("inst")
 titulo(s, t, "Un punto medio entre mirar el botadero y hacer topografía", "Parte II · Oportunidad y propuesta de valor")
 fila = [(["botadero_1.jpg", "residuos_eriazo.jpg", "ciudad_ilo.jpg"], "Inspección visual", "Aislada, sin datos comparables"),
         (["smartphone_mapa.jpg", "gps_mano.jpg", "qgis_captura.jpg"], "GeoBotaderos Ilo", "Inventario, mapas y prioridades"),
@@ -154,7 +154,7 @@ cita(s, t, f"{FUENTE_INF}, secciones 2.2, 2.3 y 3.1.4. Fotos: ver créditos.", y
 notes(s, "DECIR: La oportunidad está entre una inspección visual aislada y un levantamiento topográfico: un inventario ambiental de acumulaciones, con coordenadas, categorías, entorno, cartografía y prioridades. Propuesta de valor: «información espacial local, verificable y actualizable». Ofrecemos tres niveles. Lo que NO prometemos: eliminar botaderos ni reducir la contaminación; eso depende de quien limpia. El geoportal de la Municipalidad de Ilo sirve como capa de contexto.")
 
 # 7. FODA
-s, t = nueva("inst", expone=E)
+s, t = nueva("inst")
 foto_o(s, ["ciudad_ilo.jpg", "mar_ilo.jpg"], 9.6, 0.96, 3.733, 6.54, focus=(0.5, 0.5))
 titulo(s, t, "El piloto es la fortaleza; la demanda sin validar, la debilidad", "Parte II · Análisis FODA", w=8.8, size=28)
 FODA = [("Fortalezas", ["Conocimiento de SIG y del contexto local", "64 registros de un piloto real", "QGIS y QField de acceso libre"]),
@@ -171,7 +171,7 @@ cita(s, t, f"{FUENTE_INF}, tabla 2.", y=6.98, w=8.8)
 notes(s, "DECIR: Fortaleza principal: ya tenemos un piloto con 64 registros. Debilidad principal: nadie nos ha dicho todavía que pagaría S/ 1 400. Estrategias: FO, usar el piloto como demostración; DO, completar la ficha (volumen, precisión, distancias) y capacitarnos en contratación pública; FA, diferenciarnos por especialización en residuos y seguimiento; DA, no prometer plazos ni precisiones que los equipos no garanticen y guardar liquidez.")
 
 # 8. Riesgos y seguridad
-s, t = nueva("inst", expone=E)
+s, t = nueva("inst")
 foto_o(s, ["chaleco_epp.jpg", "guardaparques_sernanp.jpg"], 0, 0.96, 4.4, 6.54, focus=(0.5, 0.4))
 titulo(s, t, "En campo se registra a distancia y nunca se toca el residuo", "Parte II · Riesgos y medidas", x=4.85, w=8.1, size=28)
 tabla(s, t, 4.85, 2.45, 8.0, [["Riesgo", "Cómo se previene"],
@@ -185,7 +185,7 @@ cita(s, t, f"{FUENTE_INF}, tabla 3 y secciones 2.6.6 y 3.2.7. Foto: {D.CRED.get(
 notes(s, "DECIR: El riesgo más serio es el de campo: jeringas, químicos, humo, animales o taludes. Regla: trabajar por parejas, de día, con IPERC y ATS antes de salir, chaleco y calzado de seguridad; NO se manipulan residuos: se registran desde lejos y se avisa a la autoridad. Con menos de 20 trabajadores, la Ley 29783 pide un supervisor de seguridad. Las fotos y coordenadas pueden revelar datos personales: Ley 29733 (reglamento D. S. 016-2024-JUS).")
 
 # 9. Formalización
-s, t = nueva("inst", expone=E)
+s, t = nueva("inst")
 titulo(s, t, "Para venderle a una municipalidad hay que formalizarse en cinco pasos", "Parte II · Formalización en el Perú", size=28)
 proceso(s, t, 0.55, 3.2, 12.25, [("1", "Constituir la sociedad", "S.A.C.S. (digital, 2–20 socios) o S.A.C.; no E.I.R.L.", "SUNARP"),
                                   ("2", "Sacar el RUC", "Activo y habido, con el CIIU del servicio real", "SUNAT"),
@@ -200,7 +200,7 @@ notes(s, "DECIR: Uno: con cuatro socios conviene una S.A.C.S. (se constituye en 
 # PARTE III – Integrante 3: mercado y estudio técnico (temática «sig»: curvas de nivel)
 E = CORTO[2]
 # 10. Mercado
-s, t = nueva("sig", expone=E)
+s, t = nueva("sig")
 titulo(s, t, "Hay clientes posibles, pero ninguno ha dicho todavía «sí compro»", "Parte III · Estudio de mercado", size=28)
 seg = [(["muni_ilo.jpg"], "Municipalidades", "Ilo, Pacocha y El Algarrobal: inventario, rutas, presupuesto"),
        (["puerto_pesquero_ilo.jpg", "mar_ilo.jpg"], "Empresas", "Áreas de influencia y responsabilidad social"),
@@ -216,7 +216,7 @@ cita(s, t, f"{FUENTE_INF}, sección 3.1.1. Fotos: ver créditos.", y=6.35)
 notes(s, "DECIR: Segmento principal: las áreas ambientales, de limpieza pública y fiscalización de los tres municipios. Secundarios: empresas, ONG, colegios, juntas vecinales y consultoras. El piloto prueba que sabemos registrar datos, pero NO que alguien pague: faltan entrevistas. Meta: entrevistar a los 3 municipios y a 5 organizaciones, mostrarles un prototipo y obtener al menos 3 evidencias de interés (solicitud de cotización, reunión documentada o carta de intención).")
 
 # 11. Competencia y sustitutos
-s, t = nueva("sig", expone=E)
+s, t = nueva("sig")
 titulo(s, t, "Los sustitutos hacen topografía; nosotros, diagnóstico ambiental", "Parte III · Competencia y precios de referencia", w=8.9, size=28)
 tabla(s, t, 0.55, 2.45, 8.75, [["Proveedor", "Qué entrega", "Precio (S/)"],
       ["GeoBotaderos Ilo", "Inventario de residuos, base SIG, prioridades", "1 400 por zona"],
@@ -233,7 +233,7 @@ cita(s, t, f"{FUENTE_INF}, tabla 4; Geonova Perú (s. f.); Vásquez Castillo (20
 notes(s, "DECIR: Comparamos por alcance, no solo por precio. Los topógrafos definen linderos, áreas y curvas de nivel; nosotros caracterizamos acumulaciones y priorizamos. Geonova publica precios desde S/ 800 (urbano básico) hasta planes Pro desde S/ 4 000 (rústico). La tesis de la UPN estimó S/ 2 800 para 100 ha con dron, pero es un costo académico, no una tarifa. Los precios con asterisco son estimaciones del equipo sin cotización. En la Av. Pedro Huilca Tecse se vieron negocios de planos y ploteo, pero ningún proveedor especializado en botaderos (búsqueda no exhaustiva).")
 
 # 12. El servicio en 5 etapas
-s, t = nueva("sig", expone=E)
+s, t = nueva("sig")
 titulo(s, t, "El servicio se entrega en cinco etapas, de la reunión al seguimiento", "Parte III · Estudio técnico-productivo", size=28)
 proceso(s, t, 0.55, 3.1, 12.25, [("1", "Planificación", "Zona, alcance, rutas, permisos e IPERC/ATS", "Cliente + equipo"),
                                   ("2", "Campo", "Survey123 (o QField): coordenadas, atributos y fotos", "Brigada"),
@@ -251,7 +251,7 @@ cita(s, t, f"{FUENTE_INF}, tabla 9 y figura 7. Fotos: ver créditos; mapas: elab
 notes(s, "DECIR: Uno, planificación con el cliente: zona, alcance, rutas, permisos y riesgos. Dos, campo: cada punto se registra en Survey123 (QField como alternativa) con coordenadas, atributos y fotos autorizadas. Tres, control: exportar, depurar, revisar vacíos y duplicados y transformar a WGS 84 / UTM 19S. Cuatro, análisis SIG en QGIS: distancias, matriz de criticidad y mapas. Cinco, entrega: PDF, GeoPackage, acta de conformidad y programación de la actualización. La validación y el respaldo van en todas las etapas.")
 
 # 13. Matriz de criticidad y control de calidad
-s, t = nueva("sig", expone=E)
+s, t = nueva("sig")
 titulo(s, t, "Una matriz de 0 a 100 dirá qué punto atender primero", "Parte III · Priorización y control de calidad", size=28)
 text(s, 0.55, 2.3, 6.4, 0.35, "Peso de cada criterio (%)", size=17, bold=True, color=rgb(t["tit"]))
 barras(s, t, 0.45, 2.65, 6.5, 2.85, ["Volumen", "Cercanía a receptores", "Tipo de residuo", "Superficie afectada", "Afectación visible"], [25, 25, 20, 20, 10], size=14, resalta=-1)
@@ -271,7 +271,7 @@ notes(s, "DECIR: Cinco criterios con escala de 1 a 5: volumen (25 %), cercanía 
 # PARTE IV – Integrante 4: evaluación económica y viabilidad (temática «cuentas»: cuadriculado)
 E = CORTO[3]
 # 14. Inversión
-s, t = nueva("cuentas", expone=E)
+s, t = nueva("cuentas")
 titulo(s, t, "La inversión es S/ 1 625 y la cubren los cuatro socios", "Parte IV · Inversión inicial", size=30)
 cd = CategoryChartData(); cd.categories = ["Capital de trabajo", "Otros (formalización, brochure)", "Disco duro 1 TB"]; cd.add_series("S/", [1075, 350, 200])
 ch = s.shapes.add_chart(XL_CHART_TYPE.DOUGHNUT, Inches(0.4), Inches(2.25), Inches(5.6), Inches(4.3), cd).chart
@@ -289,7 +289,7 @@ cita(s, t, f"{FUENTE_INF}, tabla 11 y sección 3.3.2.", y=6.62)
 notes(s, "DECIR: La inversión inicial es S/ 1 625: capital de trabajo S/ 1 075 (EPP 320, costos del piloto 280 y el primer mes de fijos en efectivo 475), otros S/ 350 (formalización, registros, brochure e imprevistos) y un disco duro de S/ 200. Cada uno de los cuatro aporta S/ 410: S/ 1 640, y quedan S/ 15 de reserva. El aporte no es lo mismo que el porcentaje de acciones: eso se define en el estatuto.")
 
 # 15. Precio, costos y punto de equilibrio
-s, t = nueva("cuentas", expone=E)
+s, t = nueva("cuentas")
 titulo(s, t, "Con un servicio al mes ya se cubren los costos", "Parte IV · Precio, margen y punto de equilibrio", size=30)
 cd = XyChartData()
 s1 = cd.add_series("Ingresos"); s2 = cd.add_series("Costo total")
@@ -316,7 +316,7 @@ cita(s, t, f"Elaboración propia con datos del {FUENTE_INF}, tablas 12–14 y se
 notes(s, "DECIR: Precio S/ 1 400 (antes de IGV) por zona de hasta 20 observaciones; costo variable S/ 880 (incluye 12 jornadas del equipo a S/ 50, para no presentar nuestro trabajo como gratis). Margen: S/ 520 por servicio, 37,1 %. Fijos: S/ 481 al mes (laptops 240, GPS 100, internet 50, publicidad 50, mantenimiento 20, útiles 15 y depreciación 6). Punto de equilibrio: 481 ÷ 520 = 0,925 servicios, unos S/ 1 295 de ventas; como no se vende medio servicio, el mínimo es uno al mes. En el gráfico, donde la línea verde cruza la gris empieza la ganancia.")
 
 # 16. Sensibilidad y proyección
-s, t = nueva("cuentas", expone=E)
+s, t = nueva("cuentas")
 titulo(s, t, "Dos servicios al mes dejan S/ 559; el IGV puede borrar la ganancia", "Parte IV · Sensibilidad y proyección", size=28)
 cd = CategoryChartData(); cd.categories = ["1 servicio", "2 servicios", "3 servicios"]
 cd.add_series("Con laptops alquiladas", [39, 559, 1079]); cd.add_series("Con laptops propias*", [279, 799, 1319])
@@ -335,7 +335,7 @@ cita(s, t, f"{FUENTE_INF}, tablas 15 y 17 y sección 3.3.6.", y=6.62)
 notes(s, "DECIR: Con un servicio al mes solo quedan S/ 39; con dos, S/ 559; con tres, S/ 1 079. Con laptops propias el resultado sube S/ 240, pero falta pagar su compra. La proyección anual da S/ 620 el año 1 (12 mapeos, 4 actualizaciones y un piloto gratis), S/ 4 380 el año 2 y S/ 7 860 el año 3: son escenarios, no ventas aseguradas. Lo más delicado es el IGV: hay que cotizar siempre «S/ 1 400 + IGV» (total S/ 1 652). Ojo: en el trimestre inicial el saldo acumulado es −S/ 145 (−755 + 45 + 565).")
 
 # 17. Viabilidad y conclusiones
-s, t = nueva("cuentas", expone=E)
+s, t = nueva("cuentas")
 foto_o(s, ["ciudad_ilo.jpg", "botadero_1.jpg"], 9.3, 0.96, 4.033, 6.54, focus=(0.5, 0.5))
 titulo(s, t, "Viable con condiciones", "Parte IV · Juicio final y conclusiones", w=8.5, size=32)
 ver = [("Técnica", "Favorable en fase piloto: flujo reproducible con Survey123 y QGIS."),
