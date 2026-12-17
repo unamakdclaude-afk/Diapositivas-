@@ -39,3 +39,27 @@ Detalle de fuentes y fechas: `proyectos/sinanpe-gestion-ambiental/material-de-ap
 - Los datos de ANP son de ≤ abril de 2024 (248 áreas); el listado oficial al 06-06-2025 dice 252. Si se consigue acceso a
   geoservicios.sernanp.gob.pe, cambiar `cargar_anp()` por la capa oficial actual.
 - La costa de `nan_peru.gpkg` está generalizada: para escalas de ciudad usar `cargar_departamentos_detalle()`.
+
+## Lámina con rótulo UNAM (2026-12-17)
+`lamina_unam.py` → `lamina(salida, extension, dibujar, leyenda, rotulo, zona_xy, departamento, provincia)`.
+Arma la lámina en formato UNAM (modelo: `conocimiento/referencias-de-estilo/modelo_mapa_rotulo_unam.jpg`):
+- grilla UTM en el marco;
+- ubicación nacional y regional;
+- leyenda, norte y escala;
+- rótulo con logo, título, elaborado por, docente, curso, fecha, escala, proyección y número de lámina.
+
+Ejemplo completo: `proyectos/geobotaderos-ilo-emprendimiento/notas/hacer_mapas_geobotaderos.py`.
+
+### Fondos reales que se pueden bajar desde el contenedor
+- **Imagen satelital Sentinel-2 (10 m)**: `https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/<zona>/<banda>/<cuadro>/<año>/<mes>/<escena>/TCI.tif`.
+  - Se lee por ventanas con rasterio (`/vsicurl/`).
+  - El cuadro MGRS sale con `pip install mgrs`; por ejemplo, Ilo = 19KBA.
+  - La costa sur suele tener neblina: conviene sacar la **mediana de 4–5 escenas** de enero a abril.
+  - Crédito: «Contiene datos modificados de Copernicus Sentinel (año)».
+- **Vías y edificaciones (Overture Maps, derivadas de OSM, ODbL)**:
+  - se leen con pyarrow `S3FileSystem(anonymous=True, region="us-west-2", proxy_options=HTTPS_PROXY)`;
+  - se filtran por `bbox`;
+  - ruta: `overturemaps-us-west-2/release/<versión>/theme=transportation/type=segment/` (y `buildings/building`, `base/land_use`);
+  - DuckDB no sirve: no puede bajar su extensión httpfs.
+  - Para Ilo se bajaron 4 516 tramos y 22 291 edificaciones en 2–3 min.
+- **Límites distritales**: INEI vía perugeopkg (ya incluidos en `descargar`).

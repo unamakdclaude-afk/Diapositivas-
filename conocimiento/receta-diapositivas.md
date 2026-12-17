@@ -103,6 +103,29 @@ Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
 - **Listas**: número grande en color, sin caja, con una línea fina gris entre ítems.
 - **Colores**: solo para el dato o la palabra clave, nunca como fondo de cajas de texto.
 
+## 1k. Mapas en lámina UNAM con rótulo (Daniel, 2026-12-17)
+Modelo de la universidad: `referencias-de-estilo/modelo_mapa_rotulo_unam.jpg`. Todo mapa que muestre «dónde» (zona de estudio, puntos de muestreo,
+clientes) va como **lámina** con `plantillas/mapas-sig/lamina_unam.py`:
+- mapa principal con coordenadas UTM en el marco (los 4 lados);
+- a la derecha, la ubicación nacional (Perú, con el departamento resaltado) y la regional (provincias, con la zona resaltada);
+- leyenda;
+- norte y escala gráfica sobre el mapa;
+- rótulo abajo: logo UNAM, título, elaborado por, docente, curso, fecha, escala numérica, proyección y n.º de lámina.
+
+Mejoras al modelo de la universidad:
+- paleta del repo, sin azul, amarillo ni naranja saturados;
+- fuente de datos en la lámina;
+- espacio de miles en las coordenadas.
+
+En la diapositiva, la lámina ocupa unas 9 pulgadas a la izquierda; a la derecha van 3 ideas cortas.
+
+Bases de datos que funcionan desde el contenedor:
+- **imagen Sentinel-2**: registro abierto en AWS, con la mediana de varias escenas para quitar nubes;
+- **vías y edificaciones**: Overture Maps (S3 en AWS, leído con pyarrow);
+- **límites distritales del INEI**: perugeopkg.
+
+Ejemplo: `proyectos/geobotaderos-ilo-emprendimiento/notas/hacer_mapas_geobotaderos.py`.
+
 ## 1i. Reglas tomadas de universidades extranjeras (2026-12-15)
 Detalle y fuentes en `referencias-de-estilo/universidades-extranjeras.md` (MIT, Harvard, Stanford, Oxford, Cambridge, CMU, Penn State, ETH, TU Delft).
 1. **Titular-oración** (Penn State / Alley):

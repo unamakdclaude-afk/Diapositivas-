@@ -35,3 +35,14 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-14 – Daniel sobre el SINANPE de Canva: «aún tiene detalles de IA» (Arimo/Arial, marco azul fino en todas, espacios en blanco, flechas finas, notas de 8 pt, casos sin pasos ni autoridades) → v2 con Source Sans 3, temática por parte, flechas sólidas, notas ≥ 12 pt, fichas «quién propone/evalúa/aprueba/gestiona» y regla de aprovechar el espacio (receta 1h).
 - 2026-12-15 – Daniel, viendo el balotario: «sigues usando naranja y azul» (granate #9B2226 + azul marino) y «los recuadros de las preguntas se ven raros» (cuadros alternando dos colores) → paleta «Grafito y bosque» (grafito + verde bosque + gris pizarra), números grandes sin caja y líneas finas.
 - 2026-12-15 – Daniel sobre la diap. «El Perú protege 252 áreas»: «este tipo de letra es el problema con los rectángulos verdes» → nada de tarjetas de dato ni cajas de color por paso; datos como mapa SIG, delimitación, foto del objeto (la ley); procesos como flecha larga (receta 1j).
+
+## 2026-12-17 · GeoBotaderos (Daniel)
+- **Pedido «N integrantes, M diapos cada uno»**:
+  - cada integrante tiene una parte con su propia temática;
+  - la franja dice «Expone: <nombre>»;
+  - la portada, el video, el balotario y las referencias son comunes y no cuentan en las M.
+- **Si el informe solo trae un gráfico de puntos** (sin la capa original), las posiciones se pueden **digitalizar** del gráfico:
+  - se calibran con los extremos que da el propio informe (tabla de extensión);
+  - se rotula «posiciones tomadas de la Figura N»;
+  - hay que pedir la capa original de Survey123 para la versión final.
+- **Funciones comunes de los generadores**: están en `plantillas/generador-pptx/deck_base.py`. No se copian de un generador a otro.
