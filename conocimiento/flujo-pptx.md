@@ -29,3 +29,10 @@ Probado el 2026-12-12 (proyecto `proyectos/prueba-monitoreo-agua/`).
 - Commons no tiene fotos de todos los lugares (p. ej., Punta Coles): usar fotos de la especie o de un lugar parecido y decirlo en el pie («guanay en Islas Ballestas»), o pedir fotos propias.
 - Si los créditos no caben en las referencias, van en una diapositiva propia de «Créditos de las fotografías» (3 columnas y una tira de miniaturas, para no dejar espacio vacío).
 - Guía en Word: `pandoc guia.md -o guia.docx --reference-doc=plantillas/generador-pptx/referencia_pandoc_SourceSans3.docx`.
+
+## Si Wikimedia bloquea (429 toda la sesión) – plan B probado el 2026-12-18
+- Usar **figuras de artículos de acceso abierto con licencia CC BY**: `www.mdpi.com` + `mdpi-res.com` (la página `/htm` trae las figuras; versión grande = `...-g001.png` sin `-550`), `pmc.ncbi.nlm.nih.gov`, `frontiersin.org`, `link.springer.com`.
+  Revistas de otros dominios (p. ej. ISPRS Annals en `isprs-annals.copernicus.org`) requieren permiso del entorno (`update_environment`).
+- Comprobar la licencia en la página («Creative Commons Attribution (CC BY)») y citar autor, año y figura en la diapositiva; guardar los recortes y un `CREDITOS.md`.
+- La API de búsqueda de Commons puede devolver HTTP 200 con `cirrussearch-too-busy-error`: tratarlo como fallo y reintentar (revisar que el JSON traiga `"query"`).
+- Las figuras sirven para ilustrar **procesos y resultados** (segmentación, tableros, fotos de campo); aclarar si el contexto de la foto no es el del trabajo.
