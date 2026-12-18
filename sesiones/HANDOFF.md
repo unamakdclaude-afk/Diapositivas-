@@ -1,36 +1,56 @@
-# HANDOFF – actualizado 2026-12-12 (persona: Daniel)
+# HANDOFF – actualizado 2026-12-18 (persona: sbx; trabajo de Daniel incluido hasta su commit del 2026-12-18)
 
 ## Proyecto activo
-Bioquímica – biomarcadores – carpeta `proyectos/bioquimica-metodos-analisis/`
+Sesión transversal de sbx: artefacto «Diapositivas», kit para la amiga de Medicina (UCSG) y el pedido corto `proyectos/residuos-imagenes-semillero/`.
+Daniel trabaja en paralelo en `proyectos/sinanpe-gestion-ambiental/`, `proyectos/geobotaderos-ilo-emprendimiento/` y `proyectos/bioquimica-metodos-analisis/`.
 
 ## Estado en una línea
-Deck de 6 diapositivas «Criterios e interpretación de resultados con biomarcadores» entregado en v2 (fotos Wikimedia, franja UNAM, color); falta verificar contenido, agregar portada/referencias si se piden y revisar 2 fotos flojas.
+Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actualizado con las reglas de Daniel; falta cambiar las fotos de China por fotos de Ilo y que Daniel ponga el repo en privado.
 
-## Hecho en esta sesión
-- Contenido del zip de sbx subido al repo y fusionado con `main`; fila de Daniel llenada en `conocimiento/preferencias-por-persona.md`.
-- v1 y v2 del deck en `proyectos/bioquimica-metodos-analisis/entregables/` (PPTX + PDF), guía de exposición en notas del orador, créditos en `material-de-apoyo/fotos-wikimedia/CREDITOS.md`, generador en `notas/`.
-- Entorno personal «Diapositivas-» con Wikimedia permitido.
-- Notas, historial (`sesiones/historial/2026-12-12_bioquimica-biomarcadores_daniel.md`) y lecciones actualizados.
+## Reglas vigentes (leer `CLAUDE.md` completo; estas son las que más cambian el trabajo)
+- **Regla prioritaria n.º 1 (Daniel, 2026-12-18):** cada diapositiva es diferente; nunca igual a otra, en el mismo deck ni respecto de anteriores. Rediseñar antes de entregar si se parecen.
+- Mínimo una imagen por diapositiva; N cosas = N imágenes; si no caben, una por diapositiva. Sin cajas redondeadas, círculos con íconos, tarjetas ni imágenes de IA.
+- Aprovechar el espacio (sin bloques vacíos grandes), flechas grandes, notas ≥ 12 pt (receta 1h).
+- Colores «Grafito y bosque» y letra Source Sans 3 (`conocimiento/tipografia/`); casi nunca azul, rojo/granate ni naranja. Importar `plantillas/generador-pptx/paleta.py`.
+- Balotario: 2 diapositivas con 5 preguntas y respuestas antes de Referencias. **Excepción (2026-12-17):** en exposiciones de un informe o proyecto propio NO va balotario ni créditos (queda en la guía).
+- Video final ≤ 30 s en papel recortado 3D (`conocimiento/flujo-video-papel.md`), cuaderno «Estudiar el tema» (`flujo-estudio.md`), mapas como lámina UNAM estilo ArcGIS Pro (`plantillas/mapas-sig/`).
+- Un pedido de **pocas diapositivas «sin nombre, sin docente, sin balotario»** (sbx) se entrega literal: solo eso.
+- Commit y push siempre a la rama de trabajo y a `main`; antes, `git pull` y fusionar la rama de Daniel (`claude/invite-user-repository-ihc1je`) sin borrar su trabajo.
+- Entregar siempre los archivos en el chat (PDF + PPTX).
+
+## Hecho en esta sesión (sbx, 2026-12-12 → 2026-12-18)
+- Reglas del repo, receta (`conocimiento/receta-diapositivas.md`), proceso para analizar referencias (A–M) y prueba de monitoreo de agua v2.
+- Artefacto **«Diapositivas»** (https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru): pestañas UNAM (50 diseños) y UCSG Medicina (53), estilo «Aleatorio», alcance todo/parte, índice existente. Código en `plantillas/formulario-pedido/`.
+- **Kit para la amiga de Medicina:** `proyectos/kit-claude-ucsg-medicina/entregables/Kit_Diapositivas_Medicina_UCSG.zip` (Proyecto de claude.ai, sin Claude Code). Hoy se le sumó la sección 10 de la guía y las instrucciones con las reglas de Daniel que sí le sirven.
+- **Residuos con imágenes** (2026-12-18): 3 diapositivas en `proyectos/residuos-imagenes-semillero/` (PPTX + PDF, generador, créditos de figuras CC BY).
+- Se fusionó el trabajo de Daniel en `main` (SINANPE v2 de 40 diapositivas con video, GeoBotaderos, biomarcadores v4, sistema de estudio).
 
 ## Falta / NO avanzó (y por qué)
-- Todo el contenido es `[SIN VERIFICAR]` (Crossref y fuentes en línea bloqueadas): tabla de la diap. 5, respuesta bifásica de la 4, criterios de la 2, ECA de la 6. Detalle en `notas/historial-y-decisiones.md`.
-- Sin portada UNAM, sin referencias APA ni guía de exposición en documento aparte (solo notas del orador).
-- Fotos flojas: «Daño» (blanco y negro, 1971) y «Sitio de referencia» (persona en cauce).
-- No se invitó a sbx como colaborador (proxy bloquea el endpoint): Daniel lo hace en Settings → Collaborators.
-- Nada se subió a `main` (Daniel pidió no tocarlo sin que lo pida) aunque `CLAUDE.md` autoriza push a `main`; preguntar a Daniel.
-- Daniel no confirmó colores/fuente exactos ni qué es «el definitivo».
-- La rama por defecto del repo sigue siendo la de trabajo: Daniel debe ponerla en `main` (Settings → General → Default branch).
+- **Privacidad:** el repo sigue **público** y hay nombres y códigos de estudiante en `sinanpe-gestion-ambiental/` (README, guías, estudio, generador), `geobotaderos-ilo-emprendimiento/`, `prueba-monitoreo-agua/notas/generador_pptx*.py`, `plantillas/generador-pptx/generador.py`, `conocimiento/referencias-de-estilo/analisis-referencias-companeros.md` y los originales A, B, C, E, F, H en `ejemplos-de-companeros/` (portadas con nombres). La API no permite cambiar la visibilidad desde aquí (403): **Daniel debe ponerlo privado** (Settings → General → Danger Zone → Change visibility). No se redactaron esos archivos porque sbx dijo que Daniel lo pondría privado.
+- Daniel debe poner `main` como rama por defecto (Settings → General → Default branch).
+- Residuos: las 2 fotos de la diapositiva 1 son escombros de China (figuras CC BY); cambiarlas por fotos propias de Ilo cuando existan. La foto del bidón (diap. 3) es de 238×159 px. Falta cotizar los rubros y el permiso escrito de Inti Pampa.
+- UCSG: los logos son los recortados y de baja resolución que mandó sbx; reemplazarlos cuando haya buenos (regenerar con `UNI=ucsg`, republicar y rehacer el zip). La imagen de «laboratorio» de las vistas es un equipo NIOSH, no una ecografía.
+- No se probó en claude.ai el kit ni el sorteo de «Aleatorio» del formulario con un pedido real.
+- Wikimedia limita las descargas (429): plan B con figuras CC BY de MDPI/PMC en `conocimiento/flujo-pptx.md`.
 
 ## Decisiones tomadas (no re-discutir)
-- v2 con fotos reales, franja UNAM y color (pedido de Daniel); sin personas en laboratorio ni imágenes de IA.
-- Sin PR ni `main` sin que Daniel lo pida.
+- Logos UNAM en todas las diapositivas; Poppins y fondo hueso permitidos otra vez para el estilo de sbx (Daniel usa Source Sans 3 y «Grafito y bosque»).
+- El formulario se llama «Diapositivas»; no muestra los pasos, solo las preguntas.
+- El kit de la amiga NO adopta los colores, el video 3D ni los mapas de Daniel salvo que ella lo pida.
+- Los antecedentes de residuos se verificaron en Crossref; la referencia «Azancort Neto» del zip quedó `[SIN VERIFICAR]` y no se usó.
+
+## Enlaces importantes
+- Artefacto «Diapositivas»: https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru
+- Entregables: `proyectos/residuos-imagenes-semillero/entregables/`, `proyectos/kit-claude-ucsg-medicina/entregables/`, `proyectos/sinanpe-gestion-ambiental/entregables/`
+- Entorno personal «Default»: Wikimedia, `isprs-annals.copernicus.org` y sitios de revistas permitidos.
 
 ## Siguiente paso EXACTO para el próximo Claude
-1. `git pull` (rama de trabajo y `main`), leer `CLAUDE.md` y preguntar quién trabaja.
-2. Preguntar a Daniel si quiere portada UNAM, referencias APA y mejor foto para «Daño»/«Referencia».
-3. Verificar el contenido con fuentes (si hay red) y quitar los `[SIN VERIFICAR]` resueltos.
-4. Al terminar: preguntar si se guarda todo y reescribir este archivo.
+1. `git pull` de `main`, leer `CLAUDE.md`, esta guía, `conocimiento/receta-diapositivas.md` y `conocimiento/preferencias-por-persona.md`; preguntar quién trabaja (sbx/Sebas o Daniel/KIRITO).
+2. Si sbx pide ajustar las diapositivas de residuos: editar `notas/imagenes_v1.json` (fotos) y regenerar con `python3 notas/generador_residuos_v1.py salida.pptx notas/imagenes_v1.json`.
+3. Si llegan logos buenos de la UCSG, regenerar las vistas y el kit (ver «Falta»).
+4. Confirmar con sbx o Daniel si ya está privado el repo; si no, recordarlo antes de subir más material con nombres.
 
 ## Cuidado con
-- Wikimedia limita las descargas (429): una descarga a la vez y despacio; mirar cada foto antes de usarla.
-- El repo es público y tiene nombres y códigos de estudiante del proyecto SINANPE.
+- Lo `[SIN VERIFICAR]` de cada proyecto está en su `notas/`. No inventar datos ni citas.
+- Correcciones de sbx: «parece IA» = cajas/círculos/tarjetas sin fotos; temáticos «sosos» = variar distribuciones.
+- Daniel ve «de IA» el azul, el rojo/granate y el naranja.

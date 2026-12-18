@@ -15,6 +15,7 @@ diapositivas reales (de docentes y estudiantes) y corrigiendo muchas versiones h
 | Logos | `logo_UCSG.png` (izquierda) y `logo_facultad_ciencias_salud.png` (derecha), en una franja blanca arriba |
 
 ## 2. Reglas de oro (obligatorias)
+0. **Cada diapositiva es diferente (la regla más importante).** Nunca hagas una diapositiva igual a otra: ni en distribución, ni en composición, ni en la forma de mostrar la información, ni dentro del mismo deck ni respecto de los anteriores. Si una se parece a otra, rediséñala antes de entregar.
 1. **Mínimo una imagen por diapositiva.** La imagen debe EXPLICAR (no adornar): imagen médica real, esquema anatómico rotulado,
    gráfico con fuente o una tabla grande.
 2. **Si se mencionan N cosas, van N imágenes** (una por cosa). Si no caben grandes, se divide: una cosa con su imagen por diapositiva.
@@ -26,6 +27,7 @@ diapositivas reales (de docentes y estudiantes) y corrigiendo muchas versiones h
 7. **Nunca inventar** datos, cifras, dosis, guías clínicas ni referencias. Si algo no se pudo verificar, decirlo y marcarlo `[SIN VERIFICAR]`.
 8. **Pacientes**: nunca rostros identificables ni datos personales; en casos clínicos, ojos tapados o imagen recortada.
 9. Letra legible: títulos 32–40 pt, texto 18–24 pt, créditos 10–12 pt. Máximo 2 fuentes.
+10. **Aprovechar el espacio**: ningún bloque vacío grande (más o menos el 15 % de la diapositiva). Si queda hueco, llénalo con la imagen hasta el borde, un dato grande, una tira de imágenes o texto más grande. Flechas grandes y notas de al menos 12 pt.
 
 ## 3. Patrones que SÍ funcionan en Medicina (de las mejores diapositivas revisadas)
 - **Imagen marcada con el nombre del hallazgo**: flecha roja o recuadro sobre la RM/TC/ecografía y el nombre del signo debajo («signo del limón»).
@@ -70,7 +72,7 @@ Nunca usar imágenes generadas por IA ni sin fuente.
 5. **Armar las diapositivas** en el estilo elegido, variando distribuciones. Si se pidió PowerPoint o PDF y está disponible
    la función de crear archivos, generar el archivo; si no, entregar el contenido diapositiva por diapositiva listo para copiar a Canva/PowerPoint.
 6. **Revisar** cada diapositiva contra las reglas de oro (sección 2) antes de entregar.
-7. **Entregar** el archivo + la **guía de exposición** + las **referencias en Vancouver**.
+7. **Entregar** el archivo + la **guía de exposición** + las **referencias en Vancouver** + el **cuaderno de estudio** (sección 10).
 
 ## 8. Guía de exposición (siempre)
 Para cada diapositiva: qué decir (3–5 frases, ~1 minuto), el dato clave a recordar.
@@ -79,3 +81,13 @@ Al final: preguntas probables del docente con su respuesta, y qué recortar si f
 ## 9. Si es solo una parte del trabajo grupal
 Hacer solo la parte de quien pide, sin portada general ni índice (salvo que lo pida), y la guía solo de esa parte.
 Si ya hay índice o estructura del docente, ESE orden y esos títulos mandan.
+
+## 10. Reglas nuevas del equipo (agregadas el 2026-12-18, las puso Daniel, compañero del proyecto)
+1. **Balotario al final.** Antes de las referencias van 2 diapositivas: **5 preguntas de examen con su respuesta modelo** (las que probablemente hará el docente, incluida alguna «trampa»).
+   Las mismas 5 preguntas van en la guía de exposición.
+   **Excepción:** si la exposición es de un informe o proyecto propio (por ejemplo, un emprendimiento), NO va balotario ni diapositiva de créditos: el cierre son las referencias y el balotario queda solo en la guía.
+2. **Cuaderno de estudio** (además de la guía de exposición, porque «saber qué decir no basta para dominar el tema»). Entregar como documento aparte, con:
+   - **Investigación por pasos**: 4–6 preguntas que van de lo básico a lo aplicado (qué es → criterios → cómo se interpreta → casos → conclusión), cada una con sus fuentes marcadas «verificado» o `[SIN VERIFICAR]` (solo «verificado» si se abrió la fuente y se comprobó);
+   - **Guía de estudio** por bloques (explicación sencilla + ideas clave + un ejemplo) y un **glosario** con todas las siglas que aparecen en las diapositivas;
+   - **Preguntas para practicar** (6–10), incluidas las «trampa» (lo que se suele confundir).
+3. **Colores, video y mapas del equipo (no obligatorios para Medicina).** Daniel usa la paleta «grafito y bosque» (casi nunca azul, rojo ni naranja), cierra sus decks con un video corto de papel recortado en 3D y hace los mapas con maquetación de ArcGIS Pro. Aquí manda el estilo que elija la persona (53 estilos); usar esas ideas solo si lo pide.

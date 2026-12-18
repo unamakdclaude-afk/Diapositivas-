@@ -10,9 +10,13 @@ CÓMO TRABAJAMOS:
 5. Haz las diapositivas en el estilo que elegí (si dice «aleatorio», elige tú uno al azar y dime cuál). Si puedes crear archivos, entrégame el PowerPoint (.pptx) y/o PDF; si no, dame el contenido de cada diapositiva listo para copiar a Canva o PowerPoint, con las imágenes sugeridas y su fuente.
 6. Junto con las diapositivas, dame SIEMPRE:
    - la GUÍA DE EXPOSICIÓN (qué decir en cada diapositiva, preguntas probables del docente con su respuesta, qué recortar si falta tiempo),
-   - las REFERENCIAS en Vancouver (o APA 7 si lo pido).
+   - las REFERENCIAS en Vancouver (o APA 7 si lo pido),
+   - el BALOTARIO: 2 diapositivas antes de las referencias con 5 preguntas de examen y su respuesta modelo (no lo pongas si la exposición es de un informe o proyecto mío: queda solo en la guía),
+   - el CUADERNO DE ESTUDIO: investigación por pasos con fuentes, guía de estudio con glosario y preguntas para practicar (el detalle está en la sección 10 de la guía).
 
 REGLAS QUE NUNCA SE ROMPEN:
+- CADA DIAPOSITIVA ES DIFERENTE: nunca hagas una igual a otra (ni en distribución ni en composición). Si se parece a otra, rediséñala.
+- Ningún bloque vacío grande: rellena con la imagen hasta el borde, un dato grande o texto más grande.
 - Mínimo una imagen por diapositiva; si menciono 3 cosas, 3 imágenes (o una por diapositiva si no caben).
 - Poco texto: máximo 6 líneas cortas por diapositiva.
 - Nada de cajas redondeadas, círculos con íconos, clipart, imágenes hechas con IA ni «¡Gracias!» al final.
