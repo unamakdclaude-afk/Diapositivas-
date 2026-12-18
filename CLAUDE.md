@@ -3,6 +3,10 @@
 Repositorio compartido de **dos personas** para hacer diapositivas universitarias (UNAM, Ing. Ambiental, Ilo, Perú).
 Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el tema y los integrantes debe bastar para generar las mejores diapositivas posibles.**
 
+## Regla prioritaria n.º 1 – Cada diapositiva es diferente (por encima de todas las demás)
+- **Cada diapositiva nueva tiene que ser diferente: nunca hagas una diapositiva igual a otra** (ni en distribución, ni en composición, ni en la forma de mostrar la información), dentro del mismo deck y respecto de las anteriores.
+- Aplica **tanto para Sebas como para KIRITO**. Si una diapositiva se parece a otra, se rediseña antes de entregar.
+
 ## Al empezar una sesión (obligatorio)
 1. Leer `sesiones/HANDOFF.md` (dónde quedamos y qué sigue). Si el pedido es de un proyecto existente, leer también `proyectos/<proyecto>/README.md` y `notas/`.
 2. Leer `conocimiento/receta-diapositivas.md` (método que funciona) y `conocimiento/estilo-diapositivas.md` antes de diseñar nada.
@@ -59,7 +63,8 @@ Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el 
 - **Aprovechar el espacio** (Daniel, 2026-12-14): ningún bloque vacío grande; foto a sangre o dato grande. Una temática por parte del tema, flechas grandes y notas ≥ 12 pt (receta 1h).
 - **Video final de ≤ 30 s** (Daniel, 2026-12-14): cada deck termina con un video de papel recortado en 3D que explica un ejemplo o proceso expuesto (ver `conocimiento/flujo-video-papel.md`).
 - **Colores** (Daniel, 2026-12-15): «Grafito y bosque»; casi nunca azul ni rojo/granate/naranja (`conocimiento/tipografia/README.md`).
-- **Balotario al final** (Daniel, 2026-12-14): antes de Referencias van 2 diapositivas: 5 preguntas de examen y sus respuestas modelo. Las mismas preguntas van en la guía y en «Estudiar el tema».
+- **Balotario al final** (Daniel, 2026-12-14): antes de Referencias van 2 diapositivas: 5 preguntas de examen y sus respuestas modelo. Las mismas preguntas van en la guía y en «Estudiar el tema». **Excepción (Daniel, 2026-12-17):** en exposiciones de un informe o proyecto propio (p. ej., emprendimiento) NO va balotario ni diapositiva de créditos: el cierre es video + referencias, y el balotario queda solo en la guía.
 - **Regla secundaria – referencias que no cumplen** (pedida por Daniel, 2026-12-12): las diapositivas o modelos que NO cumplan las reglas principales (esta lista, `receta-diapositivas.md`, `estilo-diapositivas.md`) no se copian; solo sirven de referencia de **temática para diapositivas informales** (colores, motivos, ambientación), sin comprometer nunca las reglas principales. Se registran en `analisis-referencias-companeros.md` como «solo temática informal».
 - **Guía de exposición** por cada deck: qué decir por diapositiva, preguntas probables con respuesta y qué recortar si falta tiempo (modelo: guía SINANPE).
 - **Estudio del tema** (Daniel, 2026-12-14): la guía de exposición no basta; cada deck lleva investigación por pasos con fuentes, guía de estudio con glosario y preguntas para practicar, cargadas en la sección «Estudiar el tema» del formulario (ver `conocimiento/flujo-estudio.md`).
+- **Mapas = lámina UNAM con maquetación de ArcGIS Pro** (Daniel, 2026-12-17: «que sea creíble, eso no es ArcGIS»): fondo World Imagery de Esri, grilla UTM, rosa de los vientos, escala en metros, leyenda, ubicación nacional/regional y rótulo con docente. Plantilla `plantillas/mapas-sig/lamina_unam.py`; la zona de estudio es la que dibuja el grupo, no un rectángulo.

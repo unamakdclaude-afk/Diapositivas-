@@ -1,0 +1,374 @@
+{
+  "titulo": "GeoBotaderos Ilo: ¿cómo trabaja el servicio?",
+  "fondo": "papel",
+  "camara": 1.0,
+  "musica": null,
+  "escenas": [
+    {
+      "tipo": "portada",
+      "dur": 3.0,
+      "titulo": "¿Cómo trabaja GeoBotaderos Ilo?",
+      "subtitulo": "Mapeo SIG en 5 etapas",
+      "acento": "bosque",
+      "mapa": {
+        "x": 250,
+        "y": 140,
+        "alto": 820,
+        "mar": "mar",
+        "montanas": [
+          [
+            -78.9,
+            -6.8,
+            100
+          ],
+          [
+            -77.5,
+            -9.3,
+            125
+          ],
+          [
+            -75.9,
+            -11.5,
+            140
+          ],
+          [
+            -74.0,
+            -13.5,
+            130
+          ],
+          [
+            -72.0,
+            -15.0,
+            115
+          ]
+        ],
+        "alfiler": {
+          "lon": -71.34,
+          "lat": -17.64,
+          "texto": "Ilo"
+        }
+      }
+    },
+    {
+      "tipo": "proceso",
+      "dur": 7.5,
+      "y_titulo": 90,
+      "etiqueta": "ETAPAS 1–3",
+      "titulo": "Planificar, registrar y depurar",
+      "color": "bosque",
+      "color_flecha": "salvia",
+      "color_ejemplo": "pizarra",
+      "pasos": [
+        {
+          "texto": "Planificación con el cliente",
+          "nota": "Zona, rutas, IPERC/ATS",
+          "icono": "personas"
+        },
+        {
+          "texto": "Registro en campo",
+          "nota": "Survey123 o QField",
+          "icono": "celular"
+        },
+        {
+          "texto": "Control de datos",
+          "nota": "UTM 19S · EPSG:32719",
+          "icono": "lupa"
+        }
+      ],
+      "ejemplo": {
+        "rotulo": "Piloto real",
+        "titulo": "Ilo · 16 de diciembre de 2026",
+        "detalle": "64 observaciones · reverificar 7 (10 %)"
+      },
+      "fuente": "Informe GeoBotaderos Ilo (2026)",
+      "y_fuente": 930,
+      "margen_fuente": 100
+    },
+    {
+      "tipo": "criticidad",
+      "dur": 7.5,
+      "etiqueta": "ETAPA 4",
+      "titulo": "Análisis SIG: matriz de criticidad",
+      "color": "bosque",
+      "color_barra": "bosque",
+      "panel_titulo": "Puntaje de 0 a 100",
+      "criterios": [
+        {
+          "texto": "Volumen",
+          "peso": 25
+        },
+        {
+          "texto": "Tipo de residuo",
+          "peso": 20
+        },
+        {
+          "texto": "Superficie",
+          "peso": 20
+        },
+        {
+          "texto": "Cercanía a receptores",
+          "peso": 25
+        },
+        {
+          "texto": "Afectación visible",
+          "peso": 10
+        }
+      ],
+      "bandas": [
+        {
+          "nombre": "alta",
+          "texto": "Alta",
+          "rango": "70–100",
+          "color": "grafito"
+        },
+        {
+          "nombre": "media",
+          "texto": "Media",
+          "rango": "40–69",
+          "color": "bosque"
+        },
+        {
+          "nombre": "baja",
+          "texto": "Baja",
+          "rango": "0–39",
+          "color": "salvia"
+        }
+      ],
+      "mapa": {
+        "x": 120,
+        "ancho": 770,
+        "alto": 740,
+        "mar": "mar",
+        "mar_texto": "Océano Pacífico",
+        "caja_mar_texto": [
+          0.02,
+          0.4,
+          0.33,
+          0.14
+        ],
+        "costa": [
+          [
+            0.47,
+            0.0
+          ],
+          [
+            0.45,
+            0.09
+          ],
+          [
+            0.48,
+            0.19
+          ],
+          [
+            0.44,
+            0.29
+          ],
+          [
+            0.41,
+            0.41
+          ],
+          [
+            0.39,
+            0.53
+          ],
+          [
+            0.36,
+            0.62
+          ],
+          [
+            0.29,
+            0.68
+          ],
+          [
+            0.16,
+            0.72
+          ],
+          [
+            0.11,
+            0.77
+          ],
+          [
+            0.17,
+            0.81
+          ],
+          [
+            0.29,
+            0.8
+          ],
+          [
+            0.37,
+            0.85
+          ],
+          [
+            0.43,
+            0.92
+          ],
+          [
+            0.48,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "rio": [
+          [
+            1.02,
+            0.05
+          ],
+          [
+            0.88,
+            0.11
+          ],
+          [
+            0.76,
+            0.12
+          ],
+          [
+            0.63,
+            0.18
+          ],
+          [
+            0.47,
+            0.205
+          ]
+        ],
+        "rotulos": [
+          {
+            "texto": "Río Osmore",
+            "x": 0.56,
+            "y": 0.215,
+            "alto": 56,
+            "tam": 32
+          },
+          {
+            "texto": "Ilo",
+            "x": 0.45,
+            "y": 0.72
+          }
+        ],
+        "puntos": [
+          [
+            0.56,
+            0.36,
+            "media"
+          ],
+          [
+            0.64,
+            0.33,
+            "baja"
+          ],
+          [
+            0.72,
+            0.38,
+            "alta"
+          ],
+          [
+            0.83,
+            0.35,
+            "baja"
+          ],
+          [
+            0.52,
+            0.47,
+            "baja"
+          ],
+          [
+            0.61,
+            0.45,
+            "media"
+          ],
+          [
+            0.7,
+            0.5,
+            "baja"
+          ],
+          [
+            0.8,
+            0.46,
+            "media"
+          ],
+          [
+            0.88,
+            0.53,
+            "baja"
+          ],
+          [
+            0.57,
+            0.58,
+            "alta"
+          ],
+          [
+            0.67,
+            0.61,
+            "media"
+          ],
+          [
+            0.77,
+            0.6,
+            "baja"
+          ],
+          [
+            0.86,
+            0.66,
+            "media"
+          ]
+        ],
+        "nota": "Ejemplo ilustrativo"
+      },
+      "fuente": "Matriz propuesta · Informe GeoBotaderos Ilo (2026)"
+    },
+    {
+      "tipo": "proceso",
+      "dur": 7.0,
+      "y_titulo": 90,
+      "etiqueta": "ETAPA 5",
+      "titulo": "Entrega a la municipalidad",
+      "color": "pizarra",
+      "color_ejemplo": "bosque",
+      "numerar": false,
+      "flechas": false,
+      "pasos": [
+        {
+          "texto": "Informe técnico PDF",
+          "icono": "documento"
+        },
+        {
+          "texto": "Base GeoPackage editable",
+          "icono": "datos"
+        },
+        {
+          "texto": "Mapas temáticos",
+          "icono": "mapa"
+        },
+        {
+          "texto": "Exposición de resultados",
+          "icono": "personas"
+        }
+      ],
+      "ejemplo": {
+        "rotulo": "Después",
+        "titulo": "Actualización posterior: S/ 350",
+        "detalle": "Para ver si el punto persiste"
+      },
+      "fuente": "Informe GeoBotaderos Ilo (2026)",
+      "y_fuente": 930,
+      "margen_fuente": 100,
+      "ancho_util": 1640
+    },
+    {
+      "tipo": "cierre",
+      "dur": 4.5,
+      "acento": "bosque",
+      "icono": "edificio",
+      "linea1": "La empresa entrega información",
+      "linea2": "La limpieza la hace la autoridad",
+      "pie": "GeoBotaderos Ilo · Emprendimiento Empresarial · UNAM"
+    }
+  ]
+}

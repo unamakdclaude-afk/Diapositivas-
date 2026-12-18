@@ -38,10 +38,17 @@ Tipos de escena:
 | --- | --- | --- |
 | `portada` | `dur`, `titulo`, `subtitulo`, `acento`, `mapa` (opcional: `x`, `y`, `alto`, `mar`, `montanas` [[lon, lat, tamaño]], `alfiler` {lon, lat, texto}) | Título grande en tarjeta de papel; con `mapa` aparece el Perú de papel (silueta propia aproximada), mar en capas, montañas y alfiler. |
 | `proceso` | `dur`, `etiqueta`, `titulo`, `color`, `color_flecha`, `color_ejemplo`, `pasos` [{`texto`, `nota`, `icono`}] (2-5), `ejemplo` {`titulo`, `detalle`, `rotulo`}, `fuente` | Pestaña + título; tarjetas numeradas que se despliegan una a una unidas por flechas de papel; etiqueta del ejemplo real pegada con cinta; nota de la fuente abajo a la derecha. |
+| `criticidad` | `dur`, `etiqueta`, `titulo`, `color`, `color_barra`, `panel_titulo`, `criterios` [{`texto`, `peso`}], `bandas` [{`nombre`, `texto`, `rango`, `color`}], `mapa` {`x`, `ancho`, `alto`, `mar`, `costa` [[fx, fy]], `rio` [[fx, fy]], `mar_texto`, `rotulos` [{`texto`, `x`, `y`}], `puntos` [[fx, fy, banda]], `nota`}, `fuente` | Índice ponderado: mapa de papel **ilustrativo** (costa y río en fracciones 0-1 de la caja, puntos coloreados por banda que aparecen uno a uno, flecha del norte, nota «Ejemplo ilustrativo») + panel de pesos con barras proporcionales + fichas de bandas. Ejemplo: matriz de criticidad de GeoBotaderos. |
 | `cierre` | `dur`, `linea1`, `linea2`, `icono`, `acento`, `pie`, `salida` | Mensaje para recordar + franja de pie (curso · universidad). |
 
+Opciones extra de `proceso` (todas opcionales; sin ellas se ve igual que el SINANPE): `numerar: false` (tarjetas sin
+número, para productos que no son pasos), `flechas: false` (sin flechas; separación 64 px), `ancho_util` (ancho total
+de la fila de tarjetas), `separacion`, `y_titulo` (58 por defecto; 90 respeta el margen), `y_fuente` y
+`margen_fuente` (posición de la nota de fuente; por defecto 1000 y 70).
+
 Íconos de papel disponibles: `expediente`, `personas`, `lupa`, `decreto`, `documento`, `arbol`, `edificio`, `casa`,
-`etapas`, `montana`. Para uno nuevo, agregar un bloque en `icono()` (capas de papel en una caja de 200x200).
+`etapas`, `montana`, `celular` (registro en campo con alfiler), `mapa` (mapa plegado con ruta y puntos), `datos` o `capas`
+(capas SIG apiladas, base GeoPackage). Para uno nuevo, agregar un bloque en `icono()` (capas de papel en una caja de 200x200).
 
 ## Paleta por defecto: «Grafito y bosque» (Daniel, 2026-12-15)
 | Nombre en el guion | Color | Uso |
@@ -68,5 +75,7 @@ Tipos de escena:
 - `escribir(sprite, texto, caja, peso, tam, color)`: ajusta el tamaño a la caja y reparte las líneas parejas (sin viudas).
 - Un tipo de escena nuevo = una función `escena_x(cfg) -> Escena` registrada en `TIPOS`.
 
-## Ejemplo incluido
-`ejemplos/sinanpe.json` → `proyectos/sinanpe-gestion-ambiental/entregables/Video_SINANPE_como_se_crea_un_area_v1.mp4`.
+## Ejemplos incluidos
+- `ejemplos/sinanpe.json` → `proyectos/sinanpe-gestion-ambiental/entregables/Video_SINANPE_como_se_crea_un_area_v1.mp4`.
+- `ejemplos/geobotaderos.json` (servicio en 5 etapas; usa `criticidad`, `numerar`/`flechas: false` e íconos nuevos) →
+  `proyectos/geobotaderos-ilo-emprendimiento/entregables/Video_GeoBotaderos_como_trabaja_v1.mp4` (29,5 s, 7,3 MB, ~1 min de render).

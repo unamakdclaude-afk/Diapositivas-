@@ -3,6 +3,8 @@
 Probada el 2026-12-12 con `proyectos/prueba-monitoreo-agua/` (v2). Opinión de sbx: **«decente, todavía no al 100 %, pero mejoró mucho»** frente a la v1 («parece IA»).
 Este es el método por defecto. Si algo mejora, actualizar esta receta (Regla 4) y anotar la fecha.
 
+> **Regla prioritaria n.º 1 (ver `CLAUDE.md`):** cada diapositiva nueva tiene que ser diferente; nunca hagas una diapositiva igual a otra. Aplica para Sebas y para KIRITO.
+
 ## 0. Antes de diseñar
 0. Mirar la galería `referencias-de-estilo/buenas/` (solo diapositivas que pasaron la ficha) para elegir patrones.
 1. Leer el pedido corto y completar con `proceso-pedido-corto.md` (UNAM, Ilo, APA, etc.).
@@ -90,6 +92,8 @@ Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
   4. Balotario: respuestas modelo.
   5. Referencias.
 
+  **Excepción (Daniel, 2026-12-17)**: en la exposición de un informe o proyecto propio no van el balotario ni la diapositiva de créditos de fotos. Los créditos van en el pie de cada diapositiva y las fuentes de datos, en Referencias.
+
   Las preguntas del balotario mezclan concepto, diferencia con ejemplo, proceso con actores, trampa («¿puede X…?») y caso local.
 
 ## 1j. Mostrar, no «tarjetear» (Daniel, 2026-12-15: «este tipo de letra es el problema con los rectángulos verdes»)
@@ -102,6 +106,40 @@ Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
 - **Procesos y líneas de tiempo**: una **flecha sólida larga**, con la etiqueta grande arriba (número o año), la institución en blanco dentro de la flecha y la explicación debajo. Nada de una caja de color por paso. Código: `proceso()` en `generador_sinanpe_v2.py`.
 - **Listas**: número grande en color, sin caja, con una línea fina gris entre ítems.
 - **Colores**: solo para el dato o la palabra clave, nunca como fondo de cajas de texto.
+
+## 1k. Mapas en lámina UNAM con rótulo (Daniel, 2026-12-17)
+**Actualización del mismo día (Daniel: «no es nada creíble, eso no es ArcGIS… ArcGIS PRO»)**: la lámina debe verse como una de ArcGIS Pro:
+- fondo **World Imagery de Esri**; el entorno ya permite `server.arcgisonline.com`; en Ilo llega hasta el nivel 17, unos 1,2 m por píxel;
+- **letra Arial**, en negro;
+- **doble marco**;
+- grilla UTM con cruces blancas;
+- **rosa de los vientos** y escala alternada en metros;
+- mapas de ubicación con un recuadro de la zona;
+- calles rotuladas en blanco con halo negro;
+- rótulo en tabla blanca con texto en cursiva, como el modelo.
+
+La **zona de estudio** se dibuja como la indique el grupo (croquis o captura). Nunca un rectángulo envolvente presentado como «zona».
+Modelo de la universidad: `referencias-de-estilo/modelo_mapa_rotulo_unam.jpg`. Todo mapa que muestre «dónde» (zona de estudio, puntos de muestreo,
+clientes) va como **lámina** con `plantillas/mapas-sig/lamina_unam.py`:
+- mapa principal con coordenadas UTM en el marco (los 4 lados);
+- a la derecha, la ubicación nacional (Perú, con el departamento resaltado) y la regional (provincias, con la zona resaltada);
+- leyenda;
+- norte y escala gráfica sobre el mapa;
+- rótulo abajo: logo UNAM, título, elaborado por, docente, curso, fecha, escala numérica, proyección y n.º de lámina.
+
+Mejoras al modelo de la universidad:
+- paleta del repo, sin azul, amarillo ni naranja saturados;
+- fuente de datos en la lámina;
+- espacio de miles en las coordenadas.
+
+En la diapositiva, la lámina ocupa unas 9 pulgadas a la izquierda; a la derecha van 3 ideas cortas.
+
+Bases de datos que funcionan desde el contenedor:
+- **imagen Sentinel-2**: registro abierto en AWS, con la mediana de varias escenas para quitar nubes;
+- **vías y edificaciones**: Overture Maps (S3 en AWS, leído con pyarrow);
+- **límites distritales del INEI**: perugeopkg.
+
+Ejemplo: `proyectos/geobotaderos-ilo-emprendimiento/notas/hacer_mapas_geobotaderos.py`.
 
 ## 1i. Reglas tomadas de universidades extranjeras (2026-12-15)
 Detalle y fuentes en `referencias-de-estilo/universidades-extranjeras.md` (MIT, Harvard, Stanford, Oxford, Cambridge, CMU, Penn State, ETH, TU Delft).

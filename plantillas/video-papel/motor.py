@@ -456,7 +456,7 @@ def _ic(S, capas):
 
 def icono(nombre, S, c):
     """Íconos de papel (no genéricos): expediente, personas, lupa, decreto, arbol, edificio,
-    casa, etapas, documento, montana. `c` = color de la tarjeta (para detalles)."""
+    casa, etapas, documento, montana, celular, mapa, datos (= capas). `c` = color de la tarjeta (para detalles)."""
     CR, CR2, BL = "crema", mezcla("papel3", "salvia", 0.15), "blanco"
     det = mezcla(c, "blanco", 0.25)
     if nombre == "expediente":
@@ -537,6 +537,42 @@ def icono(nombre, S, c):
             ("papel", "roca_osc", lambda d, P, k: d.polygon(P([(70, 180), (135, 70), (194, 180)]), fill=255)),
             ("papel", BL, lambda d, P, k: d.polygon(P([(80, 40), (98, 76), (86, 70), (74, 82), (62, 76)]), fill=255)),
         ])
+    if nombre == "celular":   # celular/GPS con formulario y alfiler (registro en campo)
+        pin = oscuro(c, 0.10)
+
+        def dib_pin(d, P, k):
+            d.ellipse(P([(80, 44), (120, 84)]), fill=255)
+            d.polygon(P([(83, 72), (100, 112), (117, 72)]), fill=255)
+        return _ic(S, [
+            ("papel", "roca_osc", lambda d, P, k: d.rounded_rectangle(P([(54, 8), (146, 192)]), radius=16 * k, fill=255)),
+            ("papel", CR, lambda d, P, k: d.rectangle(P([(64, 26), (136, 166)]), fill=255)),
+            ("tinta", tinte(c, 0.45), lambda d, P, k: [d.line(P([(76, y), (124, y)]), fill=255, width=int(7 * k)) for y in (130, 148)]),
+            ("papel", pin, dib_pin),
+            ("tinta", CR, lambda d, P, k: d.ellipse(P([(92, 56), (108, 72)]), fill=255)),
+            ("tinta", CR2, lambda d, P, k: d.ellipse(P([(92, 172), (108, 186)]), fill=255)),
+        ])
+    if nombre == "mapa":      # mapa plegado en tres paños con ruta y puntos
+        return _ic(S, [
+            ("papel", CR, lambda d, P, k: d.polygon(P([(12, 44), (72, 26), (72, 176), (12, 194)]), fill=255)),
+            ("papel", CR2, lambda d, P, k: d.polygon(P([(72, 26), (128, 44), (128, 194), (72, 176)]), fill=255)),
+            ("papel", CR, lambda d, P, k: d.polygon(P([(128, 44), (188, 26), (188, 176), (128, 194)]), fill=255)),
+            ("tinta", det, lambda d, P, k: [d.line(P([(a, b), (a2, b2)]), fill=255, width=int(6 * k))
+                                            for (a, b, a2, b2) in ((28, 160, 46, 140), (58, 128, 78, 116), (92, 110, 110, 96), (124, 86, 140, 70))]),
+            ("papel", oscuro(c, 0.10), lambda d, P, k: [d.ellipse(P([(x - 11, y - 11), (x + 11, y + 11)]), fill=255)
+                                                     for x, y in ((40, 92), (100, 150), (160, 120))]),
+            ("papel", oscuro(c, 0.25), lambda d, P, k: (d.ellipse(P([(138, 30), (176, 68)]), fill=255),
+                                                     d.polygon(P([(141, 58), (157, 96), (173, 58)]), fill=255))),
+        ])
+    if nombre in ("datos", "capas"):   # capas SIG apiladas (base de datos geográfica)
+        def rombo(y):
+            return lambda d, P, k: d.polygon(P([(100, y - 36), (188, y), (100, y + 36), (12, y)]), fill=255)
+        return _ic(S, [
+            ("papel", CR2, rombo(146)),
+            ("papel", CR, rombo(108)),
+            ("papel", BL, rombo(70)),
+            ("papel", oscuro(c, 0.10), lambda d, P, k: [d.ellipse(P([(x - 10, y - 10), (x + 10, y + 10)]), fill=255)
+                                                     for x, y in ((70, 66), (112, 56), (126, 80))]),
+        ])
     return icono("documento", S, c)
 
 
@@ -550,6 +586,8 @@ def tarjeta_paso(n, texto, nota, nombre_icono, color, w, h):
     escribir(card, texto, (16, zona_y, w - 32, alto_txt), "Bold", 46, "blanco", tam_min=30)
     if nota:
         escribir(card, nota, (14, zona_y + alto_txt + 6, w - 28, h * 0.12), "Semibold", 30, "crema", tam_min=22)
+    if n is None:          # tarjeta sin número (p. ej., productos que no son pasos)
+        return componer(card, [(ic, (w - S) / 2, 26)])
     D = 76
     badge = recorte(mascara(D, D, lambda d, P, k: d.ellipse([0, 0, D * k - 1, D * k - 1], fill=255)), "crema", borde=5, grosor=5)
     escribir(badge, str(n), (0, 2, D, D), "Black", 50, color)
@@ -963,6 +1001,8 @@ def escena_proceso(cfg):
     c_ej = cfg.get("color_ejemplo", "pizarra")
     validar_colores(color, c_flecha, c_ej)
     pasos = cfg["pasos"]
+    numerar = cfg.get("numerar", True)        # False: tarjetas sin número (productos, no pasos)
+    con_flechas = cfg.get("flechas", True)    # False: sin flechas entre tarjetas
     n = len(pasos)
     assert 2 <= n <= 5, "Un proceso lleva de 2 a 5 pasos"
     piezas = []
@@ -971,15 +1011,15 @@ def escena_proceso(cfg):
     tira = tira_titulo(cfg["titulo"])
     tot = (pest.w - 14 if pest else 0) + tira.w
     x0 = (W - tot) / 2
-    yb = 58
+    yb = cfg.get("y_titulo", 58)
     if pest:
         piezas.append(Pieza(pest, x0, yb, entra=0.12, dur=0.5, modo="caida", z=11, altura=0.7))
         piezas.append(Pieza(tira, x0 + pest.w - 14, yb, entra=0.0, dur=0.5, z=10, altura=0.6))
     else:
         piezas.append(Pieza(tira, x0, yb, entra=0.0, dur=0.5, z=10, altura=0.6))
     # tarjetas
-    gap = 100
-    usable = 1700 if n == 5 else 1720
+    gap = cfg.get("separacion", 100 if con_flechas else 64)
+    usable = cfg.get("ancho_util", 1700 if n == 5 else 1720)
     cw = int(min(400, (usable - (n - 1) * gap) / n))
     ch = cfg.get("alto_tarjeta", 372)
     x_ini = (W - (n * cw + (n - 1) * gap)) / 2
@@ -989,9 +1029,9 @@ def escena_proceso(cfg):
     for i, p in enumerate(pasos):
         tx = x_ini + i * (cw + gap)
         ti = t0 + i * intervalo
-        card = tarjeta_paso(i + 1, p["texto"], p.get("nota"), p.get("icono", "documento"), color, cw, ch)
+        card = tarjeta_paso(i + 1 if numerar else None, p["texto"], p.get("nota"), p.get("icono", "documento"), color, cw, ch)
         piezas.append(Pieza(card, tx, yc, entra=ti, dur=0.58, z=20 + i, altura=1.0))
-        if i < n - 1:
+        if i < n - 1 and con_flechas:
             fl = flecha(gap + 56, 104, c_flecha, semilla=i)
             piezas.append(Pieza(fl, tx + cw - 28, yc + ch / 2 - 52, entra=ti + 0.42, dur=0.4, modo="barrido", z=15 + i, altura=0.6))
     t_fin = t0 + (n - 1) * intervalo + 0.58
@@ -1001,7 +1041,7 @@ def escena_proceso(cfg):
         piezas.append(Pieza(et, (W - et.w) / 2, cfg.get("y_ejemplo", 712), entra=t_fin + 0.15, dur=0.55, modo="caida", z=40, altura=0.9))
     if cfg.get("fuente"):
         nf = nota_fuente(cfg["fuente"])
-        piezas.append(Pieza(nf, W - nf.w - 70, 1000, entra=t_fin + 0.4, dur=0.4, modo="escala", z=41, altura=0.3))
+        piezas.append(Pieza(nf, W - nf.w - cfg.get("margen_fuente", 70), cfg.get("y_fuente", 1000), entra=t_fin + 0.4, dur=0.4, modo="escala", z=41, altura=0.3))
     programar_salida(piezas, dur)
     return Escena(dur, piezas)
 
@@ -1040,7 +1080,141 @@ def escena_cierre(cfg):
     return Escena(dur, piezas)
 
 
-TIPOS = {"portada": escena_portada, "proceso": escena_proceso, "cierre": escena_cierre}
+def _luminancia(c):
+    r, g, b = [v / 255 for v in rgb(c)]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def escena_criticidad(cfg):
+    """Mapa de papel ilustrativo (costa, río, puntos por banda) + panel de pesos con barras
+    + fichas de bandas. Pensado para «matriz de criticidad» o cualquier índice ponderado."""
+    dur = cfg.get("dur", 8)
+    color = cfg.get("color", "bosque")
+    c_barra = cfg.get("color_barra", color)
+    validar_colores(color, c_barra)
+    bandas = cfg.get("bandas", [])
+    col_banda = {b["nombre"]: b.get("color", color) for b in bandas}
+    validar_colores(*col_banda.values())
+    piezas = []
+    # título (igual que en «proceso»)
+    yb = cfg.get("y_titulo", 90)
+    pest = pestana(cfg["etiqueta"], color) if cfg.get("etiqueta") else None
+    tira = tira_titulo(cfg["titulo"])
+    tot = (pest.w - 14 if pest else 0) + tira.w
+    x0 = (W - tot) / 2
+    if pest:
+        piezas.append(Pieza(pest, x0, yb, entra=0.12, dur=0.5, modo="caida", z=11, altura=0.7))
+    piezas.append(Pieza(tira, x0 + (pest.w - 14 if pest else 0), yb, entra=0.0, dur=0.5, z=10, altura=0.6))
+    y_cuerpo = yb + 130
+    # ---------------- mapa ----------------
+    mc = cfg.get("mapa", {})
+    mx, mw = mc.get("x", 110), mc.get("ancho", 780)
+    my, mh = y_cuerpo, mc.get("alto", 740)
+    mar = mc.get("mar", "mar")
+    tierra = mc.get("tierra", mezcla("papel3", "salvia", 0.22))
+    validar_colores(mar, tierra)
+    base = recorte(rect_redondeado(mw, mh, r=10), tinte(mar, 0.10), borde=8, grosor=9)
+    hijos = []
+
+    def F(pts):
+        return [(fx * mw, fy * mh) for fx, fy in pts]
+    costa = F(mc.get("costa", []))
+    if costa:
+        m_tierra = poligono(mw, mh, costa, jitter=1.0, semilla=5)
+        hijos.append((recorte(m_tierra, tierra, borde=0, grosor=5, luz=0.03), 0, 0, True))
+        if mc.get("calles", True):     # trama urbana tenue (solo decorativa), recortada a la tierra
+            rng = np.random.default_rng(3)
+            m_calles = Image.new("L", (mw, mh), 0)
+            dc = ImageDraw.Draw(m_calles)
+            for i in range(-6, 16):
+                xx = i * 62 + rng.uniform(-6, 6)
+                dc.line([(xx, 0), (xx + mh * 0.35, mh)], fill=255, width=3)
+            for j in range(0, 16):
+                yy = j * 58 + rng.uniform(-6, 6)
+                dc.line([(0, yy), (mw, yy - mw * 0.18)], fill=255, width=3)
+            m_in = m_tierra.filter(ImageFilter.MinFilter(9))
+            hijos.append((tinta(ImageChops.multiply(m_calles, m_in), tinte(tierra, 0.30)), 0, 0, False))
+    rio = F(mc.get("rio", []))
+    if rio:
+        m_rio = mascara(mw, mh, lambda d, P, k: d.line(P(rio), fill=255, width=int(13 * k), joint="curve"))
+        hijos.append((recorte(m_rio, tinte(mar, 0.25), borde=0, grosor=2, luz=0.0), 0, 0, False))
+    if mc.get("mar_texto"):
+        bx, by, bw, bh = mc.get("caja_mar_texto", [0.03, 0.36, 0.32, 0.14])
+        escribir(base, mc["mar_texto"], (bx * mw, by * mh, bw * mw, bh * mh), "Semibold", 40, tinte(mar, 0.78), tam_min=28)
+    if mc.get("norte", True):     # flecha del norte de papel
+        D = 64
+        nort = recorte(mascara(D, int(D * 1.3), lambda d, P, k: d.polygon(P([(D / 2, 0), (D, D * 1.3), (D / 2, D), (0, D * 1.3)]), fill=255)),
+                       "crema", borde=0, grosor=3)
+        hijos.append((nort, 34, 30, True))
+        lbl = Sprite(Image.new("RGBA", (D + 20, 50), (0, 0, 0, 0)), 0, 0, D + 20, 50)
+        escribir(lbl, "N", (0, 0, D + 20, 50), "Bold", 40, "crema")
+        hijos.append((lbl, 24, 30 + D * 1.3 + 8, False))
+    smapa = componer(base, hijos)
+    piezas.append(Pieza(smapa, mx, my, entra=0.15, dur=0.65, z=0, altura=0.9))
+    # puntos (aparecen uno a uno)
+    pts = mc.get("puntos", [])
+    t_pts = 1.0
+    paso = min(0.11, 1.6 / max(1, len(pts)))
+    D = mc.get("diam_punto", 40)
+    for i, (fx, fy, banda) in enumerate(pts):
+        c = col_banda.get(banda, color)
+        dot = recorte(mascara(D, D, lambda d, P, k: d.ellipse([0, 0, D * k - 1, D * k - 1], fill=255)), c, borde=5, grosor=4)
+        piezas.append(Pieza(dot, mx + fx * mw - D / 2, my + fy * mh - D / 2, entra=t_pts + i * paso, dur=0.4, modo="escala", z=2 + i * 0.01, altura=0.5))
+    for j, r in enumerate(mc.get("rotulos", [])):
+        tag = tira_titulo(r["texto"], alto=r.get("alto", 62), tam=r.get("tam", 38))
+        piezas.append(Pieza(tag, mx + r["x"] * mw, my + r["y"] * mh, entra=0.7 + 0.12 * j, dur=0.45, modo="escala", z=4, altura=0.6))
+    if mc.get("nota"):
+        nf = nota_fuente(mc["nota"])
+        piezas.append(Pieza(nf, mx + mw - nf.w - 26, my + mh - 74, entra=1.4, dur=0.4, modo="escala", z=5, altura=0.3))
+    # ---------------- panel de pesos ----------------
+    px = mx + mw + 70
+    pw = W - px - cfg.get("margen_derecho", 100)
+    crits = cfg.get("criterios", [])
+    fila = 72
+    ph = 120 + fila * len(crits) + 20
+    panel = recorte(rect_redondeado(pw, ph, r=12), "crema", borde=8, grosor=9)
+    escribir(panel, cfg.get("panel_titulo", ""), (44, 30, pw - 88, 60), "Bold", 50, "grafito", alinear="izq", tam_min=34)
+    col_txt = int(pw * 0.46)
+    col_pct = 120
+    barra_max = pw - 44 - col_txt - 60 - col_pct
+    pmax = max([c["peso"] for c in crits] or [1])
+    for i, c in enumerate(crits):
+        yy = 120 + i * fila
+        escribir(panel, c["texto"], (44, yy, col_txt, fila - 12), "Semibold", 36, "grafito", alinear="izq", tam_min=26)
+        escribir(panel, f'{c["peso"]} %', (pw - 44 - col_pct, yy, col_pct, fila - 12), "Bold", 40, c_barra, alinear="derecha", tam_min=30)
+    piezas.append(Pieza(panel, px, my, entra=0.5, dur=0.6, z=6, altura=0.9))
+    t_bar = 1.2
+    for i, c in enumerate(crits):
+        bw = max(30, int(barra_max * c["peso"] / pmax))
+        bar = recorte(rect_redondeado(bw, 40, r=6), c_barra, borde=4, grosor=4)
+        piezas.append(Pieza(bar, px + 44 + col_txt + 10, my + 120 + i * fila + 8, entra=t_bar + 0.28 * i, dur=0.45, modo="barrido", z=7, altura=0.4))
+    t_fin = t_bar + 0.28 * max(0, len(crits) - 1) + 0.45
+    # ---------------- fichas de bandas ----------------
+    if bandas:
+        gap = 26
+        bw = (pw - gap * (len(bandas) - 1)) / len(bandas)
+        bh = cfg.get("alto_bandas", 128)
+        by = my + ph + 34
+        for i, b in enumerate(bandas):
+            c = b.get("color", color)
+            ctxt = "grafito" if _luminancia(c) > 0.45 else "blanco"
+            ch = recorte(rect_redondeado(int(bw), bh, r=10), c, borde=7, grosor=7)
+            escribir(ch, b["texto"], (14, 12, bw - 28, bh * 0.48), "Bold", 52, ctxt, tam_min=32)
+            escribir(ch, b.get("rango", ""), (14, 14 + bh * 0.50, bw - 28, bh * 0.36), "Semibold", 40, ctxt, tam_min=28)
+            piezas.append(Pieza(ch, px + i * (bw + gap), by, entra=t_fin + 0.15 + 0.18 * i, dur=0.5, modo="caida", z=8, altura=0.8))
+        t_fin += 0.15 + 0.18 * (len(bandas) - 1) + 0.5
+        y_fuente = by + bh + 40
+    else:
+        y_fuente = my + ph + 40
+    if cfg.get("fuente"):
+        nf = nota_fuente(cfg["fuente"])
+        piezas.append(Pieza(nf, px + pw - nf.w, cfg.get("y_fuente", y_fuente), entra=t_fin + 0.2, dur=0.4, modo="escala", z=9, altura=0.3))
+    programar_salida(piezas, dur)
+    return Escena(dur, piezas)
+
+
+TIPOS = {"portada": escena_portada, "proceso": escena_proceso, "cierre": escena_cierre,
+         "criticidad": escena_criticidad}
 
 
 def construir(guion):
