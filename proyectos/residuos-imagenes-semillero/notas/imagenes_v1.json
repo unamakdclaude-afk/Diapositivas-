@@ -1,0 +1,58 @@
+{
+ "problema": {
+  "path": "proyectos/residuos-imagenes-semillero/material-de-apoyo/fotos-articulos/jiang2022_fig1a_botadero.jpg",
+  "focus": [
+   0.5,
+   0.75
+  ]
+ },
+ "solucion": {
+  "path": "proyectos/residuos-imagenes-semillero/material-de-apoyo/fotos-articulos/jiang2022_fig11a_volumen.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "marcador": {
+  "path": "proyectos/residuos-imagenes-semillero/material-de-apoyo/fotos-articulos/arbeiter2020_fig3_galeria_celular.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "vision": {
+  "path": "proyectos/residuos-imagenes-semillero/material-de-apoyo/fotos-articulos/jiang2022_fig10_compuesta.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "resultado": {
+  "path": "proyectos/residuos-imagenes-semillero/material-de-apoyo/fotos-articulos/alexopoulos2023_fig5a_tablero.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "bidon": {
+  "path": "proyectos/residuos-imagenes-semillero/material-de-apoyo/fotos-articulos/arbeiter2020_fig_bidon_prueba.jpg",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "contenedor": {
+  "path": "proyectos/residuos-imagenes-semillero/material-de-apoyo/fotos-articulos/alexopoulos2023_fig3b_contenedor_100.jpg",
+  "focus": [
+   0.5,
+   0.45
+  ]
+ },
+ "ilo": {
+  "path": "proyectos/sinanpe-gestion-ambiental/material-de-apoyo/fotos-deck/ciudad_ilo.jpg",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ }
+}

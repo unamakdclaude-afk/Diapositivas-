@@ -1,0 +1,13 @@
+REFERENCIAS VERIFICADAS (título, autores y año comprobados en Crossref, índice oficial de DOI)
+No incluyo los PDF: no pude descargarlos desde este entorno. Ábrelos con los enlaces.
+
+1. Arbeiter, M., y Grenzdörffer, G. J. (2020). Automated volume measurement of a waste bin with a smartphone app based on photogrammetric methods. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, V-2-2020, 329-334.
+   DOI: 10.5194/isprs-annals-V-2-2020-329-2020
+   https://doi.org/10.5194/isprs-annals-V-2-2020-329-2020
+
+2. Alexopoulos, K., Catti, P., Kanellopoulos, G., Nikolakis, N., Blatsiotis, A., Christodoulopoulos, K., Kaimenopoulos, A., y Ziata, E. (2023). Deep Learning for Estimating the Fill-Level of Industrial Waste Containers of Metal Scrap: A Case Study of a Copper Tube Plant. Applied Sciences, 13(4).
+   DOI: 10.3390/app13042575
+   https://doi.org/10.3390/app13042575
+
+SIN VERIFICAR (no citar todavía; solo vi el resumen del buscador):
+- Azancort Neto, J. L. et al. Advanced Single-View Image-Based Framework for Volume Estimation in Urban Solid Waste Management (Brasil, estimación con una sola foto). https://sol.sbc.org.br/index.php/wcama/article/download/29423/29228
