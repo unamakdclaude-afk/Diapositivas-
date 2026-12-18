@@ -3,6 +3,8 @@
 Probada el 2026-12-12 con `proyectos/prueba-monitoreo-agua/` (v2). Opinión de sbx: **«decente, todavía no al 100 %, pero mejoró mucho»** frente a la v1 («parece IA»).
 Este es el método por defecto. Si algo mejora, actualizar esta receta (Regla 4) y anotar la fecha.
 
+> **Regla prioritaria n.º 1 (ver `CLAUDE.md`):** cada diapositiva nueva tiene que ser diferente; nunca hagas una diapositiva igual a otra. Aplica para Sebas y para KIRITO.
+
 ## 0. Antes de diseñar
 0. Mirar la galería `referencias-de-estilo/buenas/` (solo diapositivas que pasaron la ficha) para elegir patrones.
 1. Leer el pedido corto y completar con `proceso-pedido-corto.md` (UNAM, Ilo, APA, etc.).

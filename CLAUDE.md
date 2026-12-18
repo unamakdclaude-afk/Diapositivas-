@@ -3,6 +3,10 @@
 Repositorio compartido de **dos personas** para hacer diapositivas universitarias (UNAM, Ing. Ambiental, Ilo, Perú).
 Responder siempre en **español**. Meta del proyecto: **un mensaje corto con el tema y los integrantes debe bastar para generar las mejores diapositivas posibles.**
 
+## Regla prioritaria n.º 1 – Cada diapositiva es diferente (por encima de todas las demás)
+- **Cada diapositiva nueva tiene que ser diferente: nunca hagas una diapositiva igual a otra** (ni en distribución, ni en composición, ni en la forma de mostrar la información), dentro del mismo deck y respecto de las anteriores.
+- Aplica **tanto para Sebas como para KIRITO**. Si una diapositiva se parece a otra, se rediseña antes de entregar.
+
 ## Al empezar una sesión (obligatorio)
 1. Leer `sesiones/HANDOFF.md` (dónde quedamos y qué sigue). Si el pedido es de un proyecto existente, leer también `proyectos/<proyecto>/README.md` y `notas/`.
 2. Leer `conocimiento/receta-diapositivas.md` (método que funciona) y `conocimiento/estilo-diapositivas.md` antes de diseñar nada.
