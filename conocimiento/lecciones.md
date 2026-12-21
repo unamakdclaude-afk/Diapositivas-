@@ -47,3 +47,5 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
   - se rotula «posiciones tomadas de la Figura N»;
   - hay que pedir la capa original de Survey123 para la versión final.
 - **Funciones comunes de los generadores**: están en `plantillas/generador-pptx/deck_base.py`. No se copian de un generador a otro.
+
+- 2026-12-21 – THERMOREC-ILO v1 (sbx): «la estética parece demasiado IA… la manera en la que pones las imágenes y la información… al contrario, más color… hazlo con una de las temáticas informales» → para decks de laboratorio de sbx usar una temática informal (se usó «Cuaderno»: renglones, margen rojo, Patrick Hand, fotos pegadas con cinta, resaltadores; frío = azul, caliente = rojo). Evitar: números gigantes tipo tablero, etiquetas pequeñas en mayúsculas, bloques de color oscuro con texto blanco, títulos-oración largos. Generador: `proyectos/thermorec-ilo-energias/notas/generador_thermorec_v3.py`.

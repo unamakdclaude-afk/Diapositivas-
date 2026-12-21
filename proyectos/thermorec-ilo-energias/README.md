@@ -3,7 +3,8 @@
 Curso: Energías Renovables y Eficiencia Energética (UNAM, Ilo). Pedido de sbx, 2026-12-21: diapositivas del informe «THERMOREC-ILO U2» divididas en 6 partes para exponer. Sin video.
 
 ## Estado
-v1 entregada (31 diapositivas): `entregables/THERMOREC-ILO_U2_exposicion_v1.pptx` y `.pdf`.
+- **v2 vigente** (2026-12-21): `entregables/THERMOREC-ILO_U2_exposicion_v2_cuaderno.pptx` y `.pdf`, estilo informal «Cuaderno» (generador `notas/generador_thermorec_v3.py`). Mismas 6 partes y rangos.
+- v1 (sobria, «Grafito y bosque»): rechazada por sbx («parece demasiado IA»).
 
 ## Partes (una por expositor; sin nombres asignados)
 - Portada: 1

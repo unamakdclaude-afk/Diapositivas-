@@ -38,23 +38,23 @@ ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", 
 fig.tight_layout(); fig.savefig(f"{OUT}/voltaje.png", facecolor=PAPEL); plt.close(fig)
 
 # 2. Superficie de potencia teórica (Figuras 11 y 13 del informe, redibujadas)
-cm = LinearSegmentedColormap.from_list("bosque", ["#E9EDE6", "#7E9C83", "#2F5D46", "#16291F"])
-fig = plt.figure(figsize=(10.5, 6.2)); fig.patch.set_facecolor(PAPEL); ax = fig.add_subplot(projection="3d"); ax.set_facecolor(PAPEL)
+cm = plt.get_cmap("coolwarm")
+fig = plt.figure(figsize=(10.5, 6.2)); fig.patch.set_facecolor("white"); ax = fig.add_subplot(projection="3d"); ax.set_facecolor("white")
 dT = np.linspace(0, 16, 60); N = np.linspace(1, 4, 40); DT, NN = np.meshgrid(dT, N)
 P = NN * 0.05 ** 2 * DT ** 2 / (4 * 2) * 1000; V = NN * 0.05 * DT
 ax.plot_surface(DT, NN, P, facecolors=cm(V / V.max()), rstride=1, cstride=1, linewidth=0, antialiased=True, alpha=0.95)
 for n in (3, 4):
     d = 2 / (n * 0.05); ax.plot([d], [n], [n * 0.0025 * d ** 2 / 8 * 1000], "o", color="#1E1E1E", ms=6)
-nn = np.linspace(2.6, 4, 30); dd = 2 / (nn * 0.05); ax.plot(dd, nn, nn * 0.0025 * dd ** 2 / 8 * 1000 + 6, color="#1E1E1E", lw=3.5, zorder=10, label="V = 2 V (mínimo del MT3608)")
+nn = np.linspace(2.6, 4, 30); dd = 2 / (nn * 0.05); ax.plot(dd, nn, nn * 0.0025 * dd ** 2 / 8 * 1000 + 6, color="#111111", lw=4, zorder=10, label="V = 2 V (mínimo del MT3608)")
 dts = SIN / 0.15; dtc = CON / 0.15
-ax.scatter(dts, np.full(9, 3), 3 * 0.0025 * dts ** 2 / 8 * 1000 + 2, color="white", edgecolor=PIZ, s=40, depthshade=False, label="Sin hielo, medido (N = 3)")
-ax.scatter(dtc, np.full(9, 3), 3 * 0.0025 * dtc ** 2 / 8 * 1000 + 2, color=BOSQUE, marker="s", s=40, depthshade=False, label="Con hielo, medido (N = 3)")
+ax.scatter(dts, np.full(9, 3), 3 * 0.0025 * dts ** 2 / 8 * 1000 + 2, color="#F26B21", edgecolor="white", s=40, depthshade=False, label="Sin hielo, medido (N = 3)")
+ax.scatter(dtc, np.full(9, 3), 3 * 0.0025 * dtc ** 2 / 8 * 1000 + 2, color="#1565C0", edgecolor="white", marker="s", s=40, depthshade=False, label="Con hielo, medido (N = 3)")
 ax.set_xlabel("ΔT efectiva entre caras (°C)", labelpad=10); ax.set_ylabel("Módulos en serie, N", labelpad=8); ax.set_zlabel("Potencia máx. (mW)", labelpad=8)
 ax.set_yticks([1, 2, 3, 4]); ax.view_init(VE, AZ)
-for a in (ax.xaxis, ax.yaxis, ax.zaxis): a.set_pane_color((0.96, 0.957, 0.94, 1)); a._axinfo["grid"]["color"] = LIN
+for a in (ax.xaxis, ax.yaxis, ax.zaxis): a.set_pane_color((1, 1, 1, 1)); a._axinfo["grid"]["color"] = LIN
 ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.98), frameon=False, fontsize=16)
 sm = plt.cm.ScalarMappable(cmap=cm, norm=plt.Normalize(0, V.max())); cb = fig.colorbar(sm, ax=ax, shrink=0.55, pad=0.08); cb.set_label("Voltaje en circuito abierto (V)")
-fig.subplots_adjust(left=0, right=0.95, top=1, bottom=0.02); fig.savefig(f"{OUT}/superficie_3d.png", facecolor=PAPEL); plt.close(fig)
+fig.subplots_adjust(left=0, right=0.95, top=1, bottom=0.02); fig.savefig(f"{OUT}/superficie_3d.png", facecolor="white"); plt.close(fig)
 
 # 3. Ecuaciones en notación matemática real
 EQ = {"seebeck": r"$V_{oc} = N\,\alpha\,\Delta T \;\;\Longrightarrow\;\; \Delta T = \dfrac{V_{oc}}{N\,\alpha}$",
@@ -65,6 +65,6 @@ EQ = {"seebeck": r"$V_{oc} = N\,\alpha\,\Delta T \;\;\Longrightarrow\;\; \Delta 
       "alfaef": r"$\alpha_{ef} = \dfrac{V_{oc}}{N\,\Delta T_{\mathrm{plancha–fría}}} = \dfrac{0{,}65}{3 \times 23{,}2} = 0{,}0093\ \mathrm{V/°C}$"}
 for k, e in EQ.items():
     fig = plt.figure(figsize=(6, 1.3)); fig.patch.set_alpha(0)
-    fig.text(0.5, 0.5, e, fontsize=34, ha="center", va="center", color="#1E1E1E")
+    fig.text(0.5, 0.5, e, fontsize=34, ha="center", va="center", color="#1A3A8A")
     fig.savefig(f"{OUT}/eq_{k}.png", transparent=True, bbox_inches="tight", pad_inches=0.06); plt.close(fig)
 print("ok")
