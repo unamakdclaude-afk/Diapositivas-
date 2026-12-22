@@ -30,5 +30,21 @@
 
 ## Pendiente del grupo
 - Revisar las fotos del 4 de diciembre (¿gallinetas o rayadores?) y confirmar garza grande y gaviota de Franklin con un especialista.
-- **Fotos del 4 de diciembre** (el informe no trae ninguna) para la 7 y la 14, y originales de las demás.
+- Originales de las fotos (las del PDF salen borrosas). Las del 4 de diciembre ya llegaron con el informe nuevo.
 - El cuaderno «Estudiar el tema» del formulario no se cargó: el formulario de sbx todavía no tiene esa sección. El estudio va en la guía.
+
+## v4: informe corregido (2026-12-22)
+sbx mandó el informe ornitológico nuevo: «arregla las cosas, creo que en especial lo del 4 de dic». **Este informe reemplaza al anterior.** Cambió:
+| Dato | Antes | Ahora |
+| --- | --- | --- |
+| 4 dic, grupo mayor | ~143 gallinetas y gallaretas, ~130 gaviotas | **~300 gaviotas** (casi todas de Franklin las identificables), 23 gallinetas y gallaretas |
+| 4 dic, total / tres zonas / laguna | ~308 / ~306 / 90 % | ~369 / ~366 / 97 % |
+| 4 dic, Shannon | 1,14, sin diferencia clara con octubre | **0,76**, menor que los dos de octubre (p < 0,0001) |
+| 4 dic, hora | no registrada | 05:00 a 06:00 |
+| Perros | 5 | 4 |
+| Especies | 20 con garza grande por confirmar; 15 residentes | 20 con gaviota de Franklin; 14 residentes, 3 boreales |
+| Grupos comparados | 15 | 14 |
+- Causa: a contraluz las gaviotas se veían oscuras y parecían gallinetas. Diapositiva nueva (10) con las dos fotos del mismo grupo.
+- El informe nuevo sí trae fotos del 4 de diciembre: `material-de-apoyo/fotos-informe/dic4_*.jpg`. Recorte nuevo: `recortes-aves/franklin.png`.
+- El video no cambió: trata solo del 21 de diciembre y esos conteos son los mismos.
+- La v4 no pasó por los revisores; se cotejó contra las tablas 3 a 11 y B2 a D3 del informe nuevo.
