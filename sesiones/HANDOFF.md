@@ -2,7 +2,7 @@
 
 ## Proyecto activo
 Sesión transversal de sbx: artefacto «Diapositivas», kit para la amiga de Medicina (UCSG) y el pedido corto `proyectos/residuos-imagenes-semillero/`.
-Lo más reciente: `proyectos/thermorec-ilo-energias/` (sbx, 2026-12-21) y `proyectos/turbina-eolica-arquimedes/` (Daniel, 2026-12-22, en curso).
+Lo más reciente: `proyectos/thermorec-ilo-energias/` (sbx, 2026-12-21) y `proyectos/turbina-eolica-arquimedes/` (Daniel, 2026-12-22, v2 completa).
 Daniel trabaja en paralelo en `proyectos/sinanpe-gestion-ambiental/`, `proyectos/geobotaderos-ilo-emprendimiento/` y `proyectos/bioquimica-metodos-analisis/`.
 
 ## Estado en una línea
@@ -31,7 +31,7 @@ Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actual
 - **2026-12-22:** `main` y las dos ramas de trabajo igualadas con lo último de Daniel; README, preferencias y esta guía al día.
 
 ## Falta / NO avanzó (y por qué)
-- **Turbina de Arquímedes (Daniel):** su README dice que el deck v2, la guía y el video están hechos, pero `entregables/` está **vacío** en el repo. Solo están el generador, las figuras y el informe. Preguntar a Daniel si le falta subirlos antes de regenerar nada.
+- **Turbina de Arquímedes (Daniel):** v2 completa en el repo: deck de 16 diapositivas, guía y video. No ha pasado por el equipo revisor.
 - **Privacidad:** el repo sigue **público** y hay nombres y códigos de estudiante en `sinanpe-gestion-ambiental/` (README, guías, estudio, generador), `geobotaderos-ilo-emprendimiento/`, `turbina-eolica-arquimedes/` (README e informe), `prueba-monitoreo-agua/notas/generador_pptx*.py`, `plantillas/generador-pptx/generador.py`, `conocimiento/referencias-de-estilo/analisis-referencias-companeros.md` y los originales A, B, C, E, F, H en `ejemplos-de-companeros/` (portadas con nombres). La API no permite cambiar la visibilidad desde aquí (403): **Daniel debe ponerlo privado** (Settings → General → Danger Zone → Change visibility). No se redactaron esos archivos porque sbx dijo que Daniel lo pondría privado.
 - Daniel debe poner `main` como rama por defecto (Settings → General → Default branch).
 - Residuos: las 2 fotos de la diapositiva 1 son escombros de China (figuras CC BY); cambiarlas por fotos propias de Ilo cuando existan. La foto del bidón (diap. 3) es de 238×159 px. Falta cotizar los rubros y el permiso escrito de Inti Pampa.

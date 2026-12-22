@@ -23,7 +23,7 @@ Trabajo de diapositivas universitarias (Universidad Nacional de Moquegua, Ingeni
 | Residuos con procesamiento de imágenes | v2 vigente (3 diapositivas, revisada por equipo en rondas) | `proyectos/residuos-imagenes-semillero/` |
 | GeoBotaderos Ilo (emprendimiento) | v1 (20 diapositivas) con láminas SIG | `proyectos/geobotaderos-ilo-emprendimiento/` |
 | THERMOREC-ILO U2 (energías renovables) | v2 «Cuaderno» vigente (31 diapositivas, 6 partes) | `proyectos/thermorec-ilo-energias/` |
-| Turbina eólica de Arquímedes | En curso (Daniel): generador v2 listo, faltan los entregables en el repo | `proyectos/turbina-eolica-arquimedes/` |
+| Turbina eólica de Arquímedes | v2 completa (Daniel): 16 diapositivas, guía y video | `proyectos/turbina-eolica-arquimedes/` |
 | Kit de Medicina UCSG | Zip para un Proyecto de claude.ai | `proyectos/kit-claude-ucsg-medicina/` |
 
 ## Cómo pedir diapositivas
