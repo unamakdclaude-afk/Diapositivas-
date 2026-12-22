@@ -17,7 +17,7 @@ Curso: Energías Renovables y Eficiencia Energética (UNAM, Ilo). Pedido de sbx,
 
 ## Cómo regenerar
 1. `python3 -I notas/figuras_thermorec.py material-de-apoyo/figuras` (gráfico de voltaje, superficie 3D y ecuaciones; necesita matplotlib y Source Sans 3 instalada).
-2. `python3 -I notas/generador_thermorec.py material-de-apoyo/figuras <repo> salida.pptx`.
+2. v2 vigente: `python3 -I notas/generador_thermorec_v3.py material-de-apoyo/figuras <repo> salida.pptx` (letra Patrick Hand en `conocimiento/tipografia/patrick-hand/`). El `generador_thermorec.py` es el de la v1 rechazada.
 Las fotos `A1`–`A9` son el registro fotográfico del grupo (Anexo A del informe), extraídas del PDF.
 
 ## Decisiones
