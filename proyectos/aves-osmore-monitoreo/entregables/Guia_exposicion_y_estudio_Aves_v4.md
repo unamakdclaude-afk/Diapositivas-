@@ -1,12 +1,12 @@
 # Guía de exposición y estudio: aves del río Osmore
 
-34 diapositivas en tres partes, en el orden del informe. Hablado a ritmo normal dura unos 15 minutos. Fuente: informe final del grupo, 2026.
+34 diapositivas en tres partes, en el orden del informe. Hablado a ritmo normal dura unos 16 minutos. Fuente: informe final del grupo, 2026.
 
 
 ## Cómo repartirse
 
-- **Si exponen tres:** parte 1 (1 a 10, 3 min 55 s), parte 2 (11 a 22, 6 min 00 s) y parte 3 (23 a 34, 5 min 30 s).
-- **Si exponen cuatro:** persona 1, de la 1 a la 10 (3 min 55 s); persona 2, los cuatro monitoreos, de la 11 a la 16 (2 min 25 s); persona 3, la comparación, el rayador y los patos, de la 17 a la 25 (4 min 55 s); persona 4, de la 26 a la 34 (4 min 10 s).
+- **Si exponen tres:** parte 1 (1 a 10, 3 min 55 s), parte 2 (11 a 22, 6 min 05 s) y parte 3 (23 a 34, 5 min 30 s).
+- **Si exponen cuatro:** persona 1, de la 1 a la 10 (3 min 55 s); persona 2, los cuatro monitoreos, de la 11 a la 16 (2 min 30 s); persona 3, la comparación, el rayador y los patos, de la 17 a la 25 (4 min 55 s); persona 4, de la 26 a la 34 (4 min 10 s).
 
 ## La idea en tres frases
 
@@ -57,11 +57,11 @@ La desembocadura del Osmore tiene 20 especies de aves registradas. En diciembre 
 - **¿Por qué comparan solo tres zonas?** Porque la laguna, el cauce y el río arriba del puente son las únicas que se contaron en los cuatro turnos. Si sumáramos zonas que faltan en algún turno, parecería que hubo más o menos aves solo por haber mirado más o menos sitios.
 - **¿Por qué los monitoreos no duraron lo mismo?** Es una limitación y la decimos: el primero duró unas 6 horas en dos mañanas; el último, media hora de tarde y media al anochecer. Por eso se comparan solo tres zonas y se usa el conteo máximo por grupo, no la suma de fotos.
 
-### Parte 2: Los resultados (6 min 00 s)
+### Parte 2: Los resultados (6 min 05 s)
 
 **Diapositiva 11. Parte 2 (10 s).** En la segunda parte van los resultados: primero las especies, luego cada monitoreo y al final la comparación.
 
-**Diapositiva 12. Las 20 especies (20 s).** Registramos 20 especies de 11 familias; 15 son residentes. Los cuadritos de color indican en qué monitoreo se vio cada una. Cuando el cuadrito está vacío por dentro, se contó el grupo sin poder separar la especie, por ejemplo gallineta y gallareta. La garza grande está por confirmar.
+**Diapositiva 12. Las 20 especies (25 s).** Registramos 20 especies de 11 familias; 14 son residentes. Diciembre agregó dos que no estaban en octubre: la gaviota de Franklin y el rayador negro. Los cuadritos de color indican en qué monitoreo se vio cada una. Cuando el cuadrito está vacío por dentro, se contó el grupo sin poder separar la especie, por ejemplo gallineta y gallareta.
 
 **Diapositiva 13. Monitoreo 1: 12 y 13 de octubre (25 s).** Primer monitoreo, la mañana del 12 y 13 de octubre. Contamos 294 aves de 18 especies. Dominaron las gaviotas, con 125, y los patos, con 95. Fue cuando las aves estuvieron más repartidas: 80 en la laguna, 70 en el barraje, 63 río arriba del puente y el resto en la playa, el muro y el cauce.
 
