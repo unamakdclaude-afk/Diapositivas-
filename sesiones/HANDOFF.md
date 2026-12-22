@@ -27,6 +27,7 @@ Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actual
 - Se fusionó el trabajo de Daniel en `main` (SINANPE v2 de 40 diapositivas con video, GeoBotaderos, biomarcadores v4, sistema de estudio).
 
 - **THERMOREC-ILO U2** (2026-12-21, otra sesión): v2 «Cuaderno», 31 diapositivas en 6 partes. La v1 fue rechazada («parece demasiado IA»).
+- **Residuos v2** (2026-12-22): rehecha con el equipo revisor (`conocimiento/proceso-equipo-revisor.md`); falta que el grupo defina el uso del LiDAR.
 - **2026-12-22:** `main` y las dos ramas de trabajo igualadas con lo último de Daniel; README, preferencias y esta guía al día.
 
 ## Falta / NO avanzó (y por qué)

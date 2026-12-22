@@ -9,6 +9,7 @@
 - [ ] Tablas en estilo APA (solo líneas horizontales finas).
 - [ ] Cada norma/dato/DOI verificado; lo no verificado marcado y avisado.
 - [ ] Miniatura de CADA diapositiva revisada (nada se corta ni se sobrepone).
+- [ ] Si es una entrega importante o lo pide sbx: equipo revisor en rondas (`conocimiento/proceso-equipo-revisor.md`).
 - [ ] Referencias APA 7 en la parte que corresponda (alfabético, sangría francesa).
 - [ ] Guía de exposición hecha (qué decir, preguntas probables, qué recortar).
 - [ ] Enlaces de Canva en el README del proyecto; versiones viejas archivadas.

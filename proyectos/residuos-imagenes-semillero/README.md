@@ -4,14 +4,16 @@
 sin nombres de integrantes ni docente en la portada, sin balotario, sin referencias, sin video; solo el título y las 3 diapositivas.
 
 ## Estado
-v1 entregada (PPTX + PDF). Estilo «Grafito y bosque», Source Sans 3, franja UNAM, sin tarjetas ni cajas; una imagen real por cada idea.
+**v2 vigente (2026-12-22):** rehecha con un equipo de 3 revisores en 4 rondas (ver `conocimiento/proceso-equipo-revisor.md`). La v1 queda como historial.
+1. Título, «¿Cuánto hay aquí?» (botadero en Perú) y celular con el marcador señalado.
+2. Un mismo montón en tres pasos: fotos → separado → alturas (104,1 m³ en otro estudio) y el aporte.
+3. Presupuesto con los 7 rubros, comparación fotos/láser en un mismo bidón y cronograma.
 
 ## Archivos
-- `entregables/Residuos_Imagenes_3_diapositivas_v1.pptx` y `.pdf`
-- `notas/generador_residuos_v1.py` + `notas/imagenes_v1.json` (para regenerar: `python3 notas/generador_residuos_v1.py salida.pptx notas/imagenes_v1.json`)
-- `material-de-apoyo/original-zip/` (zip del usuario, sin modificar) y `material-de-apoyo/fotos-articulos/` (figuras CC BY y `CREDITOS.md`)
+- `entregables/Residuos_Imagenes_3_diapositivas_v2.pptx` y `.pdf` (v1 al lado)
+- `notas/generador_residuos_v2.py` (regenerar: `python3 notas/generador_residuos_v2.py salida.pptx`) y `notas/preparar_imagenes_v2.py`
+- `material-de-apoyo/original-zip/` (sin modificar), `material-de-apoyo/figuras-v2/` y `fotos-articulos/`, cada una con `CREDITOS.md`
 
-## Pendiente
-- Cambiar las fotos de escombros de China (diap. 1) por fotos propias de Ilo cuando existan.
-- Confirmar con Inti Pampa cómo miden hoy y su permiso (anotado en las notas del expositor); cotizar cada rubro del presupuesto.
-- Foto del bidón (diap. 3) es de baja resolución (238×159 px).
+## Pendiente (depende del grupo)
+- **Definir para qué se usará el LiDAR** (parte del sistema o solo referencia para medir el error): es el 40 % del presupuesto y el proyecto no lo dice.
+- Fotos propias de residuos en Ilo para la diap. 1; permiso de Inti Pampa; cotizar cada rubro.

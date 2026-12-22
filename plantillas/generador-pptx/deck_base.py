@@ -134,28 +134,34 @@ def text(s, x, y, w, h, runs, size=20, color=None, bold=False, align=PP_ALIGN.LE
     return tb
 
 
+def sin_sombra(sh):
+    """Quita la sombra del estilo del tema (LibreOffice la dibuja aunque shadow.inherit sea False)."""
+    for e in sh._element.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}effectRef"): e.set("idx", "0")
+    return sh
+
+
 def rect(s, x, y, w, h, fill, line=None):
     r = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     r.fill.solid(); r.fill.fore_color.rgb = rgb(fill) if isinstance(fill, str) else fill
     if line: r.line.color.rgb = rgb(line); r.line.width = Pt(1.5)
     else: r.line.fill.background()
-    r.shadow.inherit = False; return r
+    r.shadow.inherit = False; return sin_sombra(r)
 
 
 def flecha(s, x, y, w=0.9, h=0.75, color="#2F5D46", dir="der"):
     shp = {"der": MSO_SHAPE.RIGHT_ARROW, "aba": MSO_SHAPE.DOWN_ARROW}[dir]
     a = s.shapes.add_shape(shp, Inches(x), Inches(y), Inches(w), Inches(h))
-    a.fill.solid(); a.fill.fore_color.rgb = rgb(color); a.line.fill.background(); a.shadow.inherit = False; return a
+    a.fill.solid(); a.fill.fore_color.rgb = rgb(color); a.line.fill.background(); a.shadow.inherit = False; return sin_sombra(a)
 
 
 def hline(s, x, y, w, color, weight=1.25):
     ln = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x), Inches(y), Inches(x + w), Inches(y))
-    ln.line.color.rgb = rgb(color); ln.line.width = Pt(weight); return ln
+    ln.line.color.rgb = rgb(color); ln.line.width = Pt(weight); return sin_sombra(ln)
 
 
 def vline(s, x, y, h, color, weight=1.25):
     ln = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x), Inches(y), Inches(x), Inches(y + h))
-    ln.line.color.rgb = rgb(color); ln.line.width = Pt(weight); return ln
+    ln.line.color.rgb = rgb(color); ln.line.width = Pt(weight); return sin_sombra(ln)
 
 
 def notes(s, t): s.notes_slide.notes_text_frame.text = t
