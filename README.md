@@ -17,9 +17,14 @@ Trabajo de diapositivas universitarias (Universidad Nacional de Moquegua, Ingeni
 ## Proyectos
 | Proyecto | Estado | Carpeta |
 | --- | --- | --- |
-| SINANPE – Gestión Ambiental (SIGAM), exposición Parte III | Deck corto en Canva listo (31 págs); informe Word y guía de exposición hechos | `proyectos/sinanpe-gestion-ambiental/` |
+| SINANPE – Gestión Ambiental (SIGAM) | v2 en PPTX/PDF (40 diapositivas), guía y video; antes, deck corto en Canva (31 págs) | `proyectos/sinanpe-gestion-ambiental/` |
 | Bioquímica – Métodos de análisis | Rehecho en Canva (15 diapositivas) | `proyectos/bioquimica-metodos-analisis/` |
 | Prueba: monitoreo del agua (5 diapositivas) | v2 en PPTX con fotos reales («decente, mejoró mucho») | `proyectos/prueba-monitoreo-agua/` |
+| Residuos con procesamiento de imágenes | v1 entregada (3 diapositivas) | `proyectos/residuos-imagenes-semillero/` |
+| GeoBotaderos Ilo (emprendimiento) | v1 (20 diapositivas) con láminas SIG | `proyectos/geobotaderos-ilo-emprendimiento/` |
+| THERMOREC-ILO U2 (energías renovables) | v2 «Cuaderno» vigente (31 diapositivas, 6 partes) | `proyectos/thermorec-ilo-energias/` |
+| Turbina eólica de Arquímedes | En curso (Daniel): generador v2 listo, faltan los entregables en el repo | `proyectos/turbina-eolica-arquimedes/` |
+| Kit de Medicina UCSG | Zip para un Proyecto de claude.ai | `proyectos/kit-claude-ucsg-medicina/` |
 
 ## Cómo pedir diapositivas
 Usar el formulario: https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru (flujo en `conocimiento/flujo-pedido-formulario.md`).
