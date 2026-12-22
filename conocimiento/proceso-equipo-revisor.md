@@ -29,6 +29,9 @@
 ## Truco que mejor funcionó
 Contar un proceso con **el mismo objeto en todos los pasos** (foto → separado → alturas), con el mismo encuadre y pegados de borde a borde. Se entiende sin leer.
 
+## Práctica no es entrega (sbx, 2026-12-22)
+«Esto fue para aprender, no para generarme diapositivas ahorita.» Cuando sbx pide mejorar el método, el deck que se haga es **solo un ejercicio**: no se envía como entrega ni se le piden revisiones o datos. Lo que se le cuenta es **qué se aprendió y qué cambia en las próximas**, en pocas líneas.
+
 ## Marcador: nota de la PRIMERA versión (sbx, 2026-12-22: «es para que mejores como haces diapos»)
 El objetivo no es arreglar un deck, sino que la primera versión salga cada vez mejor. Promedio por diapositiva de los 3 revisores.
 
