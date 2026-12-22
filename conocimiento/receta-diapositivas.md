@@ -41,6 +41,15 @@ Escrito el 2026-12-22 con lo que corrigieron los revisores (`proceso-equipo-revi
 - ¿hay texto blanco sobre foto oscurecida? Sacarlo a una zona limpia.
 - ¿las cifras suman, y los porcentajes dicen contra qué se comparan?
 
+**Paso 5b – Informes con datos propios (aves del Osmore, 2026-12-22).**
+- Una pregunta por bloque al inicio y **las mismas preguntas respondidas al final**: el público sigue el hilo sin índice.
+- Si la foto propia no deja reconocer lo importante, sumar **una foto de referencia con crédito** y decir de dónde es.
+- Nombrar en pantalla lo que se contó, lo que no se contó y el margen de error. «Coincide, pero no prueba la causa.»
+- Un esquema de distancia (franja, zona) tiene que ser creíble junto al mapa que el público acaba de ver.
+- Cada índice se define en una línea al lado del título (Shannon: «sube si las aves se reparten; baja si pocos dominan»).
+- En barras apiladas, el total va pegado al final de la barra y los valores chicos van fuera con su color.
+- La guía sale de las notas del PPTX con un script (`hacer_guia.py`): así nunca se contradicen.
+
 **Paso 6 – Medir si mejoro.** Apuntar en `proceso-equipo-revisor.md` la nota de la **primera** versión de cada deck. Esa es la que dice si la receta sirve; la nota final solo dice que se corrigió.
 
 ## 0. Antes de diseñar
@@ -212,6 +221,7 @@ Tarjetas de dato (barra/caja de color + número grande + texto chico), cajas de 
 frases debajo de cada foto, «¡Gracias!», datos sin fuente, valores de norma sin verificar.
 
 ## 3. Conseguir las fotos (Wikimedia Commons)
+- Si `upload.wikimedia.org` responde 429, dejar un reintento cada 75 s en segundo plano y seguir trabajando (el 2026-12-22 bajó al cabo de unos minutos). Mapas de Ilo con Esri: usar **zoom 17**; 18 y 19 salen grises.
 1. Buscar con `plantillas/generador-pptx/buscar_wikimedia.py salida.json "término 1" "término 2" ...`
    (da título, tamaño, licencia, autor, descripción y URL exacta). Términos en inglés funcionan mejor.
 2. Elegir por título/descripción: equipo real, en uso, sin personas en laboratorio, sin imágenes de IA. Preferir CC BY / CC BY-SA / dominio público.

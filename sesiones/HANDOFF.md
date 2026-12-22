@@ -2,7 +2,7 @@
 
 ## Proyecto activo
 Sesión transversal de sbx: artefacto «Diapositivas», kit para la amiga de Medicina (UCSG) y el pedido corto `proyectos/residuos-imagenes-semillero/`.
-Lo más reciente: `proyectos/thermorec-ilo-energias/` (sbx, 2026-12-21) y `proyectos/turbina-eolica-arquimedes/` (Daniel, 2026-12-22, v2 completa).
+Lo más reciente: `proyectos/aves-osmore-monitoreo/` (sbx, 2026-12-22, entregado), `proyectos/thermorec-ilo-energias/` (sbx, 2026-12-21) y `proyectos/turbina-eolica-arquimedes/` (Daniel, 2026-12-22, v2 completa).
 Daniel trabaja en paralelo en `proyectos/sinanpe-gestion-ambiental/`, `proyectos/geobotaderos-ilo-emprendimiento/` y `proyectos/bioquimica-metodos-analisis/`.
 
 ## Estado en una línea
@@ -29,10 +29,12 @@ Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actual
 - **THERMOREC-ILO U2** (2026-12-21, otra sesión): v2 «Cuaderno», 31 diapositivas en 6 partes. La v1 fue rechazada («parece demasiado IA»).
 - **Monitoreo del agua v3** (2026-12-22, **ejercicio de práctica, sbx no lo pidió como entrega**): 5 diapositivas sobre el río Coralaque amarillo, en `proyectos/prueba-monitoreo-agua/`. Sirvió para probar el método corto de la receta: la primera versión sacó 7,4 (residuos: 6,2) y la final 9,1. **En cada deck nuevo, anotar la nota de la primera versión** en el marcador de `conocimiento/proceso-equipo-revisor.md`.
 - **Residuos v2** (2026-12-22): rehecha con el equipo revisor (`conocimiento/proceso-equipo-revisor.md`); falta que el grupo defina el uso del LiDAR.
+- **Aves del Osmore** (2026-12-22, **entrega real para sbx**): 19 diapositivas para 4 personas, video 3D de 29,6 s y guía de exposición y estudio, en `proyectos/aves-osmore-monitoreo/`. Primera versión 7,7; final 8,9 tras 3 rondas. Método nuevo de video 3D en `conocimiento/flujo-video-3d.md`. Siguiente paso: esperar los comentarios de sbx; si manda las fotos originales, cambiarlas en las diapositivas 3, 7, 8, 13 y 14 y regenerar.
 - **2026-12-22:** `main` y las dos ramas de trabajo igualadas con lo último de Daniel; README, preferencias y esta guía al día.
 
 ## Falta / NO avanzó (y por qué)
 - **Turbina de Arquímedes (Daniel):** v2 completa en el repo: deck de 16 diapositivas, guía y video. No ha pasado por el equipo revisor.
+- **Aves del Osmore:** el informe en PDF no se subió (tiene códigos). La portada del deck y la lámina del mapa llevan los nombres. Falta que el grupo revise las fotos del 4 de diciembre y confirme garza grande y Franklin. El estudio no se cargó en el formulario de sbx porque aún no tiene la sección «Estudiar el tema».
 - **Privacidad:** el repo sigue **público** y hay nombres y códigos de estudiante en `sinanpe-gestion-ambiental/` (README, guías, estudio, generador), `geobotaderos-ilo-emprendimiento/`, `turbina-eolica-arquimedes/` (README e informe), `prueba-monitoreo-agua/notas/generador_pptx*.py`, `plantillas/generador-pptx/generador.py`, `conocimiento/referencias-de-estilo/analisis-referencias-companeros.md` y los originales A, B, C, E, F, H en `ejemplos-de-companeros/` (portadas con nombres). La API no permite cambiar la visibilidad desde aquí (403): **Daniel debe ponerlo privado** (Settings → General → Danger Zone → Change visibility). No se redactaron esos archivos porque sbx dijo que Daniel lo pondría privado.
 - Daniel debe poner `main` como rama por defecto (Settings → General → Default branch).
 - Residuos: las 2 fotos de la diapositiva 1 son escombros de China (figuras CC BY); cambiarlas por fotos propias de Ilo cuando existan. La foto del bidón (diap. 3) es de 238×159 px. Falta cotizar los rubros y el permiso escrito de Inti Pampa.

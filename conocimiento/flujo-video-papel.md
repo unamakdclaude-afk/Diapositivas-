@@ -1,5 +1,7 @@
 # Flujo: video final de ≤ 30 s en «papel recortado 3D» (pedido de Daniel, 2026-12-15)
 
+> ¿Pidieron un video **3D de verdad** (maqueta con cámara)? Ver `flujo-video-3d.md`.
+
 Al final de cada presentación va un video corto (≤ 30 s, sin audio) con estilo de papel recortado y maqueta física
 que explica **un** ejemplo o proceso de lo expuesto, para que el público lo recuerde.
 Herramienta: `plantillas/video-papel/` (motor propio, guion JSON). Ejemplo: SINANPE, «¿Cómo nace un área protegida?».

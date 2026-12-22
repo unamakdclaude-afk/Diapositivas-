@@ -70,10 +70,10 @@ const vent=[];{const g=new THREE.BoxGeometry(1,1,1);g.translate(0,.5,0);const cs
  for(const[x,z]of L){const h=rr(4,12)*(Math.abs(z)>64?1.25:.85),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:cs[Math.floor(R()*5)],roughness:1}));m.position.set(x,Math.max(suelo(x,z),1)-1.5,z);m.scale.set(rr(6,8),h,rr(6,8));m.castShadow=m.receiveShadow=true;sc.add(m);
   for(let k=0;k<3;k++)if(R()<.75){const w=new THREE.Mesh(new THREE.PlaneGeometry(.9,1.1),new THREE.MeshBasicMaterial({color:'#F3E9CF',transparent:true,opacity:0}));w.position.set(m.position.x+m.scale.x/2+.04,m.position.y+rr(.45,.9)*h,z+rr(-2.4,2.4));w.rotation.y=Math.PI/2;sc.add(w);vent.push(w);}}}
 // puente vehicular
-const lampM=new THREE.MeshBasicMaterial({color:'#8b8f8a'}),focos=[];{const m=new THREE.MeshStandardMaterial({color:'#C9C6BC',roughness:1}),b=(x,y,z,a,h,c,mm=m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(a,h,c),mm);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;sc.add(q);return q};
+const postes=[],lampM=new THREE.MeshBasicMaterial({color:'#8b8f8a'}),focos=[];{const m=new THREE.MeshStandardMaterial({color:'#C9C6BC',roughness:1}),b=(x,y,z,a,h,c,mm=m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(a,h,c),mm);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;sc.add(q);return q};
  b(74,8.2,0,10,1.3,LZ*2-.2);b(69.2,9.4,0,.4,1.2,LZ*2-.2);b(78.8,9.4,0,.4,1.2,LZ*2-.2);for(const z of[-24,-7,18,34])b(74,3,z,7,10,2.4);
  b(74,8.88,0,8.6,.1,LZ*2-.3,new THREE.MeshStandardMaterial({color:'#5C6160',roughness:1}));
- for(const z of[-52,-26,0,26,52]){b(69.4,13,z,.28,8,.28);const f=new THREE.Mesh(new THREE.SphereGeometry(.7,12,8),lampM);f.position.set(68.4,17,z);sc.add(f);const l=new THREE.PointLight('#F5E6C4',0,75,1.6);l.position.set(66,16,z);sc.add(l);focos.push(l);}}
+ for(const z of[-52,-26,0,26,52]){postes.push(b(69.4,13,z,.28,8,.28));const f=new THREE.Mesh(new THREE.SphereGeometry(.7,12,8),lampM);f.position.set(68.4,17,z);sc.add(f);postes.push(f);const l=new THREE.PointLight('#F5E6C4',0,75,1.6);l.position.set(66,16,z);sc.add(l);focos.push(l);}}
 // ---------- aves ----------
 function unir(L){const P=[],N=[],K=[];for(const[g0,c]of L){const g=g0.toNonIndexed();g.computeVertexNormals();P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);const k=C(c);for(let i=0;i<g.attributes.position.count;i++)K.push(k.r,k.g,k.b);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));return g;}
@@ -123,9 +123,9 @@ const hemi=new THREE.HemisphereLight('#fff','#b9ae99',1);sc.add(hemi);const dl=n
 const K=(a,b,q)=>C(a).lerp(C(b),q);
 function luz(t){const q=sm(11,17.5,t),m=Math.sin(PI*cl((t-11)/6.5)); // 0 tarde · 1 anochecer · m = atardecer
   sky.material.uniforms.a.value=K('#C5D6D5','#2E4247',q);sky.material.uniforms.b.value=K('#F1EFE6','#8C8A8E',q).lerp(C('#E2CFC4'),m*.6);
-  const e=mix(.62,.05,q);dl.position.set(-230*Math.cos(e),300*Math.sin(e)+6,60);dl.color=K('#FFF4E0','#E8D3C6',m).lerp(C('#A9C0C6'),q*q);dl.intensity=mix(2.7,.75,q);
+  const e=mix(.62,.05,q);dl.position.set(-230*Math.cos(e),300*Math.sin(e)+6,60);dl.color=K('#FFF4E0','#E8D3C6',m).lerp(C('#A9C0C6'),q*q);dl.intensity=mix(2.7,1.15,q);
   if(q>.6){const w=sm(.6,1,q);dl.position.lerp(new THREE.Vector3(-150,190,-60),w);}
-  hemi.color=K('#EDF3F2','#8FA7AD',q);hemi.groundColor=K('#C9BDA6','#4D5450',q);hemi.intensity=mix(1.5,1.6,q);
+  hemi.color=K('#EDF3F2','#B4C6CA',q);hemi.groundColor=K('#C9BDA6','#4D5450',q);hemi.intensity=mix(1.5,2.05,q);
   sun.position.set(-430,mix(118,-60,sm(9.5,16.5,t)),-40);sun.material.color=K('#FBF6EA','#EBD8CB',m);
   aguaM.color=K('#5E8A85','#4C6468',q);mesaM.color=K('#E4E6E0','#59676A',q);
   const l=sm(15.2,17.2,t);lampM.color=K('#8b8f8a','#FFF3D6',l);for(const f of focos)f.intensity=l*260;for(const w of vent)w.material.opacity=l*.95;
@@ -143,14 +143,14 @@ const cl1='#FFFFFF',R_=[
  T('Desembocadura del río Osmore, Ilo<br>21 de diciembre de 2026',114,296,40,400,.9,4.4),
  T('<b style="font-size:58px">Tarde, 16:30 a 17:00 h</b><br>En la maqueta hay un ave por cada ave contada',70,56,38,400,5.0,10.6,{e:1}),
  T('<b>~330 aves</b><br>banco del puente',0,0,50,400,6.0,10.4,{p:[20,2,30],dx:-520,dy:150}),
- T('<b>0 aves</b><br>banco del mar,<br>con bañistas al lado',0,0,50,400,7.2,10.4,{p:[-19,1,-27],dx:150,dy:-250}),
- T('<b style="font-size:58px">18:20 h, se pone el sol</b><br>La gente se va y llegan más aves',70,56,38,400,11.6,17.2,{e:1}),
+ T('<b>0 aves</b><br>banco del mar,<br>con bañistas al lado',0,0,50,400,7.2,10.4,{p:[-19,1.4,-12],dx:190,dy:-270}),
+ T('<b style="font-size:58px">18:20 h, se pone el sol</b><br>Recreación: entre las 17:00 y las 18:30 h no contamos',70,56,38,400,11.6,17.2,{e:1}),
  T('<b style="font-size:58px">18:45 h, ~710 aves</b><br>Más del doble que en la tarde',70,56,38,400,20.8,24.6,{e:1}),
- T('<b>~320 aves</b><br>banco del mar',0,0,50,400,19.2,24.4,{p:[-19,2,-28],dx:130,dy:-230}),
+ T('<b>~320 aves</b><br>banco del mar',0,0,50,400,19.2,24.4,{p:[-19,2,-14],dx:190,dy:-270}),
  T('<b>~390 aves</b><br>banco del puente',0,0,50,400,19.9,24.4,{p:[20,2,30],dx:-420,dy:170}),
- T('La laguna también<br>es un dormidero',110,92,92,700,25.0,40,{c:cl1}),
- T('Falta probar si los bañistas explican el banco vacío',114,300,42,400,25.8,40,{c:cl1}),
- T('Maqueta ilustrativa, sin escala. Conteos propios sobre fotografías, ±25 %. Gestión Ambiental · UNAM, 2026',70,985,30,400,25.8,40,{e:1})];
+ T('La laguna también<br>es un dormidero',110,50,88,700,25.0,40,{c:cl1}),
+ T('Falta probar si los bañistas explican el banco vacío',110,276,44,400,25.8,40,{e:1}),
+ T('Maqueta sin escala. Conteos propios ±25 %. Al anochecer no se distinguían las especies: las dibujadas son ilustrativas.',70,975,34,400,25.8,40,{e:1})];
 function rotulos(t){let s='';for(const r of R_){const LN=t>14?'#FFFFFF':'#1E1E1E',a=sm(r.a,r.a+.45,t)*(1-sm(r.b-.35,r.b,t));r.d.style.opacity=a;let col=r.o.c||'#1E1E1E';if(r.o.c2){const k=sm(13.2,14.6,t);col='#'+K('#1E1E1E','#FFFFFF',k).getHexString();r.d.style.color=col;}
   if(r.o.p&&a>0){v1.set(...r.o.p).project(cam);const px=(v1.x+1)*W/2,py=(1-v1.y)*H/2,x=cl(px+r.o.dx,60,W-60-r.d.offsetWidth),y=cl(py+r.o.dy,60,H-190);r.d.style.left=x+'px';r.d.style.top=y+'px';s+=`<g opacity="${a}"><path d="M${px} ${py} L${px<x?x:x+r.d.offsetWidth} ${y+r.d.offsetHeight/2}" stroke="${LN}" stroke-width="3" fill="none"/><circle cx="${px}" cy="${py}" r="7" fill="${LN}"/></g>`;}}
  sv.innerHTML=s;}
@@ -159,5 +159,5 @@ await document.fonts.load('700 40px "Source Sans 3"');window.listo=true;
 
 // ---------- imagen fija: franja de protección (maqueta sin escala) ----------
 window.franja=()=>{luz(5);moverAves(29);moverBan(29);document.querySelectorAll('.t').forEach(d=>d.style.opacity=0);sv.innerHTML='';
- const m=new THREE.MeshBasicMaterial({color:'#FFFFFF'}),n=76;for(let i=0;i<n;i++){const a=i/n*2*PI,x=1+Math.cos(a)*55,z=3+Math.sin(a)*49,b=new THREE.Mesh(new THREE.BoxGeometry(2.6,.5,.8),m);b.position.set(x,Math.max(suelo(x,z),.2)+1.0,z);b.rotation.y=-Math.atan2(Math.cos(a)*40,-Math.sin(a)*45);b.castShadow=true;sc.add(b);}
- cam.position.set(128,86,3);cam.lookAt(3,0,3);cam.updateMatrixWorld();ren.render(sc,cam);ren.getContext().finish();return true};
+ const m=new THREE.MeshBasicMaterial({color:'#FFFFFF'}),n=76;for(let i=0;i<n;i++){const a=i/n*2*PI,x=-3+Math.cos(a)*61,z=3+Math.sin(a)*52,b=new THREE.Mesh(new THREE.BoxGeometry(2.6,.5,.8),m);b.position.set(x,Math.max(suelo(x,z),.2)+1.0,z);b.rotation.y=-Math.atan2(Math.cos(a)*40,-Math.sin(a)*45);b.castShadow=true;sc.add(b);}
+ for(const p of postes)p.visible=false;cam.position.set(140,122,3);cam.lookAt(-1,0,3);cam.updateMatrixWorld();ren.render(sc,cam);ren.getContext().finish();return true};
