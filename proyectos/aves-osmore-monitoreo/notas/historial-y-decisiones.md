@@ -11,6 +11,13 @@
 - Se recalcularon H′, 1−D, t y p con la Tabla 5 del informe: coinciden.
 - Portada con nombres y sin códigos (repo público). Sin balotario ni créditos: es un informe propio.
 
+## v2 «afiche chicha» (2026-12-22)
+- sbx rechazó el estilo de la v1 (beige, Source Sans, «se ve IA») y el álbum de figuritas (ya se usó en THERMOREC). Pidió ver antes una muestra y la aprobó: «a ver go haz eso XD».
+- Primera versión 7,7 (diseño 7,4; público 7,5; contenido 8,1). Segunda ronda 8,3 (7,9; 8,2; 8,7), sin GRAVES. Los MEDIOS de esa ronda se corrigieron después y **no se volvieron a calificar**.
+- 50 patos de octubre = 36 colorados + 14 gargantilla, solo en río arriba del puente (Tabla D1).
+- La 13 dice «este banco: 0 aves»: el otro tenía unas 330. No escribir «0 aves» a secas.
+- La 17 dice «Amenazas», no «las molestan»: el informe no midió efectos.
+
 ## Pendiente del grupo
 - Revisar las fotos del 4 de diciembre (¿gallinetas o rayadores?) y confirmar garza grande y gaviota de Franklin con un especialista.
 - Fotos originales (no las del PDF) para mejorar las diapositivas 3, 7, 8, 13 y 14.

@@ -86,3 +86,10 @@ foto_completa: oceano, glaciar, industrial · arbol: bosque, granate, urbano · 
 foto_arriba: desierto, humedal · mapa_puntos: aire, cartografia, mineria · secuencia: turquesa, reciclaje ·
 comparacion: agricola, salud · dato_grande: tierra, solar, volcan.
 Al hacer un deck real con un temático, usar su distribución en las diapositivas clave y alternar con las otras (ver receta 1f).
+
+## Afiche chicha (informal, 2026-12-22, aprobado por sbx)
+Cartel de concierto peruano. Modelo: `proyectos/aves-osmore-monitoreo/notas/v2-chicha/generador_chicha.py`.
+- **Colores:** negro #0B0B0D, amarillo #FFE500, fucsia #FF2D92, verde limón #B4FF1F, turquesa #19E3CB, blanco. Cada diapositiva cambia el fondo.
+- **Letra:** Shrikhand (títulos y cifras, con sombra dura desplazada = el mismo texto dos veces) y Barlow Bold (texto). Entregar las letras con el deck.
+- **Recursos:** rayos detrás de recortes de fotos reales con borde blanco, franjas diagonales, foto a sangre, un dibujo por cada unidad contada.
+- **Cuidado:** fucsia sobre negro solo en letra grande; logos sobre placa blanca; máximo dos ideas por diapositiva, porque el color ya pesa. **Ya usado en Aves del Osmore: no repetirlo con sbx sin que lo pida.**

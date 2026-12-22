@@ -4,3 +4,6 @@
 - **Decisiones:** ver `proyectos/aves-osmore-monitoreo/notas/historial-y-decisiones.md`.
 - **No avanzó:** fotos originales en alta (solo había las del PDF); carga del estudio en el formulario de sbx.
 - **Aprendido:** `conocimiento/flujo-video-3d.md` y paso 5b de `conocimiento/receta-diapositivas.md`.
+
+## Más tarde: v2 «afiche chicha»
+sbx rechazó el estilo de la v1. Se le mandó una muestra de 3 diapositivas, la aprobó y se rehicieron las 19, el video y la guía. Notas 7,7 → 8,3. Lecciones en `conocimiento/lecciones.md`; estilo en `conocimiento/catalogo-estilos.md`.

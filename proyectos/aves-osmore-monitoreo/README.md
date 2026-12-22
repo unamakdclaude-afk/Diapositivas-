@@ -3,22 +3,27 @@
 - Curso: Gestión Ambiental (UNAM, Ing. Ambiental, Ilo). Integrantes y docente: en la portada del deck.
 - Pidió: sbx, 2026-12-22: «diapositivas de esto separado para 4 personas y un video en 3d… 10 de 10».
 - Fuente única de datos: informe final del grupo (`Informe_Final_Aves_Osmore_2026.pdf`). **El PDF no está en el repo** porque trae códigos de estudiante y el repo es público; pedirlo a sbx.
-- Estado: **v1 entregada** (2026-12-22) tras las rondas del equipo revisor.
+- Estado: **v2 «afiche chicha» entregada** (2026-12-22). La v1 (Source Sans, fondo claro) fue rechazada por sbx: «muy beige… sigue viéndose IA». Está en `entregables/v1/`.
 
 ## Entregables (`entregables/`)
 | Archivo | Qué es |
 | --- | --- |
-| `Aves_Osmore_v1.pptx` / `.pdf` | 19 diapositivas (18 = video a pantalla completa, 19 = referencias) |
-| `Video_3D_laguna_Osmore_v1.mp4` | Maqueta 3D, 29,6 s, sin audio; un ave dibujada por cada ave contada |
-| `Guia_exposicion_y_estudio_Aves_v1.docx` / `.md` | Qué dice cada una de las 4 personas, preguntas del profesor, recortes, glosario y práctica |
+| `Aves_Osmore_v2.pptx` / `.pdf` | 19 diapositivas (18 = video a pantalla completa, 19 = referencias) |
+| `Video_3D_laguna_Osmore_v2.mp4` | Maqueta 3D con los colores del afiche, 29,6 s, sin audio; un ave por cada ave contada |
+| `Guia_exposicion_y_estudio_Aves_v2.docx` / `.md` | Qué dice cada una de las 4 personas, preguntas del profesor, recortes, glosario y práctica |
+| `Letras_para_instalar.zip` | Shrikhand y Barlow (licencia OFL). Sin ellas PowerPoint cambia la letra y los textos se mueven |
 
 Reparto: P1 = 1–4 y 18 · P2 = 5–8 · P3 = 9–12 · P4 = 13–16 · la 17 la cierran los cuatro. Unos 15 minutos. En las diapositivas no aparece quién expone.
 
-## Rehacer
+## Rehacer la v2
+Instalar antes las letras de `material-de-apoyo/fuentes/` en `~/.fonts` (`fc-cache -f`).
 ```
 cd notas
-python3 generador_aves.py ../entregables/Aves_Osmore_v1.pptx ../entregables/Video_3D_laguna_Osmore_v1.mp4 video-3d/portada_video.jpg
-python3 hacer_guia.py ../entregables/Aves_Osmore_v1.pptx ../entregables/Guia_exposicion_y_estudio_Aves_v1
-python3 mapa_zonas_osmore.py <carpeta>      # mapa de la 4 y lámina UNAM anexa
+python3 v2-chicha/generador_chicha.py ../entregables/Aves_Osmore_v2.pptx ../entregables/Video_3D_laguna_Osmore_v2.mp4 v2-chicha/portada_video.jpg
+python3 hacer_guia.py ../entregables/Aves_Osmore_v2.pptx ../entregables/Guia_exposicion_y_estudio_Aves_v2
+python3 v2-chicha/mapas_chicha.py ../material-de-apoyo/mapas      # mapas de la 4 y la 10
 ```
-Video: `notas/video-3d/`, pasos en `conocimiento/flujo-video-3d.md`. Decisiones y pendientes: `notas/historial-y-decisiones.md`.
+- Notas del orador: `v2-chicha/notas_orador.json`; referencias: `v2-chicha/referencias.txt`.
+- Aves recortadas: `material-de-apoyo/recortes-aves/` (se hacen con `recortar_aves.py` y `contorno_aves.py`).
+- Video: `v2-chicha/video/` reemplaza la escena de `video-3d/`; pasos en `conocimiento/flujo-video-3d.md`.
+- La v1 se rehace con `generador_aves.py` y `mapa_zonas_osmore.py`. Decisiones y pendientes: `notas/historial-y-decisiones.md`.
