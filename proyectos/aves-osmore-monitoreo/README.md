@@ -3,27 +3,26 @@
 - Curso: Gestión Ambiental (UNAM, Ing. Ambiental, Ilo). Integrantes y docente: en la portada del deck.
 - Pidió: sbx, 2026-12-22: «diapositivas de esto separado para 4 personas y un video en 3d… 10 de 10».
 - Fuente única de datos: informe final del grupo (`Informe_Final_Aves_Osmore_2026.pdf`). **El PDF no está en el repo** porque trae códigos de estudiante y el repo es público; pedirlo a sbx.
-- Estado: **v3 en preparación** (2026-12-22). sbx rechazó la v2: «no están los 4 turnos, qué se vio en cada uno… sigue bien el informe, divídelo en 3 partes y hazlo formal pero con estilo informal». Muestra de los 4 turnos en `notas/v3-formal/`; falta su sí. La v2 «afiche chicha» quedó entregada antes. La v1 (Source Sans, fondo claro) fue rechazada por sbx: «muy beige… sigue viéndose IA». Está en `entregables/v1/`.
+- Estado: **v3 entregada** (2026-12-22): «formal con estilo informal», 33 diapositivas en tres partes que siguen el informe, con una diapositiva por monitoreo. sbx aprobó el estilo sobre una muestra; falta su opinión del deck completo. Rechazadas antes: v1 (beige, «se ve IA») y v2 «afiche chicha» («no están los 4 turnos»). Están en `entregables/v1/` y `v2/`.
 
 ## Entregables (`entregables/`)
 | Archivo | Qué es |
 | --- | --- |
-| `Aves_Osmore_v2.pptx` / `.pdf` | 19 diapositivas (18 = video a pantalla completa, 19 = referencias) |
-| `Video_3D_laguna_Osmore_v2.mp4` | Maqueta 3D con los colores del afiche, 29,6 s, sin audio; un ave por cada ave contada |
-| `Guia_exposicion_y_estudio_Aves_v2.docx` / `.md` | Qué dice cada una de las 4 personas, preguntas del profesor, recortes, glosario y práctica |
-| `Letras_para_instalar.zip` | Shrikhand y Barlow (licencia OFL). Sin ellas PowerPoint cambia la letra y los textos se mueven |
+| `Aves_Osmore_v3.pptx` / `.pdf` | 33 diapositivas (32 = video a pantalla completa, 33 = referencias) |
+| `Video_3D_laguna_Osmore_v2.mp4` | Maqueta 3D, 29,6 s, sin audio; un ave por cada ave contada (es el mismo de la v2) |
+| `Guia_exposicion_y_estudio_Aves_v3.docx` / `.md` | Qué decir en cada diapositiva, reparto para 3 o 4 personas, preguntas, recortes, glosario y práctica |
+| `Letras_para_instalar.zip` | Bricolage Grotesque, Shrikhand y Barlow (licencia OFL). Sin ellas PowerPoint cambia la letra y los textos se mueven |
 
-Reparto: P1 = 1–4 y 18 · P2 = 5–8 · P3 = 9–12 · P4 = 13–16 · la 17 la cierran los cuatro. Unos 15 minutos. En las diapositivas no aparece quién expone.
+Partes: 1 = 1 a 9 (lugar y método) · 2 = 10 a 21 (resultados; 12 a 15 = un monitoreo cada una) · 3 = 22 a 33 (discusión, propuestas, video). Unos 15 minutos.
 
-## Rehacer la v2
+## Rehacer la v3
 Instalar antes las letras de `material-de-apoyo/fuentes/` en `~/.fonts` (`fc-cache -f`).
 ```
-cd notas
-python3 v2-chicha/generador_chicha.py ../entregables/Aves_Osmore_v2.pptx ../entregables/Video_3D_laguna_Osmore_v2.mp4 v2-chicha/portada_video.jpg
-python3 hacer_guia.py ../entregables/Aves_Osmore_v2.pptx ../entregables/Guia_exposicion_y_estudio_Aves_v2
-python3 v2-chicha/mapas_chicha.py ../material-de-apoyo/mapas      # mapas de la 4 y la 10
+cd notas/v3-formal
+python3 generador_v3.py ../../entregables/Aves_Osmore_v3.pptx ../../entregables/Video_3D_laguna_Osmore_v2.mp4 ../v2-chicha/portada_video.jpg
+python3 hacer_guia.py ../../entregables/Aves_Osmore_v3.pptx ../../entregables/Guia_exposicion_y_estudio_Aves_v3
+python3 mapa_y_gallineta.py      # mapa del rayador y recorte de la gallineta
 ```
-- Notas del orador: `v2-chicha/notas_orador.json`; referencias: `v2-chicha/referencias.txt`.
-- Aves recortadas: `material-de-apoyo/recortes-aves/` (se hacen con `recortar_aves.py` y `contorno_aves.py`).
-- Video: `v2-chicha/video/` reemplaza la escena de `video-3d/`; pasos en `conocimiento/flujo-video-3d.md`.
+- Notas del orador: `v3-formal/notas_orador.json`; referencias: `v3-formal/referencias.txt`.
+- Aves recortadas: `material-de-apoyo/recortes-aves/`. Video: `notas/v2-chicha/video/`. La v2 se rehace con `notas/v2-chicha/generador_chicha.py`.
 - La v1 se rehace con `generador_aves.py` y `mapa_zonas_osmore.py`. Decisiones y pendientes: `notas/historial-y-decisiones.md`.

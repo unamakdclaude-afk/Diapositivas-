@@ -80,7 +80,7 @@ tx(s, .62, 5.85, 5.4, ["Gestión Ambiental", "Docente: Milko Raúl Rivera Campan
 
 # 2 parte 1
 s = nueva(N); foto(s, "osmore_laguna", 6.2, 0, 7.133, H, .5, .75); tx(s, .6, .7, 5.5, "Parte 1", 88, AM, SH); tt(s, .62, 2.35, 5.3, ["El lugar y", "el método"], 44, B)
-tx(s, .62, 4.35, 5.2, ["Por qué se estudió", "Qué normas lo protegen", "Qué se buscó", "Dónde, cuándo y cómo se contó"], 23, B, ls=1.25); tx(s, .62, 7.05, 5, "Informe, capítulos 1 a 3", 14, "C9C9C9"); logo(s)
+tx(s, .62, 4.35, 5.2, ["Por qué se estudió", "Qué normas se aplican", "Qué se buscó", "Dónde, cuándo y cómo se contó"], 23, B, ls=1.25); tx(s, .62, 7.05, 5, "Informe, capítulos 1 a 3", 14, "C9C9C9"); logo(s)
 
 # 3 contexto
 s = nueva("FFFFFF"); foto(s, "osmore_desembocadura", 0, 1.45, W, 3.75, .5, .42); tt(s, .6, .3, 10.7, "Un humedal sin conteo propio de aves", 37); logo(s)
@@ -92,7 +92,7 @@ tx(s, .6, 7.1, 7.7, "Caira Fernández (2014); Pizarro-Neyra (2015). Foto propia.
 s = nueva("FFFFFF"); foto(s, "pelicano_osmore", 9.35, 1.5, 3.983, 6.0, .52, .5); tt(s, .6, .3, 10.7, "Normas que se aplican al humedal", 37); logo(s); linea(s, .6, 1.5, 8.35, N, .03)
 for i, (a, b, k) in enumerate([("Ley 28611", ["Los humedales son", "ecosistemas frágiles"], N), ("Ley 27446", ["Las obras necesitan antes", "una evaluación ambiental"], N), ("D. S. 004-2014-MINAGRI", ["El pelícano peruano", "está En Peligro"], FU), ("D. S. 006-2021-MINAM", ["La ANA lleva el Inventario", "Nacional de Humedales"], N)]):
     y = 1.6 + i * 1.02; tx(s, .6, y + .27, 3.9, a, 21, N); tx(s, 4.6, y + .1, 4.4, b, 22, k); linea(s, .6, y + .97, 8.35, N if i == 3 else "C9C9C9", .03 if i == 3 else .015)
-tx(s, .6, 5.85, 8.4, ["También: Ley 29763, fauna silvestre; D. S. 004-2015-MINAM, Estrategia", "Nacional de Humedales; D. S. 004-2017-MINAM, límites de calidad del agua."], 17, G)
+tx(s, .6, 5.85, 8.4, ["También: Ley 29763, fauna silvestre; D. S. 004-2015-MINAM, Estrategia", "Nacional de Humedales; D. S. 004-2017-MINAM, estándares de calidad (ECA)."], 17, G)
 rot(s, 9.35, 7.12, 3.983, "Pelícano peruano en el Osmore. Foto propia.", z=13); tx(s, .6, 7.1, 8, "El sitio no es un área protegida. Informe, 1.2", 12, G)
 
 # 5 objetivos
@@ -123,12 +123,12 @@ rot(s, 0, 7.12, 5.9, "La laguna, 21 de diciembre: unas 330 aves en la fila B. Fo
 
 # 9 control
 s = hoja("¿Cuánto puede fallar el conteo?", "Los grupos grandes del 21 de diciembre se contaron dos veces"); foto(s, "detector_mar", 0, 1.55, W, 2.35, .3, .5)
-for j, (n, a, b_, p) in enumerate([("Gaviotas, laguna", "190", "216", "+14 %"), ("Rayadores", "110", "112", "+2 %"), ("Cormoranes", "20", "20", "0 %"), ("Banco junto al mar", "320", "344", "+8 %"), ("Banco del puente", "390", "402", "+3 %"), ("Gaviotas, playa", "300", "354", "+18 %")]):
-    y = 4.45 + j * .43; tx(s, .6, y, 3, n, 18, N); linea(s, .6, y + .38, 6.7)
+for j, (n, a, b_, p) in enumerate([("Gaviotas, laguna", "190", "216", "+14 %"), ("Rayadores", "110", "112", "+2 %"), ("Cormoranes", "20", "20", "0 %"), ("Banco del mar", "320", "344", "+8 %"), ("Banco del puente", "390", "402", "+3 %"), ("Gaviotas, playa", "300", "354", "+18 %")]):
+    y = 4.38 + j * .43; tx(s, .6, y, 3, n, 18, N); linea(s, .6, y + .38, 6.7)
     for x, v, co in ((3.6, a, N), (4.85, b_, N), (6.1, p, FU if j == 5 else N)): tx(s, x, y, 1.15, v, 18, co, al="r")
-for x, v in ((3.6, "Primero"), (4.85, "Segundo"), (6.1, "Diferencia")): tx(s, x, 4.12, 1.15, v, 16, G, al="r")
+for x, v in ((3.6, "Primero"), (4.85, "Segundo"), (6.1, "Diferencia")): tx(s, x, 4.05, 1.15, v, 16, G, al="r")
 tx(s, 7.9, 4.05, 5.2, "±25 %", 74, N, SH); tx(s, 7.92, 5.32, 5.0, ["es el margen que se usa en los grupos", "densos o lejanos: cubre el 18 % hallado.", "Ambos conteos se hicieron con el mismo", "asistente de IA (Claude)."], 19, N)
-pie(s, "3.5", "Arriba, el detector sobre el banco junto al mar; tiende a contar de más. Los otros monitoreos no tienen segundo conteo.")
+pie(s, "3.5", "Arriba, el detector sobre el banco del mar; tiende a contar de más. Los otros monitoreos no tienen segundo conteo.")
 
 # 10 parte 2
 s = nueva(); foto(s, "puente_noche", 0, 0, W, 4.55, .5, .5, id_="p2"); rect(s, 0, 4.55, W, 2.95, N); tx(s, .6, 4.75, 5.6, "Parte 2", 88, FU, SH); tt(s, .62, 6.25, 5.8, "Los resultados", 40, B)
@@ -159,10 +159,10 @@ for i, (a, n, v) in enumerate([("dominicana", "Gaviotas", 125), ("pato", "Patos"
 tx(s, .6, 6.05, 3, "294", 64, N, SH); tx(s, 2.75, 6.2, 3.7, ["aves de 18 especies:", "80 en la laguna, 70 en el barraje"], 18, N); rot(s, 9.3, 7.12, 4.033, "La laguna, 12 de octubre. Foto propia.", z=14); tx(s, .6, 7.12, 5, "Informe, tabla 6 y anexo D", 12, G)
 
 # 13 monitoreo 2
-s, h_ = cab(2, "Tarde del 27 de octubre", "De 16:00 a 18:00 h. Cuatro zonas: sin barraje ni muro."); foto(s, "garzas_cuadricula_oct", 0, 1.5, W, 4.15, .5, .42); h_(); rect(s, 0, 5.65, W, 1.85, TU); tx(s, .6, 5.75, 3, "83", 76, N, SH); tx(s, .62, 6.8, 3.0, "aves, sobre todo garzas", 19, N)
+s, h_ = cab(2, "Tarde del 27 de octubre", "De 16:00 a 18:00 h. Cuatro zonas: sin barraje ni muro."); foto(s, "garzas_cuadricula_oct", 0, 1.5, W, 4.15, .5, .42); h_(); rect(s, 0, 5.65, W, 1.85, TU); tx(s, .6, 5.75, 3, "83", 76, N, SH); tx(s, .62, 6.68, 3.0, "aves; más garzas y huaco", 18, N)
 for i, (a, n, v) in enumerate([("garza", "Garzas y huaco", 33), ("gallineta1", ["Gallinetas y", "gallareta"], 27), ("belcher", "Gaviotas", 19), ("cormoran", "Cormoranes", 2), ("pato", "Pato colorado", 1), ("zarapito", "Zarapito", 1)]):
-    x = [3.75, 5.65, 7.6, 9.35, 10.7, 12.1][i]; cabe(s, a, x + .42, 6.62, .8, .8); tx(s, x + .9, 5.95, .8, str(v), 27, N, SH); tx(s, x, 6.68, 1.65, n, 15, N)
-rot(s, 6.9, 5.27, 6.433, "Garzas níveas buscando alimento en la boca del cauce. Foto propia.", z=14); tx(s, .62, 7.17, 3, "Informe, tabla 6 y anexo D", 12, N); 
+    x = 3.75 + i * 1.6; cabe(s, a, x + .4, 6.62, .76, .8); tx(s, x + .82, 5.97, .8, str(v), 25, N, SH); tx(s, x, 6.68, 1.65, n, 15, N)
+rot(s, 6.9, 5.27, 6.433, "Garzas níveas buscando alimento en la boca del cauce. Foto propia.", z=14); tx(s, .62, 7.15, 3, "Informe, tabla 6 y anexo D", 12, N); 
 
 # 14 monitoreo 3
 s, h_ = cab(3, "Mañana del 4 de diciembre", "Hora no registrada. Cuatro zonas: sin playa ni muro."); h_(); rect(s, 9.35, 1.5, 3.983, 6.0, LI)
@@ -179,7 +179,7 @@ s, h_ = cab(4, "Tarde y anochecer del 21 de diciembre", "De 16:30 a 17:00 y de 1
 for i, (a, n, v) in enumerate([("dominicana", "Gaviotas", "~190"), ("rayador", "Rayador negro", "~110"), ("cormoran", "Cormoranes", "~20"), ("garza", "Garzas níveas", "~10"), ("gallineta1", "Gallinetas", "~7"), ("pelicano", "Pelícano", "1")]):
     x = 3.35 + (i % 3) * 1.98; y = 4.5 + (i // 3) * 1.28; cabe(s, a, x + .42, y + .85, .85, .8); tx(s, x + .92, y + .12, 1.1, v, 25, N, SH); tx(s, x, y + .9, 1.95, n, 16, N)
 rect(s, 9.35, 4.4, 3.983, 3.1, N); foto(s, "mar_noche", 9.35, 4.4, 3.983, 1.0, .3, .3, id_="t4"); tx(s, 9.65, 5.45, 3.6, "~710", 62, FU, SH); tx(s, 9.67, 6.42, 3.5, ["aves posadas en la laguna", "al anochecer"], 18, B)
-tx(s, .6, 7.14, 8.6, "Fotos: banco del puente, tarde; banco del mar (~320), anochecer. ~: ±25 %. Rayador: B. Dupont, CC BY-SA 2.0. Informe, 4.2 y 4.8", 12, G)
+tx(s, .6, 7.14, 8.6, "~: ±25 % o aproximado. Fotos propias; rayador: B. Dupont, CC BY-SA 2.0. Informe, 4.2 y 4.8", 12, G); rot(s, 0, 4.02, 4.0, "      Banco del puente, por la tarde", z=15); tx(s, 9.67, 7.0, 3.5, "Foto: uno de los dos bancos, ~320", 13, "C9C9C9")
 
 # 16 abundancia
 s = hoja("En diciembre hubo cerca del doble de aves", "Frente a la mañana de octubre. Solo tres zonas: por eso 294 baja a 156."); rect(s, 0, 1.55, .6, 1.0, AM); rect(s, 12.73, 1.55, .603, 1.0, FU)
@@ -199,7 +199,7 @@ for i, fila in enumerate([[70, 63, 80, 13, 41, 27], [None, 0, 51, 23, 8, None], 
     y = 2.8 + i * 1.12; rect(s, .6, y - .42, .14, .84, TC[i]); tx(s, .9, y - .34, 1.9, [FE[i], MO[i]], 19, N)
     for j, v in enumerate(fila):
         cx = 3.625 + j * 1.75
-        if v is None: tx(s, cx - .8, y - .19, 1.7, "no se contó" if (i, j) != (3, 4) else "solo de noche", 16, "6A6A6A", al="c"); continue
+        if v is None: tx(s, cx - .87, y - .19, 1.74, "no se contó" if (i, j) != (3, 4) else "al anochecer", 16, "6A6A6A", al="c"); continue
         d = max(.0, 1.1 * math.sqrt(v / 328)); 
         if v: liso(s.shapes.add_shape(9, I(cx - d / 2), I(y - d / 2), I(d), I(d)), TC[i])
         g_ = v >= 40; tx(s, cx - .6 if (g_ or not v) else cx + d / 2 + .05, y - .19, 1.2, ("~" if v > 200 else "") + str(v), 20, N, al="c" if (g_ or not v) else "l")
@@ -211,7 +211,7 @@ for i, (li, sh, si) in enumerate([(["dominicana"] * 5 + ["pato"] * 3 + ["galline
     y = 1.72 + i * 1.12; rect(s, 0, y, 2.35, 1.04, TC[i]); tx(s, .6, y + .2, 1.75, [FE[i], MO[i]], 19, N); rect(s, 2.35, y, 7.5, 1.04, "F4F4F4"); tx(s, 10.0, y + .14, 3.0, sh, 46, N, SH, "c")
     for k, a in enumerate(li): cabe(s, a, 2.85 + k * .72, y + .94, .66, .84)
 tx(s, .6, 6.3, 12.4, ["Los cuatro valores son bajos. Baja más cuando pocos grupos dominan: el 21 de diciembre,", "gaviotas y rayadores sumaron el 89 %. Solo ese día difirió de los dos monitoreos de octubre."], 20, N)
-pie(s, "4.5 y 4.6", "Nats; tres zonas, 15 grupos. Hutcheson: p = 0,0009 y 0,005 (límite 0,0083). Simpson: 0,67; 0,70; 0,60; 0,57. Rayador: B. Dupont.")
+pie(s, "4.5 y 4.6", "Nats; tres zonas, 15 grupos. p = 0,0009 y 0,005. Simpson: 0,67; 0,70; 0,60; 0,57. Rayador: B. Dupont, CC BY-SA 2.0.")
 
 # 19 alimentación
 s = nueva("FFFFFF"); tt(s, .6, .3, 7.8, ["Las tardes tuvieron más", "aves que comen peces"], 36); logo(s)
@@ -219,11 +219,11 @@ for i, v in enumerate([(44, 46, 10), (38, 24, 38), (51, 42, 7), (2, 56, 42)]):
     y = 2.75 + i * .92; rect(s, .6, y, .14, .72, TC[i]); tx(s, .88, y + .02, 1.5, [FE[i], MO[i]], 17, N); x = 2.3
     for q, co, tc in zip(v, ("CFCFCF", "8F8F8F", N), (N, N, B)):
         w = q * 5.9 / 100; rect(s, x, y, w, .72, co)
-        if q > 5: tx(s, x - .1, y + .2, w + .2, f"{q}" + (" %" if q > 7 else ""), 18, tc, al="c")
+        if q > 5: tx(s, x - .1, y + .2, w + .2, f"{q} %", 18 if q > 7 else 14, tc, al="c")
         x += w
 for x, co, t in ((2.3, "CFCFCF", ["Plantas e", "invertebrados"]), (4.55, "8F8F8F", ["De todo:", "gaviotas"]), (6.35, N, ["Peces: garzas,", "rayador, cormorán"])): rect(s, x, 2.08, .22, .22, co); tx(s, x + .3, 1.98, 2.0, t, 15, N)
 tx(s, .6, 6.45, 7.7, "En la tarde de octubre las garzas buscaban alimento; en la de diciembre casi todas las aves descansaban.", 17, N); tx(s, .6, 7.14, 7.8, "Dieta general, no medida. 21 dic: 2 % plantas. Rayador: B. Dupont, CC BY-SA 2.0. Informe, 4.7", 12, G); rect(s, 8.75, 1.5, 4.583, 6.0, "EFEFEF")
-for a, n, y, w in (("garza", "Garzas, 27 oct", 3.05, 2.1), ("rayador", "Rayador, 21 dic", 4.95, 2.3), ("cormoran", "Cormorán, 21 dic", 7.05, 1.4)): cabe(s, a, 10.0, y + .1, w, 1.5); tx(s, 11.2, y - .75, 2.1, n.split(", ")[0], 21, N); tx(s, 11.2, y - .38, 2.1, n.split(", ")[1], 18, G)
+for a, n, y, w in (("garza", "Garzas, 27 oct", 3.05, 2.1), ("rayador", "Rayador, 21 dic", 4.95, 2.0), ("cormoran", "Cormorán, 21 dic", 7.05, 1.4)): cabe(s, a, 10.0, y + .1, w, 1.5); tx(s, 11.2, y - .75, 2.1, n.split(", ")[0], 21, N); tx(s, 11.2, y - .38, 2.1, n.split(", ")[1], 18, G)
 
 # 20 anochecer
 s = nueva("FFFFFF"); foto(s, "mar_tarde", 0, 1.4, 6.6, 3.0, .3, .4, id_="a"); foto(s, "mar_noche", 6.733, 1.4, 6.6, 3.0, .3, .3, id_="b"); tt(s, .6, .3, 10.7, "Al anochecer la laguna duplica sus aves", 37); logo(s); rot(s, 0, 4.02, 4.6, "Banco del mar, por la tarde: 0 aves", z=18); rot(s, 6.733, 4.02, 4.9, "El mismo banco, 18:45 h: ~320 aves", z=18, col=N, fondo=FU)
@@ -247,42 +247,45 @@ s = nueva(N); foto(s, "am_losa", 0, 0, 7.0, H, .3, .5, id_="p3"); tx(s, 7.5, 1.3
 
 # 23 rayador
 s = nueva(FU); poli(s, [(9.0, 0), (W, 0), (W, H), (8.1, H)], K); tt(s, .6, .35, 8, ["El rayador negro llegó", "en su época"], 42); im(s, "rayador", 1.35, 2.3, 6.5)
-for x, y, w, t, a in [(5.9, 2.05, 2.6, "Lomo negro", (6.0, 2.45, 5.0, 3.1)), (.45, 4.75, 1.6, ["Vientre", "blanco"], (1.05, 4.7, 1.75, 3.95)), (4.6, 5.25, 3.6, ["Alas más largas", "que la cola"], (6.3, 5.2, 7.25, 3.62))]: tx(s, x, y, w, t, 20, N); flecha(s, a)
+for x, y, w, t, a in [(5.9, 2.05, 2.6, "Lomo negro", (6.0, 2.45, 5.0, 3.1)), (.6, 4.75, 1.6, ["Vientre", "blanco"], (1.05, 4.7, 1.75, 3.95)), (4.6, 5.25, 3.6, ["Alas más largas", "que la cola"], (6.3, 5.2, 7.25, 3.62))]: tx(s, x, y, w, t, 20, N); flecha(s, a)
 im(s, f"{MA}/ruta_rayador_v3.png", 9.05, 1.05, 4.2); tx(s, 9.0, 5.85, 4.1, ["Un rayador marcado en el río", "Manu bajó por la costa hasta", "Chile. El Osmore está en esa ruta."], 18)
-tx(s, .6, 6.1, 7.6, ["Ya se vio en Pozo Lizas en 2015. En Ite se contaron 157, 128", "y 569 en tres censos: 110 es un grupo normal para la zona."], 18, N); tx(s, .6, 6.93, 7.4, ["Davenport et al. (2016); Pizarro-Neyra (2015); Vizcarra (2008).", "Foto: B. Dupont, Brasil, CC BY-SA 2.0. Informe, 5.1 y 5.2"], 12, N); logo(s)
+tx(s, .6, 6.1, 7.6, ["Ya se vio en Pozo Lizas en 2015. En Ite se contaron 157, 128", "y 569 en tres de cuatro censos: 110 es normal para la zona."], 18, N); tx(s, .6, 6.93, 7.4, ["Davenport et al. (2016); Pizarro-Neyra (2015); Vizcarra (2008).", "Foto: B. Dupont, Brasil, CC BY-SA 2.0. Informe, 5.1 y 5.2"], 12, N); logo(s)
 
 # 24 patos
 s = hoja("Los patos pasaron de 50 a ninguno"); y = 1.25
 for i, v in enumerate([50, 1, 13, 0]):
-    hh = 1.12 if v == 50 else .58; rect(s, 0, y, 2.35, hh, TC[i]); tx(s, .6, y + (.38 if v == 50 else .13), 1.7, FE[i], 20, N); linea(s, 2.35, y + hh - .015, 10.983)
-    for k in range(v): cabe(s, "pato" if not (v == 50 and k >= 36) else "garg", 2.8 + (k % 25) * .355, y + (.52 + (k // 25) * .52), .35, .42)
-    tx(s, 11.75, y + (.2 if v == 50 else -.03), 1.3, ("~" if v == 13 else "") + str(v), 40 if v == 50 else 32, N, SH, "r"); y += hh + .05
-foto(s, "cauce_oct", 0, 4.4, 4.7, 2.6, id_="k"); foto(s, "am_cauce", 4.8, 4.4, 3.9, 2.6, .5, .5, id_="k"); rot(s, 0, 6.62, 4.1, "   27 de octubre: huellas de máquinas", z=16); rot(s, 4.8, 6.62, 3.5, "21 de diciembre: sigue removido", z=16)
-tx(s, 9.05, 4.4, 4.0, ["Coincide con la remoción", "del tramo entre los puentes,", "pero no prueba la causa.", "", "El 21 de diciembre no se", "contó el barraje, donde en", "octubre había otros 45."], 20, N)
+    hh = 1.16 if v == 50 else .6; tx(s, .6, y + (.36 if v == 50 else .1), 1.5, FE[i], 21, N); rect(s, .6, y + hh - .05, 12.18, .05, TC[i])
+    for k in range(v): cabe(s, "pato" if not (v == 50 and k >= 36) else "garg", 2.35 + (k % 25) * .395, y + .54 + (k // 25) * .52, .39, .46)
+    tx(s, 2.15 + min(v, 25) * .395 + .1, y + (.2 if v == 50 else .03), 1.3, ("~" if v == 13 else "") + str(v), 40 if v == 50 else 32, N, SH); y += hh + .06
+foto(s, "cauce_oct", 0, 4.5, 4.7, 2.5, id_="k"); foto(s, "am_cauce", 4.8, 4.5, 3.9, 2.5, .5, .5, id_="k"); rot(s, 0, 6.62, 4.1, "      27 de octubre: huellas de máquinas", z=16); rot(s, 4.8, 6.62, 3.5, "21 de diciembre: sigue removido", z=16)
+tx(s, 9.05, 4.5, 4.0, ["Coincide con la remoción", "del tramo entre los puentes,", "pero no prueba la causa.", "", "El 21 de diciembre no se", "contó el barraje, donde en", "octubre había otros 45."], 20, N)
 pie(s, "5.1", "Tres zonas comunes. Un dibujo por pato: en octubre, 36 colorados y 14 gargantillas; el 4 de diciembre no se separaron. Fotos propias.")
 
 # 25 otros estudios
 s = hoja("Cinco días no equivalen a un año de visitas", "Especies de aves registradas en humedales y playas de la costa")
-for i, (n, d, v, co, a) in enumerate([("Osmore", "5 días, 2026", 20, FU, "pelicano"), ("Pozo Lizas, Ilo", "Pizarro-Neyra (2015)", 28, "D0D0D0", "ostrero"), ("Valle bajo de Ilo", "un año, visitas mensuales", 78, "D0D0D0", "gallineta1"), ("Santa Rosa, Lima", "ciclo anual", 89, "D0D0D0", "garza"), ("Ite, Tacna", "área mucho mayor", 126, "D0D0D0", "garg")]):
+for i, (n, d, v, co, a) in enumerate([("Osmore", "5 días, 2026", 20, N, "pelicano"), ("Pozo Lizas, Ilo", "Pizarro-Neyra (2015)", 28, "D0D0D0", "ostrero"), ("Valle bajo de Ilo", "un año, visitas mensuales", 78, "D0D0D0", "gallineta1"), ("Santa Rosa, Lima", "ciclo anual", 89, "D0D0D0", "garza"), ("Ite, Tacna", "área mucho mayor", 126, "D0D0D0", "garg")]):
     y = 1.65 + i * .88; tx(s, .6, y + .04, 3.1, n, 21, N); tx(s, .6, y + .4, 3.1, d, 15, G); w = v * 7.6 / 126; rect(s, 3.75, y + .04, w, .7, co); tx(s, 3.75 + w + .15, y + .1, 1.2, str(v), 34, N, SH)
-foto(s, "dic_bandada_playa", 9.85, 1.55, 3.483, 2.4, .5, .5); rot(s, 9.85, 3.57, 3.483, "Gaviotas en la playa, 21 dic", z=15); tx(s, .6, 6.2, 12.2, ["La diferencia de esfuerzo explica buena parte. La diversidad (1,06 a 1,35) también", "es menor que en el arbustal de Santa Rosa (2,46)."], 21, N); pie(s, "5.2", "Caira Fernández (2014); Apeño y Aponte (2022); Vizcarra (2008).")
+foto(s, "osmore_laguna", 9.85, 1.55, 3.483, 2.4, .5, .7); rot(s, 9.85, 3.57, 3.483, "La laguna del Osmore", z=15); tx(s, .6, 6.2, 12.2, ["La diferencia de esfuerzo explica buena parte: aquí fueron cinco días de campo;", "en los otros humedales, más visitas o un área mayor."], 21, N); pie(s, "5.2", "Caira Fernández (2014); Apeño y Aponte (2022); Vizcarra (2008).")
 
 # 26 amenazas
 s = nueva("FFFFFF"); logo(s); tt(s, .6, .3, 10, "Siete amenazas en el mismo lugar", 37)
 for f, x, y, w, h, fx, fy, t in [("cauce_oct", 0, 1.4, 6.6, 2.75, .5, .5, "Cauce removido"), ("am_banistas", 6.7, 1.4, 3.27, 2.75, .6, .2, "Bañistas"), ("am_bolsas", 10.07, 1.4, 3.263, 2.75, .7, .5, "Residuos"), ("am_llantas", 0, 4.25, 3.25, 2.75, .7, .0, "Vehículos"), ("am_algas", 3.35, 4.25, 3.25, 2.75, .5, .5, "Algas")]: foto(s, f, x, y, w, h, fx, fy, id_="m"); rot(s, x, y + h - .38, len(t) * .145 + .3 + (.35 if x == 0 else 0), ("   " if x == 0 else "") + t, z=19)
-rect(s, 6.7, 4.25, 6.633, 2.75, LI); tx(s, 6.95, 4.35, 1.2, "5", 64, N, SH); tx(s, 8.0, 4.52, 5, ["perros sueltos en el barraje,", "donde en octubre había 45 patos"], 19, N); tx(s, 6.95, 5.35, 1.2, "4", 64, N, SH); tx(s, 8.0, 5.52, 5.2, ["aves muertas el 4 de diciembre,", "sin causa conocida"], 19, N); tx(s, 6.95, 6.3, 6.2, ["En Sudáfrica las aves huyeron, en promedio, a", "73,5 m de una persona; aquí estaban a pocos metros."], 16, N)
+rect(s, 6.7, 4.25, 6.633, 2.75, LI); tx(s, 6.95, 4.35, 1.2, "5", 64, N, SH); tx(s, 8.0, 4.52, 5, ["perros sueltos en el barraje,", "donde en octubre había 45 patos"], 19, N); tx(s, 6.95, 5.35, 1.2, "4", 64, N, SH); tx(s, 8.0, 5.52, 5.2, ["aves muertas el 4 de diciembre,", "sin causa conocida"], 19, N); tx(s, 6.95, 6.3, 6.2, ["En Sudáfrica las aves huyeron, en promedio, a", "73,5 m de una persona; aquí hubo gente a pocos metros."], 16, N)
 pie(s, "5.3", "Los efectos vienen de la bibliografía; no se midieron. Coetzer y Bouwman (2017). Fotos propias, 27 de octubre y 21 de diciembre.")
 
 # 27 limitaciones
 s = hoja("Límites del estudio", z=37); foto(s, "dic_rayadores", 0, 1.35, W, 3.3, .5, .22); rect(s, 0, 4.25, 8.9, .4, N); tx(s, .6, 4.31, 8.2, "21 de diciembre: rayadores oscuros y gaviotas blancas, vistos de lejos", 16, B)
-for i, (a, d) in enumerate([("Pocos días", ["Cuatro monitoreos sin", "repetir; hora, marea y", "fecha cambian juntas"]), ("Esfuerzo desigual", ["De 6 horas a media hora;", "no se anotó cuántas", "personas observaban"]), ("Conteos estimados", ["±25 % en los grandes;", "los dos conteos, con", "la misma IA"]), ("Aves en bandada", ["No son independientes:", "los valores de p", "son optimistas"])]): x = .6 + i * 3.12; tt(s, x, 4.95, 3.1, a, 21); tx(s, x, 5.45, 3.05, d, 20, N)
+for i, (a, d) in enumerate([("Pocos días", ["Cuatro monitoreos sin", "repetir; hora, marea y", "fecha cambian juntas"]), ("Esfuerzo desigual", ["De 6 horas a media hora", "de conteo; no se anotó", "cuántos observaban"]), ("Conteos estimados", ["±25 % en los grandes;", "los dos conteos, con", "la misma IA"]), ("Aves en bandada", ["No son independientes:", "la diferencia parece más", "segura de lo que es"])]): x = .6 + i * 3.16; tt(s, x, 4.95, 3.1, a, 21); tx(s, x, 5.45, 3.1, d, 19, N)
 pie(s, "5.4", "Además, el GPS del celular falló en 3 de 14 fotos del 21 de diciembre.")
 
 # 28 conclusiones
 s = hoja("Conclusiones", z=40); foto(s, "mar_noche", 0, 5.3, W, 2.2, .3, .35, id_="c"); rect(s, 0, 5.3, 6.3, 2.2, N); tx(s, .6, 5.42, 5.6, "~710", 66, FU, SH); tx(s, .62, 6.45, 5.6, "aves al anochecer: la laguna es un dormidero", 20, B)
-for i, (a, t, d) in enumerate([("pelicano", "20 especies, la mayoría residentes", ["El pelícano peruano está", "En Peligro"]), ("dominicana", "Más aves en diciembre", ["~306 y ~338, frente a", "156 y 74 en octubre"]), ("rayador", "Menos diversidad el 21 de diciembre", ["Llegaron ~110 rayadores;", "Shannon bajó de 1,34 a 1,06"]), ("gallineta1", "Las aves se juntaron en la laguna", ["97 % el 21 de diciembre;", "los patos ya no estaban"])]):
-    x = .6 + (i % 2) * 6.3; y = 1.3 + (i // 2) * 1.95; cabe(s, a, x + .85, y + 1.6, 1.65, 1.45); tt(s, x + 1.9, y + .12, 4.3, t, 23) if len(t) < 25 else tt(s, x + 1.9, y + .12, 4.3, [t[:t.rfind(" ", 0, 24)], t[t.rfind(" ", 0, 24) + 1:]], 23); tx(s, x + 1.9, y + (.55 if len(t) < 25 else .87), 4.3, d, 19, G)
-tx(s, .62, 7.08, 5.6, "Tres zonas; ~: ±25 %. Rayador: B. Dupont, CC BY-SA 2.0. Informe, 6.1", 12, "C9C9C9")
+for i, (a, t, d) in enumerate([("pelicano", "20 especies", ["La mayoría, residentes; el pelícano", "peruano está En Peligro"]), ("dominicana", "Más aves, menos diversidad", ["~306 y ~338 aves en diciembre;", "Shannon bajó de 1,34 a 1,06"]), ("rayador", "Llegó el rayador negro", ["~110 el 21 de diciembre, cuando el", "97 % de las aves estaba en la laguna"]), (None, "Siete amenazas", ["Cauce, bañistas, residuos, vehículos,", "perros, algas y aves muertas"])]):
+    x = .6 + (i % 2) * 6.35; y = 1.3 + (i // 2) * 1.95
+    if a: cabe(s, a, x + .9, y + 1.6, 1.75, 1.5)
+    else: foto(s, "am_bolsas", x, y + .15, 1.8, 1.45, .75, .6, id_="c")
+    tt(s, x + 2.05, y + .2, 4.6, t, 22); tx(s, x + 2.05, y + .72, 4.4, d, 19, G)
+tx(s, .62, 7.08, 5.6, "Foto: uno de los dos bancos. Rayador: B. Dupont, CC BY-SA 2.0. Informe, 6.1", 12, "C9C9C9")
 
 # 29 línea base
 s = hoja("La línea base para comparar en el futuro"); tx(s, .6, 1.72, 3.6, ["Laguna, cauce y río", "arriba del puente"], 18, G)
@@ -294,16 +297,10 @@ for j, (n, v, z) in enumerate([("Aves", "156 74 ~306 ~338", 34), ("Índice de Sh
 pie(s, "6.2", "Describe un trimestre, no un año. La tabla del informe incluye además los grupos y el índice de Simpson.")
 
 # 30 recomendaciones
-s = nueva("FFFFFF"); foto(s, "maqueta_franja_chicha", 0, 0, W, H, .5, .5, id_="r"); rect(s, 0, 0, 5.3, 1.95, "FFFFFF"); tt(s, .6, .3, 4.6, ["Proteger donde", "descansan"], 38); logo(s)
-def nota_(x, y, w, t, d, a=None):
-    if a: flecha(s, a, N, 5)
-    rect(s, x, y, w, .5 + .33 * len(d), N); tt(s, x + .15, y + .07, w - .2, t, 21, B); tx(s, x + .15, y + .47, w - .2, d, 17, B)
-nota_(4.9, 5.5, 3.9, "60 a 100 m sin ingreso", ["Alrededor de los dos bancos"])
-nota_(5.6, .25, 3.1, "Playa", ["Sin vehículos ni perros", "sueltos; hacer limpiezas"], (6.6, 1.3, 6.4, 2.0))
-nota_(10.0, 2.95, 3.05, "Cauce", ["Exigir estudio ambiental", "y restaurar las pozas"], (10.4, 3.0, 9.15, 1.75))
-nota_(.3, 4.7, 3.3, "Humedal", ["Al Inventario Nacional; plan", "de la Municipalidad y la ANA"], (3.5, 5.2, 4.3, 4.6))
-nota_(9.75, 5.6, 3.3, "Aves muertas", ["No tocarlas; avisar a", "SENASA y SERFOR"])
-rect(s, 0, 7.08, W, .42, N); tx(s, .6, 7.16, 12.3, "Distancia de Yorio y Quintana (1996), en la Patagonia: falta ajustarla aquí. Maqueta 3D propia, sin escala. Informe, 6.3", 13, B)
+s = nueva("FFFFFF"); foto(s, "maqueta_franja_chicha", 4.9, 0, 8.433, H, .56, .5, id_="r"); tt(s, .6, .3, 4.2, ["Proteger donde", "descansan"], 36); logo(s)
+tx(s, 5.2, .12, 6.2, "60 a 100 m", 56, B, SH, sh=N); rot(s, 5.2, 1.12, 4.75, "sin ingreso alrededor de los dos bancos", z=17)
+for i, (t, d) in enumerate([("Entre los puentes", ["Exigir el estudio ambiental", "y restaurar las pozas"]), ("Playa", ["Sin vehículos ni perros", "sueltos; hacer limpiezas"]), ("Humedal", ["Al Inventario Nacional, con la", "Municipalidad y la ANA"]), ("Aves muertas", ["No tocarlas; avisar a", "SENASA y SERFOR"])]): y = 1.8 + i * 1.24; tt(s, .6, y, 4.2, t, 23); tx(s, .6, y + .44, 4.2, d, 19, G)
+tx(s, .6, 6.85, 4.2, ["Distancia de Yorio y Quintana (1996), en la", "Patagonia: falta ajustarla aquí. Informe, 6.3"], 12, G); rot(s, 9.75, 7.12, 3.583, "Maqueta 3D propia, sin escala", z=14)
 
 # 31 próximos monitoreos
 s = hoja("Contar cada mes, por lo menos hasta abril"); X0, AN = 3.3, 1.19

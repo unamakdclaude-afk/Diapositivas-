@@ -18,12 +18,17 @@
 - La 13 dice «este banco: 0 aves»: el otro tenía unas 330. No escribir «0 aves» a secas.
 - La 17 dice «Amenazas», no «las molestan»: el informe no midió efectos.
 
-## v3 (en preparación)
+## v3 «formal con color por monitoreo» (entregada 2026-12-22)
+- sbx aprobó la muestra: «el estilo si va pero haz bien las diapos, es de todo el informe, de todos los monitoreos».
+- Primera versión 8,0 (diseño 7,7; contenido 8,5; público 7,7). Segunda ronda 8,3 (8,0; 8,7; 8,1), sin GRAVES. Los MEDIOS de esa ronda se corrigieron y **no se volvieron a calificar**.
+- El amarillo, turquesa, verde y fucsia solo significan 12–13 oct, 27 oct, 4 dic y 21 dic. No usarlos para otra cosa.
+- El índice 1,06–1,35 no se pone junto al 2,46 de Santa Rosa sin avisar que aquí se contó por grupos (con especies separadas, 1,94 el 12–13 oct): va en la guía.
+- La remoción del cauce fue **entre los puentes**, no en la zona «Cauce» (salida al mar).
 - Tres partes en el orden del informe: 1 = capítulos 1 a 3; 2 = capítulo 4, con **una diapositiva por turno**; 3 = capítulos 5 y 6.
 - Cada turno muestra todo lo contado ese día (294, 83, ~308, ~338). Para comparar turnos se usan solo las tres zonas comunes (156, 74, ~306, ~338).
 - Fotos por turno: `cuad_oct` = 12 de octubre; `garzas_cuadricula_oct` y `cauce_oct` = 27 de octubre; `puente_tarde`, `mar_noche` y `dic_*` = 21 de diciembre. **Del 4 de diciembre no hay ninguna foto en los informes**: pedirla.
 
 ## Pendiente del grupo
 - Revisar las fotos del 4 de diciembre (¿gallinetas o rayadores?) y confirmar garza grande y gaviota de Franklin con un especialista.
-- Fotos originales (no las del PDF) para mejorar las diapositivas 3, 7, 8, 13 y 14.
+- **Fotos del 4 de diciembre** (el informe no trae ninguna) para la 7 y la 14, y originales de las demás.
 - El cuaderno «Estudiar el tema» del formulario no se cargó: el formulario de sbx todavía no tiene esa sección. El estudio va en la guía.

@@ -93,3 +93,10 @@ Cartel de concierto peruano. Modelo: `proyectos/aves-osmore-monitoreo/notas/v2-c
 - **Letra:** Shrikhand (títulos y cifras, con sombra dura desplazada = el mismo texto dos veces) y Barlow Bold (texto). Entregar las letras con el deck.
 - **Recursos:** rayos detrás de recortes de fotos reales con borde blanco, franjas diagonales, foto a sangre, un dibujo por cada unidad contada.
 - **Cuidado:** fucsia sobre negro solo en letra grande; logos sobre placa blanca; máximo dos ideas por diapositiva, porque el color ya pesa. **Ya usado en Aves del Osmore: no repetirlo con sbx sin que lo pida.**
+
+## Formal con color por unidad (2026-12-22, aprobado por sbx)
+Para exponer un informe propio con varias unidades (monitoreos, estaciones, tratamientos). Modelo: `proyectos/aves-osmore-monitoreo/notas/v3-formal/generador_v3.py`.
+- **Fondo** blanco puro; negro #141414 solo en aperturas de parte. **Un color fijo por unidad** (#FFC61A, #19C9B5, #A8E01E, #F0287F) en todo el deck; ese color no se usa para nada más.
+- **Letra:** Bricolage Grotesque Bold 36 (títulos), Shrikhand (cifras), Barlow Bold (texto, ≥ 18 pt). Entregar las letras.
+- **Orden:** partes = capítulos del informe; una diapositiva por unidad y recién después la comparación. Si la comparación usa menos datos que las unidades (294 → 156), decirlo en el subtítulo.
+- **Imágenes:** recortes reales con borde blanco, fotos a sangre, un dibujo por unidad contada.

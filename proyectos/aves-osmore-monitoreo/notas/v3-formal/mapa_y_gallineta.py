@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFilter
 A = os.path.dirname(os.path.abspath(__file__)); M = os.path.abspath(f"{A}/../../material-de-apoyo")
 # gallineta: primera del trío, con la cola completa
 g = Image.open(f"{M}/recortes-aves/gallineta.png").convert("RGBA"); Z = 3; m = Image.new("L", (g.width * Z, g.height * Z), 0)
-ImageDraw.Draw(m).polygon([(x * Z, y * Z) for x, y in [(0, 230), (225, 230), (258, 282), (296, 294), (330, 340), (350, 380), (366, 408), (388, 424), (393, 446), (389, 470), (374, 486), (330, 500), (240, 530), (240, 623), (0, 623)]], fill=255)
+ImageDraw.Draw(m).polygon([(x * Z, y * Z) for x, y in [(0, 230), (180, 230), (234, 287), (266, 309), (296, 327), (321, 355), (341, 396), (366, 408), (388, 424), (393, 446), (389, 470), (374, 486), (330, 500), (240, 530), (240, 623), (0, 623)]], fill=255)
 m = m.resize(g.size, 3); a = Image.fromarray(np.minimum(np.array(g)[..., 3], np.array(m))); g.putalpha(a)
 L = Image.new("RGBA", (440, 440)); L.paste(g.crop((0, 205, 420, 623)), (8, 8)); al = L.getchannel("A").filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.8))
 f = Image.new("RGBA", L.size, (255, 255, 255, 0)); f.putalpha(al); f.alpha_composite(L); f = f.crop(f.getbbox()); f.resize((f.width * 2, f.height * 2), 3).save(f"{M}/recortes-aves/gallineta1.png")

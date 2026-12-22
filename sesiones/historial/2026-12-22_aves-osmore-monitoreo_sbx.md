@@ -7,3 +7,8 @@
 
 ## Más tarde: v2 «afiche chicha»
 sbx rechazó el estilo de la v1. Se le mandó una muestra de 3 diapositivas, la aprobó y se rehicieron las 19, el video y la guía. Notas 7,7 → 8,3. Lecciones en `conocimiento/lecciones.md`; estilo en `conocimiento/catalogo-estilos.md`.
+
+## Continuación: v3 (mismo día)
+- sbx rechazó la v2 porque no se veía qué hubo en cada monitoreo; pidió seguir el informe, tres partes y un estilo formal con toques informales. Aprobó la muestra de 4 diapositivas y pidió «todo el informe, todos los monitoreos».
+- Se hizo la v3 de 33 diapositivas, dos rondas de revisores (8,0 y 8,3) y correcciones posteriores sin nueva nota. Guía con reparto para 3 o 4 personas: sbx no dijo cuántos exponen.
+- Pendiente: fotos del 4 de diciembre, repo público, probar el video en PowerPoint.
