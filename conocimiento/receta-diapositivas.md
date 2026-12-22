@@ -5,6 +5,44 @@ Este es el método por defecto. Si algo mejora, actualizar esta receta (Regla 4)
 
 > **Regla prioritaria n.º 1 (ver `CLAUDE.md`):** cada diapositiva nueva tiene que ser diferente; nunca hagas una diapositiva igual a otra. Aplica para Sebas y para KIRITO.
 
+## A. Método corto (leer esto primero; el resto es detalle)
+Escrito el 2026-12-22 con lo que corrigieron los revisores (`proceso-equipo-revisor.md`). Si algo de abajo lo contradice, manda esta parte.
+
+**Paso 1 – Una hoja antes de abrir el generador.** Por cada diapositiva escribir 4 líneas:
+1. *Idea*: la única frase que el público debe recordar.
+2. *Prueba*: la imagen, gráfico o mapa que la demuestra. Preguntarse: «si tapo el texto, ¿la imagen sigue diciendo la idea?». Si no, cambiar la imagen, no el texto.
+3. *Fuente*: de dónde sale cada cifra y a quién pertenece (¿es nuestro o de otro estudio?).
+4. *Pregunta*: lo primero que preguntaría el jurado. Responderla en la diapositiva o en las notas.
+
+**Paso 2 – Un solo caso que atraviese el deck.** Mejor un río, un montón o una muestra seguida de principio a fin que cinco fotos de cinco países. Buscar primero el caso local (Ilo, Moquegua).
+- **Primero el informe oficial más reciente** (ANA, OEFA, SENAMHI, Defensoría, CENEPRED; casi todos están en `sinia.minam.gob.pe`). Trae datos medidos **y fotos reales del lugar**: `pdfimages -png informe.pdf` las saca. Sirve cuando Wikimedia bloquea y es mejor que cualquier foto genérica.
+- **Cada diapositiva responde una pregunta que dejó la anterior** (¿qué tiene? → ¿de dónde viene? → ¿qué no se ve? → ¿para qué sirvió?). Si la 1 pregunta por un río, la 2 usa los datos de **ese** río, no del vecino que da un número más grande.
+
+**Paso 3 – Componer distinto cada vez.** Elegir la distribución según la idea: proceso → el mismo objeto en cada paso; comparación → dos imágenes iguales en tamaño y encuadre; norma → la lectura real puesta sobre el rango permitido; lugar → mapa; cantidad → gráfico con el dato clave en verde.
+
+**Paso 4 – Escribir corto y exacto.**
+- Título de 3 a 8 palabras. Pie de imagen: una palabra o frase de una línea.
+- Verbo según el estado real: *se propone, se probará, se midió*. Nunca dar por hecho lo que aún no pasó.
+- Lo ajeno se dice en el texto grande («en otro estudio»), no solo en el crédito.
+- Foto que no es del lugar: «foto referencial».
+- **El matiz va en la pantalla, no solo en las notas.** Si la frase corta puede leerse como acusación o como disculpa (p. ej., mina frente a origen natural), se cambia la frase. «Antes de la mina» no es lo mismo que «aguas arriba de la mina».
+- Un monto o un logro se escribe con su alcance: inicial, estimado, en qué año y para qué. No insinuar que medir lo causó si ninguna fuente lo dice.
+- Todo límite dice para qué uso es (riego, beber) y de qué norma sale.
+- Nada de «[por completar]» en una diapositiva: si falta un dato, se quita y se avisa en el chat.
+
+**Paso 5 – Revisar el PNG como si fuera de otro.** Lista de 10 segundos por diapositiva:
+- ¿algún texto choca, llega al borde o deja una palabra sola en la última línea?
+- ¿las líneas y recuadros caen justo sobre lo que señalan?
+- ¿los textos hermanos empiezan a la misma distancia de su imagen?
+- ¿las fotos a sangre tocan de verdad la franja y el borde, sin rendijas?
+- ¿un color distinto significa algo? Si no, usar el mismo. Un color tiene **un solo significado en todo el deck** (verde = cumple).
+- ¿una foto junto a una cifra hace creer algo que no es (que esa gente o ese río son los del dato)? Decir en el pie qué es la foto, o cambiarla.
+- ¿la foto contradice el título? «No se ve» no va junto a un río amarillo.
+- ¿hay texto blanco sobre foto oscurecida? Sacarlo a una zona limpia.
+- ¿las cifras suman, y los porcentajes dicen contra qué se comparan?
+
+**Paso 6 – Medir si mejoro.** Apuntar en `proceso-equipo-revisor.md` la nota de la **primera** versión de cada deck. Esa es la que dice si la receta sirve; la nota final solo dice que se corrigió.
+
 ## 0. Antes de diseñar
 0. Mirar la galería `referencias-de-estilo/buenas/` (solo diapositivas que pasaron la ficha) para elegir patrones.
 1. Leer el pedido corto y completar con `proceso-pedido-corto.md` (UNAM, Ilo, APA, etc.).

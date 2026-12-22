@@ -28,3 +28,11 @@
 
 ## Truco que mejor funcionó
 Contar un proceso con **el mismo objeto en todos los pasos** (foto → separado → alturas), con el mismo encuadre y pegados de borde a borde. Se entiende sin leer.
+
+## Marcador: nota de la PRIMERA versión (sbx, 2026-12-22: «es para que mejores como haces diapos»)
+El objetivo no es arreglar un deck, sino que la primera versión salga cada vez mejor. Promedio por diapositiva de los 3 revisores.
+
+| Fecha | Deck | Primera versión | Final | Lo que más bajó la nota |
+| --- | --- | --- | --- | --- |
+| 2026-12-22 | Residuos (3 diap.) | 6,2 | 9,9 | La imagen no mostraba lo que decía el texto |
+| 2026-12-22 | Monitoreo del agua v3 (5 diap.) | 7,4 | 9,1 (4 rondas, sin GRAVES ni MEDIOS pendientes) | Una frase parecía disculpar a la mina; el paso «Actuar» no mostraba ninguna acción; una tabla no se leía |

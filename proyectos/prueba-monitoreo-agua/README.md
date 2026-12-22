@@ -2,7 +2,8 @@
 
 - Pedido (sbx, 2026-12-12): «diapositivas para probar, tema: porque el monitoreo de agua es bueno, 5 diapositivas nada más».
 - Estilo: temático UNAM (agua), franja UNAM en todas, Poppins, poco texto + íconos/esquemas.
-- Estado: **v1 RECHAZADA** (2026-12-12, «parece IA»: cajas redondeadas, círculos con íconos, sin fotos). **v2 lista** (`entregables/Monitoreo_agua_5_diapositivas_v2.pptx` y `.pdf`; generador `notas/generador_pptx_v2.py`): una foto real por parámetro, tabla ECA APA, foto grande de agua contaminada + gráfico OMS/UNICEF, ciclo con 4 fotos. Fotos reales de Wikimedia con créditos en `material-de-apoyo/fotos-wikimedia/CREDITOS.md`.
+- Estado: **v3 lista** (2026-12-22): `entregables/Monitoreo_agua_5_diapositivas_v3.pptx` y `.pdf`; generador `notas/generador_agua_v3.py salida.pptx`. Cuenta un solo caso real, el río Coralaque amarillo (abril de 2026), con fotos y datos de la ANA (`material-de-apoyo/caso-coralaque/CREDITOS.md`). Sin nombres. Equipo revisor: 7,4 en la primera versión y 9,1 en la final.
+- Estado anterior: **v1 RECHAZADA** (2026-12-12, «parece IA»: cajas redondeadas, círculos con íconos, sin fotos). **v2 lista** (`entregables/Monitoreo_agua_5_diapositivas_v2.pptx` y `.pdf`; generador `notas/generador_pptx_v2.py`): una foto real por parámetro, tabla ECA APA, foto grande de agua contaminada + gráfico OMS/UNICEF, ciclo con 4 fotos. Fotos reales de Wikimedia con créditos en `material-de-apoyo/fotos-wikimedia/CREDITOS.md`.
 - Estado v1: **Faltan fotos reales** (Wikimedia respondió 429 desde el contenedor). Curso, docente e integrantes: [por completar].
 
 | Archivo | Qué es |

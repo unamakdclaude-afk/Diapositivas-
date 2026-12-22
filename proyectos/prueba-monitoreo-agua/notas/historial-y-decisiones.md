@@ -43,3 +43,24 @@ foto grande de agua contaminada + gráfico de una fuente, ciclo Muestreo/Anális
 - Canva sí sube las miniaturas de 1280 px (`upload-asset-from-url`), pero ese diseño no deja ver miniaturas («not allowed to export»), por eso se armó en PPTX local.
 - v2 entregada: portada con foto del río Manu; 5 fotos de parámetros; tabla ECA APA; foto de río con basura + gráfico JMP; 4 fotos del ciclo.
 - Pendiente: [SIN VERIFICAR] coliformes termotolerantes E2 = 2 000; foto de temperatura es débil (termómetro pequeño): cambiar si aparece una mejor.
+
+## v3 (2026-12-22) – prueba del método con el equipo revisor
+Pedido de sbx: «es para que mejores como haces diapos». Se rehízo desde cero con la receta nueva para medir la nota de la primera versión.
+
+### Historia: un solo caso
+1. El Coralaque bajó amarillo (30/04/2026). 2. Qué tiene: pH 3,37 y hierro 36,75 mg/L (7 veces el ECA 3-D1). 3. De dónde viene: hierro 401 → 197 → 37 → 5,3 → 5,7 → 9,2 mg/L río abajo.
+4. Lo que no se ve: arsénico sobre el límite en el agua para beber de 17 de 71 centros poblados. 5. Muestrear, analizar, comparar, actuar.
+
+### Fuentes verificadas
+- ANA (2026), Informe Técnico N.° 0071-2026-ANA-AAA.CO-ALA.TAT: Tabla 10 (pp. 27-30), fotos (pp. 16-26), conclusión sobre el hierro y el color (p. 38).
+- ANA (2024), XIV monitoreo de la cuenca Tambo: Tabla 28 (p. 83). Aguas arriba de la mina, 2023: pH 3,15 y hierro 284 mg/L.
+- CENEPRED (2025): 17 de 71 centros poblados «de los distritos de la cuenca» (usar solo el conteo: su 25,35 % está mal, es 23,9 %). También cita la evaluación de causalidad de la OEFA (2020). https://sigrid.cenepred.gob.pe/sigridv3/documento/19662/descargar
+- Defensoría del Pueblo (2025), Informe Defensorial n.° 235: S/ 31 millones iniciales (p. 17); el cierre pasaría los S/ 1 000 millones, estimación preliminar (p. 16).
+- D.S. 031-2010-SA, anexo III (p. 40): arsénico 0,010 mg/L para agua de consumo. https://sinia.minam.gob.pe/sites/default/files/sial-sialtrujillo/archivos/public/docs/1143.pdf
+- Zheng y Flanagan (2017), https://doi.org/10.1289/EHP629: el arsénico es invisible, sin olor ni sabor.
+
+### Decisiones
+- Ni acusar ni disculpar a la mina: el máximo está aguas abajo, pero el agua ya era ácida aguas arriba. Las dos cosas van en pantalla.
+- Coliformes: no van, porque ese monitoreo no los midió.
+- Ninguna fuente dice que el monitoreo por sí solo trajera el presupuesto: no afirmarlo.
+- Sin resolver: no hay foto libre de obras de remediación; el vaso de la 4 está algo desenfocado (única toma); no se conoce la fecha de muestreo de los 17 de 71 ni la causa de la subida a 9,2 en Cocachacra.
