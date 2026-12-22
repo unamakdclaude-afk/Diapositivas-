@@ -1,0 +1,641 @@
+{
+ "actualizado": 1797940800000,
+ "parte": "Deck completo (1–16) de Turbina eólica de Arquímedes, 5 integrantes (reparto propuesto): Parte I Belinda Chalco (diap. 1–3, problema y potencia del viento), Parte II Maycol Caxi (4–5, rotores y antecedentes), Parte III Daniel Pinto (6–8, construcción y circuito en serie), Parte IV Yordan Ccama (9–11, resultados y análisis), Parte V Nayely Perez (12–14, cálculo eléctrico, mejoras y conclusiones); cierre 15–16 (video y referencias). Informe propio: sin balotario ni créditos en el deck.",
+ "pasos": [
+  {
+   "titulo": "1. El problema y los objetivos",
+   "pregunta": "¿Pueden dos motores DC reciclados en serie, movidos por una turbina de Arquímedes artesanal, encender los LED de una maqueta?",
+   "resumen": "Los motores DC reciclados son baratos pero dan poca tensión cuando giran despacio. Prototipo: rotor de 3 semicírculos de 18 cm de radio, material mayormente reciclado, 2 motores DC de juguete de 1,5 V en serie; meta: 3 V de un LED blanco. Objetivo general: diseñar, construir y evaluar eléctricamente el prototipo. Específicos: construir; medir la tensión en serie; calcular la potencia del viento y lo que piden los LED; identificar limitaciones y mejoras. Estudio exploratorio y demostrativo: no se midió corriente, viento ni RPM.",
+   "fuentes": [
+    {
+     "cita": "Chalco Cahuaya, B. K., Caxi Arcata, M. S., Pinto Sotomayor, D. P., Ccama Choquegonza, Y. E., y Perez Quispe, N. M. (2026). Informe final: Diseño, construcción y evaluación eléctrica de un prototipo de turbina eólica de Arquímedes a escala [Informe de curso, Energías Renovables y Eficiencia Energética]. Universidad Nacional de Moquegua.",
+     "url": "",
+     "verificado": true
+    },
+    {
+     "cita": "Ministerio del Ambiente del Perú. (2023). Guía de valorización de residuos sólidos y economía circular. [citado en el informe; no se reabrió] [SIN VERIFICAR: falta URL]",
+     "url": "",
+     "verificado": false
+    }
+   ]
+  },
+  {
+   "titulo": "2. Cuánta energía trae el viento",
+   "pregunta": "¿Cómo se calcula la potencia del viento y cuánto puede aprovechar un rotor?",
+   "resumen": "P = ½·ρ·A·v³ con ρ = 1,2 kg/m³ y A = π·0,18² = 0,1018 m² [SUPUESTO: radio efectivo = radio de corte]. Escenarios [SUPUESTO, viento no medido]: 3, 4, 5 y 6 m/s → 1,65; 3,91; 7,63 y 13,19 W. Duplicar v multiplica P por unas 8. Cp = P rotor / P viento; límite de Betz 16/27 ≈ 0,593. A 5 m/s: máx. Betz 4,53 W; con Cp = 0,25, 1,91 W (potencia mecánica, no eléctrica).",
+   "fuentes": [
+    {
+     "cita": "Chalco Cahuaya, B. K., Caxi Arcata, M. S., Pinto Sotomayor, D. P., Ccama Choquegonza, Y. E., y Perez Quispe, N. M. (2026). Informe final: Diseño, construcción y evaluación eléctrica de un prototipo de turbina eólica de Arquímedes a escala [Informe de curso, Energías Renovables y Eficiencia Energética]. Universidad Nacional de Moquegua.",
+     "url": "",
+     "verificado": true
+    },
+    {
+     "cita": "Manwell, J. F., McGowan, J. G., & Rogers, A. L. (2009). Wind energy explained: Theory, design and application (2nd ed.). John Wiley & Sons. [citado en el informe; no se reabrió]",
+     "url": "",
+     "verificado": false
+    }
+   ]
+  },
+  {
+   "titulo": "3. Tipos de rotor y turbina de Arquímedes",
+   "pregunta": "¿En qué se diferencia la turbina de Arquímedes de otros rotores y qué Cp reportan los estudios?",
+   "resumen": "Tabla 1: tripala (horizontal, alto rendimiento y RPM), multipala (par alto, giro lento), Savonius (vertical, arrastre, robusto y poco eficiente), Darrieus (vertical, sustentación, arranque difícil), Arquímedes (horizontal, 3 álabes en espiral, velocidades de punta moderadas). Antecedentes: Kim et al. (2014) Cp ≈ 0,25 con λ ≈ 2,5; Ghonim et al. (2022) más diámetro y longitud mejoran el Cp; Kamal et al. (2023) a 10 m/s: 0,243 / 0,286 / 0,305. Son modelos de laboratorio: no se atribuyen al prototipo.",
+   "fuentes": [
+    {
+     "cita": "Chalco Cahuaya, B. K., Caxi Arcata, M. S., Pinto Sotomayor, D. P., Ccama Choquegonza, Y. E., y Perez Quispe, N. M. (2026). Informe final: Diseño, construcción y evaluación eléctrica de un prototipo de turbina eólica de Arquímedes a escala [Informe de curso, Energías Renovables y Eficiencia Energética]. Universidad Nacional de Moquegua.",
+     "url": "",
+     "verificado": true
+    },
+    {
+     "cita": "Kim, K. C., Ji, H. S., Kim, Y. K., Lu, Q., Baek, J. H., & Mieremet, R. (2014). Experimental and numerical study of the aerodynamic characteristics of an Archimedes spiral wind turbine blade. Energies, 7(12), 7893–7914. [citado en el informe; no se reabrió]",
+     "url": "https://doi.org/10.3390/en7127893",
+     "verificado": false
+    },
+    {
+     "cita": "Ghonim, T. A., Farag, M. S., Hegazy, A., & Maher, A. (2022). Experimental study on the performance of spiral wind turbine. ERJ. Engineering Research Journal, 45(3), 281–287. [citado en el informe; no se reabrió]",
+     "url": "https://doi.org/10.21608/erjm.2022.132106.1162",
+     "verificado": false
+    },
+    {
+     "cita": "Kamal, A. M., Nawar, M. A. A., Attai, Y. A., & Mohamed, M. H. (2023). Archimedes spiral wind turbine performance study using different aerofoiled blade profiles: Experimental and numerical analyses. Energy, 262. [citado en el informe; no se reabrió] [SIN VERIFICAR: falta número de artículo y DOI]",
+     "url": "",
+     "verificado": false
+    },
+    {
+     "cita": "Manwell, J. F., McGowan, J. G., & Rogers, A. L. (2009). Wind energy explained: Theory, design and application (2nd ed.). John Wiley & Sons. [citado en el informe; no se reabrió]",
+     "url": "",
+     "verificado": false
+    }
+   ]
+  },
+  {
+   "titulo": "4. Construcción y circuito en serie",
+   "pregunta": "¿Cómo se construyó el prototipo y por qué se conectaron los motores en serie?",
+   "resumen": "Rotor: 3 semicírculos de cartulina/cartón (R = 18 cm) sobre un eje de 3 brochetas gruesas; aspas fijadas con brochetas delgadas, súper glue y silicona. Acople: mina de lapicero en cada extremo. Soporte: tubos de cartón y papel enrollado. Un motor en cada extremo. Selección a mano: grande < 0,3 V, mediano 0,4–0,6 V, pequeño 0,8–1,2 V (elegido). Motor DC como generador: tensión ≈ proporcional al giro (Faraday). Serie: tensiones se suman y la corriente es la misma, si la polaridad coincide.",
+   "fuentes": [
+    {
+     "cita": "Chalco Cahuaya, B. K., Caxi Arcata, M. S., Pinto Sotomayor, D. P., Ccama Choquegonza, Y. E., y Perez Quispe, N. M. (2026). Informe final: Diseño, construcción y evaluación eléctrica de un prototipo de turbina eólica de Arquímedes a escala [Informe de curso, Energías Renovables y Eficiencia Energética]. Universidad Nacional de Moquegua.",
+     "url": "",
+     "verificado": true
+    },
+    {
+     "cita": "Boylestad, R. L. (2011). Introducción al análisis de circuitos (12.ª ed.). Pearson Educación. [citado en el informe; no se reabrió]",
+     "url": "",
+     "verificado": false
+    }
+   ]
+  },
+  {
+   "titulo": "5. Resultado y brecha de tensión",
+   "pregunta": "¿Qué se midió y por qué es tan distinto de lo esperado?",
+   "resumen": "Una medición: 0,4 V DC en serie (13 % de 3,0 V; déficit 2,6 V; factor 7,5); 0,2 V por motor si aportan igual. Esperado con la prueba manual: 1,6–2,4 V → 4 a 6 veces menos. Causas por verificar: poco giro, fricción o desalineación, acople que patina, polaridad opuesta. Las hélices anteriores daban menos tensión según el equipo (sin valor). Comparación orientativa: condiciones distintas.",
+   "fuentes": [
+    {
+     "cita": "Chalco Cahuaya, B. K., Caxi Arcata, M. S., Pinto Sotomayor, D. P., Ccama Choquegonza, Y. E., y Perez Quispe, N. M. (2026). Informe final: Diseño, construcción y evaluación eléctrica de un prototipo de turbina eólica de Arquímedes a escala [Informe de curso, Energías Renovables y Eficiencia Energética]. Universidad Nacional de Moquegua.",
+     "url": "",
+     "verificado": true
+    }
+   ]
+  },
+  {
+   "titulo": "6. Cálculos eléctricos, mejoras y conclusiones",
+   "pregunta": "¿Dónde se pierde la energía y cómo se cerraría la brecha?",
+   "resumen": "LED 3,0 V × 20 mA = 60 mW. Con r = 5 Ω por motor [SUPUESTO], P máx = 0,4²/(4·10) = 4 mW (≈ 15 veces menos que un LED); η ilustrativa ≈ 0,05 % frente a 7,63 W. A 3 m/s el viento trae 1,65 W (≈ 27 LED): la energía existe, falla la conversión. Cables: 0,0034 V. R limitadora con 3,6 V: 30 Ω. Mejora en 4 etapas (polaridad → eje y acople → multiplicador ≥ 7,5:1 → medir con repeticiones) y protocolo con R = 10 Ω: r = R(V₀/V_L − 1), I = V_L/R, P = V_L²/R. Conclusión: con la configuración actual no se encienden los LED.",
+   "fuentes": [
+    {
+     "cita": "Chalco Cahuaya, B. K., Caxi Arcata, M. S., Pinto Sotomayor, D. P., Ccama Choquegonza, Y. E., y Perez Quispe, N. M. (2026). Informe final: Diseño, construcción y evaluación eléctrica de un prototipo de turbina eólica de Arquímedes a escala [Informe de curso, Energías Renovables y Eficiencia Energética]. Universidad Nacional de Moquegua.",
+     "url": "",
+     "verificado": true
+    },
+    {
+     "cita": "Boylestad, R. L. (2011). Introducción al análisis de circuitos (12.ª ed.). Pearson Educación. [citado en el informe; no se reabrió]",
+     "url": "",
+     "verificado": false
+    }
+   ]
+  }
+ ],
+ "guia": [
+  {
+   "titulo": "La pregunta del proyecto",
+   "explicacion": "Se quiso saber si una turbina de Arquímedes artesanal con dos motores DC de juguete en serie podía dar los 3 V de un LED. Es un estudio exploratorio: se construyó, se midió la tensión una vez y se contrastó con cálculos.",
+   "claves": [
+    "Rotor de 3 semicírculos, R = 18 cm",
+    "2 motores DC de 1,5 V en serie",
+    "Meta: 3,0 V de un LED blanco",
+    "Sin medición de corriente, viento ni RPM"
+   ],
+   "ejemplo": "Es como querer cargar un celular con un dínamo de bicicleta pedaleando muy despacio: el principio funciona, pero la velocidad no alcanza."
+  },
+  {
+   "titulo": "La ley del cubo y el límite de Betz",
+   "explicacion": "La potencia del viento es P = ½·ρ·A·v³: depende del área del rotor y del cubo de la velocidad. Ningún rotor puede extraer más del 59,3 % (límite de Betz).",
+   "claves": [
+    "A = 0,1018 m² [SUPUESTO]",
+    "5 m/s → 7,63 W",
+    "Duplicar v → ×8 (1,65 → 13,19 W)",
+    "Betz: Cp máx = 16/27 ≈ 0,593"
+   ],
+   "ejemplo": "Pasar de una brisa de 3 m/s a un viento de 6 m/s no duplica la energía: la multiplica por unas ocho."
+  },
+  {
+   "titulo": "Rotores y antecedentes",
+   "explicacion": "Los rotores se diferencian por su eje (horizontal o vertical) y por cómo usan el viento (arrastre o sustentación). La turbina de Arquímedes es de eje horizontal con tres álabes en espiral; en laboratorio alcanza Cp de 0,24 a 0,31.",
+   "claves": [
+    "Savonius = arrastre; Darrieus = sustentación",
+    "Kim 2014: Cp ≈ 0,25, λ ≈ 2,5",
+    "Kamal 2023: 0,243 / 0,286 / 0,305 a 10 m/s",
+    "Ghonim 2022: más diámetro y longitud → mejor Cp",
+    "No se atribuyen al prototipo"
+   ],
+   "ejemplo": "Un rotor de cartulina con uniones de silicona no tiene la geometría controlada de un modelo de laboratorio; su Cp será distinto y hay que medirlo."
+  },
+  {
+   "titulo": "El motor DC al revés: generador y serie",
+   "explicacion": "Al hacer girar el eje de un motor DC se induce tensión (Faraday), aproximadamente proporcional a la velocidad de giro. En serie, las tensiones se suman si la polaridad coincide.",
+   "claves": [
+    "«1,5 V» es nominal como motor, no como generador",
+    "Serie: V se suman, I es la misma",
+    "Paralelo: V común, I se suman",
+    "Motores en extremos opuestos → riesgo de polaridad invertida"
+   ],
+   "ejemplo": "A mano, el motor pequeño dio 0,8–1,2 V porque la mano lo hace girar rápido; el viento sobre el rotor lo hizo girar mucho más lento."
+  },
+  {
+   "titulo": "Resultado y brecha",
+   "explicacion": "Se midieron 0,4 V DC: el 13 % de lo que pide un LED. Lo esperado por la prueba manual era 1,6–2,4 V, es decir, se obtuvo entre 4 y 6 veces menos.",
+   "claves": [
+    "0,4 V (una sola medición)",
+    "Déficit 2,6 V; factor 7,5",
+    "Esperado 1,6–2,4 V → 4 a 6 veces menos",
+    "Causas: giro, fricción, acople, polaridad"
+   ],
+   "ejemplo": "Harían falta al menos 8 conjuntos como el actual en serie (16 motores) para llegar a 3 V, y aun así habría que comprobar la corriente."
+  },
+  {
+   "titulo": "La energía existe, falla la conversión",
+   "explicacion": "El viento supuesto de 5 m/s trae 7,63 W; con Cp de referencia quedan 1,91 W mecánicos; la salida eléctrica estimada es 4 mW. Un LED pide 60 mW. La pérdida está en el giro, la mecánica y los motores, no en los cables.",
+   "claves": [
+    "7,63 W → 1,91 W → 4 mW vs 60 mW",
+    "P máx = V²/(4r), r = 10 Ω [SUPUESTO]",
+    "η ≈ 0,05 % ilustrativa",
+    "Cables: 0,0034 V de caída"
+   ],
+   "ejemplo": "Incluso a 3 m/s el viento trae 1,65 W, unas 27 veces lo que pide un LED: el problema no es la falta de viento."
+  },
+  {
+   "titulo": "Plan de mejora y protocolo",
+   "explicacion": "La mejora va de lo más simple a lo más exigente y se documenta etapa por etapa. El protocolo reemplaza los supuestos por datos reales de viento, RPM, tensión y corriente.",
+   "claves": [
+    "(1) Polaridad y cada motor",
+    "(2) Eje alineado y acople firme",
+    "(3) Multiplicador ≥ 7,5:1 (ideal), exige más torque",
+    "(4) Medir todo con repeticiones",
+    "R = 10 Ω: r = R(V₀/V_L − 1), I = V_L/R, P = V_L²/R"
+   ],
+   "ejemplo": "Si sin carga se miden V₀ = 0,4 V y con 10 Ω cae la tensión, la diferencia permite calcular la resistencia interna real en vez de suponer 5 Ω por motor."
+  }
+ ],
+ "glosario": [
+  {
+   "t": "Microgeneración eólica",
+   "d": "Producir electricidad a pequeña escala con el viento: energía cinética → mecánica (giro) → eléctrica."
+  },
+  {
+   "t": "Turbina de Arquímedes",
+   "d": "Rotor en espiral de eje horizontal formado por tres álabes; opera a velocidades de punta moderadas. El nuestro: 3 semicírculos de cartulina/cartón de 18 cm de radio."
+  },
+  {
+   "t": "Rotor / álabe",
+   "d": "Rotor: la parte que gira con el viento. Álabe (aspa): cada una de sus palas."
+  },
+  {
+   "t": "Eje horizontal / vertical",
+   "d": "Dirección del eje de giro. Horizontal: tripala, multipala, Arquímedes. Vertical: Savonius, Darrieus."
+  },
+  {
+   "t": "Tripala",
+   "d": "Rotor horizontal de 3 palas: alto rendimiento y altas RPM; necesita orientarse y perfiles precisos."
+  },
+  {
+   "t": "Multipala",
+   "d": "Rotor horizontal de muchas palas: alto par de arranque y giro lento."
+  },
+  {
+   "t": "Savonius",
+   "d": "Rotor vertical que funciona por arrastre: robusto y de baja eficiencia."
+  },
+  {
+   "t": "Darrieus",
+   "d": "Rotor vertical que funciona por sustentación: arranca con dificultad."
+  },
+  {
+   "t": "Área de barrido (A)",
+   "d": "Círculo que «barre» el rotor: A = π·R². El nuestro: π·0,18² = 0,1018 m² [SUPUESTO: radio efectivo = radio de corte]."
+  },
+  {
+   "t": "Densidad del aire (ρ)",
+   "d": "Masa de aire por m³; se usó 1,2 kg/m³ (aire a nivel del mar)."
+  },
+  {
+   "t": "Potencia del viento",
+   "d": "P = ½·ρ·A·v³: energía por segundo que trae el viento al pasar por A. Depende del cubo de la velocidad."
+  },
+  {
+   "t": "Ley del cubo",
+   "d": "Si v se duplica, P se multiplica por 2³ = 8 (de 3 a 6 m/s: 1,65 W → 13,19 W)."
+  },
+  {
+   "t": "Coeficiente de potencia (Cp)",
+   "d": "Fracción de la potencia del viento que el rotor convierte en potencia mecánica: Cp = P rotor / P viento."
+  },
+  {
+   "t": "Límite de Betz",
+   "d": "Máximo teórico de Cp: 16/27 ≈ 0,593 (59,3 %) (Manwell et al., 2009). Ningún rotor lo supera."
+  },
+  {
+   "t": "Relación de velocidad de punta (λ)",
+   "d": "λ = ω·R / v: cuántas veces más rápido va la punta del álabe que el viento. Referencia de Kim et al. (2014): λ ≈ 2,5."
+  },
+  {
+   "t": "Velocidad angular (ω) y RPM",
+   "d": "ω en rad/s; RPM = vueltas por minuto. Referencia: 69,4 rad/s ≈ 663 RPM (con λ = 2,5 y v = 5 m/s) [SUPUESTO]."
+  },
+  {
+   "t": "Torque (τ)",
+   "d": "«Fuerza de giro»: τ = P / ω. Referencia: 0,0275 N·m [SUPUESTO]."
+  },
+  {
+   "t": "Motor DC como generador",
+   "d": "Si se hace girar su eje, las bobinas se mueven en el campo del imán e inducen tensión (ley de Faraday). En vacío, la tensión es aproximadamente proporcional a la velocidad de giro."
+  },
+  {
+   "t": "Ley de Faraday",
+   "d": "Un conductor que se mueve respecto de un campo magnético genera una tensión inducida."
+  },
+  {
+   "t": "«Motor de 1,5 V»",
+   "d": "Es la tensión nominal para usarlo como motor; como generador no entrega necesariamente 1,5 V: depende de cuán rápido gire."
+  },
+  {
+   "t": "Circuito en serie",
+   "d": "Elementos uno detrás de otro: las tensiones se suman y circula la misma corriente (Boylestad, 2011)."
+  },
+  {
+   "t": "Circuito en paralelo",
+   "d": "Elementos lado a lado: la tensión es común y las corrientes se suman."
+  },
+  {
+   "t": "Polaridad",
+   "d": "Qué borne es + y cuál −. Si los motores en serie quedan con polaridad opuesta, sus tensiones se restan en vez de sumarse."
+  },
+  {
+   "t": "Multímetro en modo DC",
+   "d": "Instrumento para medir tensión continua (también corriente y resistencia). Con él se midieron los 0,4 V."
+  },
+  {
+   "t": "Tensión en vacío (V₀)",
+   "d": "Tensión medida sin carga conectada."
+  },
+  {
+   "t": "Tensión con carga (V_L)",
+   "d": "Tensión medida con una resistencia conectada (en el protocolo, R = 10 Ω)."
+  },
+  {
+   "t": "Resistencia interna (r)",
+   "d": "Resistencia propia del generador; «se come» parte de la tensión cuando circula corriente. Se supuso 5 Ω por motor (10 Ω en serie) [SUPUESTO]."
+  },
+  {
+   "t": "Potencia máxima entregable",
+   "d": "P máx = V² / (4·r): lo más que puede dar un generador a una carga (cuando la carga vale lo mismo que r). Con 0,4 V y r = 10 Ω: 4 mW [SUPUESTO]."
+  },
+  {
+   "t": "Ley de Ohm y potencia",
+   "d": "V = I·R; P = V·I; E = P·t."
+  },
+  {
+   "t": "LED",
+   "d": "Diodo emisor de luz. LED blanco típico: 3,0 V y 20 mA → 60 mW. Por debajo de su tensión no enciende."
+  },
+  {
+   "t": "Resistencia limitadora",
+   "d": "Resistencia en serie con el LED que limita la corriente: R = (V fuente − V LED) / I. Con 3,6 V: 30 Ω (disipa 0,012 W)."
+  },
+  {
+   "t": "Caída de tensión en cables",
+   "d": "ΔV = I·R cable. 2 m de cable AWG 24 (≈ 0,17 Ω) a 20 mA: 0,0034 V, despreciable."
+  },
+  {
+   "t": "AWG 24",
+   "d": "Calibre de cable delgado (American Wire Gauge); a mayor número, más delgado."
+  },
+  {
+   "t": "Acople",
+   "d": "Unión entre el eje del rotor y el eje del motor; aquí, una mina de lapicero. Si patina, se pierde giro."
+  },
+  {
+   "t": "Multiplicador de velocidad",
+   "d": "Poleas o engranajes que hacen girar el motor más rápido que el rotor; exige más torque al rotor. Mínimo ideal: 7,5:1."
+  },
+  {
+   "t": "Elevador DC-DC",
+   "d": "Circuito que sube la tensión continua si la entrada supera su mínimo de arranque; no aumenta la potencia."
+  },
+  {
+   "t": "Inversor",
+   "d": "Convierte corriente continua en alterna. No se usa: las cargas (LED) son de continua y la tensión es muy baja."
+  },
+  {
+   "t": "Eficiencia global (η)",
+   "d": "P eléctrica / P viento. Ilustrativa: 0,004 / 7,63 ≈ 0,05 % [SUPUESTO: v = 5 m/s y r = 10 Ω]."
+  },
+  {
+   "t": "Anemómetro / soplador",
+   "d": "Anemómetro: mide la velocidad del viento. Soplador: fuente de aire controlada que propone el protocolo (medir a 3 distancias)."
+  },
+  {
+   "t": "Economía circular / valorización",
+   "d": "Mantener los materiales en uso el mayor tiempo posible; reutilizar cartón, papel y motores de juguete (MINAM, 2023)."
+  }
+ ],
+ "exposicion": [
+  {
+   "n": 1,
+   "titulo": "Portada – Turbina eólica de Arquímedes – Belinda Chalco",
+   "decir": "«Buenos días, profesora. Somos el grupo de Energías Renovables y Eficiencia Energética y les presentamos nuestro proyecto: el diseño, la construcción y la evaluación eléctrica de una turbina eólica de Arquímedes a escala, hecha con material reciclado. Somos cinco y cada uno expondrá una parte: el problema y la energía del viento; los tipos de rotor; la construcción; los resultados; y los cálculos y mejoras.»",
+   "tiempo": "30 s",
+   "recortar": "no leer los nombres; la docente los ve."
+  },
+  {
+   "n": 2,
+   "titulo": "El problema: ¿dos motores DC reciclados pueden encender los LED de la maqueta? – Belinda Chalco",
+   "decir": "«Los motores DC reciclados son baratos y fáciles de conseguir, pero entregan poca tensión cuando giran despacio. Nuestra pregunta fue: ¿una turbina de Arquímedes artesanal, con un rotor de 18 cm de radio y dos motores en serie, puede dar la tensión mínima que necesita un LED? Esperábamos que las tensiones de los dos motores se sumaran y se acercaran a los 3 V del LED. Objetivo general: diseñar, construir y evaluar eléctricamente el prototipo con materiales reciclados. Específicos: (1) construir rotor, soporte y acople a los dos motores; (2) medir la tensión en serie; (3) calcular la potencia del viento y lo que piden los LED; y (4) identificar limitaciones y proponer mejoras. Es un estudio exploratorio y demostrativo: no medimos corriente, viento ni RPM.»",
+   "tiempo": "1 min 10 s",
+   "recortar": "decir solo el objetivo general y «no medimos corriente, viento ni RPM»."
+  },
+  {
+   "n": 3,
+   "titulo": "Potencia del viento P = ½ρAv³ – Belinda Chalco",
+   "decir": "Señalar la curva de 3 a 6 m/s. «La potencia que trae el viento depende del cubo de su velocidad: P = ½·ρ·A·v³. Con aire a nivel del mar, ρ = 1,2 kg/m³, y el área de nuestro rotor, A = π·0,18² = 0,1018 m², suponiendo que el radio efectivo es el de corte. A 3 m/s pasan 1,65 W; a 4, 3,91 W; a 5, 7,63 W; a 6, 13,19 W. Si la velocidad se duplica, de 3 a 6, la potencia sube unas ocho veces. Pero ningún rotor puede tomarla toda: el máximo teórico es el límite de Betz, 16/27, o sea 59,3 %. Ojo: no medimos el viento; estas velocidades son escenarios.»",
+   "tiempo": "1 min 10 s",
+   "recortar": "decir solo 5 m/s → 7,63 W, «duplicar = ×8» y Betz 59,3 %."
+  },
+  {
+   "n": 4,
+   "titulo": "Comparación de rotores (Tabla 1) – Maycol Caxi",
+   "decir": "Recorrer la tabla de arriba abajo. «Hay rotores de eje horizontal y vertical. El tripala, horizontal, tiene alto rendimiento y altas RPM, pero necesita orientarse y perfiles precisos. El multipala, horizontal, da mucho par de arranque pero gira lento. El Savonius, vertical, funciona por arrastre: es robusto pero poco eficiente. El Darrieus, vertical, funciona por sustentación, pero arranca con dificultad. Y la turbina de Arquímedes: eje horizontal, tres álabes en espiral, opera a velocidades de punta moderadas. En nuestro prototipo el eje está fijo en el soporte, así que hay que ponerla de frente al flujo de aire.»",
+   "tiempo": "1 min 15 s",
+   "recortar": "decir solo tripala, Savonius y Arquímedes."
+  },
+  {
+   "n": 5,
+   "titulo": "Antecedentes: Cp de Kim (2014) y Kamal (2023) frente a Betz – Maycol Caxi",
+   "decir": "Señalar las barras frente a la línea de Betz. «¿Cuánto aprovecha una turbina de Arquímedes bien hecha? Kim y colaboradores (2014) estudiaron una turbina espiral para uso urbano y reportaron un Cp cercano a 0,25, con una relación de velocidad de punta de unos 2,5. Kamal y colaboradores (2023) compararon perfiles de álabe a 10 m/s: 0,243 el convencional, 0,286 el modificado y 0,305 el de perfil aerodinámico. Y Ghonim y colaboradores (2022) vieron que aumentar el diámetro y la longitud del rotor mejora el Cp. Todos quedan por debajo del 0,593 de Betz. Importante: son modelos de laboratorio, con geometrías controladas; no son lo que esperamos de un prototipo de cartulina.»",
+   "tiempo": "1 min 15 s",
+   "recortar": "omitir Ghonim; decir «entre 0,24 y 0,31, lejos de 0,593»."
+  },
+  {
+   "n": 6,
+   "titulo": "Construcción en 4 pasos – Daniel Pinto",
+   "decir": "Seguir las fotos en orden. «Usamos material casi todo reciclado o doméstico. Paso 1, rotor: cortamos tres semicírculos de cartulina o cartón de 18 cm de radio y los unimos con cinta alrededor de un eje de tres brochetas gruesas; las aspas se fijaron con brochetas delgadas, súper glue y silicona caliente. Paso 2, eje y acople: perforamos los extremos del haz de brochetas para meter una mina de lapicero que encaja en el eje de cada motor, y ajustamos el largo con una sierra delgada. Paso 3, soporte: tubos de cartón y papel reciclado enrollado, unidos con cinta y silicona; primero los marcos laterales y luego probamos el encaje del rotor. Paso 4, ensamblaje: un motor en cada extremo del eje, para repartir la carga, y los dos conectados en serie. Para elegir los motores hicimos pruebas a mano: el grande dio menos de 0,3 V, el mediano 0,4 a 0,6 V y el pequeño, 0,8 a 1,2 V; elegimos el pequeño.»",
+   "tiempo": "1 min 10 s",
+   "recortar": "la prueba de los tres motores (decir solo «elegimos el que daba 0,8–1,2 V a mano»)."
+  },
+  {
+   "n": 7,
+   "titulo": "El prototipo armado (partes numeradas sobre la foto) – Daniel Pinto",
+   "decir": "Seguir los números de la diapositiva. «Aquí está armado: el rotor de tres álabes en espiral, el eje de brochetas, el acople de mina de lapicero en cada extremo, los dos motores DC de juguete de 1,5 V, el soporte de tubos de cartón y los cables al multímetro. El objetivo final era alimentar la maqueta urbana con LED. Por seguridad, usamos sierra, súper glue y silicona caliente con ventilación y cuidando las manos, y antes de cada prueba verificamos que el rotor gire libre y que nada esté suelto.»",
+   "tiempo": "50 s",
+   "recortar": "la frase de seguridad."
+  },
+  {
+   "n": 8,
+   "titulo": "Circuito en serie (V total = V1 + V2 si la polaridad coincide) – Daniel Pinto",
+   "decir": "Señalar el esquema y el punto de medición. «Conectamos los motores en serie: en serie las tensiones se suman y circula la misma corriente; en paralelo sería al revés, tensión común y corrientes que se suman. Por eso V total = V1 + V2… pero solo si la polaridad coincide. Como cada motor mira hacia un extremo distinto del eje, uno puede quedar invertido y sus tensiones restarse. Por eso recomendamos medir cada motor por separado. La tensión la medimos con el multímetro en modo DC en los extremos de la serie.»",
+   "tiempo": "50 s",
+   "recortar": "la comparación con el paralelo."
+  },
+  {
+   "n": 9,
+   "titulo": "Resultado: 0,4 V frente a 3,0 V (13 %) – Yordan Ccama",
+   "decir": "Señalar las dos barras. «El resultado: con los dos motores en serie medimos 0,4 V DC. Un LED blanco necesita 3,0 V: llegamos a cerca del 13 %. Faltan 2,6 V; habría que multiplicar la tensión por 7,5. Si los dos motores aportaran igual, serían 0,2 V por motor, pero eso es un supuesto. Con esta configuración la maqueta no se enciende. Y es un solo dato: no registramos corriente, viento ni RPM.»",
+   "tiempo": "45 s",
+   "recortar": "el promedio por motor."
+  },
+  {
+   "n": 10,
+   "titulo": "La brecha: esperábamos 1,6–2,4 V – Yordan Ccama",
+   "decir": "Recorrer de la prueba manual a la medición. «A mano, el motor elegido daba 0,8 a 1,2 V. Dos motores así en serie deberían dar 1,6 a 2,4 V. Medimos 0,4 V: entre 4 y 6 veces menos. Eso sugiere que el rotor, movido por el viento, hace girar los motores mucho más despacio que una mano. Causas probables, todavía por verificar: menor velocidad de giro, fricción o desalineación del eje, acople que patina y polaridad opuesta entre motores. Antes habíamos probado hélices convencionales, que según el equipo daban menos tensión, pero no tenemos el valor ni un viento comparable. Ojo: la prueba manual y la medición no se hicieron en las mismas condiciones; la comparación es orientativa.»",
+   "tiempo": "1 min",
+   "recortar": "la versión con hélices."
+  },
+  {
+   "n": 11,
+   "titulo": "La energía existe, falla la conversión – Yordan Ccama",
+   "decir": "Seguir la cascada de izquierda a derecha. «Si a 5 m/s pasan 7,63 W por el rotor [supuesto], con un Cp de referencia de 0,25 quedarían 1,91 W mecánicos. Pero la salida eléctrica estimada es de apenas 4 mW, suponiendo una resistencia interna de 10 Ω en serie; un LED pide 60 mW: estamos unas 15 veces por debajo. Incluso en el peor escenario, 3 m/s, el viento trae 1,65 W, unas 27 veces lo que pide un LED. La energía existe; lo que falla es la conversión: poco giro, pérdidas mecánicas y motores que no están hechos para generar. La eficiencia global sería de un 0,05 %, pero es ilustrativa: no medimos el viento real.»",
+   "tiempo": "1 min 5 s",
+   "recortar": "decir solo «7,63 W en el viento, 4 mW estimados, 60 mW pide el LED»."
+  },
+  {
+   "n": 12,
+   "titulo": "Cálculo eléctrico: LED, resistencia limitadora y cables – Nayely Perez",
+   "decir": "«Un LED blanco típico pide 3,0 V y 20 mA: P = 3,0 × 0,020 = 60 mW. Cinco LED en paralelo pedirían 100 mA y 0,30 W. Con el conjunto actual harían falta al menos 8 conjuntos en serie, 16 motores, y aun así habría que comprobar la corriente. Si una mejora nos diera 3,6 V, el LED necesitaría una resistencia limitadora de R = (3,6 − 3,0) / 0,020 = 30 Ω, que disipa 0,012 W. ¿Y los cables? Para 1 m de distancia, 2 m de cable AWG 24, unos 0,17 Ω: a 20 mA caen 0,0034 V. Conclusión: el problema está en la generación, no en el cableado.»",
+   "tiempo": "55 s",
+   "recortar": "los 5 LED en paralelo y la potencia de la resistencia."
+  },
+  {
+   "n": 13,
+   "titulo": "Plan de mejora en 4 etapas + protocolo – Nayely Perez",
+   "decir": "Seguir las 4 etapas y luego las fórmulas. «Proponemos cuatro etapas, de lo más simple a lo más exigente: (1) verificar la polaridad y medir cada motor por separado; (2) alinear el eje y reforzar el acople; (3) añadir un multiplicador de velocidad con poleas o engranajes —en condiciones ideales, al menos 7,5 a 1, aunque exige más torque al rotor— y repetir la medición; y (4) registrar viento, RPM, tensión y corriente en cada ensayo, repitiendo para ver la variabilidad. Cada etapa se documenta antes de pasar a la siguiente. El protocolo: a tres distancias del soplador medir velocidad del viento con anemómetro, RPM, tensión en vacío V₀ y tensión con una resistencia de 10 Ω, V_L. Con eso salen datos reales: r = R·(V₀/V_L − 1), I = V_L/R y P = V_L²/R. También se puede probar un motor con más tensión por RPM, un elevador DC-DC —sube la tensión, no la potencia— y álabes más rígidos y equilibrados.»",
+   "tiempo": "1 min 10 s",
+   "recortar": "las mejoras extra (motor, DC-DC, álabes)."
+  },
+  {
+   "n": 14,
+   "titulo": "Conclusiones – Nayely Perez",
+   "decir": "«Uno: construimos una turbina de Arquímedes con material mayormente reciclado y dos motores en serie. Dos: medimos 0,4 V DC, el 13 % de los 3 V de un LED blanco. Tres: con la configuración actual no se pueden encender directamente los LED de la maqueta. Cuatro: la mejora empieza por polaridad, acople y velocidad de giro, y por medir corriente y viento. El prototipo demostró la conversión de viento en electricidad, pero no la iluminación. Y como recomendación ambiental: cuantificar los residuos reutilizados para sustentar el aporte con datos.»",
+   "tiempo": "45 s",
+   "recortar": "nunca la conclusión 3 ni la 4."
+  },
+  {
+   "n": 15,
+   "titulo": "Video «Del viento al LED» – cierre (Nayely Perez)",
+   "decir": "«Un repaso de 30 segundos del camino que sigue la energía en nuestro proyecto.» Darle clic y dejarlo correr sin hablar encima (en el PDF solo se ve la imagen fija: llevar también el .mp4).",
+   "tiempo": "30 s",
+   "recortar": "es lo primero que se quita."
+  },
+  {
+   "n": 16,
+   "titulo": "Referencias – cierre (Nayely Perez)",
+   "decir": "Mostrarlas, no leerlas: «Las fuentes están en APA 7, son las mismas del informe, y lo que es supuesto está marcado como tal.» Luego: «Gracias. Quedamos atentos a sus preguntas.»",
+   "tiempo": "10 s",
+   "recortar": "no se recorta."
+  }
+ ],
+ "preguntas": [
+  {
+   "q": "Balotario 1. Calcule la potencia del viento que atraviesa el rotor del prototipo a 5 m/s y explique qué ocurre si la velocidad se duplica.",
+   "r": "Con A = π·0,18² = 0,1018 m² y ρ = 1,2 kg/m³, P = ½·1,2·0,1018·5³ ≈ 7,63 W; al duplicar la velocidad la potencia se multiplica por 2³ = 8 (de 3 a 6 m/s pasa de 1,65 W a 13,19 W). La potencia depende del cubo de v, por eso pequeños cambios de viento dan grandes cambios de potencia. A 5 m/s, el máximo según Betz (Cp = 0,593) sería 4,53 W y con el Cp de referencia de 0,25, 1,91 W; son potencias mecánicas del rotor, no eléctricas. Supuestos: radio efectivo = radio de corte (0,18 m) y velocidad de viento no medida (escenario)."
+  },
+  {
+   "q": "Balotario 2. ¿Qué es el límite de Betz y por qué no se puede atribuir al prototipo el Cp de los antecedentes?",
+   "r": "Es el máximo teórico de potencia que un rotor puede extraer del viento, Cp = 16/27 ≈ 0,593; los Cp de Kim et al. (≈ 0,25) y Kamal et al. (0,243–0,305) se obtuvieron con geometrías controladas e instrumentos, no con un rotor de cartulina. Cp = P rotor / P viento. Kim et al. (2014) reportaron Cp ≈ 0,25 con λ ≈ 2,5; Kamal et al. (2023), a 10 m/s, 0,243 (convencional), 0,286 (modificado) y 0,305 (perfil aerodinámico); Ghonim et al. (2022) vieron que más diámetro y longitud mejoran el Cp. En el prototipo la cartulina se deforma, las uniones introducen desbalance y los álabes pueden no ser idénticos; sin ensayo (viento, RPM, tensión y corriente) su Cp es desconocido."
+  },
+  {
+   "q": "Balotario 3. ¿Por qué se conectaron los motores en serie y por qué la tensión medida no basta para encender un LED?",
+   "r": "En serie las tensiones se suman (V total = V1 + V2 si la polaridad coincide); aun así se midieron 0,4 V DC, el 13 % de los 3,0 V de un LED blanco, con un déficit de 2,6 V (factor 7,5). En serie circula la misma corriente; en paralelo la tensión es común y se suman las corrientes. Un motor DC como generador da una tensión aproximadamente proporcional a su giro (Faraday), por eso «1,5 V» no está garantizado. Con el conjunto actual harían falta al menos 8 conjuntos en serie (16 motores), comprobando además la corriente. Como los motores miran a extremos opuestos del eje, una polaridad invertida haría que las tensiones se restaran: hay que medir cada motor por separado."
+  },
+  {
+   "q": "Balotario 4. Si la potencia del viento supera la de un LED, ¿dónde se pierde la energía? Justifique con los cálculos del informe.",
+   "r": "Se pierde en la conversión mecánica y eléctrica (poco giro, fricción, acople que patina, motores poco adecuados), no en los cables: a 3 m/s el viento trae 1,65 W (≈ 27 veces los 60 mW de un LED), pero la salida eléctrica estimada es 4 mW y la caída en los cables es solo 0,0034 V. Cadena a 5 m/s: 7,63 W en el viento → 1,91 W con Cp = 0,25 (referencia) → 4 mW eléctricos estimados con P máx = V²/(4r) = 0,4²/(4·10) [r = 5 Ω por motor, SUPUESTO] → eficiencia global ilustrativa ≈ 0,05 %. La prueba manual (0,8–1,2 V por motor) hacía esperar 1,6–2,4 V; se midió 4 a 6 veces menos, lo que indica que el viento hace girar los motores mucho más despacio que una mano. Cables: 2 m de AWG 24 (≈ 0,17 Ω) a 20 mA → ΔV = 0,0034 V."
+  },
+  {
+   "q": "Balotario 5. Proponga el plan de mejora del prototipo y el protocolo para obtener la resistencia interna, la corriente y la potencia reales.",
+   "r": "Cuatro etapas: (1) verificar polaridad y medir cada motor, (2) alinear el eje y reforzar el acople, (3) añadir un multiplicador de velocidad (≥ 7,5:1 ideal) y repetir, (4) registrar viento, RPM, tensión y corriente con repeticiones; protocolo a tres distancias del soplador con R = 10 Ω: r = R·(V₀/V_L − 1), I = V_L/R, P = V_L²/R. Cada etapa se documenta antes de pasar a la siguiente para saber qué cambio produjo qué efecto. Otras acciones: motor de menor tensión de arranque y más tensión por RPM; elevador DC-DC (sube la tensión si supera su mínimo de arranque, pero no aumenta la potencia); reforzar y equilibrar los álabes. El multiplicador exige más torque al rotor. Repetir cada medición al menos tres veces por distancia y anotar en la tabla del Apéndice A (distancia, v, RPM, V₀, V_L, r, I, P)."
+  },
+  {
+   "q": "[Belinda Chalco] ¿Por qué el cubo de la velocidad?",
+   "r": "Porque la energía cinética del aire crece con v² y, además, la cantidad de aire que pasa por segundo crece con v: v² · v = v³. Por eso pequeños cambios de viento dan grandes cambios de potencia."
+  },
+  {
+   "q": "[Belinda Chalco] ¿De dónde sale el 59,3 %?",
+   "r": "Es el límite de Betz, Cp = 16/27 ≈ 0,593: el máximo teórico de potencia que un rotor puede extraer del viento (Manwell et al., 2009)."
+  },
+  {
+   "q": "[Belinda Chalco] ¿El área de 0,1018 m² es medida?",
+   "r": "No: suponemos que el radio efectivo del rotor armado es el radio de corte, 0,18 m [SUPUESTO]. Hay que confirmarlo midiendo el diámetro frontal."
+  },
+  {
+   "q": "[Belinda Chalco] ¿Por qué no usaron inversor?",
+   "r": "Porque los LED son cargas de corriente continua y la tensión generada es muy baja."
+  },
+  {
+   "q": "[Maycol Caxi] ¿Qué diferencia hay entre arrastre y sustentación?",
+   "r": "Por arrastre, el viento empuja la superficie (Savonius); por sustentación, el perfil genera una fuerza como el ala de un avión (Darrieus, tripala). La sustentación suele aprovechar mejor el viento."
+  },
+  {
+   "q": "[Maycol Caxi] ¿Por qué eligieron Arquímedes y no un tripala?",
+   "r": "El informe no justifica la elección con una comparación medida; lo que sí dice es que antes probamos hélices convencionales y, según el equipo, daban menos tensión que la turbina de Arquímedes (sin valor numérico ni viento comparable)."
+  },
+  {
+   "q": "[Maycol Caxi] ¿Su prototipo tiene Cp 0,25?",
+   "r": "No se puede afirmar: no medimos viento ni potencia. La cartulina se deforma, las uniones desbalancean y los álabes pueden no quedar idénticos; atribuirle esos valores sin ensayo no es válido."
+  },
+  {
+   "q": "[Maycol Caxi] ¿Qué es λ?",
+   "r": "La relación de velocidad de punta, λ = ω·R / v. Kim et al. trabajaron con λ ≈ 2,5."
+  },
+  {
+   "q": "[Daniel Pinto] ¿Por qué un motor en cada extremo?",
+   "r": "Para repartir la carga y que todo el esfuerzo no caiga en un solo punto de acople."
+  },
+  {
+   "q": "[Daniel Pinto] ¿Por qué una mina de lapicero como acople?",
+   "r": "Porque encaja en el eje de los motores sin piezas metálicas especiales; su desventaja es que puede patinar, una de las causas probables de la baja tensión."
+  },
+  {
+   "q": "[Daniel Pinto] ¿Cómo genera electricidad un motor?",
+   "r": "Usado al revés, al girar su eje las bobinas se mueven en el campo del imán y se induce tensión (ley de Faraday), aproximadamente proporcional a la velocidad de giro."
+  },
+  {
+   "q": "[Daniel Pinto] ¿Qué tan reciclado es?",
+   "r": "Mayormente: rotor de cartulina y cartón, soporte de tubos y papel, motores de juguetes de descarte. Cinta, pegamentos, brochetas y la mina no son reciclados."
+  },
+  {
+   "q": "[Yordan Ccama] ¿Solo una medición? ¿No es poco?",
+   "r": "Sí, es la principal limitación del estudio: un solo dato, sin repeticiones ni condiciones de viento registradas. Por eso el objetivo de medir quedó parcialmente cumplido."
+  },
+  {
+   "q": "[Yordan Ccama] ¿Cómo saben que es la velocidad de giro y no los cables?",
+   "r": "La caída en 2 m de cable a 20 mA es 0,0034 V, despreciable. Y si la tensión del motor es proporcional al giro, 4 a 6 veces menos tensión apunta a mucho menos giro, más pérdidas en eje y acople. Solo midiendo cada motor por separado se sabrá qué pesa más."
+  },
+  {
+   "q": "[Yordan Ccama] ¿Los 4 mW son medidos?",
+   "r": "No. Salen de la tensión medida (0,4 V) con una resistencia interna supuesta de 5 Ω por motor: P máx = 0,4² / (4·10) = 0,004 W."
+  },
+  {
+   "q": "[Yordan Ccama] ¿La eficiencia del prototipo es 0,05 %?",
+   "r": "Es ilustrativa: compara los 4 mW estimados con los 7,63 W de un viento supuesto de 5 m/s. Sin medir viento, tensión y corriente a la vez no se puede calcular la eficiencia real."
+  },
+  {
+   "q": "[Nayely Perez] Si con el multiplicador llegan a 3 V, ¿ya enciende?",
+   "r": "No necesariamente: 7,5:1 es el mínimo en condiciones ideales (tensión en vacío proporcional al giro). Con carga, la resistencia interna baja la tensión y el multiplicador pide más torque, así que el rotor girará más lento. Hay que medir la corriente."
+  },
+  {
+   "q": "[Nayely Perez] ¿Por qué no ponen un elevador DC-DC y listo?",
+   "r": "Porque solo sube la tensión si la entrada supera su mínimo de arranque, y no aumenta la potencia: con unos 4 mW estimados no alcanza para 60 mW."
+  },
+  {
+   "q": "[Nayely Perez] ¿Para qué sirve medir con 10 Ω?",
+   "r": "Comparando V₀ (sin carga) y V_L (con 10 Ω) se calcula la resistencia interna real, r = R·(V₀/V_L − 1), y con V_L, la corriente y la potencia reales; así reemplazamos los supuestos."
+  },
+  {
+   "q": "[Nayely Perez] ¿Cumplieron los objetivos?",
+   "r": "Construir: cumplido. Medir: parcial (un solo dato). Calcular: cumplido, con supuestos. Identificar limitaciones y mejoras: cumplido (causas por verificar y seis acciones)."
+  },
+  {
+   "q": "¿Cuál fue la pregunta del proyecto?",
+   "r": "Si dos motores DC pequeños, acoplados a un rotor de Arquímedes de 18 cm de radio y conectados en serie, pueden entregar la tensión mínima de un LED (3 V). Respuesta: con la configuración actual, no (0,4 V)."
+  },
+  {
+   "q": "¿Qué midieron exactamente?",
+   "r": "Solo la tensión total en serie con multímetro en modo DC, una vez: 0,4 V. Corriente, velocidad del viento y RPM no se registraron."
+  },
+  {
+   "q": "¿Qué viento había cuando midieron?",
+   "r": "No se registró. Por eso los cálculos usan escenarios de 3 a 6 m/s [SUPUESTO] y el protocolo propone medirlo con anemómetro."
+  },
+  {
+   "q": "Si se duplica el viento, ¿se duplica la tensión?",
+   "r": "No hay datos para decirlo. La potencia del viento sube ×8 al duplicar v; la tensión del motor depende de cuánto gira, y no medimos cómo cambia el giro con el viento."
+  },
+  {
+   "q": "¿Por qué la corriente estimada (20 mA) es igual a la de un LED y aun así no enciende?",
+   "r": "Porque esos 20 mA salen con una carga igual a la resistencia interna: la tensión en la carga sería solo 0,2 V, muy lejos de los 3 V que necesita el LED para conducir."
+  },
+  {
+   "q": "¿Qué pasaría si conectan más motores?",
+   "r": "Con el conjunto actual harían falta al menos 8 conjuntos en serie (16 motores) para llegar a 3 V, en las mismas condiciones, y aun así habría que comprobar la corriente."
+  },
+  {
+   "q": "¿Cuánta energía darían en una hora?",
+   "r": "Como máximo 0,004 Wh (14,4 J), con los supuestos de la estimación."
+  },
+  {
+   "q": "¿Qué aporte ambiental tiene?",
+   "r": "Formativo: relaciona un recurso renovable con mediciones eléctricas y reutiliza cartón, papel y motores de juguete (economía circular). No se cuantificaron residuos evitados ni emisiones, así que no afirmamos un beneficio numérico."
+  },
+  {
+   "q": "¿Cuál es la principal limitación del estudio?",
+   "r": "Un solo dato eléctrico, sin repeticiones; sin corriente, viento ni RPM; pruebas previas y final en condiciones distintas; r, radio efectivo y Cp supuestos."
+  },
+  {
+   "q": "¿Por qué la turbina debe ponerse de frente al aire?",
+   "r": "Porque el eje está fijo sobre el soporte: no se orienta sola."
+  },
+  {
+   "q": "¿Qué harían primero si tuvieran una semana más?",
+   "r": "Medir cada motor por separado y comprobar la polaridad, antes de cualquier otra modificación."
+  },
+  {
+   "q": "¿Cuánto torque necesita el rotor?",
+   "r": "Referencia: τ = P/ω = 1,91 / 69,4 ≈ 0,0275 N·m con λ = 2,5, v = 5 m/s y Cp = 0,25 [SUPUESTO: valores de referencia, no medidos]."
+  },
+  {
+   "q": "Trampa: «El motor dice 1,5 V, ¿por qué no da 1,5 V?»",
+   "r": "Porque 1,5 V es su tensión nominal como motor; como generador, la tensión es proporcional a la velocidad de giro."
+  },
+  {
+   "q": "Trampa: «Entonces el problema son los cables largos.»",
+   "r": "No: 0,0034 V de caída en 2 m de AWG 24 a 20 mA."
+  },
+  {
+   "q": "Trampa: «El prototipo tiene un Cp de 0,25.»",
+   "r": "No: 0,25 es la referencia de Kim et al. (2014) para un diseño de ingeniería; nuestro Cp no se midió."
+  },
+  {
+   "q": "Trampa: «En serie también se suman las corrientes.»",
+   "r": "No: en serie se suman las tensiones y la corriente es la misma; en paralelo, al revés."
+  }
+ ]
+}
