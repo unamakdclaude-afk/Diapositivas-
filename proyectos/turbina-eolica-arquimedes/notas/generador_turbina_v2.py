@@ -188,12 +188,12 @@ notes(s, "Antes probamos hélices convencionales (foto) y daban menos tensión q
 s, t = nueva("lab")
 titulo(s, t, "La energía existe; lo que falla es la conversión", "Cálculos · del viento al LED (v = 5 m/s)", size=30)
 encajar(s, os.path.join(FIG, "escalera_potencias.png"), 0.45, 2.2, 8.6, 4.35, alinear="izq")
-pasos = [("7,63 W", "llegan con el viento"), ("1,91 W", "capta el rotor con Cp = 0,25"), ("≈ 4 mW", "salen como electricidad"), ("60 mW", "necesita un LED")]
+pasos = [("7,63 W", "trae el viento (teórico, 5 m/s)"), ("1,91 W", "podría captar el rotor (Cp = 0,25)"), ("≈ 4 mW", "estimado con los 0,4 V medidos"), ("60 mW", "necesita un LED")]
 for i, (a, b) in enumerate(pasos):
     y = 2.35 + i * 0.95
     text(s, 9.4, y, 3.5, 0.5, a, size=24, bold=True, color=rgb(t["a1"] if i < 3 else t["a2"]))
     text(s, 9.4, y + 0.47, 3.5, 0.4, b, size=14, color=rgb(t["txt"]))
-text(s, 9.4, 6.15, 3.5, 0.5, "Eficiencia global ≈ 0,05 %", size=15, bold=True, color=rgb(t["tit"]))
+text(s, 9.4, 6.15, 3.5, 0.5, "Eficiencia ilustrativa ≈ 0,05 %", size=15, bold=True, color=rgb(t["tit"]))
 cita(s, t, f"{INF}, secciones 6.2–6.5. Supuestos: v = 5 m/s, Cp = 0,25, r = 10 Ω en serie. Figura: elaboración propia.", y=6.68)
 notes(s, "Con 5 m/s llegan 7,63 W; el rotor podría captar 1,91 W; pero a la salida eléctrica estimamos solo 4 mW, unas 15 veces menos de los 60 mW de un LED. Eficiencia ≈ 0,05 %. Incluso a 3 m/s el viento trae 27 veces lo que pide un LED: el problema está en el giro, el acople y los motores, no en el viento.")
 

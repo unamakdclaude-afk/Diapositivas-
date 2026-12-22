@@ -1,0 +1,181 @@
+{
+  "titulo": "Turbina de Arquímedes: del viento al LED, ¿dónde se pierde la energía?",
+  "fondo": "papel",
+  "camara": 1.0,
+  "musica": null,
+  "escenas": [
+    {
+      "tipo": "portada",
+      "dur": 3.5,
+      "titulo": "Del viento al LED",
+      "subtitulo": "¿Dónde se pierde la energía?",
+      "acento": "bosque",
+      "figura": {
+        "tipo": "turbina",
+        "x": 500,
+        "y": 420,
+        "radio": 250,
+        "suelo": 960,
+        "giro": 45,
+        "colores": [
+          "bosque",
+          "salvia",
+          null
+        ],
+        "x_viento": 150,
+        "viento": [
+          [
+            250,
+            760,
+            0
+          ],
+          [
+            470,
+            820,
+            1
+          ],
+          [
+            690,
+            700,
+            2
+          ]
+        ]
+      },
+      "x_titulo": 900
+    },
+    {
+      "tipo": "flujo",
+      "dur": 8.0,
+      "etiqueta": "ESCENARIO 5 m/s",
+      "titulo": "La energía en cada etapa",
+      "color": "bosque",
+      "color_perdida": "roca",
+      "etapas": [
+        {
+          "texto": "Viento",
+          "valor": "7,63 W",
+          "nota": "R = 18 cm · A = 0,1018 m²",
+          "icono": "viento",
+          "magnitud": 7.63
+        },
+        {
+          "texto": "Rotor de Arquímedes",
+          "valor": "1,91 W",
+          "nota": "Cp ≈ 0,25 (referencia)",
+          "icono": "rotor",
+          "magnitud": 1.91
+        },
+        {
+          "texto": "2 motores DC",
+          "valor": "≈ 4 mW",
+          "nota": "Estimado con r = 10 Ω",
+          "icono": "motor",
+          "magnitud": 0.004
+        }
+      ],
+      "perdidas": [
+        {
+          "texto": "No la capta el rotor"
+        },
+        {
+          "texto": "Giro lento y fricción",
+          "dx": 60
+        }
+      ],
+      "sello": {
+        "titulo": "≈ 0,05 %",
+        "texto": "eficiencia global ilustrativa",
+        "x": 1500,
+        "y": 520,
+        "diam": 250
+      },
+      "fuente": "Viento supuesto · Cp: Kim et al. (2014) · Informe final (2026)",
+      "y_fuente": 930,
+      "margen_fuente": 100,
+      "y_banda": 455,
+      "grosor": 200,
+      "y_perdida": 720
+    },
+    {
+      "tipo": "medidor",
+      "dur": 6.5,
+      "etiqueta": "MEDICIÓN",
+      "titulo": "Lo que llega no alcanza",
+      "color": "bosque",
+      "figura": {
+        "icono": "led",
+        "texto": "El LED blanco no enciende"
+      },
+      "medidores": [
+        {
+          "titulo": "Tensión medida",
+          "nota": "2 motores de 1,5 V en serie",
+          "valor": 0.4,
+          "maximo": 3.0,
+          "texto_valor": "0,4 V · 13 %",
+          "texto_max": "LED: 3 V"
+        },
+        {
+          "titulo": "Potencia eléctrica",
+          "nota": "Estimada, no medida",
+          "valor": 4,
+          "maximo": 60,
+          "texto_valor": "≈ 4 mW",
+          "texto_max": "LED: 60 mW"
+        }
+      ],
+      "fuente": "Multímetro · Informe final (2026)"
+    },
+    {
+      "tipo": "proceso",
+      "dur": 7.0,
+      "y_titulo": 90,
+      "etiqueta": "MEJORAS",
+      "titulo": "Cuatro mejoras, en este orden",
+      "color": "bosque",
+      "color_flecha": "salvia",
+      "color_ejemplo": "pizarra",
+      "pasos": [
+        {
+          "texto": "Verificar polaridad",
+          "nota": "Medir cada motor",
+          "icono": "polaridad"
+        },
+        {
+          "texto": "Acople firme",
+          "nota": "Eje alineado",
+          "icono": "acople"
+        },
+        {
+          "texto": "Multiplicador ≥ 7,5:1",
+          "nota": "Poleas o engranajes",
+          "icono": "poleas"
+        },
+        {
+          "texto": "Medir viento y RPM",
+          "nota": "Tensión y corriente",
+          "icono": "multimetro"
+        }
+      ],
+      "ejemplo": {
+        "rotulo": "Meta",
+        "titulo": "0,4 V × 7,5 = 3 V",
+        "detalle": "Tensión mínima de un LED blanco"
+      },
+      "fuente": "Propuestas de mejora · Informe final (2026)",
+      "y_fuente": 930,
+      "margen_fuente": 100,
+      "ancho_util": 1640
+    },
+    {
+      "tipo": "cierre",
+      "dur": 4.5,
+      "acento": "bosque",
+      "rotor": true,
+      "giro": 40,
+      "linea1": "La energía existe; falla la conversión",
+      "linea2": "Primero, mejorar la transmisión mecánica",
+      "pie": "Turbina de Arquímedes · Energías Renovables · UNAM"
+    }
+  ]
+}

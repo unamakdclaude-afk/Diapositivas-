@@ -39,7 +39,13 @@ Tipos de escena:
 | `portada` | `dur`, `titulo`, `subtitulo`, `acento`, `mapa` (opcional: `x`, `y`, `alto`, `mar`, `montanas` [[lon, lat, tamaño]], `alfiler` {lon, lat, texto}) | Título grande en tarjeta de papel; con `mapa` aparece el Perú de papel (silueta propia aproximada), mar en capas, montañas y alfiler. |
 | `proceso` | `dur`, `etiqueta`, `titulo`, `color`, `color_flecha`, `color_ejemplo`, `pasos` [{`texto`, `nota`, `icono`}] (2-5), `ejemplo` {`titulo`, `detalle`, `rotulo`}, `fuente` | Pestaña + título; tarjetas numeradas que se despliegan una a una unidas por flechas de papel; etiqueta del ejemplo real pegada con cinta; nota de la fuente abajo a la derecha. |
 | `criticidad` | `dur`, `etiqueta`, `titulo`, `color`, `color_barra`, `panel_titulo`, `criterios` [{`texto`, `peso`}], `bandas` [{`nombre`, `texto`, `rango`, `color`}], `mapa` {`x`, `ancho`, `alto`, `mar`, `costa` [[fx, fy]], `rio` [[fx, fy]], `mar_texto`, `rotulos` [{`texto`, `x`, `y`}], `puntos` [[fx, fy, banda]], `nota`}, `fuente` | Índice ponderado: mapa de papel **ilustrativo** (costa y río en fracciones 0-1 de la caja, puntos coloreados por banda que aparecen uno a uno, flecha del norte, nota «Ejemplo ilustrativo») + panel de pesos con barras proporcionales + fichas de bandas. Ejemplo: matriz de criticidad de GeoBotaderos. |
-| `cierre` | `dur`, `linea1`, `linea2`, `icono`, `acento`, `pie`, `salida` | Mensaje para recordar + franja de pie (curso · universidad). |
+| `cierre` | `dur`, `linea1`, `linea2`, `icono` (o `rotor: true` + `giro`), `acento`, `pie`, `salida` | Mensaje para recordar + franja de pie (curso · universidad). |
+| `flujo` | `dur`, `etiqueta`, `titulo`, `color`, `color_perdida`, `etapas` [{`texto`, `valor`, `nota`, `icono`, `magnitud`}] (2-4), `perdidas` [{`texto`, `dx`}], `sello` {`titulo`, `texto`, `x`, `y`, `diam`}, `fuente`; opcionales `y_banda`, `grosor`, `y_perdida` | Cadena de energía (Sankey de papel): banda cuyo grosor es proporcional a `magnitud`, tarjetas con el valor de cada etapa y cintas grises que bajan con la causa de cada pérdida. Ejemplo: turbina (7,63 W → 1,91 W → ≈ 4 mW). |
+| `medidor` | `dur`, `etiqueta`, `titulo`, `color`, `figura` {`icono`, `texto`}, `medidores` [{`titulo`, `nota`, `valor`, `maximo`, `texto_valor`, `texto_max`}] (1-3), `fuente` | Lo medido frente a la meta: figura grande (p. ej., LED apagado) y barras cuya pista completa es la meta y cuyo relleno es lo logrado. |
+
+`portada` acepta `figura: {"tipo": "turbina", x, y, radio, suelo, giro, colores, x_viento, viento: [[y, largo, fase]]}` (rotor
+de Arquímedes de papel que gira sobre su poste, con corrientes de viento) y `x_titulo`. `Pieza(..., giro=grados_por_s)` hace girar
+cualquier pieza sobre su centro; el modo `cortina` la revela de arriba abajo.
 
 Opciones extra de `proceso` (todas opcionales; sin ellas se ve igual que el SINANPE): `numerar: false` (tarjetas sin
 número, para productos que no son pasos), `flechas: false` (sin flechas; separación 64 px), `ancho_util` (ancho total
@@ -48,7 +54,7 @@ de la fila de tarjetas), `separacion`, `y_titulo` (58 por defecto; 90 respeta el
 
 Íconos de papel disponibles: `expediente`, `personas`, `lupa`, `decreto`, `documento`, `arbol`, `edificio`, `casa`,
 `etapas`, `montana`, `celular` (registro en campo con alfiler), `mapa` (mapa plegado con ruta y puntos), `datos` o `capas`
-(capas SIG apiladas, base GeoPackage). Para uno nuevo, agregar un bloque en `icono()` (capas de papel en una caja de 200x200).
+(capas SIG apiladas, base GeoPackage), `rotor`, `viento`, `motor`, `led` (apagado), `polaridad`, `acople`, `poleas`, `multimetro`. Para uno nuevo, agregar un bloque en `icono()` (capas de papel en una caja de 200x200).
 
 ## Paleta por defecto: «Grafito y bosque» (Daniel, 2026-12-15)
 | Nombre en el guion | Color | Uso |
@@ -79,3 +85,5 @@ de la fila de tarjetas), `separacion`, `y_titulo` (58 por defecto; 90 respeta el
 - `ejemplos/sinanpe.json` → `proyectos/sinanpe-gestion-ambiental/entregables/Video_SINANPE_como_se_crea_un_area_v1.mp4`.
 - `ejemplos/geobotaderos.json` (servicio en 5 etapas; usa `criticidad`, `numerar`/`flechas: false` e íconos nuevos) →
   `proyectos/geobotaderos-ilo-emprendimiento/entregables/Video_GeoBotaderos_como_trabaja_v1.mp4` (29,5 s, 7,3 MB, ~1 min de render).
+- `ejemplos/turbina.json` (cadena de energía; usa `figura` turbina, `flujo`, `medidor` y cierre con `rotor`) →
+  `proyectos/turbina-eolica-arquimedes/entregables/Video_Turbina_del_viento_al_LED_v1.mp4` (29,5 s, 7,2 MB, ~1 min de render).

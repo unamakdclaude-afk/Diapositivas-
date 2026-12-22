@@ -573,7 +573,138 @@ def icono(nombre, S, c):
             ("papel", oscuro(c, 0.10), lambda d, P, k: [d.ellipse(P([(x - 10, y - 10), (x + 10, y + 10)]), fill=255)
                                                      for x, y in ((70, 66), (112, 56), (126, 80))]),
         ])
+    # ---- energía (turbina eólica, 2026-12-22) ----
+    if nombre == "rotor":     # rotor espiral de Arquímedes visto de frente, sobre su poste
+        cx, cy, R = 100, 86, 84
+        capas = [("papel", "roca_osc", lambda d, P, k: d.polygon(P([(95, 86), (105, 86), (110, 196), (90, 196)]), fill=255))]
+        for j, col in enumerate((det, "salvia", tinte("salvia", 0.5))):
+            pts = _lobulo_espiral(cx, cy, R, 120 * j - 90, barrido=235, r0=0.30)
+            capas.append(("papel", col, lambda d, P, k, pts=pts: d.polygon(P(pts), fill=255)))
+        capas.append(("papel", oscuro(c, 0.15), lambda d, P, k: d.ellipse(P([(cx - 15, cy - 15), (cx + 15, cy + 15)]), fill=255)))
+        return _ic(S, capas)
+    if nombre == "viento":    # tres corrientes de aire onduladas con punta
+        def onda(y0, x0, x1, amp):
+            def dib(d, P, k):
+                pts = [(x, y0 + amp * math.sin((x - x0) / 22)) for x in range(x0, x1 + 1, 4)]
+                d.line(P(pts), fill=255, width=int(16 * k), joint="curve")
+                xe, ye = pts[-1]
+                d.polygon(P([(xe - 4, ye - 20), (xe + 26, ye), (xe - 4, ye + 20)]), fill=255)
+            return dib
+        return _ic(S, [
+            ("papel", CR2, onda(48, 10, 140, 9)),
+            ("papel", BL, onda(100, 30, 166, 9)),
+            ("papel", CR, onda(152, 6, 124, 9)),
+        ])
+    if nombre == "motor":     # motor DC de juguete (cuerpo, tapa, eje y bornes)
+        return _ic(S, [
+            ("papel", "roca_osc", lambda d, P, k: d.line(P([(160, 100), (196, 100)]), fill=255, width=int(12 * k))),
+            ("papel", BL, lambda d, P, k: [d.rectangle(P([(10, y), (34, y + 14)]), fill=255) for y in (72, 114)]),
+            ("papel", CR, lambda d, P, k: d.rounded_rectangle(P([(28, 46), (150, 154)]), radius=26 * k, fill=255)),
+            ("tinta", det, lambda d, P, k: [d.line(P([(x, 52), (x, 148)]), fill=255, width=int(7 * k)) for x in (62, 82)]),
+            ("papel", CR2, lambda d, P, k: d.rounded_rectangle(P([(140, 70), (166, 130)]), radius=8 * k, fill=255)),
+        ])
+    if nombre == "led":       # LED de 5 mm apagado (cúpula, reborde y dos patas)
+        apagado = mezcla("papel3", "roca", 0.25)
+        return _ic(S, [
+            ("papel", "roca_osc", lambda d, P, k: (d.line(P([(84, 120), (84, 194)]), fill=255, width=int(9 * k)),
+                                                   d.line(P([(116, 120), (116, 176)]), fill=255, width=int(9 * k)))),
+            ("papel", apagado, lambda d, P, k: (d.ellipse(P([(56, 6), (144, 94)]), fill=255),
+                                                d.rectangle(P([(56, 50), (144, 116)]), fill=255))),
+            ("papel", oscuro(apagado, 0.08), lambda d, P, k: d.rectangle(P([(46, 108), (154, 126)]), fill=255)),
+            ("tinta", tinte(apagado, 0.6), lambda d, P, k: d.line(P([(76, 40), (76, 96)]), fill=255, width=int(10 * k))),
+        ])
+    if nombre == "polaridad":   # bornes + y − que se intercambian
+        def signo(cx, mas):
+            def dib(d, P, k):
+                d.line(P([(cx - 20, 108), (cx + 20, 108)]), fill=255, width=int(9 * k))
+                if mas:
+                    d.line(P([(cx, 88), (cx, 128)]), fill=255, width=int(9 * k))
+            return dib
+        return _ic(S, [
+            ("papel", CR, lambda d, P, k: d.ellipse(P([(14, 70), (90, 146)]), fill=255)),
+            ("papel", CR2, lambda d, P, k: d.ellipse(P([(110, 70), (186, 146)]), fill=255)),
+            ("tinta", oscuro(c, 0.10), signo(52, True)),
+            ("tinta", oscuro(c, 0.10), signo(148, False)),
+            ("papel", BL, lambda d, P, k: (d.arc(P([(44, 18), (156, 118)]), 200, 330, fill=255, width=int(11 * k)),
+                                           d.polygon(P([(132, 20), (160, 40), (128, 56)]), fill=255))),
+            ("papel", BL, lambda d, P, k: (d.arc(P([(44, 98), (156, 198)]), 20, 150, fill=255, width=int(11 * k)),
+                                           d.polygon(P([(68, 196), (40, 176), (72, 160)]), fill=255))),
+        ])
+    if nombre == "acople":    # eje del motor unido al eje del rotor con un manguito firme
+        return _ic(S, [
+            ("papel", "roca_osc", lambda d, P, k: d.line(P([(70, 100), (198, 100)]), fill=255, width=int(20 * k))),
+            ("papel", CR, lambda d, P, k: d.rounded_rectangle(P([(2, 36), (82, 164)]), radius=20 * k, fill=255)),
+            ("tinta", det, lambda d, P, k: [d.line(P([(x, 44), (x, 156)]), fill=255, width=int(7 * k)) for x in (30, 50)]),
+            ("papel", BL, lambda d, P, k: d.rounded_rectangle(P([(104, 58), (164, 142)]), radius=12 * k, fill=255)),
+            ("tinta", det, lambda d, P, k: [d.ellipse(P([(x - 9, 91), (x + 9, 109)]), fill=255) for x in (120, 148)]),
+        ])
+    if nombre == "poleas":    # multiplicador: polea grande -> polea chica con correa
+        return _ic(S, [
+            ("papel", "roca_osc", lambda d, P, k: (d.polygon(P([(62, 40), (158, 70), (158, 130), (62, 160)]), fill=255),
+                                                   d.ellipse(P([(2, 40), (122, 160)]), fill=255),
+                                                   d.ellipse(P([(128, 70), (188, 130)]), fill=255))),
+            ("papel", CR, lambda d, P, k: d.ellipse(P([(12, 50), (112, 150)]), fill=255)),
+            ("papel", BL, lambda d, P, k: d.ellipse(P([(137, 79), (179, 121)]), fill=255)),
+            ("tinta", det, lambda d, P, k: (d.ellipse(P([(50, 88), (74, 112)]), fill=255),
+                                            d.ellipse(P([(151, 93), (165, 107)]), fill=255))),
+        ])
+    if nombre == "multimetro":   # multímetro con pantalla, perilla y puntas
+        return _ic(S, [
+            ("papel", "roca_osc", lambda d, P, k: (d.line(P([(82, 176), (60, 198)]), fill=255, width=int(8 * k)),
+                                                   d.line(P([(118, 176), (140, 198)]), fill=255, width=int(8 * k)))),
+            ("papel", CR2, lambda d, P, k: d.rounded_rectangle(P([(46, 4), (154, 184)]), radius=16 * k, fill=255)),
+            ("papel", BL, lambda d, P, k: d.rectangle(P([(60, 20), (140, 70)]), fill=255)),
+            ("tinta", det, lambda d, P, k: [d.line(P([(x, 32), (x, 58)]), fill=255, width=int(7 * k)) for x in (82, 100, 118)]),
+            ("papel", CR, lambda d, P, k: d.ellipse(P([(72, 86), (128, 142)]), fill=255)),
+            ("tinta", det, lambda d, P, k: d.line(P([(100, 114), (118, 94)]), fill=255, width=int(7 * k))),
+            ("papel", oscuro(c, 0.10), lambda d, P, k: [d.ellipse(P([(x - 9, 156), (x + 9, 174)]), fill=255) for x in (82, 118)]),
+        ])
     return icono("documento", S, c)
+
+
+def _lobulo_espiral(cx, cy, R, ang0, barrido=210, n=36, r0=0.22):
+    """Álabe del rotor de Arquímedes visto de frente: lóbulo en espiral que nace en el eje."""
+    pts = [(cx, cy)]
+    for i in range(n + 1):
+        f = i / n
+        r = R * (r0 + (1 - r0) * f)
+        a = math.radians(ang0 + barrido * f)
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
+def rotor_papel(R, colores=("bosque", "salvia", None), eje="pizarra"):
+    """Rotor espiral de Arquímedes grande (3 álabes de papel con borde blanco) para hacerlo girar.
+    Devuelve un Sprite cuadrado de 2R x 2R centrado en el eje."""
+    c1, c2, c3 = colores
+    c3 = c3 or mezcla(c1, c2, 0.5)
+    validar_colores(c1, c2, c3, eje)
+    D = 2 * R
+    base = Sprite(Image.new("RGBA", (D, D), (0, 0, 0, 0)), 0, 0, D, D)
+    hijos = []
+    for j, col in enumerate((c1, c2, c3)):
+        pts = _lobulo_espiral(R, R, R * 0.97, 120 * j - 90)
+        hijos.append((recorte(poligono(D, D, pts, jitter=0.8, semilla=j), col, borde=5, grosor=4), 0, 0, True))
+    h = int(R * 0.22)
+    hub = recorte(mascara(h, h, lambda d, P, k: d.ellipse([0, 0, h * k - 1, h * k - 1], fill=255)), eje, borde=4, grosor=4)
+    hijos.append((hub, R - h / 2, R - h / 2, True))
+    return componer(base, hijos)
+
+
+def onda_viento(largo, alto=46, amp=16, per=210, color=None, semilla=0, fase=0.0):
+    """Tira de papel ondulada (corriente de aire) con punta de flecha suave."""
+    color = color or mezcla("salvia", "papel", 0.45)
+    H2 = alto + 2 * amp + 4
+
+    def yc(x):
+        return H2 / 2 + amp * math.sin(2 * math.pi * x / per + fase)
+    xs = list(range(0, int(largo - alto) + 1, 6))
+    sup = [(x, yc(x) - alto * 0.32) for x in xs]
+    inf = [(x, yc(x) + alto * 0.32) for x in reversed(xs)]
+    xp = xs[-1]
+    punta = [(xp, yc(xp) - alto * 0.5), (largo, yc(xp)), (xp, yc(xp) + alto * 0.5)]
+    pts = sup + punta + inf
+    return recorte(poligono(largo, int(H2), pts, jitter=0.6, semilla=semilla), color, borde=5, grosor=4)
 
 
 def tarjeta_paso(n, texto, nota, nombre_icono, color, w, h):
@@ -712,12 +843,24 @@ class Pieza:
     sale/dur_sale: salida (None = se queda).  altura: cuánto «flota» (sombra).  prof: parallax (1 = normal)."""
 
     def __init__(self, sprite, x, y, entra=0.0, dur=0.6, modo="popup", sale=None, dur_sale=0.45,
-                 z=0, altura=1.0, prof=1.0):
+                 z=0, altura=1.0, prof=1.0, giro=0.0):
         self.s, self.x, self.y = sprite, x, y
         self.entra, self.dur, self.modo = entra, dur, modo
         self.sale, self.dur_sale = sale, dur_sale
         self.z, self.altura, self.prof = z, altura, prof
         self._sombra_reposo = None
+        self.giro = giro            # grados por segundo (p. ej., un rotor que gira); 0 = quieto
+        if giro:
+            # recentra la imagen en el centro lógico de la forma para girarla sobre su eje
+            cx, cy = sprite.ox + sprite.w / 2, sprite.oy + sprite.h / 2
+            r = int(math.ceil(max(cx, cy, sprite.img.width - cx, sprite.img.height - cy))) + 2
+            img = Image.new("RGBA", (2 * r, 2 * r), (0, 0, 0, 0))
+            img.alpha_composite(sprite.img, (int(round(r - cx)), int(round(r - cy))))
+            self.s = Sprite(img, r - sprite.w / 2, r - sprite.h / 2, sprite.w, sprite.h)
+
+    def _girada(self, t):
+        ang = -self.giro * max(0.0, t - self.entra)
+        return self.s.img.rotate(ang, resample=BICUBIC)
 
     # posición de la imagen completa en reposo
     @property
@@ -755,9 +898,9 @@ class Pieza:
         elif t < self.entra + self.dur:
             fase, u = "entra", (t - self.entra) / self.dur
         X, Y = self.X + ox, self.Y + oy
-        img = self.s.img
+        img = self._girada(t) if self.giro else self.s.img
         if fase == "reposo":
-            self._pintar_sombra(lienzo, img, X, Y, 1.0, cache=True)
+            self._pintar_sombra(lienzo, img, X, Y, 1.0, cache=not self.giro)
             lienzo.paste(img, (int(round(X)), int(round(Y))), img)
             return
         getattr(self, "_" + self.modo)(lienzo, img, X, Y, fase, u)
@@ -801,6 +944,16 @@ class Pieza:
         if cw < 2:
             return
         out = img.crop((0, 0, cw, img.height))
+        self._pintar_sombra(lienzo, out, X, Y, 1.0)
+        lienzo.paste(out, (int(round(X)), int(round(Y))), out)
+
+    def _cortina(self, lienzo, img, X, Y, fase, u):
+        """Se revela de arriba hacia abajo (cintas que bajan, flujos que caen)."""
+        f = ease_out_cubic(u) if fase == "entra" else 1 - ease_in_cubic(u)
+        ch = int(img.height * f)
+        if ch < 2:
+            return
+        out = img.crop((0, 0, img.width, ch))
         self._pintar_sombra(lienzo, out, X, Y, 1.0)
         lienzo.paste(out, (int(round(X)), int(round(Y))), out)
 
@@ -980,6 +1133,23 @@ def escena_portada(cfg):
                 tag = tira_titulo(alf["texto"], alto=66, tam=40)
                 piezas.append(Pieza(tag, mx + px + D * 0.7, my + py - D * 1.45, entra=1.0, dur=0.45, modo="escala", z=3, altura=0.6))
         x_titulo = mx + mp.w + 110
+    fig = cfg.get("figura")
+    if fig and fig.get("tipo", "turbina") == "turbina":
+        # turbina de Arquímedes de papel que gira, sobre su poste, con corrientes de viento
+        R = fig.get("radio", 250)
+        cx, cy = fig.get("x", 470), fig.get("y", 400)
+        suelo = fig.get("suelo", 960)
+        cols = fig.get("colores", ["bosque", "salvia", None])
+        for i, (yy, largo, fase) in enumerate(fig.get("viento", [])):
+            ov = onda_viento(largo, semilla=i, fase=fase * 1.7)
+            piezas.append(Pieza(ov, fig.get("x_viento", 110), yy, entra=0.05 + 0.12 * i, dur=0.7, modo="barrido",
+                                z=-5 + i * 0.1, altura=0.35, prof=0.85))
+        poste = recorte(poligono(80, suelo - cy, [(26, 0), (54, 0), (68, suelo - cy), (12, suelo - cy)], semilla=4),
+                        fig.get("color_poste", "pizarra"), borde=6, grosor=6)
+        piezas.append(Pieza(poste, cx - 40, cy, entra=0.0, dur=0.5, z=0, altura=0.6))
+        rot = rotor_papel(R, tuple(cols))
+        piezas.append(Pieza(rot, cx - R, cy - R, entra=0.2, dur=0.6, z=1, altura=1.0, giro=fig.get("giro", 50)))
+        x_titulo = cfg.get("x_titulo", cx + R + 130)
     # tarjeta de título
     tw = W - x_titulo - 90
     th = cfg.get("alto_titulo", 470)
@@ -1063,6 +1233,14 @@ def escena_cierre(cfg):
         ic = icono(cfg["icono"], int(S * 0.74), acento)
         hijos = [(circ, 60, (th - S) / 2), (ic, 60 + S * 0.13, (th - S) / 2 + S * 0.11)]
         xt = 60 + S + 60
+    elif cfg.get("rotor"):   # en vez de ícono: rotor de papel que gira dentro del círculo
+        circ = recorte(mascara(S, S, lambda d, P, k: d.ellipse([0, 0, S * k - 1, S * k - 1], fill=255)), acento, borde=0, grosor=5)
+        hijos = [(circ, 60, (th - S) / 2)]
+        xt = 60 + S + 60
+        R = int(S * 0.40)
+        rot = rotor_papel(R, ("crema", tinte("salvia", 0.25), "blanco"), eje="pizarra")
+        piezas.append(Pieza(rot, tx + 60 + S / 2 - R, ty + th / 2 - R, entra=0.5, dur=0.55, z=11, altura=0.5,
+                            giro=cfg.get("giro", 40)))
     escribir(tarj, cfg["linea1"], (xt, 60, tw - xt - 60, th * 0.44), "Bold", 84, acento, alinear="izq", tam_min=50)
     if cfg.get("linea2"):
         escribir(tarj, cfg["linea2"], (xt, 60 + th * 0.48, tw - xt - 60, th * 0.34), "Semibold", 62, "grafito", alinear="izq", tam_min=40)
@@ -1213,8 +1391,206 @@ def escena_criticidad(cfg):
     return Escena(dur, piezas)
 
 
+def _bezier(p0, p1, p2, p3, n=48):
+    out = []
+    for i in range(n + 1):
+        u = i / n
+        a, b, c, d = (1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u ** 2 * (1 - u), u ** 3
+        out.append((a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]))
+    return out
+
+
+def _pieza_poligono(pts, color, borde=6, grosor=6, semilla=0):
+    """Recorta un polígono en coordenadas de pantalla. Devuelve (sprite, x, y)."""
+    x0, y0 = math.floor(min(p[0] for p in pts)), math.floor(min(p[1] for p in pts))
+    x1, y1 = math.ceil(max(p[0] for p in pts)), math.ceil(max(p[1] for p in pts))
+    loc = [(p[0] - x0, p[1] - y0) for p in pts]
+    return recorte(poligono(max(2, x1 - x0), max(2, y1 - y0), loc, jitter=0.6, semilla=semilla), color,
+                   borde=borde, grosor=grosor), x0, y0
+
+
+def _tarjeta_etapa(texto, valor, nota, nombre_icono, color, w, h):
+    """Tarjeta crema: ícono a la izquierda; nombre, valor grande y nota a la derecha."""
+    card = recorte(rect_redondeado(w, h, r=12), "crema", borde=7, grosor=8)
+    S = int(h * 0.68)
+    ic = icono(nombre_icono, S, color)
+    xt = S + 44
+    escribir(card, texto, (xt, 16, w - xt - 22, 46), "Semibold", 38, "pizarra", alinear="izq", tam_min=28)
+    escribir(card, valor, (xt, 64, w - xt - 22, 80), "Black", 80, color, alinear="izq", tam_min=48)
+    if nota:
+        escribir(card, nota, (xt, 150, w - xt - 22, 36), "Regular", 29, "gris", alinear="izq", tam_min=24)
+    return componer(card, [(ic, 22, (h - S) / 2)])
+
+
+def escena_flujo(cfg):
+    """Cadena de energía (Sankey de papel): una banda que adelgaza etapa por etapa; lo que se pierde
+    baja en cintas grises con su causa. Valores en `magnitud` (misma unidad): el grosor es proporcional."""
+    dur = cfg.get("dur", 8)
+    color = cfg.get("color", "bosque")
+    c_perd = cfg.get("color_perdida", "roca")
+    validar_colores(color, c_perd)
+    etapas, perdidas = cfg["etapas"], cfg.get("perdidas", [])
+    n = len(etapas)
+    assert 2 <= n <= 4, "Un flujo lleva de 2 a 4 etapas"
+    piezas = []
+    yb = cfg.get("y_titulo", 90)
+    pest = pestana(cfg["etiqueta"], color) if cfg.get("etiqueta") else None
+    tira = tira_titulo(cfg["titulo"])
+    tot = (pest.w - 14 if pest else 0) + tira.w
+    x0 = (W - tot) / 2
+    if pest:
+        piezas.append(Pieza(pest, x0, yb, entra=0.12, dur=0.5, modo="caida", z=11, altura=0.7))
+    piezas.append(Pieza(tira, x0 + (pest.w - 14 if pest else 0), yb, entra=0.0, dur=0.5, z=10, altura=0.6))
+    # geometría de la banda
+    xi, xf = cfg.get("x_ini", 150), cfg.get("x_fin", 1770)
+    yt = cfg.get("y_banda", 470)
+    G, gmin = cfg.get("grosor", 230), cfg.get("grosor_min", 8)
+    m0 = float(etapas[0]["magnitud"])
+    gros = [max(gmin, G * float(e["magnitud"]) / m0) for e in etapas]
+    sw = (xf - xi) / n
+    y_perd = cfg.get("y_perdida", 760)
+    # altura común de los rótulos de pérdida (todas las flechas terminan a la misma altura)
+    y_rot = 0
+    for i in range(min(n - 1, len(perdidas))):
+        w = gros[i] - gros[i + 1]
+        yc = yt + gros[i + 1] + w / 2
+        D = max(w / 2 + 60, 90)
+        y_rot = max(y_rot, max(y_perd, yc + D + 20) + max(30, w * 0.35))
+    paso = cfg.get("paso", 1.1)
+    cw, ch = int(min(500, sw - 50)), cfg.get("alto_tarjeta", 200)
+    for i, e in enumerate(etapas):
+        t_i = 0.35 + i * paso
+        a, b = xi + i * sw, xi + (i + 1) * sw
+        g = gros[i]
+        if i == 0:      # cola con muesca
+            pts = [(a, yt), (b + 3, yt), (b + 3, yt + g), (a, yt + g), (a + min(60, g * 0.35), yt + g / 2)]
+        else:
+            pts = [(a - 3, yt), (b, yt), (b, yt + g), (a - 3, yt + g)]
+        if i == n - 1:  # punta de flecha al final
+            ph = max(22, g * 0.45)
+            pts = [(a - 3, yt), (b - ph * 1.2, yt), (b - ph * 1.2, yt - ph), (b, yt + g / 2),
+                   (b - ph * 1.2, yt + g + ph), (b - ph * 1.2, yt + g), (a - 3, yt + g)]
+        s, px, py = _pieza_poligono(pts, color, semilla=30 + i)
+        piezas.append(Pieza(s, px, py, entra=t_i + 0.2, dur=0.6, modo="barrido", z=5 - i * 0.1, altura=0.5))
+        card = _tarjeta_etapa(e["texto"], e["valor"], e.get("nota"), e.get("icono", "documento"), color, cw, ch)
+        piezas.append(Pieza(card, a + (sw - cw) / 2, yt - ch - 34, entra=t_i, dur=0.55, z=20 + i, altura=1.0))
+        # pérdida entre la etapa i y la i+1
+        if i < n - 1 and i < len(perdidas):
+            w = gros[i] - gros[i + 1]
+            if w > 2:
+                xs = b
+                yc = yt + gros[i + 1] + w / 2
+                D = max(w / 2 + 60, 90)
+                ah = max(30, w * 0.35)
+                yL = y_rot - ah
+                cen = _bezier((xs - 4, yc), (xs + 0.55 * D, yc), (xs + D, yc + 0.45 * (yL - yc)), (xs + D, yL))
+                A, B = [], []
+                for k in range(len(cen)):
+                    p, q = cen[max(0, k - 1)], cen[min(len(cen) - 1, k + 1)]
+                    dx, dy = q[0] - p[0], q[1] - p[1]
+                    L = math.hypot(dx, dy) or 1
+                    nx, ny = -dy / L, dx / L
+                    A.append((cen[k][0] + nx * w / 2, cen[k][1] + ny * w / 2))
+                    B.append((cen[k][0] - nx * w / 2, cen[k][1] - ny * w / 2))
+                xe = xs + D
+                cabeza = [(xe - w / 2 - 22, yL), (xe, yL + ah), (xe + w / 2 + 22, yL)]
+                pts_l = A + cabeza + B[::-1]
+                s, px, py = _pieza_poligono(pts_l, c_perd, semilla=50 + i)
+                tl = t_i + 0.8
+                piezas.append(Pieza(s, px, py, entra=tl, dur=0.6, modo="cortina", z=4 - i * 0.1, altura=0.5))
+                pe = perdidas[i]
+                lw, lh = pe.get("ancho", 400), pe.get("alto", 104)
+                et = recorte(rect_redondeado(lw, lh, r=10), cfg.get("color_rotulo", "pizarra"), borde=6, grosor=6)
+                escribir(et, pe["texto"], (20, 8, lw - 40, lh - 16), "Bold", 38, "blanco", tam_min=28)
+                lx = min(max(xe - lw / 2 + pe.get("dx", 0), MARGEN + 10), W - MARGEN - 10 - lw)
+                piezas.append(Pieza(et, lx, y_rot + 16, entra=tl + 0.45, dur=0.45, modo="escala", z=30, altura=0.7))
+    t_fin = 0.35 + (n - 1) * paso + 0.8
+    sello = cfg.get("sello")
+    if sello:
+        D = sello.get("diam", 250)
+        c_s = sello.get("color", color)
+        validar_colores(c_s)
+        sp = recorte(mascara(D, D, lambda d, P, k: d.ellipse([0, 0, D * k - 1, D * k - 1], fill=255)), c_s, borde=7, grosor=7)
+        escribir(sp, sello["titulo"], (20, D * 0.24, D - 40, D * 0.30), "Black", 66, "blanco", tam_min=40)
+        if sello.get("texto"):
+            escribir(sp, sello["texto"], (30, D * 0.56, D - 60, D * 0.24), "Semibold", 30, "crema", tam_min=22)
+        piezas.append(Pieza(sp, sello["x"], sello["y"], entra=t_fin + 0.2, dur=0.55, modo="escala", z=35, altura=0.9))
+    if cfg.get("fuente"):
+        nf = nota_fuente(cfg["fuente"])
+        piezas.append(Pieza(nf, W - nf.w - cfg.get("margen_fuente", 100), cfg.get("y_fuente", 930), entra=t_fin + 0.5,
+                            dur=0.4, modo="escala", z=41, altura=0.3))
+    programar_salida(piezas, dur)
+    return Escena(dur, piezas)
+
+
+def escena_medidor(cfg):
+    """Lo medido frente a lo que hace falta: figura grande a la izquierda (p. ej., LED apagado)
+    y 1-3 barras de papel cuya longitud total es la meta y cuyo relleno es lo logrado."""
+    dur = cfg.get("dur", 6.5)
+    color = cfg.get("color", "bosque")
+    validar_colores(color)
+    piezas = []
+    yb = cfg.get("y_titulo", 90)
+    pest = pestana(cfg["etiqueta"], color) if cfg.get("etiqueta") else None
+    tira = tira_titulo(cfg["titulo"])
+    tot = (pest.w - 14 if pest else 0) + tira.w
+    x0 = (W - tot) / 2
+    if pest:
+        piezas.append(Pieza(pest, x0, yb, entra=0.12, dur=0.5, modo="caida", z=11, altura=0.7))
+    piezas.append(Pieza(tira, x0 + (pest.w - 14 if pest else 0), yb, entra=0.0, dur=0.5, z=10, altura=0.6))
+    y0 = yb + 160
+    alto_total = cfg.get("alto_cuerpo", 630)
+    # figura
+    fg = cfg.get("figura", {})
+    fx, fw = cfg.get("x_figura", 130), cfg.get("ancho_figura", 470)
+    card = recorte(rect_redondeado(fw, alto_total, r=12), "crema", borde=8, grosor=9)
+    S = int(min(fw - 100, alto_total * 0.58))
+    ic = icono(fg.get("icono", "led"), S, color)
+    if fg.get("texto"):
+        escribir(card, fg["texto"], (30, 60 + S + 20, fw - 60, alto_total - S - 110), "Bold", 56, "grafito", tam_min=36)
+    card = componer(card, [(ic, (fw - S) / 2, 50)])
+    piezas.append(Pieza(card, fx, y0, entra=0.3, dur=0.6, z=5, altura=1.0))
+    # medidores
+    meds = cfg["medidores"]
+    px = fx + fw + 60
+    pw = W - px - cfg.get("margen_derecho", 130)
+    gap = 44
+    ph = (alto_total - gap * (len(meds) - 1)) / len(meds)
+    tw_x, tw = 50, pw - 100
+    t = 0.55
+    for i, m in enumerate(meds):
+        py = y0 + i * (ph + gap)
+        panel = recorte(rect_redondeado(pw, int(ph), r=12), "crema", borde=8, grosor=9)
+        escribir(panel, m["titulo"], (tw_x, 26, tw * 0.52, 60), "Bold", 50, "grafito", alinear="izq", tam_min=34)
+        if m.get("nota"):
+            escribir(panel, m["nota"], (tw_x + tw * 0.50, 34, tw * 0.50, 46), "Semibold", 32, "pizarra", alinear="derecha", tam_min=24)
+        pista = recorte(rect_redondeado(tw, 72, r=10), mezcla("papel3", "roca", 0.15), borde=5, grosor=4)
+        if m.get("texto_max"):
+            escribir(panel, m["texto_max"], (tw_x + tw * 0.45, 206, tw * 0.55, 56), "Bold", 46, "grafito", alinear="derecha", tam_min=30)
+        panel = componer(panel, [(pista, tw_x, 112)])
+        piezas.append(Pieza(panel, px, py, entra=t, dur=0.6, z=6 + i, altura=0.9))
+        frac = clamp(float(m["valor"]) / float(m["maximo"]))
+        fw_ = max(30, int(tw * frac))
+        rell = recorte(rect_redondeado(fw_, 72, r=10), color, borde=5, grosor=4)
+        piezas.append(Pieza(rell, px + tw_x, py + 112, entra=t + 0.65, dur=0.8, modo="barrido", z=8 + i, altura=0.4))
+        if m.get("texto_valor"):
+            f = fuente("Black", 52)
+            lw = int(ancho_texto(m["texto_valor"], f) + 60)
+            lab = recorte(rect_redondeado(lw, 76, r=8), color, borde=6, grosor=6)
+            escribir(lab, m["texto_valor"], (0, 0, lw, 76), "Black", 52, "blanco", tam_min=34)
+            piezas.append(Pieza(lab, px + tw_x, py + 200, entra=t + 1.35, dur=0.45, modo="escala", z=9 + i, altura=0.7))
+        t += cfg.get("paso", 1.1)
+    t_fin = t
+    if cfg.get("fuente"):
+        nf = nota_fuente(cfg["fuente"])
+        piezas.append(Pieza(nf, W - nf.w - cfg.get("margen_fuente", 130), cfg.get("y_fuente", y0 + alto_total + 30),
+                            entra=t_fin, dur=0.4, modo="escala", z=41, altura=0.3))
+    programar_salida(piezas, dur)
+    return Escena(dur, piezas)
+
+
 TIPOS = {"portada": escena_portada, "proceso": escena_proceso, "cierre": escena_cierre,
-         "criticidad": escena_criticidad}
+         "criticidad": escena_criticidad, "flujo": escena_flujo, "medidor": escena_medidor}
 
 
 def construir(guion):
