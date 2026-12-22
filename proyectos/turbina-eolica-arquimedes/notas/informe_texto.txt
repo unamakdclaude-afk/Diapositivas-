@@ -1,0 +1,780 @@
+UNIVERSIDAD NACIONAL DE MOQUEGUA
+
+FACULTAD DE INGENIERÍA Y ARQUITECTURA
+
+ESCUELA PROFESIONAL DE INGENIERÍA AMBIENTAL
+
+[Logo institucional]
+
+INFORME FINAL: DISEÑO, CONSTRUCCIÓN Y EVALUACIÓN ELÉCTRICA DE UN PROTOTIPO DE TURBINA EÓLICA DE ARQUÍMEDES A ESCALA
+
+PRESENTADO POR:
+
+Chalco Cahuaya, Belinda Katherin
+
+Caxi Arcata, Maycol Stalim
+
+Pinto Sotomayor, Daniel Paul
+
+Ccama Choquegonza, Yordan Edy
+
+Perez Quispe, Nayely Mayumi
+
+CURSO: Energías Renovables y Eficiencia Energética
+
+DOCENTE: Vizcarra Silva, Leila Marilyn
+
+Ilo, Perú, 2026
+
+ÍNDICE
+
+Resumen 3
+
+1. Introducción 4
+
+  1.1 Planteamiento del problema 4
+
+  1.2 Justificación 4
+
+  1.3 Alcance 4
+
+  1.4 Pregunta y expectativa de trabajo 4
+
+  1.5 Organización del informe 5
+
+2. Objetivos 5
+
+  2.1 Objetivo general 5
+
+  2.2 Objetivos específicos 5
+
+3. Marco teórico 5
+
+  3.1 Antecedentes 5
+
+  3.2 Comparación de rotores eólicos 6
+
+  3.3 Potencia del viento y límite de Betz 6
+
+  3.4 Turbina de Arquímedes 7
+
+  3.5 Motor DC como generador 7
+
+  3.6 Relaciones eléctricas 7
+
+  3.7 Economía circular y valorización de materiales 7
+
+  3.8 Lista de símbolos 8
+
+4. Materiales y construcción 8
+
+  4.1 Procedimiento 9
+
+  4.2 Rotor 9
+
+  4.3 Eje y acoplamiento 10
+
+  4.4 Soporte 10
+
+  4.5 Ensamblaje e integración 11
+
+  4.6 Consideraciones de diseño y seguridad 12
+
+5. Pruebas y resultados 12
+
+  5.1 Versión anterior con hélices 12
+
+  5.2 Medición de la turbina de Arquímedes 13
+
+  5.3 Comparación de tensiones 14
+
+  5.4 Análisis de la brecha de tensión 14
+
+6. Cálculos 15
+
+  6.1 Área de barrido 15
+
+  6.2 Potencia del viento 15
+
+  6.3 Velocidad de giro y torque de referencia 16
+
+  6.4 Requerimiento de un LED 16
+
+  6.5 Estimación de la potencia eléctrica 17
+
+  6.6 Resistencia limitadora y caída en cables 17
+
+  6.7 Sensibilidad a la velocidad del viento 18
+
+7. Discusión 18
+
+  7.1 Relación con los antecedentes 19
+
+  7.2 Aporte ambiental y limitaciones 19
+
+  7.3 Cumplimiento de los objetivos 19
+
+  7.4 Limitaciones del estudio 19
+
+8. Propuestas de mejora 20
+
+  8.1 Acciones priorizadas 20
+
+  8.2 Protocolo de medición recomendado 20
+
+  8.3 Plan por etapas 21
+
+9. Conclusiones 21
+
+  9.1 Recomendaciones 21
+
+Referencias 22
+
+Apéndice A 23
+
+Resumen
+
+Se diseñó, construyó y evaluó eléctricamente un prototipo de turbina eólica de Arquímedes a escala, elaborado con material reciclado (cartulina, cartón y papel) y acoplado a dos motores DC de juguete de 1,5 V conectados en serie. La evaluación consistió en una medición de tensión con multímetro y en cálculos teóricos de la potencia del viento y de los requerimientos de un LED. La tensión total registrada fue de 0,4 V DC, cerca del 13 % de los 3 V que necesita un LED blanco, por lo que con la configuración actual no se logra iluminar la maqueta. El análisis indica que la limitación principal está en la baja velocidad de giro y en las pérdidas mecánicas, y no en la caída de tensión en los cables. Se proponen mejoras (verificar la polaridad, usar un acople firme y añadir un multiplicador de velocidad) y un protocolo de medición para obtener datos reales de viento, RPM, tensión y corriente.
+
+Palabras clave: energía eólica, turbina de Arquímedes, motor DC, circuito en serie, LED, economía circular.
+
+1. Introducción
+
+La microgeneración eólica permite comprender cómo la energía cinética del viento se transforma en energía mecánica y, luego, en electricidad. Este proyecto integra una turbina de bajo costo, construida con materiales reutilizados, a una maqueta que representa un entorno urbano y cuyo propósito es alimentar diodos LED. El informe describe el diseño y la construcción del prototipo, presenta su medición eléctrica, la contrasta con cálculos teóricos y propone mejoras para cerrar la brecha detectada.
+
+1.1 Planteamiento del problema
+
+Los motores DC reciclados son baratos y accesibles, pero entregan poca tensión cuando giran despacio. La pregunta del proyecto es si una turbina de Arquímedes artesanal, con dos de estos motores en serie, puede alimentar los LED de una maqueta.
+
+1.2 Justificación
+
+El proyecto tiene un valor formativo para la Ingeniería Ambiental: relaciona un recurso renovable con mediciones eléctricas y reutiliza cartón, papel y motores de juguete. La Guía de valorización de residuos sólidos y economía circular del Ministerio del Ambiente del Perú [MINAM] (2023) sirve de marco para la valorización de residuos y la economía circular. Aunque un prototipo no sustituye una fuente de suministro, permite reconocer en la práctica las pérdidas que separan la potencia del viento de la electricidad útil.
+
+1.3 Alcance
+
+El estudio es exploratorio y demostrativo. Comprende el diseño, la construcción, una medición de tensión y cálculos teóricos. No incluye mediciones de corriente, velocidad del viento ni revoluciones, por lo que la potencia y la eficiencia son estimaciones.
+
+1.4 Pregunta y expectativa de trabajo
+
+La pregunta que guía el proyecto es si dos motores DC pequeños, acoplados a un rotor de Arquímedes de 18 cm de radio y conectados en serie, pueden entregar la tensión mínima que necesita un LED. La expectativa inicial era que las tensiones individuales de los motores se sumaran en el circuito en serie y que, al hacerlo, se aproximaran a los 3 V requeridos. Esta expectativa se contrasta con la medición realizada y con los cálculos de las secciones 5 y 6.
+
+1.5 Organización del informe
+
+El informe se organiza en nueve secciones. Tras esta introducción se presentan los objetivos (sección 2) y el marco teórico (sección 3). Luego se describen los materiales y la construcción (sección 4), las pruebas y resultados (sección 5) y los cálculos eólicos y eléctricos (sección 6). Finalmente se discuten los hallazgos (sección 7), se proponen mejoras (sección 8) y se formulan las conclusiones y recomendaciones (sección 9). Al final se incluyen las referencias y un apéndice con un formato de registro de datos.
+
+2. Objetivos
+
+2.1 Objetivo general
+
+Diseñar, construir y evaluar eléctricamente un prototipo de turbina de Arquímedes a escala con materiales reciclados.
+
+2.2 Objetivos específicos
+
+-   Construir el rotor, el soporte y el acoplamiento a dos motores DC.
+
+-   Medir la tensión generada por los motores conectados en serie.
+
+-   Calcular la potencia disponible del viento y los requerimientos eléctricos de los LED.
+
+-   Identificar las limitaciones del prototipo y proponer mejoras.
+
+3. Marco teórico
+
+3.1 Antecedentes
+
+Kim et al. (2014) estudiaron una turbina espiral de Arquímedes para uso urbano mediante simulación y ensayos a escala, y reportaron un coeficiente de potencia cercano a 0,25. Ghonim et al. (2022) ensayaron cuatro rotores espirales de distintas dimensiones y observaron que aumentar el diámetro y la longitud del rotor mejoraba notablemente el coeficiente de potencia.
+
+Kamal et al. (2023) compararon perfiles de álabe a 10 m/s y obtuvieron coeficientes máximos de 0,243 en el diseño convencional, 0,286 en el modificado y 0,305 en el de perfil aerodinámico. Estos resultados corresponden a modelos de laboratorio y sirven de referencia, no como desempeño esperado del prototipo.
+
+3.2 Comparación de rotores eólicos
+
+La Tabla 1 resume las características de los principales tipos de rotor y ubica a la turbina de Arquímedes frente a las alternativas más conocidas.
+
+Tabla 1
+
+Características de los principales tipos de rotor
+
+  ----------------------------------------------------------------------------------------------------
+  Rotor          Eje          Característica
+  -------------- ------------ ------------------------------------------------------------------------
+  Tripala        Horizontal   Alto rendimiento y altas RPM; necesita orientarse y perfiles precisos.
+
+  Multipala      Horizontal   Alto par de arranque y giro lento.
+
+  Savonius       Vertical     Funciona por arrastre; robusto y de baja eficiencia.
+
+  Darrieus       Vertical     Funciona por sustentación; arranca con dificultad.
+
+  Arquímedes     Horizontal   Álabes en espiral; opera a velocidades de punta moderadas.
+  ----------------------------------------------------------------------------------------------------
+
+Nota. Adaptado del informe de avance del equipo y de Manwell et al. (2009).
+
+3.3 Potencia del viento y límite de Betz
+
+La potencia del viento que atraviesa un área A es proporcional al cubo de su velocidad v (ρ es la densidad del aire):
+
+$$P_{viento} = \frac{1}{2}\rho \cdot A \cdot v^{3}$$
+
+Un rotor solo aprovecha una fracción, llamada coeficiente de potencia (Cp). El máximo teórico es el límite de Betz, Cp = 16/27 ≈ 0,593 (Manwell et al., 2009).
+
+$$C_{p} = \frac{P_{rotor}}{P_{viento}}$$
+
+3.4 Turbina de Arquímedes
+
+Es un rotor en espiral de eje horizontal formado por tres álabes. Kim et al. (2014) obtuvieron mediante simulación un Cp cercano a 0,25, con una relación de velocidad de punta (λ) próxima a 2,5, en un diseño de ingeniería. Un prototipo artesanal no tiene por qué alcanzar ese valor. La relación de velocidad de punta y el torque se calculan como:
+
+$$\lambda = \frac{\omega \cdot R}{v}$$
+
+$$\tau = \frac{P}{\omega}$$
+
+En este prototipo el eje está fijo sobre el soporte, por lo que la turbina debe colocarse de frente al flujo de aire.
+
+3.5 Motor DC como generador
+
+Al girar el eje, las bobinas se mueven respecto del campo magnético y se induce una tensión (ley de Faraday). En vacío, dicha tensión es aproximadamente proporcional a la velocidad de giro. Por eso un motor rotulado de 1,5 V no entrega necesariamente 1,5 V al usarlo como generador.
+
+3.6 Relaciones eléctricas
+
+V = I ⋅ R
+
+P = V ⋅ I
+
+E = P ⋅ t
+
+En serie las tensiones se suman y circula la misma corriente; en paralelo la tensión es común y las corrientes se suman (Boylestad, 2011). No se usa inversor porque las cargas son de corriente continua y la tensión generada es muy baja.
+
+3.7 Economía circular y valorización de materiales
+
+La economía circular propone mantener los materiales en uso el mayor tiempo posible, reduciendo la extracción de insumos nuevos y la generación de residuos. En este proyecto el principio se aplica de forma directa: el rotor se hizo con cartulina y cartón, el soporte con tubos y papel enrollado, y los generadores provienen de juguetes de descarte. Esta elección abarata el prototipo, facilita reemplazar piezas dañadas y permite que cualquier estudiante lo reproduzca (Ministerio del Ambiente del Perú [MINAM], 2023).
+
+Sin embargo, usar materiales reciclados tiene un costo técnico. La cartulina se deforma con la humedad y el esfuerzo, las uniones con silicona introducen holguras y los motores de juguete no están diseñados para generar electricidad con eficiencia. Estas limitaciones se retoman en la discusión.
+
+3.8 Lista de símbolos
+
+La Tabla 2 reúne los símbolos y unidades empleados en las ecuaciones del informe.
+
+Tabla 2
+
+Símbolos y unidades utilizados
+
+  -----------------------------------------------------------------------
+  Símbolo     Significado                           Unidad
+  ----------- ------------------------------------- ---------------------
+  A           Área de barrido del rotor             m²
+
+  ρ           Densidad del aire                     kg/m³
+
+  v           Velocidad del viento                  m/s
+
+  P           Potencia                              W
+
+  Cp          Coeficiente de potencia               Adimensional
+
+  λ           Relación de velocidad de punta        Adimensional
+
+  ω           Velocidad angular                     rad/s
+
+  τ           Torque                                N·m
+
+  V, I        Tensión y corriente                   V, A
+
+  R, r        Resistencia de carga e interna        Ω
+
+  E           Energía                               Wh o J
+  -----------------------------------------------------------------------
+
+Nota. Elaboración propia.
+
+4. Materiales y construcción
+
+Los materiales empleados, casi todos reciclados o de uso doméstico, se detallan en la Tabla 3.
+
+Tabla 3
+
+Materiales empleados
+
+  ----------------------------------------------------------------------------------------
+  Material                                           Función
+  -------------------------------------------------- -------------------------------------
+  Cartulina o cartón en 3 semicírculos (R = 18 cm)   Álabes del rotor
+
+  Brochetas gruesas y delgadas                       Eje y fijación de las aspas
+
+  Tubos de cartón y papel enrollado                  Soporte
+
+  Cinta, súper glue y silicona caliente              Uniones
+
+  Mina de lapicero                                   Acople entre el eje y los motores
+
+  2 motores DC de juguete de 1,5 V                   Generadores
+
+  Cables y multímetro                                Conexión y medición
+  ----------------------------------------------------------------------------------------
+
+Nota. Elaboración propia.
+
+4.1 Procedimiento
+
+El trabajo siguió cinco etapas: (a) selección de materiales y motores, (b) construcción del rotor, (c) armado del soporte, (d) acoplamiento y conexión en serie, y (e) medición de la tensión con el multímetro en modo DC. Para elegir los motores se hicieron pruebas manuales de giro, cuyos resultados aparecen en la Tabla 4; se seleccionó el motor pequeño, que generó la mayor tensión y giraba con más facilidad.
+
+Tabla 4
+
+Selección preliminar de motores
+
+  -----------------------------------------------------------------------------
+  Motor                  Tensión generada   Observación del equipo
+  ---------------------- ------------------ -----------------------------------
+  Grande de juguete      Menor de 0,3 V     Giro difícil; probable reductora.
+
+  Mediano estándar       0,4 a 0,6 V        Giro moderado.
+
+  Pequeño seleccionado   0,8 a 1,2 V        Giro fácil y fluido.
+  -----------------------------------------------------------------------------
+
+Nota. Pruebas manuales del informe de avance.
+
+4.2 Rotor
+
+Se cortaron tres semicírculos de 18 cm de radio y se unieron con cinta alrededor de un eje de tres brochetas gruesas (Figura 1). Las aspas se fijaron con brochetas más delgadas, pegadas con súper glue y silicona caliente (Figura 2a).
+
+Figura 1
+
+Unión de los tres semicírculos al eje
+
+[Unión de los tres semicírculos al eje]
+
+Nota. Fotografía del equipo.
+
+4.3 Eje y acoplamiento
+
+Se perforaron los extremos del haz de brochetas para introducir una mina de lapicero que encaja en el eje de cada motor. El largo se ajustó con una sierra delgada (Figura 2b).
+
+Figura 2
+
+Fijación de las aspas y preparación del acoplamiento
+
++--------------------------------------------------+----------------------------------------------+
+| [Aspas fijadas]                                  | [Perforación y corte]                        |
+|                                                  |                                              |
+| (a) Fijación de las aspas con brochetas delgadas | (b) Perforación y corte para el acoplamiento |
++==================================================+==============================================+
++--------------------------------------------------+----------------------------------------------+
+
+Nota. Fotografías del equipo.
+
+4.4 Soporte
+
+El soporte se armó con tubos de cartón cortados y papel reciclado enrollado, unidos con cinta y silicona caliente. Primero se construyeron los marcos laterales y luego se verificó el encaje del rotor antes del montaje final (Figura 3).
+
+Figura 3
+
+Armado del soporte
+
++---------------------------------------------------+-------------------------------------+
+| [Marcos laterales]                                | [Rotor y tubos]                     |
+|                                                   |                                     |
+| (a) Marcos laterales del soporte                  | (b) Rotor y tubos antes del montaje |
++===================================================+=====================================+
++---------------------------------------------------+-------------------------------------+
+
+Nota. Fotografías del equipo.
+
+4.5 Ensamblaje e integración
+
+Se colocó un motor en cada extremo del eje y ambos se conectaron en serie. La Figura 4a muestra el prototipo ensamblado y conectado al multímetro; la Figura 4b, la maqueta urbana que se busca alimentar. La Figura 5 resume el flujo de energía del sistema.
+
+Figura 4
+
+Prototipo ensamblado y maqueta
+
++------------------------------------------+------------------------------------+
+| [Prototipo ensamblado]                   | [Maqueta]                          |
+|                                          |                                    |
+| (a) Prototipo conectado al multímetro    | (b) Maqueta que se busca alimentar |
++==========================================+====================================+
++------------------------------------------+------------------------------------+
+
+Nota. Fotografías del equipo.
+
+Figura 5
+
+Esquema del sistema
+
+[Esquema del sistema]
+
+Nota. Elaboración propia.
+
+4.6 Consideraciones de diseño y seguridad
+
+El diseño buscó un rotor ligero, de fácil construcción y con tres álabes lo más parecidos posible. Se colocó un motor en cada extremo del eje para repartir la carga y evitar que todo el esfuerzo recaiga en un único punto de acople. La mina de lapicero se eligió porque encaja en el eje de los motores sin necesidad de piezas metálicas especiales.
+
+Durante la construcción se usaron sierra, súper glue y silicona caliente, por lo que se recomienda trabajar con ventilación, proteger las manos y mantener el área despejada. Antes de cada prueba conviene verificar que el rotor gire libremente y que ninguna pieza esté suelta, ya que a mayor velocidad una unión débil puede desprenderse.
+
+5. Pruebas y resultados
+
+5.1 Versión anterior con hélices
+
+Antes se ensayaron hélices convencionales (Figura 6). Según el equipo, producían menos tensión que la turbina de Arquímedes; no se cuenta con el valor numérico ni con condiciones de viento comparables.
+
+Figura 6
+
+Hélices ensayadas anteriormente
+
+[Hélices ensayadas]
+
+Nota. Fotografía del equipo.
+
+5.2 Medición de la turbina de Arquímedes
+
+La Figura 7 muestra la conexión en serie y el punto donde se midió la tensión; la Tabla 5 reúne los resultados eléctricos.
+
+Figura 7
+
+Conexión en serie y punto de medición
+
+[Circuito en serie]
+
+Nota. Elaboración propia. La carga representa los LED que se desea alimentar.
+
+Tabla 5
+
+Resultados eléctricos
+
+  -------------------------------------------------------------------------
+  Parámetro                     Valor            Origen
+  ----------------------------- ---------------- --------------------------
+  Motores en serie              2                Construcción
+
+  Tensión total                 0,4 V DC         Medición
+
+  Promedio por motor            0,2 V            Cálculo (0,4 / 2)
+
+  Corriente                     No registrada    ---
+
+  Velocidad del viento y RPM    No registradas   ---
+  -------------------------------------------------------------------------
+
+Nota. El promedio supone que ambos motores aportan por igual.
+
+En las pruebas manuales del avance, el motor seleccionado generó entre 0,8 y 1,2 V. Montado en la turbina, el conjunto dio 0,4 V. Las posibles causas, aún por verificar, son:
+
+-   menor velocidad de giro;
+
+-   fricción o desalineación del eje;
+
+-   deslizamiento del acople; y
+
+-   polaridad opuesta entre motores.
+
+Como cada motor mira hacia un extremo distinto del eje, conviene medirlos por separado y comprobar que sus tensiones se sumen.
+
+5.3 Comparación de tensiones
+
+La turbina alcanzó cerca del 13 % de la tensión que necesita el LED (Figura 8). El resultado muestra que conectar motores en serie ayuda, pero no basta si cada uno gira por debajo de la velocidad necesaria.
+
+Figura 8
+
+Tensión obtenida frente a la requerida
+
+[Gráfico de tensiones]
+
+Nota. Elaboración propia. Los ensayos no se hicieron en las mismas condiciones; la comparación es orientativa.
+
+5.4 Análisis de la brecha de tensión
+
+La Tabla 6 compara la tensión medida con las referencias disponibles. En las pruebas manuales el motor seleccionado generó entre 0,8 y 1,2 V; si ambos motores hubieran aportado esos valores en la turbina, la suma habría estado entre 1,6 y 2,4 V. La medición de 0,4 V es entre 4 y 6 veces menor, lo que sugiere que el rotor, movido por el viento, hace girar los motores mucho más despacio que una mano.
+
+Tabla 6
+
+Análisis de la brecha de tensión
+
+  -----------------------------------------------------------------------------------------
+  Comparación                              Valor          Origen
+  ---------------------------------------- -------------- ---------------------------------
+  Tensión medida (2 motores en serie)      0,4 V          Medición
+
+  Promedio por motor                       0,2 V          Cálculo (0,4 / 2)
+
+  Tensión por motor en prueba manual       0,8 a 1,2 V    Informe de avance
+
+  Suma esperada de 2 motores a ese nivel   1,6 a 2,4 V    Cálculo (2 × 0,8 a 2 × 1,2)
+
+  Relación esperada / medida               4 a 6 veces    Cálculo (1,6 / 0,4 a 2,4 / 0,4)
+
+  Déficit frente a un LED blanco           2,6 V          Cálculo (3,0 − 0,4)
+
+  Factor de tensión requerido              7,5            Cálculo (3,0 / 0,4)
+  -----------------------------------------------------------------------------------------
+
+Nota. Elaboración propia. Las pruebas manuales y la medición en la turbina no se hicieron en las mismas condiciones; la comparación es orientativa.
+
+Este análisis no identifica una causa única. Si la tensión depende de la velocidad de giro (sección 3.5), lo más probable es que influyan varios factores a la vez: poca velocidad del rotor, fricción en el eje, deslizamiento del acople y una posible suma imperfecta de las tensiones por la polaridad. Solo mediciones separadas de cada motor permitirán distinguir cuál pesa más.
+
+6. Cálculos
+
+6.1 Área de barrido
+
+Se supone que el radio efectivo del rotor armado es igual al radio de corte, R = 0,18 m. Debe confirmarse midiendo el diámetro frontal.
+
+A = π ⋅ R² = π ⋅ (0,18)² = 0, 1018 m²
+
+6.2 Potencia del viento
+
+No se midió la velocidad del viento, así que se evalúan escenarios supuestos, con ρ = 1,2 kg/m³ (aire a nivel del mar). Ejemplo para 5 m/s:
+
+$$P\  = \ \frac{1}{2} \cdot 1,2 \cdot 0,1018 \cdot 5^{3}\  = \ 7,63\ W$$
+
+La Tabla 7 extiende el cálculo a otras velocidades, y la Figura 9 muestra la fuerte dependencia de la potencia con la velocidad del viento.
+
+Tabla 7
+
+Potencia teórica según la velocidad del viento
+
+  ------------------------------------------------------------------------
+  v (m/s)        P viento (W)       Máx. Betz (W)      Con Cp = 0,25 (W)
+  -------------- ------------------ ------------------ -------------------
+  3              1,65               0,98               0,41
+
+  4              3,91               2,32               0,98
+
+  5              7,63               4,53               1,91
+
+  6              13,19              7,82               3,30
+  ------------------------------------------------------------------------
+
+Nota. Valores de potencia mecánica del rotor, no de salida eléctrica.
+
+Figura 9
+
+Potencia en función de la velocidad del viento
+
+[Potencia vs velocidad]
+
+Nota. Elaboración propia, escala logarítmica.
+
+6.3 Velocidad de giro y torque de referencia
+
+Con v = 5 m/s, λ = 2,5 y Cp = 0,25 (valores de referencia, no medidos):
+
+$$\omega\  = \ \frac{\lambda \cdot v}{R}\  = \ \frac{2,5 \cdot 5}{0,18}\  = \ 69,4\ rad/s\  \approx \ 663\ RPM$$
+
+$$\tau\  = \ \frac{P}{\omega}\  = \ \frac{1,91}{69,4}\  = \ 0,0275\ N \cdot m$$
+
+6.4 Requerimiento de un LED
+
+Para un LED blanco típico de 3,0 V y 20 mA:
+
+P_(LED) = 3, 0 ⋅ 0, 020 = 0, 060 W = 60 mW
+
+El déficit de tensión es de 2,6 V (3,0 − 0,4) y el factor entre la tensión requerida y la medida es:
+
+$$\frac{3,0}{0,4}\  = \ 7,5$$
+
+Harían falta al menos 8 conjuntos como el actual en serie (16 motores), en las mismas condiciones, y aun así habría que comprobar la corriente. Cinco LED en paralelo pedirían 100 mA y 0,30 W.
+
+6.5 Estimación de la potencia eléctrica
+
+Como no se midió corriente ni resistencia, se supone una resistencia interna de 5 Ω por motor (10 Ω en serie). Tomando 0,4 V como tensión en vacío, la potencia máxima entregable a una carga es:
+
+$$P_{máx}\  = \ \frac{V^{2}}{4 \cdot r}\  = \ \frac{{0,4}^{2}}{4 \cdot 10}\  = \ 0,004\ W\  = \ 4\ mW$$
+
+$$I\  = \ \frac{V}{2r}\  = \ \frac{0,4}{20}\  = \ 0,020\ A\  = \ 20\ mA$$
+
+Esta corriente corresponde a una tensión de 0,2 V en la carga.
+
+Esta potencia es unas 15 veces menor que la de un LED. Aunque la corriente calculada sea 20 mA, la tensión en la carga sería de solo 0,2 V y el LED no encendería. En una hora se obtendrían como máximo 0,004 Wh (14,4 J). Frente al viento supuesto de 5 m/s, la eficiencia global ilustrativa sería:
+
+$$\eta\  = \ \frac{P_{eléctrica}}{P_{viento}}\  = \ \frac{0,004}{7,63}\  \approx \ 0,05\ \%$$
+
+6.6 Resistencia limitadora y caída en cables
+
+Si una mejora permitiera disponer de 3,6 V para un LED:
+
+$$R\  = \ \frac{3,6\  - \ 3,0}{0,020}\  = \ 30\ \Omega$$
+
+P_(R) = 0, 020² ⋅ 30 = 0, 012 W
+
+Para 1 m de distancia (2 m de cable AWG 24, cerca de 0,17 Ω) a 20 mA:
+
+ΔV = I ⋅ R = 0, 020 ⋅ 0, 17 = 0, 0034 V
+
+La caída en los cables es pequeña; el problema principal está en la generación. La Tabla 8 resume los cálculos principales y los supuestos en que se apoyan.
+
+Tabla 8
+
+Resumen de los cálculos principales
+
+  -----------------------------------------------------------------------------------------------
+  Magnitud                             Resultado                Condición o supuesto
+  ------------------------------------ ------------------------ ---------------------------------
+  Área de barrido                      0,1018 m²                R = 0,18 m (supuesto)
+
+  Potencia del viento                  7,63 W                   v = 5 m/s (supuesto)
+
+  Potencia con Cp = 0,25               1,91 W                   Referencia de Kim et al. (2014)
+
+  Velocidad de giro de referencia      69,4 rad/s (≈ 663 RPM)   λ = 2,5; v = 5 m/s
+
+  Potencia de un LED blanco            60 mW                    3,0 V y 20 mA
+
+  Factor de tensión requerido          7,5                      3,0 V / 0,4 V
+
+  Potencia eléctrica máxima estimada   4 mW                     r = 10 Ω en serie (supuesto)
+
+  Eficiencia global ilustrativa        ≈ 0,05 %                 Frente a 7,63 W
+  -----------------------------------------------------------------------------------------------
+
+Nota. Elaboración propia. Los valores de viento, resistencia interna y Cp son supuestos o de referencia, no mediciones.
+
+6.7 Sensibilidad a la velocidad del viento
+
+Como la potencia depende del cubo de la velocidad, pequeños cambios en el viento producen grandes cambios en la potencia disponible. Al pasar de 3 a 6 m/s, es decir, al duplicar la velocidad, la potencia del viento sube de 1,65 W a 13,19 W, unas ocho veces más (Tabla 7).
+
+Incluso en el escenario más bajo (3 m/s), el rotor recibiría 1,65 W de potencia del viento, unas 27 veces la potencia de un LED (0,060 W). Con Cp = 0,25 serían 0,41 W, casi 7 veces. La energía existe; lo que falla es la conversión: velocidad de giro insuficiente, pérdidas mecánicas y motores poco adecuados para generar electricidad. Esto refuerza que las mejoras deben centrarse en la transmisión mecánica y no en aumentar el tamaño de las cargas.
+
+7. Discusión
+
+El prototipo demostró la conversión de viento en electricidad, pero no la iluminación de la maqueta. La potencia teórica disponible supera la de un LED en los escenarios evaluados, por lo que las pérdidas en el rotor, el acople y los motores, sumadas a la baja velocidad de giro, son determinantes. No puede calcularse la eficiencia real sin medir viento, tensión y corriente a la vez.
+
+7.1 Relación con los antecedentes
+
+Los coeficientes de 0,24 a 0,30 publicados se obtuvieron con geometrías controladas e instrumentos de medición. En el prototipo, la cartulina puede deformarse, las uniones pueden introducir desbalance y los tres álabes pueden no quedar idénticos. Por ello no es válido atribuirle esos valores sin ensayarlo.
+
+7.2 Aporte ambiental y limitaciones
+
+La reutilización de materiales reduce la necesidad de insumos nuevos y facilita reemplazar piezas. Sin embargo, el proyecto no cuantificó residuos evitados ni emisiones, así que no se afirma un beneficio numérico. La principal limitación es contar con un solo dato eléctrico, sin repeticiones ni condiciones de viento registradas.
+
+7.3 Cumplimiento de los objetivos
+
+La Tabla 9 resume en qué medida se cumplieron los objetivos específicos planteados.
+
+Tabla 9
+
+Cumplimiento de los objetivos específicos
+
+  ------------------------------------------------------------------------------------------------------------------------------
+  Objetivo específico                                     Resultado                                    Estado
+  ------------------------------------------------------- -------------------------------------------- -------------------------
+  Construir rotor, soporte y acoplamiento                 Prototipo funcional con material reciclado   Cumplido
+
+  Medir la tensión en serie                               0,4 V DC en una medición                     Parcial: un solo dato
+
+  Calcular potencia del viento y requerimientos del LED   Cálculos con escenarios supuestos            Cumplido, con supuestos
+
+  Identificar limitaciones y mejoras                      Causas por verificar y seis acciones         Cumplido
+  ------------------------------------------------------------------------------------------------------------------------------
+
+Nota. Elaboración propia.
+
+7.4 Limitaciones del estudio
+
+Los resultados deben leerse con cautela por las siguientes limitaciones:
+
+-   se dispone de una sola medición de tensión, sin repeticiones;
+
+-   no se registraron corriente, velocidad del viento ni RPM;
+
+-   las pruebas previas y la medición final no se hicieron en condiciones comparables;
+
+-   la resistencia interna de los motores, el radio efectivo y el coeficiente de potencia son supuestos o valores de referencia.
+
+8. Propuestas de mejora
+
+8.1 Acciones priorizadas
+
+Las acciones propuestas se ordenan en la Tabla 10, de la verificación más simple a la modificación más exigente.
+
+Tabla 10
+
+Mejoras y efecto esperado
+
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  Acción                                                             Efecto esperado
+  ------------------------------------------------------------------ ------------------------------------------------------------------------------
+  Medir cada motor y revisar polaridad                               Confirmar que las tensiones se suman
+
+  Alinear el eje y usar un acople firme                              Reducir fricción y deslizamiento
+
+  Añadir multiplicador (poleas o engranajes)                         Más RPM; exige más torque. Se requiere al menos 7,5:1 en condiciones ideales
+
+  Usar un motor de menor tensión de arranque y más tensión por RPM   Mayor voltaje a baja velocidad
+
+  Probar un elevador DC-DC                                           Subir la tensión si supera su mínimo de arranque; no aumenta la potencia
+
+  Reforzar y equilibrar los álabes                                   Giro más estable
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+
+Nota. Elaboración propia. Son propuestas aún no ensayadas.
+
+8.2 Protocolo de medición recomendado
+
+Protocolo recomendado: a tres distancias del soplador, medir la velocidad del viento (anemómetro), las RPM, la tensión en vacío (V₀) y la tensión con una resistencia R de 10 Ω (V_(L)). Con ello se obtienen datos reales:
+
+$$r\  = \ R \cdot (\frac{V_{0}}{V_{L}}\  - \ 1)$$
+
+$$I\  = \ \frac{V_{L}}{R}$$
+
+$$P\  = \ \frac{V_{L}^{2}}{R}$$
+
+8.3 Plan por etapas
+
+Se sugiere avanzar en cuatro etapas: (1) verificar polaridad y medir cada motor por separado; (2) alinear el eje y reforzar el acople para reducir pérdidas; (3) añadir un multiplicador de velocidad y repetir la medición; y (4) registrar viento, RPM, tensión y corriente en cada ensayo, repitiendo cada medición para estimar su variabilidad. Cada etapa debe documentarse antes de pasar a la siguiente, de modo que se sepa qué cambio produjo qué efecto.
+
+9. Conclusiones
+
+-   Se construyó una turbina de Arquímedes con material mayormente reciclado y dos motores en serie.
+
+-   La tensión total medida fue 0,4 V DC, equivalente al 13 % de los 3 V requeridos por un LED blanco.
+
+-   Con la configuración actual no es posible encender directamente los LED de la maqueta.
+
+-   La mejora debe empezar por verificar polaridad, acople y velocidad de giro, y por medir corriente y viento.
+
+9.1 Recomendaciones
+
+-   Medir cada motor por separado y comprobar la polaridad antes de cualquier otra modificación.
+
+-   Registrar siempre viento, RPM, tensión y corriente en la misma prueba y repetirla varias veces.
+
+-   Probar un multiplicador de velocidad, asumiendo que exigirá más torque al rotor.
+
+-   Cuantificar los residuos reutilizados para sustentar el aporte ambiental con datos.
+
+Referencias
+
+Boylestad, R. L. (2011). Introducción al análisis de circuitos (12.ª ed.). Pearson Educación.
+
+Ghonim, T. A., Farag, M. S., Hegazy, A., & Maher, A. (2022). Experimental study on the performance of spiral wind turbine. ERJ. Engineering Research Journal, 45(3), 281–287. https://doi.org/10.21608/erjm.2022.132106.1162
+
+Kamal, A. M., Nawar, M. A. A., Attai, Y. A., & Mohamed, M. H. (2023). Archimedes spiral wind turbine performance study using different aerofoiled blade profiles: Experimental and numerical analyses. Energy, 262.
+
+Kim, K. C., Ji, H. S., Kim, Y. K., Lu, Q., Baek, J. H., & Mieremet, R. (2014). Experimental and numerical study of the aerodynamic characteristics of an Archimedes spiral wind turbine blade. Energies, 7(12), 7893–7914. https://doi.org/10.3390/en7127893
+
+Manwell, J. F., McGowan, J. G., & Rogers, A. L. (2009). Wind energy explained: Theory, design and application (2nd ed.). John Wiley & Sons.
+
+Ministerio del Ambiente del Perú. (2023). Guía de valorización de residuos sólidos y economía circular.
+
+Apéndice A
+
+Formato de registro de datos para el protocolo de medición
+
+Se propone completar la Tabla 11 en cada ensayo, repitiendo la medición al menos tres veces por distancia.
+
+Tabla 11
+
+Registro de datos de campo
+
+  -------------------------------------------------------------------------------
+  Dist. (m)   v (m/s)   RPM      V0 (V)    VL (V)    r (Ω)     I (mA)   P (mW)
+  ----------- --------- -------- --------- --------- --------- -------- ---------
+                                                                           
+
+                                                                           
+
+                                                                           
+
+                                                                           
+  -------------------------------------------------------------------------------
+
+Nota. Elaboración propia. r = R·(V0/VL − 1); I = VL/R; P = VL²/R, con R = 10 Ω.
