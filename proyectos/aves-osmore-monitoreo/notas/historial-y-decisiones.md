@@ -18,6 +18,11 @@
 - La 13 dice «este banco: 0 aves»: el otro tenía unas 330. No escribir «0 aves» a secas.
 - La 17 dice «Amenazas», no «las molestan»: el informe no midió efectos.
 
+## v3 (en preparación)
+- Tres partes en el orden del informe: 1 = capítulos 1 a 3; 2 = capítulo 4, con **una diapositiva por turno**; 3 = capítulos 5 y 6.
+- Cada turno muestra todo lo contado ese día (294, 83, ~308, ~338). Para comparar turnos se usan solo las tres zonas comunes (156, 74, ~306, ~338).
+- Fotos por turno: `cuad_oct` = 12 de octubre; `garzas_cuadricula_oct` y `cauce_oct` = 27 de octubre; `puente_tarde`, `mar_noche` y `dic_*` = 21 de diciembre. **Del 4 de diciembre no hay ninguna foto en los informes**: pedirla.
+
 ## Pendiente del grupo
 - Revisar las fotos del 4 de diciembre (¿gallinetas o rayadores?) y confirmar garza grande y gaviota de Franklin con un especialista.
 - Fotos originales (no las del PDF) para mejorar las diapositivas 3, 7, 8, 13 y 14.

@@ -3,7 +3,7 @@
 - Curso: Gestión Ambiental (UNAM, Ing. Ambiental, Ilo). Integrantes y docente: en la portada del deck.
 - Pidió: sbx, 2026-12-22: «diapositivas de esto separado para 4 personas y un video en 3d… 10 de 10».
 - Fuente única de datos: informe final del grupo (`Informe_Final_Aves_Osmore_2026.pdf`). **El PDF no está en el repo** porque trae códigos de estudiante y el repo es público; pedirlo a sbx.
-- Estado: **v2 «afiche chicha» entregada** (2026-12-22). La v1 (Source Sans, fondo claro) fue rechazada por sbx: «muy beige… sigue viéndose IA». Está en `entregables/v1/`.
+- Estado: **v3 en preparación** (2026-12-22). sbx rechazó la v2: «no están los 4 turnos, qué se vio en cada uno… sigue bien el informe, divídelo en 3 partes y hazlo formal pero con estilo informal». Muestra de los 4 turnos en `notas/v3-formal/`; falta su sí. La v2 «afiche chicha» quedó entregada antes. La v1 (Source Sans, fondo claro) fue rechazada por sbx: «muy beige… sigue viéndose IA». Está en `entregables/v1/`.
 
 ## Entregables (`entregables/`)
 | Archivo | Qué es |

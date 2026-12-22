@@ -54,3 +54,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-22 – sbx: «mándame mejor una foto del que usarás y te digo si no o sí» → **antes de armar un deck completo, enviar 2 o 3 diapositivas de muestra del estilo y esperar el sí**. No proponer un estilo que ya se usó con él.
 - 2026-12-22 – Al cambiar una foto, releer la nota del orador de esa diapositiva: puede seguir describiendo la foto anterior.
 - 2026-12-22 – Si un ave (u objeto) dibujada equivale a una contada, el recorte debe mostrar **un solo** individuo y la especie correcta.
+- 2026-12-22 – Aves del Osmore v2 (sbx): «no están los 4 turnos, qué se vio en cada uno; sigue bien el informe» → si las diapositivas salen de un informe, **seguir su orden y mostrar cada unidad de muestreo (turno, estación, muestra) en su propia diapositiva** antes de compararlas. Antes de diseñar, cotejar el índice del informe con el índice del deck.
