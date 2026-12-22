@@ -84,7 +84,7 @@ manchas_rosa, polaroid).
 Cada temático mantiene su paleta y fuentes, pero ahora tiene su propia distribución (`layouts_tematicos.py`):
 foto_completa: oceano, glaciar, industrial · arbol: bosque, granate, urbano · mosaico: lomas, laboratorio, pesca ·
 foto_arriba: desierto, humedal · mapa_puntos: aire, cartografia, mineria · secuencia: turquesa, reciclaje ·
-comparacion: agricola, salud · dato_grande: tierra, solar, volcan.
+comparacion: agricola, salud · grafico: tierra · tabla: solar · acercamiento: volcan (antes «dato_grande», eliminado el 2026-12-22).
 Al hacer un deck real con un temático, usar su distribución en las diapositivas clave y alternar con las otras (ver receta 1f).
 
 ## Afiche chicha (informal, 2026-12-22, aprobado por sbx)
@@ -100,3 +100,25 @@ Para exponer un informe propio con varias unidades (monitoreos, estaciones, trat
 - **Letra:** Bricolage Grotesque Bold 36 (títulos), Shrikhand (cifras), Barlow Bold (texto, ≥ 18 pt). Entregar las letras.
 - **Orden:** partes = capítulos del informe; una diapositiva por unidad y recién después la comparación. Si la comparación usa menos datos que las unidades (294 → 156), decirlo en el subtítulo.
 - **Imágenes:** recortes reales con borde blanco, fotos a sangre, un dibujo por unidad contada.
+
+## 15 informales nuevos (2026-12-22): UNAM 65, UCSG 68
+Código: `plantillas/formulario-pedido/informales_html.py` (HTML → imagen). Fuentes en @fontsource. Sin números gigantes.
+| Clave | Idea | Letra | Sirve para |
+| --- | --- | --- | --- |
+| comic | 3 viñetas inclinadas, globo, trama | Bangers | contar un caso |
+| fanzine | rosa, fotos fotocopiadas y rasgadas | Archivo Black + Special Elite | denuncia, problema |
+| chicha | negro y neón, rayos | Shrikhand + Barlow Condensed | portada, comparación (ya usado en Aves v2) |
+| periodico | portada de diario, fotos b/n | Old Standard TT | contexto, noticia |
+| corcho | fotos con chinches e hilo rojo | Kalam | relaciones causa–efecto |
+| chat | mensajes con fotos | Nunito Sans | preguntas y respuestas |
+| album | figuritas numeradas y una que falta | Luckiest Guy + Barlow Condensed | especies, equipos, clasificación |
+| videojuego | niveles, foto pixelada, barra | Press Start 2P + VT323 | etapas |
+| mercado | cartulina fosforescente | Permanent Marker | propuestas, lista |
+| combi | ruta con paraderos | Luckiest Guy + Barlow Condensed | recorridos, procesos |
+| plumon | foto completa con flechas a mano | Permanent Marker | explicar una imagen |
+| pelicula | foto oscura completa | Barlow Condensed | portada, cierre |
+| vhs | pantalla con líneas | VT323 | video, antecedentes |
+| meme | 2 fotos y 2 frases | Archivo Black | antes y después |
+| stickers | objetos recortados con borde | Archivo Black | presentar elementos |
+
+En un deck real estas vistas son solo una diapositiva: mantener letra y color, y **cambiar la composición en cada una** (regla n.º 1).

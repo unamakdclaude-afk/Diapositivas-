@@ -55,3 +55,7 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-22 – Al cambiar una foto, releer la nota del orador de esa diapositiva: puede seguir describiendo la foto anterior.
 - 2026-12-22 – Si un ave (u objeto) dibujada equivale a una contada, el recorte debe mostrar **un solo** individuo y la especie correcta.
 - 2026-12-22 – Aves del Osmore v2 (sbx): «no están los 4 turnos, qué se vio en cada uno; sigue bien el informe» → si las diapositivas salen de un informe, **seguir su orden y mostrar cada unidad de muestreo (turno, estación, muestra) en su propia diapositiva** antes de compararlas. Antes de diseñar, cotejar el índice del informe con el índice del deck.
+
+- 2026-12-22 – sbx: «si pones números muy grandes en el texto, eso se ve demasiado bien, es un indicador de IA» → cifras del tamaño del texto; se eliminó la distribución «dato grande» de los estilos Tierra, Energía solar y Volcán.
+- 2026-12-22 – sbx pidió más plantillas informales → 15 nuevas donde **el formato cuenta el tema** (cómic, chat, álbum…), no solo otro color con la misma distribución.
+- 2026-12-22 – Al marcar una imagen médica (o técnica), ampliar la imagen y ubicar la estructura antes de poner el círculo: el primero quedó sobre otra parte del cerebro.

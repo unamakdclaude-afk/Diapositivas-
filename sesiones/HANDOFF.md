@@ -21,7 +21,7 @@ Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actual
 
 ## Hecho en esta sesión (sbx, 2026-12-12 → 2026-12-18)
 - Reglas del repo, receta (`conocimiento/receta-diapositivas.md`), proceso para analizar referencias (A–M) y prueba de monitoreo de agua v2.
-- Artefacto **«Diapositivas»** (https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru): pestañas UNAM (50 diseños) y UCSG Medicina (53), estilo «Aleatorio», alcance todo/parte, índice existente. Código en `plantillas/formulario-pedido/`.
+- Artefacto **«Diapositivas»** (https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru): pestañas UNAM (65 diseños, 32 informales) y UCSG Medicina (68), estilo «Aleatorio», alcance todo/parte, índice existente. Código en `plantillas/formulario-pedido/`.
 - **Kit para la amiga de Medicina:** `proyectos/kit-claude-ucsg-medicina/entregables/Kit_Diapositivas_Medicina_UCSG.zip` (Proyecto de claude.ai, sin Claude Code). Hoy se le sumó la sección 10 de la guía y las instrucciones con las reglas de Daniel que sí le sirven.
 - **Residuos con imágenes** (2026-12-18): 3 diapositivas en `proyectos/residuos-imagenes-semillero/` (PPTX + PDF, generador, créditos de figuras CC BY).
 - Se fusionó el trabajo de Daniel en `main` (SINANPE v2 de 40 diapositivas con video, GeoBotaderos, biomarcadores v4, sistema de estudio).

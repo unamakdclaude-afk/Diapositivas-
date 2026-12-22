@@ -98,7 +98,7 @@ Escrito el 2026-12-22 con lo que corrigieron los revisores (`proceso-equipo-revi
 ## 1f. Variar la distribución (sbx, 2026-12-12: «todos foto derecha y letra izquierda se ven sosos»)
 No repetir la misma distribución en todo el deck. Alternar entre estas 8 (código: `plantillas/formulario-pedido/layouts_tematicos.py`):
 foto completa con banda de texto · árbol (concepto → 3 ramas con foto) · mosaico de 3–4 fotos con nombre · foto panorámica arriba + 3 columnas ·
-puntos numerados sobre la foto + leyenda · secuencia de fotos con flechas · comparación de 2 fotos lado a lado · dato grande + foto a media página.
+puntos numerados sobre la foto + leyenda · secuencia de fotos con flechas · comparación de 2 fotos lado a lado · gráfico, tabla o acercamiento + foto.
 Regla práctica: en un deck de 10, como mínimo 4 distribuciones distintas; la «texto izquierda + foto derecha» máximo 3 veces.
 
 ## 1g. Letra y colores de texto (Daniel, 2026-12-14: «el naranja es mucha IA»)
@@ -114,7 +114,7 @@ Regla práctica: en un deck de 10, como mínimo 4 distribuciones distintas; la �
 Pedido de Daniel al rehacer el SINANPE: «aún tiene detalles de IA».
 - **Que no quede nada en blanco**. Si un bloque vacío se ve en la miniatura, hay que llenarlo con:
   - la foto hasta el borde de la diapositiva (a sangre, de la franja al pie);
-  - un recuadro de dato grande (número de 40 pt o más y una línea);
+  - un gráfico, una tabla o un acercamiento de la foto (el «dato grande» quedó prohibido por sbx el 2026-12-22: parece IA; la cifra va del tamaño del texto);
   - una tira de fotos;
   - o un texto más grande.
   Un bloque vacío es el que ocupa más del ~15 % del área útil. La franja UNAM y el pie temático no cuentan.

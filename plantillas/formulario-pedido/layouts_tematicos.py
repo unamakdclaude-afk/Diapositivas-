@@ -1,5 +1,5 @@
 """Distribuciones variadas para los 21 diseños temáticos (2026-12-12, pedido de sbx: «muy sosos, todos foto derecha y letra izquierda»).
-8 distribuciones: foto_completa, arbol, mosaico, foto_arriba, mapa_puntos, secuencia, comparacion, dato_grande.
+8 distribuciones: foto_completa, arbol, mosaico, foto_arriba, mapa_puntos, secuencia, comparacion, grafico, tabla, acercamiento.
 Se importa desde generar_estilos.py: reemplaza las funciones de los temáticos manteniendo su paleta y fuentes.
 """
 from PIL import Image, ImageDraw
@@ -31,8 +31,8 @@ def instalar(g):
                             f="portada.jpg"),
         "mapa_puntos": dict(t="Hallazgos marcados en la imagen" if MED else "Puntos de muestreo en el río",
                             f="sucia.jpg" if MED else "portada.jpg",
-                            puntos=[(0.55, 0.52), (0.45, 0.33), (0.62, 0.68)] if MED else [(0.18, 0.62), (0.5, 0.66), (0.82, 0.58)],
-                            leyenda=["Hallazgo principal", "Hallazgo secundario", "Estructura de referencia"] if MED else
+                            puntos=[(0.568, 0.41), (0.72, 0.50), (0.56, 0.60)] if MED else [(0.18, 0.62), (0.5, 0.66), (0.82, 0.58)],
+                            leyenda=["Masa en la placa tectal", "Cerebelo", "Tronco encefálico"] if MED else
                                     ["Puente: 20 NMP/100 mL", "Desembocadura: 3 500", "Playa: 2 400"]),
         "secuencia": dict(t="Ruta diagnóstica" if MED else "Así trabaja un monitoreo",
                           pasos=[("portada.jpg", "TC"), ("sucia.jpg", "RM"), ("muestreo.jpg", "Laboratorio")] if MED else
@@ -40,8 +40,15 @@ def instalar(g):
         "comparacion": dict(t="Dos estudios, dos aportes" if MED else "Un mismo río, dos realidades",
                             lados=[("portada.jpg", "Tomografía", "Rápida y disponible en urgencias"), ("sucia.jpg", "Resonancia", "Más detalle de la causa")] if MED else
                                   [("portada.jpg", "Cumple el ECA", "Aguas arriba: 20 NMP/100 mL"), ("sucia.jpg", "No cumple", "Desembocadura: 3 500 NMP/100 mL")]),
-        "dato_grande": dict(num="3", uni="estudios", lab="para confirmar el diagnóstico", peq="Resonancia, tomografía y laboratorio", f="sucia.jpg") if MED else
-                       dict(num="3 500", uni="NMP/100 mL", lab="coliformes en la desembocadura", peq="El ECA para riego es 1 000", f="sucia.jpg"),
+        # 2026-12-22: «dato_grande» eliminado (sbx: los números gigantes se ven hechos con IA) → gráfico, tabla y acercamiento
+        "grafico": dict(t="Solo el puente queda bajo el límite", f="sucia.jpg"),
+        "tabla": dict(t="Qué aporta cada estudio" if MED else "Dos de tres puntos no cumplen", f="portada.jpg",
+                      cab=["Estudio", "Hallazgo"] if MED else ["Punto", "NMP/100 mL", "ECA riego"],
+                      filas=[["Resonancia", "Masa en la placa tectal"], ["Tomografía", "Ventrículos dilatados"], ["Laboratorio", "Complementario"]] if MED else
+                            [["Puente", "20", "Cumple"], ["Desembocadura", "3 500", "No cumple"], ["Playa", "2 400", "No cumple"]]),
+        "acercamiento": dict(t="La causa está en la placa tectal" if MED else "La basura llega hasta el agua de la desembocadura", f="sucia.jpg",
+                             z=(0.44, 0.32, 0.72, 0.53) if MED else (0.42, 0.66, 0.86, 0.98),
+                             sub="Resonancia sagital T1" if MED else "En ese punto hay 3 500 NMP/100 mL; el límite para riego es 1 000"),
     }
 
     def pie(d, s, col):
@@ -140,12 +147,37 @@ def instalar(g):
                 fb = font(xf, 700, 20); d.rectangle([x, 150, x + d.textlength(tag, font=fb) + 24, 186], fill=col); d.text((x + 12, 156), tag, font=fb, fill="#ffffff")
                 texto(d, (x, 452), sub, font(xf, 400, 21), txt, 430)
             pie(d, nota(*[f for f, _, _ in c["lados"]]), txt)
-        elif lay == "dato_grande":
-            d = cab(img); img.paste(foto(c["f"], 440, H - 77), (W - 440, 77)); d = ImageDraw.Draw(img)
-            fnum = font(sp.get("fnum", tf), 700, 120); d.text((40, 110), c["num"], font=fnum, fill=acc)
-            d.text((44, 250), c["uni"], font=font(xf, 700, 26), fill=tit)
-            y = texto(d, (44, 296), c["lab"], font(tf, 700, 28), tit, 440) + 18
-            texto(d, (44, y), c["peq"], font(xf, 400, 20), txt, 440)
+        elif lay == "grafico":
+            d = cab(img); texto(d, (40, 94), c["t"], font(tf, 700, 32), tit, 880)
+            y0, y1, tope = 440, 190, 4000; yy = lambda v: y0 - (y0 - y1) * v / tope
+            for v in (0, 2000, 4000):
+                d.line([90, yy(v), 560, yy(v)], fill="#d9d2ca", width=1); s = f"{v:,}".replace(",", " "); f16 = font(xf, 400, 17)
+                d.text((80 - d.textlength(s, font=f16), yy(v) - 11), s, font=f16, fill=txt)
+            for k, (n, v) in enumerate([("Puente", 20), ("Desembocadura", 3500), ("Playa", 2400)]):
+                x = 130 + k * 150; d.rectangle([x, yy(v), x + 90, y0], fill=acc)
+                s = f"{v:,}".replace(",", " "); fb = font(xf, 700, 19); d.text((x + 45 - d.textlength(s, font=fb) / 2, yy(v) - 26), s, font=fb, fill=tit)
+                fn = font(xf, 400, 18); d.text((x + 45 - d.textlength(n, font=fn) / 2, y0 + 8), n, font=fn, fill=txt)
+            for x in range(90, 560, 14): d.line([x, yy(1000), x + 8, yy(1000)], fill="#b3261e", width=3)
+            d.text((94, yy(1000) - 26), "ECA 1 000", font=font(xf, 700, 17), fill="#b3261e")
+            d.text((40, 142), "Coliformes, NMP/100 mL", font=font(xf, 400, 17), fill=txt)
+            img.paste(foto(c["f"], 330, 330), (590, 145)); pie(d, nota(c["f"]), txt)
+        elif lay == "tabla":
+            d = cab(img); img.paste(foto(c["f"], W, 190, focus=(0.5, 0.55)), (0, 77)); d = ImageDraw.Draw(img)
+            texto(d, (40, 282), c["t"], font(tf, 700, 31), tit, 880); cols = [40, 420, 700]
+            d.rectangle([40, 332, 920, 368], fill=acc)
+            for k, h in enumerate(c["cab"]): d.text((cols[k] + 10, 338), h, font=font(xf, 700, 20), fill=tit)
+            d.line([40, 368, 920, 368], fill=tit, width=2)
+            for q, fila in enumerate(c["filas"]):
+                for k, v in enumerate(fila): d.text((cols[k] + 10, 376 + q * 36), v, font=font(xf, 700 if v == "No cumple" else 400, 21), fill="#b3261e" if v == "No cumple" else txt)
+            d.line([40, 488, 920, 488], fill=tit, width=3); pie(d, nota(c["f"]), txt)
+        elif lay == "acercamiento":
+            d = cab(img); im0 = foto(c["f"], 400, 400); img.paste(im0, (40, 100)); z = c["z"]
+            big = foto(c["f"], 1100, 1100).crop([int(v * 1100) for v in z]); zw = 440; zh = int(zw * big.height / big.width); zh = min(zh, 300)
+            big = big.resize((zw, int(zw * big.height / big.width))).crop((0, 0, zw, zh)); img.paste(big, (480, 100)); d = ImageDraw.Draw(img)
+            a = [40 + z[0] * 400, 100 + z[1] * 400, 40 + z[2] * 400, 100 + z[3] * 400]
+            d.rectangle(a, outline=acc, width=4); d.rectangle([480, 100, 480 + zw, 100 + zh], outline=acc, width=5)
+            d.line([a[2], a[1], 480, 100], fill=acc, width=3); d.line([a[2], a[3], 480, 100 + zh], fill=acc, width=3)
+            y = texto(d, (480, 112 + zh), c["t"], font(tf, 700, 24), tit, 440); texto(d, (480, y + 2), c["sub"], font(xf, 400, 18), txt, 440)
             pie(d, nota(c["f"]), txt)
         for m in sp.get("frente_m", []): m(img)
         return img
@@ -160,10 +192,10 @@ def instalar(g):
         ("lomas", P(layout="mosaico", fondo="#eef2ef", tit="#3d5a47", txt="#1f2a23", acc="#5f7f6a", ft="nunito", fx="nunito")),
         ("bosque", P(layout="arbol", fondo="#ffffff", tit="#1b5e20", txt="#222222", acc="#2e7d32", ft="source-sans-3", fx="source-sans-3")),
         ("agricola", P(layout="comparacion", fondo="#ffffff", tit="#556b2f", txt="#25291c", acc="#556b2f", acc2="#c9a227", ft="merriweather", fx="source-sans-3")),
-        ("tierra", P(layout="dato_grande", fondo="#faf7f2", tit="#5d4037", txt="#2b2420", acc="#8d6e63", ft="merriweather", fx="source-sans-3")),
+        ("tierra", P(layout="comparacion" if MED else "grafico", fondo="#faf7f2", tit="#5d4037", txt="#2b2420", acc="#8d6e63", ft="merriweather", fx="source-sans-3")),
         ("glaciar", P(layout="foto_completa", fondo="#f5fafd", tit="#1f3b4d", txt="#1a2a33", acc="#4a90a4", ft="montserrat", fx="montserrat", banda="#1f3b4d", acc_claro="#9ed3e3")),
         ("aire", P(layout="mapa_puntos", fondo="#eaf4fc", tit="#1565c0", txt="#1b2733", acc="#1e88e5", ft="nunito", fx="nunito")),
-        ("solar", P(layout="dato_grande", fondo="#ffffff", tit="#263238", txt="#263238", acc="#f9a825", ft="montserrat", fx="montserrat")),
+        ("solar", P(layout="tabla", fondo="#ffffff", tit="#263238", txt="#263238", acc="#f9a825", ft="montserrat", fx="montserrat")),
         ("reciclaje", P(layout="secuencia", fondo="#ffffff", tit="#2e3b2f", txt="#222222", acc="#7cb342", ft="nunito", fx="nunito")),
         ("laboratorio", P(layout="mosaico", fondo="#ffffff", tit="#283593", txt="#1c1f33", acc="#283593", ft="source-sans-3", fx="source-sans-3", fondo_m=[cuadr])),
         ("cartografia", P(layout="mapa_puntos", fondo="#f6f7f2", tit="#2f4f4f", txt="#1f2a2a", acc="#c0392b", ft="merriweather", fx="source-sans-3", fondo_m=[curvas])),
@@ -173,6 +205,6 @@ def instalar(g):
         ("humedal", P(layout="foto_arriba", fondo="#ffffff", tit="#2f6f73", txt="#1e2b2c", acc="#8fb339", ft="nunito", fx="nunito")),
         ("mineria", P(layout="mapa_puntos", fondo="#ffffff", tit="#5b3a1e", txt="#2a2018", acc="#b8860b", ft="oswald", fx="source-sans-3")),
         ("pesca", P(layout="mosaico", fondo="#0b2d4f", tit="#ffffff", txt="#dcecf8", acc="#d98e04", ft="montserrat", fx="montserrat")),
-        ("volcan", P(layout="dato_grande", fondo="#ffffff", tit="#7a2e1f", txt="#2b1b16", acc="#e85d04", ft="merriweather", fx="source-sans-3")),
+        ("volcan", P(layout="acercamiento", fondo="#ffffff", tit="#7a2e1f", txt="#2b1b16", acc="#e85d04", ft="merriweather", fx="source-sans-3")),
         ("urbano", P(layout="arbol", fondo="#f5f5f5", tit="#263238", txt="#263238", acc="#00897b", ft="raleway", fx="raleway")),
     ]
