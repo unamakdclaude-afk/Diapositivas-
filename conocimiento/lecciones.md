@@ -62,3 +62,5 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 
 - 2026-12-24 – sbx: «que sean 0 IA visual» → entrenamiento con juez a ciegas y profesor sin aviso. Lo que delataba no era un adorno, sino **que todas las láminas tenían la misma receta** (viñetas + negrita + aclaración + pie). Detalle en receta A2 y `proceso-equipo-revisor.md`.
 - 2026-12-24 – Preguntar siempre al empezar: «¿tienen fotos suyas o algo que les haya pasado en campo?». Es lo que más credibilidad dio y no se puede fabricar.
+- 2026-12-24 – sbx, ante una muestra formal de las aves: «estas eran informales, no te acuerdas» → **antes de una muestra, releer su fila en `preferencias-por-persona.md`**; con sbx el defecto es informal.
+- 2026-12-24 – sbx: «me gustan mucho los diseños de las informales, haz más» → 15 formatos nuevos y las aves rayadas a plumón. Funciona cuando el formato ordena el contenido (receta A3).

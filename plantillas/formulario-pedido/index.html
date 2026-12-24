@@ -278,16 +278,25 @@ const D = {
   plumon:["Foto con plumón","Foto completa rayada a mano con flechas."], pelicula:["Póster de película","Foto oscura completa con título de cine."],
   vhs:["VHS","Pantalla de video de los noventa."], meme:["Meme","Dos cuadros: foto a la izquierda, frase a la derecha."],
   stickers:["Stickers","Objetos recortados sobre morado."],
+  ranking:["Ranking","Filas de más a menos, con cada cosa recortada."], boleta:["Boleta de bodega","Cantidades y total, sobre una foto."],
+  cancha:["Pizarra táctica","Quién hace qué y contra qué problema."], escaleras:["Serpientes y escaleras","Un camino con ayudas y tropiezos."],
+  cartas:["Cartas coleccionables","Tres fichas con foto y datos para comparar."], sebusca:["Se busca","Una sola cosa: su foto y sus señas."],
+  ventanas:["Ventanas retro","Un error y su corrección, como en una PC vieja."], pasaporte:["Pasaporte","Fechas y salidas de campo como sellos."],
+  noticiero:["Noticiero","Antes y ahora en pantalla partida, con titular."], crucigrama:["Crucigrama","Términos cruzados con sus pistas y fotos."],
+  casete:["Casete","El índice de la exposición, lado A y lado B."], historias:["Historias","Tres pantallas de celular con encuesta."],
+  busca:["Busca y encuentra","Foto grande y lo que el público debe hallar."], trivia:["Trivia","Pregunta con cuatro opciones."],
+  posiciones:["Tabla de posiciones","Una tabla de datos como la del campeonato."],
   sobrio_ucsg:["Sobrio UCSG","Blanco y granate del emblema."], clinico:["Clínico","Banda azul clínico."],
   radiologia:["Radiología","Fondo oscuro, imagen con borde celeste."]
 };
 const LISTAS = {
-  unam: [["Clásicos", ["sobrio","hueso","lila","noche","editorial","tecnico","cobalto","esmeralda","grafito","indigo","minimal","arena_carbon"]],
-         ["Temáticos", ["oceano","turquesa","desierto","lomas","bosque","agricola","tierra","glaciar","aire","solar","reciclaje","laboratorio","cartografia","salud","granate","industrial","humedal","mineria","pesca","volcan","urbano"]],
-         ["Informales", ["comic","fanzine","chicha","periodico","corcho","chat","album","videojuego","mercado","combi","plumon","pelicula","vhs","meme","stickers","pizarra","cuaderno","pop","polaroid","smurf","acuarela_mar","floral","garabatos","papel_kraft","manchas_rosa","marco_pastel","noche_estrellas","ondas_beige","globulos","cuaderno_rosa","pitch_verde","diagonal"]]],
+  unam: [["Informales", ["plumon","ranking","album","boleta","historias","cancha","cartas","ventanas","noticiero","pasaporte","sebusca","escaleras","casete","crucigrama","busca","trivia","posiciones","comic","fanzine","chicha","periodico","corcho","chat","videojuego","mercado","combi","pelicula","vhs","meme","stickers","pizarra","cuaderno","pop","polaroid","smurf","acuarela_mar","floral","garabatos","papel_kraft","manchas_rosa","marco_pastel","noche_estrellas","ondas_beige","globulos","cuaderno_rosa","pitch_verde","diagonal"]],
+         ["Clásicos", ["sobrio","hueso","lila","noche","editorial","tecnico","cobalto","esmeralda","grafito","indigo","minimal","arena_carbon"]],
+         ["Temáticos", ["oceano","turquesa","desierto","lomas","bosque","agricola","tierra","glaciar","aire","solar","reciclaje","laboratorio","cartografia","salud","granate","industrial","humedal","mineria","pesca","volcan","urbano"]]],
   ucsg: null
 };
-LISTAS.ucsg = LISTAS.unam.concat([["Propios de Medicina", ["sobrio_ucsg","clinico","radiologia"]]]);
+const SOLO_UNAM = new Set(["ranking","boleta","historias","cancha","cartas","ventanas","noticiero","pasaporte","sebusca","escaleras","casete","crucigrama","busca","trivia","posiciones"]);
+LISTAS.ucsg = LISTAS.unam.map(([g, c]) => [g, c.filter(k => !SOLO_UNAM.has(k))]).concat([["Propios de Medicina", ["sobrio_ucsg","clinico","radiologia"]]]);
 function pintarEstilos(){
   const box = $("#estilos"); const prev = (document.querySelector("input[name=estilo]:checked") || {}).value || "aleatorio";
   box.replaceChildren();
