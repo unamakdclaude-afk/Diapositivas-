@@ -44,7 +44,8 @@ Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actual
 - No se probó en claude.ai el kit ni el sorteo de «Aleatorio» del formulario con un pedido real.
 - Wikimedia limita las descargas (429): plan B con figuras CC BY de MDPI/PMC en `conocimiento/flujo-pptx.md`.
 
-- **Preguntas a sbx sin respuesta:** ¿achicar los números grandes de las 34 láminas de aves v4 y pasarlas al método nuevo?; ¿actualizar su formulario con «Estudiar el tema» y el estilo de las aves? No hacerlo sin un sí.
+- **Aves v5 (2026-12-24):** sbx dijo «a ver cómo te sale, pero deben estar bonitas». Se le mandó una muestra de 8 láminas (`proyectos/aves-osmore-monitoreo/notas/v5-fotos/muestra_v5.py`). **Falta su sí** para armar las 34 con ese estilo.
+- **Preguntas a sbx sin respuesta:** ¿actualizar su formulario con «Estudiar el tema» y el estilo de las aves? No hacerlo sin un sí.
 - **Historial de git reescrito (2026-12-23):** se sacaron clonador de voz, cabina de voz y video pixel. No volver a subirlos.
 
 ## Decisiones tomadas (no re-discutir)
