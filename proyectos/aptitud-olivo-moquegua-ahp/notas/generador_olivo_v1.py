@@ -80,6 +80,7 @@ def lamina_slide(k, f, kicker, tit, umb, pct, fuente, peso, lectura, tema="metod
         pl = ch.plots[0]; pl.gap_width = 40; pl.has_data_labels = True; pl.data_labels.font.size = Pt(14); pl.data_labels.font.bold = True
         pl.data_labels.number_format = '0.0" %"'; pl.data_labels.number_format_is_linked = False; pl.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
         for i, pt in enumerate(pl.series[0].points): pt.format.fill.solid(); pt.format.fill.fore_color.rgb = rgb(COL_CLASE[i])
+        rotulos_coma(pl, pct)
         ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False; ch.value_axis.maximum_scale = 115
         px = x + w * 0.64
         text(s, px, 2.5, w * 0.36, 0.4, "Pesos" if es_sub else "Umbrales", size=15, bold=True, color=rgb(t["tit"]))
@@ -91,6 +92,15 @@ def lamina_slide(k, f, kicker, tit, umb, pct, fuente, peso, lectura, tema="metod
     text(s, x, y0 + 0.95, w, 0.7, [[("Lectura: ", {"bold": True, "color": rgb(t["a1"])}), lectura]], size=14, color=rgb(t["txt"]))
     notes(s, f"(20 s) {tit}. {lectura} Peso en el modelo: {peso}. Fuente: {fuente}.")
     return s, t
+
+
+def rotulos_coma(pl, vals, dec=1, suf=" %"):
+    """Rótulos de datos con coma decimal (español), escritos punto por punto."""
+    for pt, v in zip(pl.series[0].points, vals):
+        txt = f"{v:.2f}".rstrip("0"); txt = txt + "0" if txt.endswith(".") else txt
+        tf = pt.data_label.text_frame; tf.text = txt.replace(".", ",") + suf
+        for r in tf.paragraphs[0].runs: r.font.size = Pt(14); r.font.bold = True; r.font.name = D.FONT
+        pt.data_label.position = XL_LABEL_POSITION.OUTSIDE_END
 
 
 def seccion(s, t, n, txt, w=12.2, x=0.55, size=28):
@@ -123,6 +133,7 @@ def barras(s, t, x, y, w, h, cats, vals, fmt='0.0" %"', colores=None, size=14):
     for i, pt in enumerate(pl.series[0].points):
         pt.format.fill.solid(); pt.format.fill.fore_color.rgb = rgb((colores or [])[i] if colores else t["a1"])
     ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False
+    rotulos_coma(pl, vals, dec=2 if any(round(v, 1) != v for v in vals) else 1)
     return ch
 
 
