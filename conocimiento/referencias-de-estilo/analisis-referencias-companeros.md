@@ -211,3 +211,19 @@ fondos negros con letra fina ilegible, «Gracias»/«Thank you», índices, cari
 | L | verde bosque oscuro + crema, puntos | pitch_verde |
 | M | marco pastel dibujado; noche con estrellas; beige con ondas; glóbulos rojos; cuaderno rosa con cinta | marco_pastel, noche_estrellas, ondas_beige, globulos, cuaderno_rosa |
 Todos respetan las reglas principales: fotos reales, ≥ 1 imagen por diapositiva, texto corto y legible, créditos.
+
+## Modelo «Blue Modern Beach Resort» (Daniel, 2026-12-24 · deck SIG de residuos marinos)
+- Archivo: `proyectos/susceptibilidad-deslizamientos-mariscal-nieto/material-de-apoyo/Modelo_Blue_Modern_Beach_Resort.pptx` (8 diap.).
+- **Se toma la estructura** (pedido explícito de Daniel):
+  - encabezados «Sección N:»;
+  - banners en forma de flecha (pentágono) alternando izquierda/derecha, con imagen;
+  - pasos numerados en círculo unidos por flechas;
+  - resultados en árbol u organigrama;
+  - mapa del área con el contorno resaltado;
+  - integrantes en banner-flecha en la portada.
+- **No se toma**:
+  - el azul marino ni el beige (va la paleta «Grafito y bosque»);
+  - las esquinas redondeadas;
+  - el texto de 8–10 pt;
+  - el «Thank You» final.
+- Usado en: `proyectos/susceptibilidad-deslizamientos-mariscal-nieto/`.
