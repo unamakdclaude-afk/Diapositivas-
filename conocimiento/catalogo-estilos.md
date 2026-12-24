@@ -122,3 +122,24 @@ Código: `plantillas/formulario-pedido/informales_html.py` (HTML → imagen). Fu
 | stickers | objetos recortados con borde | Archivo Black | presentar elementos |
 
 En un deck real estas vistas son solo una diapositiva: mantener letra y color, y **cambiar la composición en cada una** (regla n.º 1).
+
+## 15 formatos informales más (2026-12-24): UNAM 80 diseños, 47 informales
+Código: `plantillas/formulario-pedido/informales2_html.py` (HTML → imagen, con datos y fotos reales de las aves). En el formulario, «Informales» es ahora el primer grupo. En la pestaña UCSG todavía no están (faltan ejemplos médicos). Son vistas: la versión PPTX se arma cuando se elige.
+| Clave | Formato | Letra | Usarlo para |
+| --- | --- | --- | --- |
+| plumon (renovado) | foto completa rayada | Caveat Brush | explicar una foto, proponer algo en el lugar |
+| ranking | filas de más a menos | Archivo Black | clasificar por cantidad o gravedad |
+| boleta | ticket de bodega con total | Courier Prime | conteos, presupuestos |
+| cancha | pizarra táctica | Staatliches + Barlow Condensed | actores y problemas |
+| escaleras | serpientes y escaleras | Titan One | camino con ayudas y tropiezos |
+| cartas | tres fichas con datos | Archivo Black | comparar tres cosas |
+| sebusca | cartel con tiritas | Archivo Black | una especie, un contaminante |
+| ventanas | PC de los noventa | VT323 | un error y su corrección |
+| pasaporte | sellos por fecha | Share Tech Mono + Staatliches | salidas de campo, cronograma |
+| noticiero | pantalla partida y titular | Barlow Condensed | antes y ahora |
+| crucigrama | términos cruzados | Archivo Black | glosario |
+| casete | lado A y lado B | Caveat Brush | índice |
+| historias | tres pantallas de celular | Archivo Black + Nunito Sans | secuencia, pregunta al público |
+| busca | foto grande y objetos por hallar | Titan One | que el público participe |
+| trivia | pregunta con cuatro opciones | Barlow Condensed | balotario, cierre |
+| posiciones | tabla de campeonato | Barlow Condensed | tabla de datos comparada |

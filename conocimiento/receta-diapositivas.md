@@ -91,6 +91,16 @@ Un juez que no sabía cuáles eran mías reconoció 12 de 12 de los decks entreg
 - Los símbolos del mapa que no se explican se leen mal («N» parece norte): ponerlos en la leyenda.
 - Si dos láminas dan totales distintos del mismo día, decir en la lámina por qué (otra zona, otra hora).
 
+## A3. Informales que se ven bien (sbx, 2026-12-24: «las que más usaré»)
+**La idea:** lo informal está en lo que se le hace a la foto y en el formato, no en el fondo. Corcho, kraft o neón detrás del mismo «título + tres fotos» es la misma lámina con disfraz.
+1. **Primero la foto del grupo, grande.** Encima, plumón: un óvalo sobre lo que importa, una flecha y una frase corta. Un solo color de plumón por foto (amarillo sobre agua oscura; negro sobre cielo claro).
+2. **Cada lámina toma el formato que su contenido pide:** clasificación → figuritas o ranking; cantidades → barras pintadas a mano o boleta; error corregido → dos fotos o ventanas; antes y después → dos fotos apiladas o noticiero; fechas → franjas o pasaporte; propuesta → dibujarla sobre la foto del lugar; quién hace qué → pizarra táctica; índice → casete; preguntas → trivia. Tabla completa en `catalogo-estilos.md`.
+3. **Una sola letra a mano en todo el deck** (Caveat Brush: gruesa y con números claros) y Calibri solo para fuentes y créditos. Probar «z 1 3 7» antes de elegir otra: en Gochi Hand la «z» parece «3». Entregar el archivo de la letra.
+4. **Textos cortos y hablados**, pero con el dato exacto del informe («unas 320», «±25 %»). El chiste nunca cambia un dato ni inventa una propuesta.
+5. **Trazos como formas de PowerPoint** (`informal.py`), no como imagen: así se mueven y se editan. Logos en sticker sobre fotos o color; logos normales sobre blanco.
+6. **Portada:** título, integrantes completos, curso y docente siguen siendo obligatorios.
+7. **Muestra de 6 a 8 láminas antes de armar todo.** Ejemplo: `proyectos/aves-osmore-monitoreo/notas/v5-informal/muestra_informal.py`.
+
 ## 0. Antes de diseñar
 0. Mirar la galería `referencias-de-estilo/buenas/` (solo diapositivas que pasaron la ficha) para elegir patrones.
 1. Leer el pedido corto y completar con `proceso-pedido-corto.md` (UNAM, Ilo, APA, etc.).

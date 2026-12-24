@@ -14,3 +14,5 @@ Instrucciones completas: `conocimiento/receta-diapositivas.md`.
 | `descargar_wikimedia.sh` | Descarga miniaturas despacio y con reintentos. Uso: `./descargar_wikimedia.sh <carpeta> <lista.txt>` |
 
 Ejemplo real: `proyectos/prueba-monitoreo-agua/` (`notas/imagenes_v2.json`, `material-de-apoyo/fotos-wikimedia/`).
+
+- `informal.py` + `fuentes/CaveatBrush-Regular.ttf`: piezas para diapositivas informales (plumón, notas a mano, fotos pegadas, stickers). Receta A3.

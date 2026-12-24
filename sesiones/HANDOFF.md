@@ -22,7 +22,7 @@ Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actual
 
 ## Hecho en esta sesión (sbx, 2026-12-12 → 2026-12-18)
 - Reglas del repo, receta (`conocimiento/receta-diapositivas.md`), proceso para analizar referencias (A–M) y prueba de monitoreo de agua v2.
-- Artefacto **«Diapositivas»** (https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru): pestañas UNAM (65 diseños, 32 informales) y UCSG Medicina (68), estilo «Aleatorio», alcance todo/parte, índice existente. Código en `plantillas/formulario-pedido/`.
+- Artefacto **«Diapositivas»** (https://claude.ai/artifact/GLcFLZSpdhrmKU4LQVBhru): pestañas UNAM (80 diseños, 47 informales) y UCSG Medicina (68), estilo «Aleatorio», alcance todo/parte, índice existente. Código en `plantillas/formulario-pedido/`.
 - **Kit para la amiga de Medicina:** `proyectos/kit-claude-ucsg-medicina/entregables/Kit_Diapositivas_Medicina_UCSG.zip` (Proyecto de claude.ai, sin Claude Code). Hoy se le sumó la sección 10 de la guía y las instrucciones con las reglas de Daniel que sí le sirven.
 - **Residuos con imágenes** (2026-12-18): 3 diapositivas en `proyectos/residuos-imagenes-semillero/` (PPTX + PDF, generador, créditos de figuras CC BY).
 - Se fusionó el trabajo de Daniel en `main` (SINANPE v2 de 40 diapositivas con video, GeoBotaderos, biomarcadores v4, sistema de estudio).
@@ -44,7 +44,8 @@ Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actual
 - No se probó en claude.ai el kit ni el sorteo de «Aleatorio» del formulario con un pedido real.
 - Wikimedia limita las descargas (429): plan B con figuras CC BY de MDPI/PMC en `conocimiento/flujo-pptx.md`.
 
-- **Aves v5 (2026-12-24):** sbx dijo «a ver cómo te sale, pero deben estar bonitas». Se le mandó una muestra de 8 láminas (`proyectos/aves-osmore-monitoreo/notas/v5-fotos/muestra_v5.py`). **Falta su sí** para armar las 34 con ese estilo.
+- **Aves v5 informal (2026-12-24):** la muestra formal (`notas/v5-fotos/`) no era lo que quería: las pidió **informales**. Se le mandó otra muestra de 8 láminas con sus fotos rayadas a plumón (`proyectos/aves-osmore-monitoreo/notas/v5-informal/muestra_informal.py`). **Falta su sí** para armar las 34 en el orden del informe, con guía, video y la letra Caveat Brush (`plantillas/generador-pptx/fuentes/`).
+- **15 formatos informales nuevos (2026-12-24)** en su formulario (80 diseños UNAM, 47 informales; pestaña UCSG sin ellos). La página publicada se edita con `edit_version`: aún no tiene «Estudiar el tema», así que no reemplazarla con el `index.html` del repo sin su sí.
 - **Preguntas a sbx sin respuesta:** ¿actualizar su formulario con «Estudiar el tema» y el estilo de las aves? No hacerlo sin un sí.
 - **Historial de git reescrito (2026-12-23):** se sacaron clonador de voz, cabina de voz y video pixel. No volver a subirlos.
 
