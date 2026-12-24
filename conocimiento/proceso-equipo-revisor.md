@@ -17,6 +17,28 @@
 - Contexto del pedido (cuántas diapositivas, qué NO debe llevar), gustos de la persona y reglas del repo.
 - Toda cifra o afirmación sale de la fuente; ninguna imagen puede dar a entender algo que no muestra.
 
+## Equipo de entrenamiento «0 % IA visual» (sbx, 2026-12-24)
+Para mejorar el método, no para cada entrega. Cada ronda usa agentes **nuevos** para lo ciego:
+| Rol | Qué se le da | Qué contesta |
+| --- | --- | --- |
+| Entrenador de diseño | Los decks anteriores | Los vicios que se repiten y qué hacer en su lugar |
+| **Juez a ciegas** | Láminas mías y de personas, mezcladas y renombradas (`plantillas/equipo-revisor/mezcla.py`) | % de IA de cada una y la señal que más pesó |
+| **Profesor sin aviso** | Las mismas, **sin decirle que hay IA** | Primera impresión, 3 mejores, 3 peores, si algo le llama la atención. Es la prueba que más se parece al aula |
+| Docente + última fila | Mis láminas, notas y fuentes | Datos falsos o exagerados y qué se entiende en 10 segundos |
+
+- Pasos: `python3 mezcla.py <carpeta> <semilla> humana1.png …` → carpeta `p_…` para el juez y clave aparte. No decirle dónde está la clave.
+- Los controles humanos deben incluir láminas ordenadas, no solo desordenadas; si no, el juez separa «ordenado» de «desordenado». Los nuestros quedaron flojos en eso.
+- Los agentes cargan el `CLAUDE.md` del repo: la prueba no es ciega del todo. Decirlo al informar.
+- **Límite honesto:** lo que queda por detectar es que las láminas son parejas y sin descuidos. No se arregla metiendo errores, sino con lo que solo el grupo tiene (sus fotos, su experiencia de campo, sus palabras).
+
+| Ronda | Mis láminas en el juez a ciegas | Profesor sin aviso |
+| --- | --- | --- |
+| Decks ya entregados | 12 de 12 reconocidas (~90 % IA) | «Sospecharía de un diseñador o de ayuda de IA» |
+| Ejercicio 1, huaico (3 versiones) | todas reconocidas (65–71 %) | «PowerPoint sencillo con un buen criterio detrás» |
+| Ejercicio 2, aire de Ilo, v1 | 5 de 5 (~74 %) | «Un estudiante cuidadoso con PowerPoint básico» (sobre su v2) |
+| Ejercicio 3, aves con fotos propias, v1 | 5 de 5 (~68 %) | «Alguien podría pensar que la redactaron con ayuda» |
+| Final (ejercicios 2 y 3 corregidos, 10 láminas) | **0 de 10 marcadas como IA**: 9 «dudosa» y 1 «probablemente humana» (~43 %; las de personas, ~4 %) | «Una suelta no me haría sospechar»; las 3 que pondría de ejemplo son mías; diez seguidas se notan parejas |
+
 ## Lo que más encontraron (evitarlo desde la primera versión)
 - **La imagen no muestra lo que dice el texto** (un gráfico de «llenado %» bajo la palabra «volumen»). Es el defecto más grave.
 - **Afirmar en presente lo que recién se propone** («método validado» → «adaptar y probar»).
@@ -42,3 +64,10 @@ El objetivo no es arreglar un deck, sino que la primera versión salga cada vez 
 | 2026-12-22 | Aves del Osmore (19 diap., informe propio) | 7,7 | 8,9 (3 rondas, sin GRAVES ni MEDIOS en las diapositivas) | El ave protagonista no se reconocía en la foto; mapa provisional; textos que afirmaban de más |
 | 2026-12-22 | Aves del Osmore v2, afiche chicha (19 diap.) | 7,7 | 8,3 (2 rondas, sin GRAVES; los MEDIOS se corrigieron después, sin nueva nota) | «0 aves» a secas contradecía otra lámina; una nota describía una foto que ya se había cambiado; láminas con demasiados datos |
 | 2026-12-22 | Aves del Osmore v3, formal (33 diap.) | 8,0 | 8,3 (2 rondas, sin GRAVES; los MEDIOS se corrigieron después, sin nueva nota) | Colores de los monitoreos usados para otra cosa; un total que cambiaba sin explicación; láminas parecidas entre sí |
+| 2026-12-24 | Entrenamiento 1: huaico de Pacocha (5 diap.) | 6,4 | 7,0 en la 2.ª versión (la 3.ª no se calificó) | Frases rematadas, fotos en fila iguales |
+| 2026-12-24 | Entrenamiento 2: aire de Ilo (5 diap.) | 5,6 | 8,9 (sin GRAVES ni MEDIOS) | Un estándar de 2001 aplicado a 1999; mapa que no se leía |
+| 2026-12-24 | Entrenamiento 3: aves con fotos del grupo (5 diap.) | 5,8 | 9,1 (sin GRAVES ni MEDIOS) | «En octubre contamos 50 patos» (falso el 27); mañana contra tarde |
+
+En el entrenamiento solo califican el docente y la última fila, así que esas notas no se comparan de igual a igual con las de 3 revisores. **La primera versión no mejoró**: los datos y las comparaciones siguen fallando al inicio. Revisar las «trampas de datos» de la receta A2 antes de mostrar nada.
+
+**Corregir también rompe cosas:** al arreglar una lámina se metió un error grave (la causa equivocada). Después de cada corrección, volver a comprobar la frase nueva contra la fuente.
