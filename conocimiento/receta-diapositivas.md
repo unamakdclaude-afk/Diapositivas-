@@ -109,7 +109,7 @@ Un juez que no sabía cuáles eran mías reconoció 12 de 12 de los decks entreg
 4. **El plumón se dibuja solo** al entrar: óvalos en rueda, textos y flechas en barrido hacia donde se leen, barras que crecen, sellos que saltan. En el orden en que se cuenta.
 5. **Nunca un efecto «al hacer clic»**, y todo termina en **≤ 4,5 s**: si se da clic antes, PowerPoint puede completar el dibujo y pedir otro clic. Avisarlo en la guía.
 6. **Los logos no se mueven** (mismo nombre y sitio en todas) y el estado final de cada diapositiva es la diapositiva completa: el PDF se entiende sin animación.
-7. **Marco y foto viajan juntos** (`d.viaja`), o el marco blanco aparece vacío antes que la foto. Una foto dentro de un grupo no crece: poner una copia suelta encima.
+7. **Marco y foto viajan juntos** (`d.viaja`), o el marco blanco aparece vacío antes que la foto. Una foto dentro de un grupo no crece: poner una copia suelta encima. Las láminas con foto completa llevan **fondo oscuro** (`d.fondo('0A1420')`): con el blanco por defecto se ve un destello mientras la foto se achica.
 8. **Aquí no hay PowerPoint:** revisar con `previa_cine.py` (video que imita todo), `validate.py` y contar que no haya `clickEffect`. Decirle a la persona que lo pase una vez en su PowerPoint (Transformación necesita 2019, 2021 o 365; en uno más viejo se ve un fundido).
 Código: `plantillas/generador-pptx/cine.py`. Ejemplo completo: `proyectos/aves-osmore-monitoreo/notas/v5-informal/` (40 láminas, 3 tomas).
 

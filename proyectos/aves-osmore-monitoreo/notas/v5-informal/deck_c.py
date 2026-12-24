@@ -1,6 +1,7 @@
 """Aves del Osmore, informal con transiciones de cine. Parte C: láminas 23 a 34. Se ejecuta desde deck_informal.py"""
+import os
 from comun import *
-REFS = [x.strip() for x in open(A1 + '/../v3-formal/referencias.txt', encoding='utf-8') if x.strip()]; VIDEO = A1 + '/../../entregables/Video_3D_laguna_v3.mp4'; POSTER = CINE + 'video_laguna_inicio.jpg'
+REFS = [x.strip() for x in open(A1 + '/../v3-formal/referencias.txt', encoding='utf-8') if x.strip()]; VIDEO = A1 + '/../../entregables/Video_3D_laguna_v3.mp4'; POSTER = CINE + ('video_laguna_titulo.jpg' if os.environ.get('PDF') else 'video_laguna_inicio.jpg')     # PDF=1: la foto del video lleva su título
 
 # ---------- 23 parte 3: la foto de la carta crece y se oscurece
 def ray(): return d.nombre(d.enc(nit('rayador_dupont', 1900), 0, 0, 13.333, 7.5, .5, 1, 'Rayador negro'), 'rayador')
@@ -131,12 +132,12 @@ d.texto(.75, 7.08, 9, .3, 'Distancia: Yorio y Quintana (1996), estudio en la Pat
 
 d.nueva(); d.corte('morph', 1.6); d.fondo('1F5B3A'); logos(); d.nota(.6, .28, 10, 'El resto de la jugada', 60, BL, -1)
 d.viaja(d.pegada(nit('am_banistas'), .65, 1.65, 3.9, 2.35, -2, .08, .5, 0, alt='La laguna'), 'franja'); d.nota(.7, 4.1, 4, ['1. La franja en los', 'dos bancos'], 28, AM)
-q_ = [(5.05, 1.75), (12.85, 1.72), (12.8, 6.7), (5.08, 6.72), (5.05, 1.7)]; d.plumon(q_, 'E8F3EC', .05, 2, curva=False); d.plumon([(8.95, 1.75), (8.92, 4), (8.96, 6.7)], 'E8F3EC', .04, 3); d.ovalo(8.05, 3.35, 1.8, 1.7, 'E8F3EC', .04, 4)
+q_ = [(5.05, 1.75), (12.85, 1.72), (12.8, 6.7), (5.08, 6.72), (5.05, 1.7)]; d.plumon(q_, 'E8F3EC', .05, 2, curva=False); d.plumon([(8.95, 1.75), (8.92, 4), (8.96, 6.7)], 'E8F3EC', .04, 3); d.ovalo(8.05, 3.2, 1.8, 1.7, 'E8F3EC', .04, 4)
 JU = [(5.35, 2.05, 'Entre los puentes', ['estudio ambiental antes', 'de cada obra y restaurar', 'las pozas']), (9.35, 2.05, 'En la playa', ['sin carros ni perros', 'sueltos, y limpiarla']), (5.35, 4.9, 'El humedal', ['al Inventario Nacional,', 'con la Municipalidad', 'y la ANA']), (9.35, 4.9, 'Un ave muerta', ['no tocarla y avisar', 'a SENASA y SERFOR'])]
 for i, (x, y, t, L) in enumerate(JU):
     with d.paso('barre>', .3, espera=.08): d.nota(x, y, 3.6, f'{i + 2}. {t}', 31, AM)
     with d.paso('funde', .3, con=.2): d.nota(x, y + .55, 3.7, L, 25, BL)
-with d.paso('zoom', .35): ave('pelicano', 8.0, 3.55, 1.9, 1.3)
+with d.paso('zoom', .35): ave('pelicano', 8.0, 3.4, 1.9, 1.3)
 fuente(.65, 'Informe del grupo, 2026, recomendaciones', 'CFE8DC'); N('31b')
 
 # ---------- 32 calendario

@@ -25,6 +25,7 @@ INTEGRANTES="Nombre 1 · Nombre 2|Nombre 3 · Nombre 4" python3 deck_informal.py
 python3 hacer_guia.py ../../entregables/Guia_exposicion_y_estudio_Aves_v5
 python3 ../../../../plantillas/generador-pptx/previa_cine.py salida.pptx previa.mp4 carpeta 1.3
 ```
+PDF: construir otra vez con `PDF=1` delante (así la foto del video lleva su título), exportar con LibreOffice y quitar las tomas (láminas 6, 20 y 24 del PPTX).
 Qué decir: `notas/v5-informal/notas_orador.json`. Las tomas no van en el PDF: `salida_plan.json` marca cuáles son (`"pdf": false`).
 
 ## Rehacer la v4 (mismo generador, carpeta `v3-formal`)
