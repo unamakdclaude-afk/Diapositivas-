@@ -64,3 +64,10 @@ El objetivo no es arreglar un deck, sino que la primera versión salga cada vez 
 | 2026-12-22 | Aves del Osmore (19 diap., informe propio) | 7,7 | 8,9 (3 rondas, sin GRAVES ni MEDIOS en las diapositivas) | El ave protagonista no se reconocía en la foto; mapa provisional; textos que afirmaban de más |
 | 2026-12-22 | Aves del Osmore v2, afiche chicha (19 diap.) | 7,7 | 8,3 (2 rondas, sin GRAVES; los MEDIOS se corrigieron después, sin nueva nota) | «0 aves» a secas contradecía otra lámina; una nota describía una foto que ya se había cambiado; láminas con demasiados datos |
 | 2026-12-22 | Aves del Osmore v3, formal (33 diap.) | 8,0 | 8,3 (2 rondas, sin GRAVES; los MEDIOS se corrigieron después, sin nueva nota) | Colores de los monitoreos usados para otra cosa; un total que cambiaba sin explicación; láminas parecidas entre sí |
+| 2026-12-24 | Entrenamiento 1: huaico de Pacocha (5 diap.) | 6,4 | 7,0 en la 2.ª versión (la 3.ª no se calificó) | Frases rematadas, fotos en fila iguales |
+| 2026-12-24 | Entrenamiento 2: aire de Ilo (5 diap.) | 5,6 | 8,9 (sin GRAVES ni MEDIOS) | Un estándar de 2001 aplicado a 1999; mapa que no se leía |
+| 2026-12-24 | Entrenamiento 3: aves con fotos del grupo (5 diap.) | 5,8 | 9,1 (sin GRAVES ni MEDIOS) | «En octubre contamos 50 patos» (falso el 27); mañana contra tarde |
+
+En el entrenamiento solo califican el docente y la última fila, así que esas notas no se comparan de igual a igual con las de 3 revisores. **La primera versión no mejoró**: los datos y las comparaciones siguen fallando al inicio. Revisar las «trampas de datos» de la receta A2 antes de mostrar nada.
+
+**Corregir también rompe cosas:** al arreglar una lámina se metió un error grave (la causa equivocada). Después de cada corrección, volver a comprobar la frase nueva contra la fuente.
