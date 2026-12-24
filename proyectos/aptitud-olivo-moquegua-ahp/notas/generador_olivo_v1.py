@@ -30,6 +30,61 @@ CRIT = [("reclass_temperatura_media_ok", "Temperatura"), ("humedad_relativa", "H
         ("mapa_de_ph", "pH del suelo"), ("pendiente", "Pendiente"), ("cobertura_de_suelo", "Uso del suelo"),
         ("reclass_rios", "Red de agua"), ("mapa_de_proximacion_a_carreteras", "Carreteras"), ("zonas_urbanas", "Zonas urbanas")]
 
+CLASES = ["Muy apta", "Moderadamente apta", "Marginalmente apta", "No apta"]
+COL_CLASE = ["#2F5D46", "#7E9C83", "#C9B98A", "#8C5A5A"]  # solo para rotular las clases como en las láminas
+FICHAS = [  # (lámina, kicker, titular, umbrales o pesos, % por clase, fuente, peso, lectura)
+ ("reclass_temperatura_media_ok", "Climatológico · temperatura media anual", "La temperatura parte la región en dos", ["15–20 °C", "14–15 o > 20 °C", "13–14 °C", "< 13 °C"], [38.6, 3.6, 3.1, 54.7], "WorldClim 2.1 (1970–2000), ≈ 1 km", "48,3 %", "El suroeste, más bajo, es muy apto; el noreste, no apto; entre ambos, una franja angosta de transición."),
+ ("humedad_relativa", "Climatológico · humedad relativa", "La humedad es marginal en casi toda la sierra", ["60–70 %", "55–60 o 70–75 %", "40–55 o 75–85 %", "< 40 o > 85 %"], [6.7, 10.7, 81.1, 1.5], "WorldClim 2.1 (presión de vapor y temperatura; Allen et al., 1998)", "13,6 %", "Mejora hacia la costa y los valles del suroeste, donde están las clases moderada y muy apta."),
+ ("mapa_de_elevacion", "Físico · elevación", "La elevación es el subcriterio más restrictivo", ["0–550 m", "550–650 m", "650–800 m", "> 800 m"], [2.6, 0.8, 1.5, 95.1], "DEM ALOS PALSAR (2010), 12,5 m", "7,1 %", "Solo una franja estrecha junto a la costa queda por debajo de 800 m s. n. m."),
+ ("mapa_de_ph", "Físico · pH del suelo (15–30 cm)", "El pH del suelo favorece al olivo en casi toda la región", ["7,0–8,0", "6,5–7,0 o 8,0–8,3", "5,5–6,5 o 8,3–8,5", "< 5,5 o > 8,5"], [28.8, 58.2, 11.8, 1.2], "SoilGrids 2.0 (Poggio et al., 2021), 250 m", "5,6 %", "Las zonas muy aptas están en el centro y el suroeste; el óptimo del olivo es pH 7–8 (COI, 2007)."),
+ ("pendiente", "Físico · pendiente", "La pendiente forma un mosaico de pampas y laderas", ["< 10 %", "10–20 %", "20–35 %", "> 35 %"], [21.6, 21.8, 23.5, 33.0], "Derivada del DEM ALOS PALSAR, 12,5 m", "10,2 %", "Lo plano y muy apto está en las pampas del suroeste y las mesetas del este; las laderas no aptas, en los valles del centro y del norte."),
+ ("cobertura_de_suelo", "Socioeconómico · uso actual del suelo", "Herbazales al norte y tierras desnudas al sur", ["Pastos y cultivos", "Herbazal y matorral", "Tierras desnudas y roca", "Tejido urbano"], [1.5, 56.0, 38.9, 3.6], "Meso ZEE de Moquegua (CORINE nivel III, 2019)", "3,9 %", "Los mosaicos de pastos y cultivos, muy aptos, son manchas pequeñas en los valles."),
+ ("reclass_rios", "Socioeconómico · distancia a la red de agua", "Casi toda la región está a menos de 1 km de un cauce", ["< 1 000 m", "1 000–2 500 m", "2 500–5 000 m", "> 5 000 m"], [89.0, 10.2, 0.8, 0.0], "Cartas Nacionales del IGN (hidrografía)", "8,4 %", "Ojo: indica cercanía a un cauce, no agua disponible para riego; se lee con cautela."),
+ ("mapa_de_proximacion_a_carreteras", "Socioeconómico · proximidad a carreteras", "Las vías dibujan franjas aptas en la región", ["< 500 m", "500–1 500 m", "1 500–3 000 m", "> 3 000 m"], [12.9, 18.4, 20.0, 48.7], "Red vial del SINAC (MTC, 2019)", "1,9 %", "Solo el 12,9 % está a menos de 500 m de una vía; casi la mitad queda lejos y no apta."),
+ ("zonas_urbanas", "Socioeconómico · proximidad a zonas urbanas", "Los centros poblados forman anillos de aptitud", ["< 2 000 m", "2 000–5 000 m", "5 000–10 000 m", "> 10 000 m"], [6.2, 13.5, 24.0, 56.4], "Meso ZEE de Moquegua (2019)", "1,0 %", "Solo el 6,2 % está a menos de 2 km de un centro poblado; el 56,4 % queda no apto por lejanía."),
+ ("climatologicos", "Submodelo climatológico", "El submodelo climatológico sigue a la temperatura", ["Temperatura 80 %", "Humedad relativa 20 %"], [38.6, 3.6, 3.1, 54.7], "Weighted Overlay de las figuras 3 y 4", "60 % del modelo", "Muy apto en la mitad suroeste (38,6 %) y no apto en el noreste (54,7 %)."),
+ ("fisicos", "Submodelo físico", "El submodelo físico es casi todo marginal", ["Pendiente 45 %", "Elevación 30 %", "pH 25 %"], [1.4, 25.8, 70.5, 2.2], "Weighted Overlay de las figuras 5 a 7", "25 % del modelo", "La elevación deja casi toda la región como no apta: solo el 1,4 % resulta muy apto."),
+ ("socioeconomicos", "Submodelo socioeconómico", "El submodelo socioeconómico es moderado casi en todo", ["Red de agua 55 %", "Uso del suelo 25 %", "Carreteras 15 %", "Zonas urbanas 5 %"], [15.7, 80.5, 3.8, 0.0], "Weighted Overlay de las figuras 8 a 11", "15 % del modelo", "Moderado en el 80,5 % por la cercanía a los ríos; muy apto en el 15,7 %."),
+]
+KM_FINAL = ["2 538,3", "4 116,2", "8 521,9", "549,2"]
+
+
+def lamina_slide(k, f, kicker, tit, umb, pct, fuente, peso, lectura, tema="metodo", sec=3):
+    """Una lámina por diapositiva: mapa completo (sin recortar) a toda la altura; lado y panel alternan (regla n.º 1)."""
+    s, t = nueva(tema)
+    izq = k % 2 == 0
+    iw = 4.62
+    mx = 0.12 if izq else 13.333 - iw - 0.12
+    encajar(s, M(f), mx, 0.98, iw, 6.5, alinear="centro")
+    x = (mx + iw + 0.35) if izq else 0.55
+    w = 13.333 - iw - 0.12 - 0.35 - 0.55
+    text(s, x, 1.1, w, 0.4, kicker.upper(), size=14, bold=True, color=rgb(t["a1"]))
+    text(s, x, 1.5, w, 0.9, tit, size=26, bold=True, color=rgb(t["tit"]), line=0.95)
+    modo = k % 3
+    es_sub = kicker.startswith("Submodelo")
+    if modo == 0 and not es_sub:  # tabla de umbrales con % por clase
+        filas = [["Clase", "Umbral", "% de la región"]] + [[CLASES[i], umb[i], f"{pct[i]:.1f}".replace(".", ",")] for i in range(4)]
+        tabla(s, t, x, 2.55, w, filas, [w * 0.36, w * 0.38, w * 0.26], size=15, alto=0.5)
+        y0 = 5.2
+    else:  # gráfico de barras de las cuatro clases
+        cd = CategoryChartData(); cd.categories = CLASES; cd.add_series("%", pct)
+        ch = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(x - 0.1), Inches(2.45), Inches(w * 0.62), Inches(2.6), cd).chart
+        D.estilo_grafico(ch, t, 13); ch.category_axis.reverse_order = True; ch.category_axis.format.line.color.rgb = rgb("#B8C4BC")
+        pl = ch.plots[0]; pl.gap_width = 40; pl.has_data_labels = True; pl.data_labels.font.size = Pt(14); pl.data_labels.font.bold = True
+        pl.data_labels.number_format = '0.0" %"'; pl.data_labels.number_format_is_linked = False; pl.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
+        for i, pt in enumerate(pl.series[0].points): pt.format.fill.solid(); pt.format.fill.fore_color.rgb = rgb(COL_CLASE[i])
+        ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False; ch.value_axis.maximum_scale = 115
+        px = x + w * 0.64
+        text(s, px, 2.5, w * 0.36, 0.4, "Pesos" if es_sub else "Umbrales", size=15, bold=True, color=rgb(t["tit"]))
+        text(s, px, 2.9, w * 0.36, 2.1, [[(CLASES[i].split()[0] + ": " if not es_sub else "") , u] for i, u in enumerate(umb)], size=13, color=rgb(t["txt"]), line=1.05)
+        y0 = 5.2
+    for j, (a, b) in enumerate([("Fuente", fuente), ("Peso en el modelo", peso)]):
+        yy = y0 + j * 0.45
+        text(s, x, yy, 2.0, 0.4, a, size=13, color=rgb(t["sec"])); text(s, x + 2.0, yy, w - 2.0, 0.42, b, size=13, bold=True, color=rgb(t["tit"]))
+    text(s, x, y0 + 0.95, w, 0.7, [[("Lectura: ", {"bold": True, "color": rgb(t["a1"])}), lectura]], size=14, color=rgb(t["txt"]))
+    notes(s, f"(20 s) {tit}. {lectura} Peso en el modelo: {peso}. Fuente: {fuente}.")
+    return s, t
+
 
 def seccion(s, t, n, txt, w=12.2, x=0.55, size=28):
     text(s, x, 1.1, w, 0.5, f"Sección {n}:", size=24, color=rgb(t["a2"]))
@@ -128,16 +183,9 @@ for i, (c, subs) in enumerate(ramas):
 cita(s, t, "Tuğaç y Sefer (2021), artículo guía; Fick y Hijmans (2017); Poggio et al. (2021); informe del grupo (2026), sección 4.2.", y=6.62)
 notes(s, "(40 s) Adaptamos la jerarquía del artículo guía de Turquía. Lo obligatorio del curso: un criterio climático de WorldClim (temperatura) y uno de suelo de SoilGrids (pH). Como en Moquegua el olivo es de riego, usamos la distancia a la red de agua en lugar de la lluvia.")
 
-# 5. MAPAS DE CRITERIOS – mosaico de 9 láminas reclasificadas
-s, t = nueva("metodo")
-seccion(s, t, 3, "Cada subcriterio se reclasificó en cuatro clases de aptitud")
-n = len(CRIT); g = 0.1; w = (12.4 - g * (n - 1)) / n
-for i, (f, lab) in enumerate(CRIT):
-    x = 0.45 + i * (w + g)
-    mapa(s, f, x, 2.45, w, 3.65, focus=(0.5, 0.38))
-    text(s, x, 6.12, w, 0.45, lab, size=12, bold=True, color=rgb(t["tit"]), align=PP_ALIGN.CENTER, line=0.95)
-cita(s, t, "Elaboración propia en ArcGIS Pro (WGS 84 / UTM 19S). Clases: 1 no apta, 2 marginal, 3 moderada, 4 muy apta.", y=6.75)
-notes(s, "(40 s) Los nueve mapas ya reclasificados a la misma escala: no apta, marginal, moderada y muy apta. Todos con la misma extensión, píxel y alineación para poder superponerlos.")
+# 5. UNA LÁMINA POR SUBCRITERIO (pedido de Daniel: cada mapa en su propia diapositiva)
+for k, ficha in enumerate(FICHAS[:9]):
+    lamina_slide(k, *ficha)
 
 # 6. AHP – pesos de los criterios + consistencia
 s, t = nueva("result")
@@ -167,22 +215,13 @@ for p_ in s.shapes[-1].text_frame.paragraphs: p_.space_after = Pt(10)
 cita(s, t, f"{INF}, tabla 7. Peso global = peso del criterio × peso local. En Weighted Overlay se redondearon a múltiplos de 5 %.", y=6.62)
 notes(s, "(40 s) Peso global de cada subcriterio: temperatura 48,3 %, humedad 13,6 %, pendiente 10,2 %, agua 8,4 %. Coincide con el artículo guía, donde la temperatura también fue lo más importante.")
 
-# 8. SUBMODELOS – tres mapas en fila con su % muy apto
-s, t = nueva("result")
-seccion(s, t, 4, "Los tres submodelos cuentan historias distintas")
-subm = [("climatologicos", "Climatológico", "38,6 % muy apto · 54,7 % no apto", "sigue a la temperatura"),
-        ("fisicos", "Físico", "70,5 % marginal · 1,4 % muy apto", "la elevación lo limita"),
-        ("socioeconomicos", "Socioeconómico", "80,5 % moderado · 15,7 % muy apto", "por la cercanía a los ríos")]
-for i, (f, a, b, c) in enumerate(subm):
-    x = 0.55 + i * 4.15
-    mapa(s, f, x, 2.4, 3.95, 3.15, focus=(0.5, 0.4))
-    text(s, x, 5.6, 3.95, 0.95, [[(a, {"bold": True, "color": rgb(t["tit"]), "size": 17})], [(b, {"bold": True, "color": rgb(t["a1"])})], [c]], size=14, color=rgb(t["txt"]), line=1.0)
-cita(s, t, f"{INF}, figuras 12 a 14 y tabla 8. Mapas de elaboración propia en ArcGIS Pro.", y=6.62)
-notes(s, "(40 s) El climatológico separa el suroeste (apto) del noreste (no apto). El físico es casi todo marginal porque la elevación descarta la zona alta. El socioeconómico es moderado en casi todo por la red de ríos.")
+# 8. UNA LÁMINA POR SUBMODELO
+for k, ficha in enumerate(FICHAS[9:]):
+    lamina_slide(k + 1, *ficha, tema="result", sec=4)
 
 # 9. MODELO FINAL – mapa grande + barra apilada de clases
 s, t = nueva("result")
-mapa(s, "modelo_final", 0, 0.96, 4.9, 6.54, focus=(0.5, 0.35))
+encajar(s, M("modelo_final"), 0.12, 0.98, 4.62, 6.5)
 text(s, 5.3, 1.1, 7.7, 0.5, "Sección 4:", size=24, color=rgb(t["a2"]))
 text(s, 5.3, 1.6, 7.7, 0.9, "El 16,1 % de la región es muy apto para el olivo, hacia la costa", size=26, bold=True, color=rgb(t["tit"]), line=0.95)
 tabla(s, t, 5.3, 2.75, 7.6, [["Clase de aptitud", "km²", "%"], ["Muy apta", "2 538,3", "16,1"], ["Moderadamente apta", "4 116,2", "26,2"], ["Marginalmente apta", "8 521,9", "54,2"], ["No apta", "549,2", "3,5"]], [3.8, 2.0, 1.8], size=16, alto=0.55)

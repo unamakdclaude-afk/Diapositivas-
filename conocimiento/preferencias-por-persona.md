@@ -12,3 +12,4 @@ Al comenzar la primera sesión del amigo: preguntar nombre/alias y preferencias 
   - en decks de informe o proyecto, sin balotario ni diapositiva de créditos, y sin «Expone: X» en las diapositivas (el reparto va solo en la guía);
   - los mapas, siempre en lámina UNAM con estilo ArcGIS Pro;
   - quiere el PPTX editable para subirlo a Canva.
+- Daniel (2026-12-24): **cada mapa va en su propia diapositiva** para que se vea bien, nunca en un mosaico ni varios juntos. La lámina se muestra entera, sin recortar y a toda la altura, con sus características al lado (umbrales, % por clase, fuente, peso y una lectura). El lado del mapa y el tipo de panel se alternan para cumplir la regla n.º 1. Código: `lamina_slide()` en `proyectos/aptitud-olivo-moquegua-ahp/notas/generador_olivo_v1.py`.

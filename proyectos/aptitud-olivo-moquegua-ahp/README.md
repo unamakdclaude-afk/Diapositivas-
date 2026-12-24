@@ -3,7 +3,7 @@
 - Curso / docente: Sistema de Información Geográfica · Rojas Briceño, Nilton Beltrán
 - Integrantes: Ccama Choquegonza, Yordan Edy; Pinto Sotomayor, Daniel Paul; Zuni Tarqui, Diego Luis
 - Exposición: 8 min (2026-12-24/25)
-- Estado: deck v1 de 12 diapositivas (estructura de secciones y banners-flecha del modelo, paleta del repo). Sin video ni guía (falta de tiempo; expo al día siguiente).
+- Estado: deck v1 de 22 diapositivas, con una lámina por diapositiva (pedido de Daniel) (estructura de secciones y banners-flecha del modelo, paleta del repo). Sin video ni guía (falta de tiempo; expo al día siguiente).
 
 | Archivo | Qué es |
 | --- | --- |
