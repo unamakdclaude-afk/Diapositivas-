@@ -52,6 +52,38 @@ Escrito el 2026-12-22 con lo que corrigieron los revisores (`proceso-equipo-revi
 
 **Paso 6 – Medir si mejoro.** Apuntar en `proceso-equipo-revisor.md` la nota de la **primera** versión de cada deck. Esa es la que dice si la receta sirve; la nota final solo dice que se corrigió.
 
+## A2. Que no se vea hecho con IA (entrenamiento del 2026-12-24; manda sobre todo lo de abajo)
+Un juez que no sabía cuáles eran mías reconoció 12 de 12 de los decks entregados. Esto es lo que las delataba y lo que se hace ahora. Ejemplo armado: `plantillas/generador-pptx/ejemplo_aves.py`.
+
+| Delata | En su lugar |
+| --- | --- |
+| Tarjetas, franjas de color, íconos, recortes con borde blanco, pictogramas en rejilla, números en cursiva de afiche | Fondo blanco, foto entera, tabla o gráfico normal de PowerPoint |
+| Letra «de diseño» instalada aparte | La de la plantilla (Calibri); así también abre igual en el aula |
+| Todos los títulos con gancho o conclusión | Mezclar: unos nombran el tema («Conclusiones»), otros dicen el hallazgo |
+| Todas las láminas con la misma receta: viñetas + una negrita + una aclaración + pie | **La forma la decide el contenido**: foto a lo ancho con un rótulo, tabla chica, gráfico solo, dos fotos comparadas, lista. Viñetas solo si de verdad es una lista |
+| Una viñeta sola | Una frase normal, sin punto |
+| Fotos iguales en fila, recortadas en franjas | Una imagen manda; la segunda, más chica. Se respeta la proporción de la foto |
+| Pie gris con muchos datos y avisos de auditor | Pie de una línea: qué es, cuándo y de quién. El aviso importante va en el texto grande; el resto, en las notas |
+| Gráfico hecho con rectángulos, sin ejes | Gráfico nativo, con eje, unidad y números |
+| Figura ajena redibujada | La figura original del informe, con una flecha u óvalo en lo que se va a señalar |
+| «SO₂» con el carácter especial, guiones raros (U+2011) | Subíndice de PowerPoint y guion normal |
+
+**Cómo se arma:** `plantillas/generador-pptx/plantilla.py` crea una plantilla de verdad (patrón con logos, marcadores de título y texto, colores del tema), no cajas sueltas: `d.lam(título, [texto], caja, notas, vin=False)`, `d.foto`, `d.flecha`, `d.tabla`. Se exporta con `exportar.sh`.
+
+**Lo que NO se hace para parecer humano:** meter faltas, desalinear a propósito, inventar «foto nuestra» o anécdotas. Es engañar al profesor y además baja la nota.
+
+**Lo que solo puede poner el grupo, y es lo que más pesa:** sus fotos (aunque salgan regulares), dónde y a qué hora las tomaron, qué les pasó en campo, el dibujo de la pizarra, el nombre del curso. **Pedirlo siempre al empezar**: «¿tienen fotos suyas o algo que les haya pasado en campo?». Si no hay, buscar el informe oficial del lugar.
+
+**Trampas de datos que encontró el docente (revisarlas en cada deck):**
+- Un límite no se aplica hacia atrás: el estándar de 365 µg/m³ es de 2001; no «regía» en 1999.
+- «En octubre contamos 50» es falso si otro día de octubre se contó 1: decir el día y la zona.
+- Comparar mañana con mañana y tarde con tarde; y decir si las salidas no duraron lo mismo.
+- «Se fueron» no es «no los vimos»: decir qué zona no se revisó.
+- «Residente» es una categoría de la guía de aves; no significa que lo comprobamos todo el año.
+- «Pasó el estándar» se entiende al revés: escribir «superó».
+- La comparación justa es mismo lugar, misma medida (curva por hora del mismo barrio), no el máximo de un año contra el de otro.
+- El pie con hora y lugar se comprueba contra la tabla del informe.
+
 ## 0. Antes de diseñar
 0. Mirar la galería `referencias-de-estilo/buenas/` (solo diapositivas que pasaron la ficha) para elegir patrones.
 1. Leer el pedido corto y completar con `proceso-pedido-corto.md` (UNAM, Ilo, APA, etc.).
