@@ -251,17 +251,21 @@ for k, ficha in enumerate(FICHAS[:9]):
 # 5b. TABLA DE ÁREAS POR CLASE DE CADA SUBCRITERIO – 5.1 (c)
 s, t = nueva("metodo")
 seccion(s, t, "5.1 Mapeo y estandarización de criterios", "Superficie por clase de aptitud de cada subcriterio (km² y %)", size=24)
-tabla(s, t, 0.45, 2.45, 12.45, [["Subcriterio", "Muy apta", "Moderada", "Marginal", "No apta"],
-      ["Temperatura media anual", "6 085,4 · 38,6 %", "568,9 · 3,6 %", "488,0 · 3,1 %", "8 611,0 · 54,7 %"],
-      ["Humedad relativa", "1 054,2 · 6,7 %", "1 679,9 · 10,7 %", "12 776,5 · 81,1 %", "241,1 · 1,5 %"],
-      ["Elevación", "407,1 · 2,6 %", "123,8 · 0,8 %", "233,8 · 1,5 %", "15 001,6 · 95,1 %"],
-      ["pH del suelo 15–30 cm", "4 539,5 · 28,8 %", "9 179,9 · 58,2 %", "1 864,9 · 11,8 %", "182,0 · 1,2 %"],
-      ["Pendiente", "3 410,9 · 21,6 %", "3 440,8 · 21,8 %", "3 700,8 · 23,5 %", "5 204,5 · 33,0 %"],
-      ["Uso del suelo", "230,4 · 1,5 %", "8 820,7 · 56,0 %", "6 120,0 · 38,9 %", "573,2 · 3,6 %"],
-      ["Distancia a la red de agua", "14 021,0 · 89,0 %", "1 611,2 · 10,2 %", "123,0 · 0,8 %", "1,7 · 0,0 %"],
-      ["Proximidad a carreteras", "2 029,9 · 12,9 %", "2 899,5 · 18,4 %", "3 153,5 · 20,0 %", "7 674,0 · 48,7 %"],
-      ["Proximidad a zonas urbanas", "972,0 · 6,2 %", "2 129,6 · 13,5 %", "3 773,9 · 24,0 %", "8 881,5 · 56,4 %"]], [3.25, 2.3, 2.3, 2.3, 2.3], size=13, alto=0.39)
-cita(s, t, "Informe del grupo (2026), tabla 4. Campo Area_km2 de cada ráster reclasificado (Count × 12,5 × 12,5 / 10⁶).", y=6.55)
+for i_, cl in enumerate(["Muy apta", "Moderada", "Marginal", "No apta"]):
+    x_ = 3.2 + i_ * 2.42
+    text(s, x_, 2.42, 2.3, 0.32, cl, size=14, bold=True, color=rgb(t["tit"]), align=PP_ALIGN.CENTER)
+    rect(s, x_ + 0.05, 2.75, 2.2, 0.04, COL_CLASE[i_])
+tabla(s, t, 0.45, 2.85, 12.45, [["Subcriterio", "km²", "%", "km²", "%", "km²", "%", "km²", "%"],
+      ['Temperatura media anual', '6 085,4', '38,6', '568,9', '3,6', '488,0', '3,1', '8 611,0', '54,7'],
+      ['Humedad relativa', '1 054,2', '6,7', '1 679,9', '10,7', '12 776,5', '81,1', '241,1', '1,5'],
+      ['Elevación', '407,1', '2,6', '123,8', '0,8', '233,8', '1,5', '15 001,6', '95,1'],
+      ['pH del suelo 15–30 cm', '4 539,5', '28,8', '9 179,9', '58,2', '1 864,9', '11,8', '182,0', '1,2'],
+      ['Pendiente', '3 410,9', '21,6', '3 440,8', '21,8', '3 700,8', '23,5', '5 204,5', '33,0'],
+      ['Uso del suelo', '230,4', '1,5', '8 820,7', '56,0', '6 120,0', '38,9', '573,2', '3,6'],
+      ['Distancia a la red de agua', '14 021,0', '89,0', '1 611,2', '10,2', '123,0', '0,8', '1,7', '0,0'],
+      ['Proximidad a carreteras', '2 029,9', '12,9', '2 899,5', '18,4', '3 153,5', '20,0', '7 674,0', '48,7'],
+      ['Proximidad a zonas urbanas', '972,0', '6,2', '2 129,6', '13,5', '3 773,9', '24,0', '8 881,5', '56,4']], [2.77] + [1.42, 1.0] * 4, size=13, alto=0.37)
+cita(s, t, "Informe del grupo (2026), tabla 4. Superficie en km² y porcentaje de la región. Campo Area_km2 de cada ráster reclasificado.", y=6.62)
 notes(s, "(30 s) Lo más restrictivo es la elevación: 95,1 % no apto. Le siguen zonas urbanas (56,4 %) y temperatura (54,7 %). Lo más favorable es la red de agua (89,0 % muy apto), que indica cercanía a un cauce, no agua disponible.")
 
 # 6. AHP – pesos de los criterios + consistencia
@@ -363,7 +367,11 @@ s, t = nueva("olivo")
 D.titulo(s, t, "Referencias")
 text(s, 0.55, 1.95, 9.3, 4.95, [[r] for r in refs], size=12.5, color=rgb(t["txt"]), line=1.0)
 for p_ in s.shapes[-1].text_frame.paragraphs: p_.space_after = Pt(5)
-mapa(s, "mapa_de_ubicacion", 10.1, 1.95, 2.8, 4.6, focus=(0.35, 0.5))
+if D.existe("olivo.jpg"):
+    foto(s, "olivo.jpg", 9.9, 0.96, 3.433, 6.54, focus=(0.5, 0.45))
+    text(s, 9.95, 7.1, 3.35, 0.3, D.CRED.get("olivo.jpg", ""), size=11, color=BLANCO)
+else:
+    mapa(s, "mapa_de_ubicacion", 10.1, 1.95, 2.8, 4.6, focus=(0.35, 0.5))
 notes(s, "Referencias citadas en las diapositivas; la lista completa está en el informe.")
 
 prs.save(OUT); print("OK", OUT, len(prs.slides), "diapositivas")
