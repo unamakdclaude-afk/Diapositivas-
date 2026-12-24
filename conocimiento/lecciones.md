@@ -59,3 +59,6 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-22 – sbx: «si pones números muy grandes en el texto, eso se ve demasiado bien, es un indicador de IA» → cifras del tamaño del texto; se eliminó la distribución «dato grande» de los estilos Tierra, Energía solar y Volcán.
 - 2026-12-22 – sbx pidió más plantillas informales → 15 nuevas donde **el formato cuenta el tema** (cómic, chat, álbum…), no solo otro color con la misma distribución.
 - 2026-12-22 – Al marcar una imagen médica (o técnica), ampliar la imagen y ubicar la estructura antes de poner el círculo: el primero quedó sobre otra parte del cerebro.
+
+- 2026-12-24 – sbx: «que sean 0 IA visual» → entrenamiento con juez a ciegas y profesor sin aviso. Lo que delataba no era un adorno, sino **que todas las láminas tenían la misma receta** (viñetas + negrita + aclaración + pie). Detalle en receta A2 y `proceso-equipo-revisor.md`.
+- 2026-12-24 – Preguntar siempre al empezar: «¿tienen fotos suyas o algo que les haya pasado en campo?». Es lo que más credibilidad dio y no se puede fabricar.

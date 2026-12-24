@@ -52,7 +52,8 @@ Escrito el 2026-12-22 con lo que corrigieron los revisores (`proceso-equipo-revi
 
 **Paso 6 – Medir si mejoro.** Apuntar en `proceso-equipo-revisor.md` la nota de la **primera** versión de cada deck. Esa es la que dice si la receta sirve; la nota final solo dice que se corrigió.
 
-## A2. Que no se vea hecho con IA (entrenamiento del 2026-12-24; manda sobre todo lo de abajo)
+## A2. Que no se vea hecho con IA (entrenamiento del 2026-12-24)
+Para los decks de **sbx** manda sobre lo de abajo. Daniel conserva su letra y su paleta (`tipografia/`); lo demás de esta sección le sirve igual.
 Un juez que no sabía cuáles eran mías reconoció 12 de 12 de los decks entregados. Esto es lo que las delataba y lo que se hace ahora. Ejemplo armado: `plantillas/generador-pptx/ejemplo_aves.py`.
 
 | Delata | En su lugar |
@@ -83,6 +84,12 @@ Un juez que no sabía cuáles eran mías reconoció 12 de 12 de los decks entreg
 - «Pasó el estándar» se entiende al revés: escribir «superó».
 - La comparación justa es mismo lugar, misma medida (curva por hora del mismo barrio), no el máximo de un año contra el de otro.
 - El pie con hora y lugar se comprueba contra la tabla del informe.
+- «Llegaron a 710» se lee como que llegaron 710: escribir «había unas 330 en la tarde y unas 710 al anochecer».
+- Si una zona se revisó y dio cero, ese cero va en la lámina: es el dato que más pesa.
+- El verbo tiene que coincidir con la curva: si empieza a subir a las 22 h, no «subía desde la madrugada».
+- Una nube en la imagen satelital sobre una fundición se lee como humo: rotularla.
+- Los símbolos del mapa que no se explican se leen mal («N» parece norte): ponerlos en la leyenda.
+- Si dos láminas dan totales distintos del mismo día, decir en la lámina por qué (otra zona, otra hora).
 
 ## 0. Antes de diseñar
 0. Mirar la galería `referencias-de-estilo/buenas/` (solo diapositivas que pasaron la ficha) para elegir patrones.

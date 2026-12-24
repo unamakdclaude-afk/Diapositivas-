@@ -17,6 +17,28 @@
 - Contexto del pedido (cuántas diapositivas, qué NO debe llevar), gustos de la persona y reglas del repo.
 - Toda cifra o afirmación sale de la fuente; ninguna imagen puede dar a entender algo que no muestra.
 
+## Equipo de entrenamiento «0 % IA visual» (sbx, 2026-12-24)
+Para mejorar el método, no para cada entrega. Cada ronda usa agentes **nuevos** para lo ciego:
+| Rol | Qué se le da | Qué contesta |
+| --- | --- | --- |
+| Entrenador de diseño | Los decks anteriores | Los vicios que se repiten y qué hacer en su lugar |
+| **Juez a ciegas** | Láminas mías y de personas, mezcladas y renombradas (`plantillas/equipo-revisor/mezcla.py`) | % de IA de cada una y la señal que más pesó |
+| **Profesor sin aviso** | Las mismas, **sin decirle que hay IA** | Primera impresión, 3 mejores, 3 peores, si algo le llama la atención. Es la prueba que más se parece al aula |
+| Docente + última fila | Mis láminas, notas y fuentes | Datos falsos o exagerados y qué se entiende en 10 segundos |
+
+- Pasos: `python3 mezcla.py <carpeta> <semilla> humana1.png …` → carpeta `p_…` para el juez y clave aparte. No decirle dónde está la clave.
+- Los controles humanos deben incluir láminas ordenadas, no solo desordenadas; si no, el juez separa «ordenado» de «desordenado». Los nuestros quedaron flojos en eso.
+- Los agentes cargan el `CLAUDE.md` del repo: la prueba no es ciega del todo. Decirlo al informar.
+- **Límite honesto:** lo que queda por detectar es que las láminas son parejas y sin descuidos. No se arregla metiendo errores, sino con lo que solo el grupo tiene (sus fotos, su experiencia de campo, sus palabras).
+
+| Ronda | Mis láminas en el juez a ciegas | Profesor sin aviso |
+| --- | --- | --- |
+| Decks ya entregados | 12 de 12 reconocidas (~90 % IA) | «Sospecharía de un diseñador o de ayuda de IA» |
+| Ejercicio 1, huaico (3 versiones) | todas reconocidas (65–71 %) | «PowerPoint sencillo con un buen criterio detrás» |
+| Ejercicio 2, aire de Ilo, v1 | 5 de 5 (~74 %) | «Un estudiante cuidadoso con PowerPoint básico» (sobre su v2) |
+| Ejercicio 3, aves con fotos propias, v1 | 5 de 5 (~68 %) | «Alguien podría pensar que la redactaron con ayuda» |
+| Final (ejercicios 2 y 3 corregidos, 10 láminas) | **0 de 10 marcadas como IA**: 9 «dudosa» y 1 «probablemente humana» (~43 %; las de personas, ~4 %) | «Una suelta no me haría sospechar»; las 3 que pondría de ejemplo son mías; diez seguidas se notan parejas |
+
 ## Lo que más encontraron (evitarlo desde la primera versión)
 - **La imagen no muestra lo que dice el texto** (un gráfico de «llenado %» bajo la palabra «volumen»). Es el defecto más grave.
 - **Afirmar en presente lo que recién se propone** («método validado» → «adaptar y probar»).
