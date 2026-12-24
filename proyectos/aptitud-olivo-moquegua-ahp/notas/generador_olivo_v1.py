@@ -24,7 +24,14 @@ TEMAS = {"olivo": dict(bg="#F4F4EE", tit="#2A3317", txt="#22261A", sec="#585E4A"
          "result": dict(bg="#F5F4F0", tit="#1E1E1E", txt="#222222", sec="#5A5A5A", a1="#5E6E2A", a2="#2F5D46", motivo="cuadricula")}
 D.iniciar(FOT, temas=TEMAS, curso="Escuela Profesional de Ingeniería Ambiental · Sistema de Información Geográfica", tmp="/tmp/recortes_olivo")
 prs = D.prs
-M = lambda n: os.path.join(MAP, n + ".png")
+def M(n):
+    """Lámina en JPG liviano (calidad 88, 1 800 px de alto) para que el PPTX pese poco."""
+    from PIL import Image
+    out = os.path.join(D.TMP, n + "_liv.jpg")
+    if not os.path.exists(out):
+        im = Image.open(os.path.join(MAP, n + ".png")).convert("RGB")
+        im.thumbnail((1800, 1800), Image.LANCZOS); im.save(out, quality=88, optimize=True)
+    return out
 INF = "Informe del grupo (2026)"
 CRIT = [("reclass_temperatura_media_ok", "Temperatura"), ("humedad_relativa", "Humedad relativa"), ("mapa_de_elevacion", "Elevación"),
         ("mapa_de_ph", "pH del suelo"), ("pendiente", "Pendiente"), ("cobertura_de_suelo", "Uso del suelo"),
