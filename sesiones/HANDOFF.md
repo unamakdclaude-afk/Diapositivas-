@@ -6,6 +6,9 @@ Sesión transversal de sbx: artefacto «Diapositivas», kit para la amiga de Med
 Antes: `proyectos/aves-osmore-monitoreo/` (sbx, 2026-12-22, entregado), `proyectos/thermorec-ilo-energias/` (sbx, 2026-12-21) y `proyectos/turbina-eolica-arquimedes/` (Daniel, 2026-12-22, v2 completa).
 Daniel trabaja en paralelo en `proyectos/susceptibilidad-deslizamientos-mariscal-nieto/` (v1 de 18 diapositivas, 2026-12-24; faltan guía, video y las figuras 12–14 del informe), `proyectos/sinanpe-gestion-ambiental/`, `proyectos/geobotaderos-ilo-emprendimiento/` y `proyectos/bioquimica-metodos-analisis/`.
 
+## Lo último (2026-12-24, noche)
+**Aves v5** (`proyectos/aves-osmore-monitoreo/`): informal a plumón, 37 diapositivas + 3 tomas, con **transiciones de cine y un solo clic por diapositiva**. Entregada en el chat. **Falta que sbx la pase en su PowerPoint** y diga si las cámaras y los videos se mueven bien; aquí no hay PowerPoint. Si algo falla ahí, corregir `plantillas/generador-pptx/cine.py` (receta A4), no el PPTX a mano.
+
 ## Estado en una línea
 Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actualizado con las reglas de Daniel; falta cambiar las fotos de China por fotos de Ilo y que Daniel ponga el repo en privado.
 
@@ -30,7 +33,7 @@ Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actual
 - **THERMOREC-ILO U2** (2026-12-21, otra sesión): v2 «Cuaderno», 31 diapositivas en 6 partes. La v1 fue rechazada («parece demasiado IA»).
 - **Monitoreo del agua v3** (2026-12-22, **ejercicio de práctica, sbx no lo pidió como entrega**): 5 diapositivas sobre el río Coralaque amarillo, en `proyectos/prueba-monitoreo-agua/`. Sirvió para probar el método corto de la receta: la primera versión sacó 7,4 (residuos: 6,2) y la final 9,1. **En cada deck nuevo, anotar la nota de la primera versión** en el marcador de `conocimiento/proceso-equipo-revisor.md`.
 - **Residuos v2** (2026-12-22): rehecha con el equipo revisor (`conocimiento/proceso-equipo-revisor.md`); falta que el grupo defina el uso del LiDAR.
-- **Aves del Osmore** (2026-12-22, **entrega real para sbx**): **v4** en `proyectos/aves-osmore-monitoreo/entregables/`: 34 diapositivas en 3 partes, con los datos del informe corregido (el 4 de diciembre fueron ~300 gaviotas, no 143 gallinetas), video 3D, guía y letras. Estilo «formal con color por monitoreo» aprobado. La v3 tuvo 8,3 de los revisores; la v4 no se volvió a calificar. Siguiente paso: esperar los comentarios de sbx. Generador: `notas/v3-formal/generador_v3.py`; tabla de cambios en `notas/historial-y-decisiones.md`.
+- **Aves del Osmore** (2026-12-22, **entrega real para sbx**): **v4** (reemplazada por la v5) en `proyectos/aves-osmore-monitoreo/entregables/v4/`: 34 diapositivas en 3 partes, con los datos del informe corregido (el 4 de diciembre fueron ~300 gaviotas, no 143 gallinetas), video 3D, guía y letras. Estilo «formal con color por monitoreo» aprobado. La v3 tuvo 8,3 de los revisores; la v4 no se volvió a calificar. Siguiente paso: esperar los comentarios de sbx. Generador: `notas/v3-formal/generador_v3.py`; tabla de cambios en `notas/historial-y-decisiones.md`.
 - **Entrenamiento «0 % IA visual»** (2026-12-24): tres ejercicios con juez a ciegas, profesor sin aviso y docente. Quedó en `plantillas/generador-pptx/plantilla.py`, `ejemplo_aves.py`, `plantillas/equipo-revisor/mezcla.py`, la receta A2 y `proceso-equipo-revisor.md`. Los ejercicios (huaico de Pacocha y aire de Ilo) no se guardaron como proyectos.
 - **2026-12-22:** `main` y las dos ramas de trabajo igualadas con lo último de Daniel; README, preferencias y esta guía al día.
 
@@ -44,7 +47,7 @@ Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actual
 - No se probó en claude.ai el kit ni el sorteo de «Aleatorio» del formulario con un pedido real.
 - Wikimedia limita las descargas (429): plan B con figuras CC BY de MDPI/PMC en `conocimiento/flujo-pptx.md`.
 
-- **Aves v5 informal (2026-12-24):** la muestra formal (`notas/v5-fotos/`) no era lo que quería: las pidió **informales**. Se le mandó otra muestra de 8 láminas con sus fotos rayadas a plumón (`proyectos/aves-osmore-monitoreo/notas/v5-informal/muestra_informal.py`). **Falta su sí** para armar las 34 en el orden del informe, con guía, video y la letra Caveat Brush (`plantillas/generador-pptx/fuentes/`).
+- **Aves v5:** aprobada la muestra a plumón y armada completa con transiciones (ver «Lo último»). La muestra formal (`notas/v5-fotos/`) quedó descartada.
 - **15 formatos informales nuevos (2026-12-24)** en su formulario (80 diseños UNAM, 47 informales; pestaña UCSG sin ellos). La página publicada se edita con `edit_version`: aún no tiene «Estudiar el tema», así que no reemplazarla con el `index.html` del repo sin su sí.
 - **Preguntas a sbx sin respuesta:** ¿actualizar su formulario con «Estudiar el tema» y el estilo de las aves? No hacerlo sin un sí.
 - **Historial de git reescrito (2026-12-23):** se sacaron clonador de voz, cabina de voz y video pixel. No volver a subirlos.

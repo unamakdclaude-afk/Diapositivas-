@@ -101,6 +101,18 @@ Un juez que no sabía cuáles eran mías reconoció 12 de 12 de los decks entreg
 6. **Portada:** título, integrantes completos, curso y docente siguen siendo obligatorios.
 7. **Muestra de 6 a 8 láminas antes de armar todo.** Ejemplo: `proyectos/aves-osmore-monitoreo/notas/v5-informal/muestra_informal.py`.
 
+## A4. Transiciones de cine con un solo clic (sbx, 2026-12-24)
+**Lo que pidió:** «transiciones pro, full profesionales, cinematográficas» y **un clic = una diapositiva**. Animar objetos sueltos no basta: lo que se nota es cómo se pasa de una a otra.
+1. **La cámara viaja (Transformación / Morph).** La misma foto, con el mismo nombre (`!!foto`), cambia de tamaño y lugar entre dos diapositivas seguidas: la portada se acerca y es la apertura de la parte 1; la foto chica crece y es la siguiente; la que ya se contó vuelve a su casillero. Es el recurso principal, no un adorno: une dos ideas.
+2. **Tres cortes más, siempre con el mismo sentido:** `negro` al cambiar de tema, `empuje` cuando se sigue con la siguiente cosa de la misma lista, `funde` para lo demás. Nada de cubos, vórtices, persianas ni sonidos.
+3. **Tomas** (`d.toma(s)`): diapositivas que pasan solas y sirven de «plano de llegada»: caída desde el satélite (video de 5 s con `sat_*`), la tarde que se vuelve noche. De 2 a 4 por exposición; no van en el PDF.
+4. **El plumón se dibuja solo** al entrar: óvalos en rueda, textos y flechas en barrido hacia donde se leen, barras que crecen, sellos que saltan. En el orden en que se cuenta.
+5. **Nunca un efecto «al hacer clic»**, y todo termina en **≤ 4,5 s**: si se da clic antes, PowerPoint puede completar el dibujo y pedir otro clic. Avisarlo en la guía.
+6. **Los logos no se mueven** (mismo nombre y sitio en todas) y el estado final de cada diapositiva es la diapositiva completa: el PDF se entiende sin animación.
+7. **Marco y foto viajan juntos** (`d.viaja`), o el marco blanco aparece vacío antes que la foto. Una foto dentro de un grupo no crece: poner una copia suelta encima.
+8. **Aquí no hay PowerPoint:** revisar con `previa_cine.py` (video que imita todo), `validate.py` y contar que no haya `clickEffect`. Decirle a la persona que lo pase una vez en su PowerPoint (Transformación necesita 2019, 2021 o 365; en uno más viejo se ve un fundido).
+Código: `plantillas/generador-pptx/cine.py`. Ejemplo completo: `proyectos/aves-osmore-monitoreo/notas/v5-informal/` (40 láminas, 3 tomas).
+
 ## 0. Antes de diseñar
 0. Mirar la galería `referencias-de-estilo/buenas/` (solo diapositivas que pasaron la ficha) para elegir patrones.
 1. Leer el pedido corto y completar con `proceso-pedido-corto.md` (UNAM, Ilo, APA, etc.).

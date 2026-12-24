@@ -16,3 +16,5 @@ Instrucciones completas: `conocimiento/receta-diapositivas.md`.
 Ejemplo real: `proyectos/prueba-monitoreo-agua/` (`notas/imagenes_v2.json`, `material-de-apoyo/fotos-wikimedia/`).
 
 - `informal.py` + `fuentes/CaveatBrush-Regular.ttf`: piezas para diapositivas informales (plumón, notas a mano, fotos pegadas, stickers). Receta A3.
+- `cine.py`: lo de `informal.py` más transiciones y animaciones de PowerPoint con un solo clic (receta A4). `from cine import *; d=Cine(); d.nueva(); d.corte('morph',1.6); d.viaja(d.enc(foto,...),'foto1')`; `with d.paso('rueda',.7): d.ovalo(...)`; `d.toma(.1)`; `d.pelicula(mp4,...)`; `d.cierra('x.pptx')` (también guarda `x_plan.json`).
+- `previa_cine.py`: `python3 previa_cine.py x.pptx previa.mp4 carpeta 1.3` → video que imita las transiciones (unos 2 minutos para 40 láminas). Con un quinto dato (`3-8`) saca solo ese tramo.

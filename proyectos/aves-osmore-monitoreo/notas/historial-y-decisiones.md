@@ -48,3 +48,11 @@ sbx mandó el informe ornitológico nuevo: «arregla las cosas, creo que en espe
 - El informe nuevo sí trae fotos del 4 de diciembre: `material-de-apoyo/fotos-informe/dic4_*.jpg`. Recorte nuevo: `recortes-aves/franklin.png`.
 - El video no cambió: trata solo del 21 de diciembre y esos conteos son los mismos.
 - La v4 no pasó por los revisores; se cotejó contra las tablas 3 a 11 y B2 a D3 del informe nuevo.
+
+## v5: informal con transiciones de cine (2026-12-24)
+- Muestra de 8 láminas a plumón → sbx: «sí, pero ahora trabaja el modo animación… solo con 1 clic» y «no es que se anime sola solamente… transiciones pro, cinematográficas».
+- La foto de cada monitoreo es el hilo: nace en «Fuimos cuatro veces», crece cuando toca su lámina, vuelve a su casillero y termina como base de su barra en la comparación.
+- Tomas que pasan solas: caída desde el satélite antes del mapa, acercamiento a la laguna y tarde → noche del 21 de diciembre.
+- Se quitó la tira del detector en «¿Cuánto nos podemos equivocar?»: ahora la cámara se acerca a la fila B. El dato del detector sigue en el pie.
+- Dentro de las fotos con cuadrícula, los textos van dentro de los cuadros; borrar las líneas dejaba manchas.
+- Sin PowerPoint aquí: se revisó el XML (ningún efecto por clic, 16 cámaras, todo ≤ 4,2 s), la importación en LibreOffice y un video que imita las transiciones. **Falta que sbx lo pase una vez en su PowerPoint.** Los tres revisores no la calificaron.

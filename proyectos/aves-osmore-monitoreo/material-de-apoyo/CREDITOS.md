@@ -4,3 +4,4 @@
 - **`maqueta_franja.jpg`** y el video: maqueta 3D propia, sin escala.
 - **`detector_mar.jpg`**: del informe; en la diapositiva 7 las marcas del detector se redibujan más grandes, en su mismo sitio.
 - **Mapas**: `mapa_zonas_osmore.png` y `lamina_01_*` usan World Imagery (Esri, Maxar, Earthstar Geographics); la fecha de la imagen no es la de los conteos. `ruta_rayador.png` es un esquema según Davenport et al. (2016) y Pizarro-Neyra (2015).
+- **`cine/`** (v5): `caida_desde_el_espacio.mp4`, `mapa_desembocadura.jpg` y `sat_ruta.jpg` son World Imagery (Esri, Maxar, Earthstar Geographics), en otra fecha que los conteos; se rehacen con `notas/v5-informal/caida_satelite.py` y `plantillas/mapas-sig/esri_imagen.py`. `video_laguna_inicio.jpg` es de la maqueta 3D propia.
