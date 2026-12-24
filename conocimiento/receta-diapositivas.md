@@ -103,6 +103,8 @@ Un juez que no sabía cuáles eran mías reconoció 12 de 12 de los decks entreg
 
 ## A4. Transiciones de cine con un solo clic (sbx, 2026-12-24)
 **Lo que pidió:** «transiciones pro, full profesionales, cinematográficas» y **un clic = una diapositiva**. Animar objetos sueltos no basta: lo que se nota es cómo se pasa de una a otra.
+**APROBADO por sbx (2026-12-24, «ASÍ ME GUSTA, guarda esto»): este es el estilo de referencia para sus decks.** Partir de Aves v5 (`proyectos/aves-osmore-monitoreo/notas/v5-informal/`): copiar `comun.py` (logos, camino de las tres partes, casilleros, papel, fuente) y mirar `Aves_Osmore_v5_como_se_ve_animado.mp4` antes de empezar. Se copia el **lenguaje** (plumón, cámara, ritmo), no las láminas: cada una sigue siendo distinta y con las fotos del tema nuevo.
+**Ritmo aprobado:** cámara de 1,5 a 2,2 s (casi siempre 1,6); `negro` de 0,8 a 1,2 s; `empuje` 1 s; `funde` de 0,7 a 1 s; el plumón termina en 4,2 s como máximo. No acelerar ni alargar salvo que lo pida.
 1. **La cámara viaja (Transformación / Morph).** La misma foto, con el mismo nombre (`!!foto`), cambia de tamaño y lugar entre dos diapositivas seguidas: la portada se acerca y es la apertura de la parte 1; la foto chica crece y es la siguiente; la que ya se contó vuelve a su casillero. Es el recurso principal, no un adorno: une dos ideas.
 2. **Tres cortes más, siempre con el mismo sentido:** `negro` al cambiar de tema, `empuje` cuando se sigue con la siguiente cosa de la misma lista, `funde` para lo demás. Nada de cubos, vórtices, persianas ni sonidos.
 3. **Tomas** (`d.toma(s)`): diapositivas que pasan solas y sirven de «plano de llegada»: caída desde el satélite (video de 5 s con `sat_*`), la tarde que se vuelve noche. De 2 a 4 por exposición; no van en el PDF.

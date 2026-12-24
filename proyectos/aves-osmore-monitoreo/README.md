@@ -3,7 +3,7 @@
 - Curso: Gestión Ambiental (UNAM, Ing. Ambiental, Ilo). Integrantes y docente: en la portada del deck.
 - Pidió: sbx, 2026-12-22: «diapositivas de esto separado para 4 personas y un video en 3d… 10 de 10».
 - Fuente única de datos: informe final del grupo (`Informe_Final_Aves_Osmore_2026.pdf`). **El PDF no está en el repo** porque trae códigos de estudiante y el repo es público; pedirlo a sbx.
-- Estado: **v5 entregada** (2026-12-24): informal, fotos rayadas a plumón y **transiciones de cine con un solo clic**. Datos del informe ornitológico corregido. Versiones anteriores en `entregables/v1/` a `v4/` (la v3 tiene los datos viejos del 4 de diciembre: no usarla; la v4 es la formal, con datos correctos).
+- Estado: **v5 entregada y aprobada** por sbx (2026-12-24, «así me gusta»): informal, fotos rayadas a plumón y **transiciones de cine con un solo clic**. Datos del informe ornitológico corregido. Versiones anteriores en `entregables/v1/` a `v4/` (la v3 tiene los datos viejos del 4 de diciembre: no usarla; la v4 es la formal, con datos correctos).
 
 ## Entregables (`entregables/`)
 | Archivo | Qué es |

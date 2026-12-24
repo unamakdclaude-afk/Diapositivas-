@@ -56,3 +56,4 @@ sbx mandó el informe ornitológico nuevo: «arregla las cosas, creo que en espe
 - Se quitó la tira del detector en «¿Cuánto nos podemos equivocar?»: ahora la cámara se acerca a la fila B. El dato del detector sigue en el pie.
 - Dentro de las fotos con cuadrícula, los textos van dentro de los cuadros; borrar las líneas dejaba manchas.
 - Sin PowerPoint aquí: se revisó el XML (ningún efecto por clic, 16 cámaras, todo ≤ 4,2 s), la importación en LibreOffice y un video que imita las transiciones. **Falta que sbx lo pase una vez en su PowerPoint.** Los tres revisores no la calificaron.
+- **Aprobada por sbx el 2026-12-24** («ASÍ ME GUSTA, guarda esto»). No cambiar el estilo ni el ritmo; falta saber si corre bien en su PowerPoint.
