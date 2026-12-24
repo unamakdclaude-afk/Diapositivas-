@@ -365,11 +365,12 @@ refs = ["Bilgilioğlu, S. S. (2021). Land suitability assessment for olive culti
         "Banco Central de Reserva del Perú. (2024). Caracterización del departamento de Moquegua. BCRP."]
 s, t = nueva("olivo")
 D.titulo(s, t, "Referencias")
-text(s, 0.55, 1.95, 9.3, 4.95, [[r] for r in refs], size=12.5, color=rgb(t["txt"]), line=1.0)
+text(s, 0.55, 1.95, 8.75, 4.95, [[r] for r in refs], size=12.5, color=rgb(t["txt"]), line=1.0)
 for p_ in s.shapes[-1].text_frame.paragraphs: p_.space_after = Pt(5)
 if D.existe("olivo.jpg"):
-    foto(s, "olivo.jpg", 9.9, 0.96, 3.433, 6.54, focus=(0.5, 0.45))
-    text(s, 9.95, 7.1, 3.35, 0.3, D.CRED.get("olivo.jpg", ""), size=11, color=BLANCO)
+    foto(s, "olivo.jpg", 9.55, 1.95, 3.35, 2.13, focus=(0.5, 0.5))
+    text(s, 9.55, 4.15, 3.35, 0.9, [[("Olivo (Olea europaea L.)", {"italic": True, "bold": True})], ["en terreno árido con riego por goteo"]], size=14, color=rgb(t["txt"]))
+    text(s, 9.55, 5.0, 3.35, 0.5, "Fotografía proporcionada por el grupo.", size=12, color=rgb(t["sec"]))
 else:
     mapa(s, "mapa_de_ubicacion", 10.1, 1.95, 2.8, 4.6, focus=(0.35, 0.5))
 notes(s, "Referencias citadas en las diapositivas; la lista completa está en el informe.")
