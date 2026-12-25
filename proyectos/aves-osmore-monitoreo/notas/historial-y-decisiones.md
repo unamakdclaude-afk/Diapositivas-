@@ -57,3 +57,4 @@ sbx mandó el informe ornitológico nuevo: «arregla las cosas, creo que en espe
 - Dentro de las fotos con cuadrícula, los textos van dentro de los cuadros; borrar las líneas dejaba manchas.
 - Sin PowerPoint aquí: se revisó el XML (ningún efecto por clic, 16 cámaras, todo ≤ 4,2 s), la importación en LibreOffice y un video que imita las transiciones. **Falta que sbx lo pase una vez en su PowerPoint.** Los tres revisores no la calificaron.
 - **Aprobada por sbx el 2026-12-24** («ASÍ ME GUSTA, guarda esto»). No cambiar el estilo ni el ritmo; falta saber si corre bien en su PowerPoint.
+- 2026-12-25 – `material-de-apoyo/mapas/puntos_de_conteo.jpg` (`notas/mapa_puntos.js`): los 6 puntos. Barraje y muro van en rosa, ubicados por la imagen satelital **[SIN VERIFICAR]**; falta que sbx los confirme. No pasarlos a las diapositivas antes.
