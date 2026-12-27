@@ -58,3 +58,13 @@ sbx mandó el informe ornitológico nuevo: «arregla las cosas, creo que en espe
 - Sin PowerPoint aquí: se revisó el XML (ningún efecto por clic, 16 cámaras, todo ≤ 4,2 s), la importación en LibreOffice y un video que imita las transiciones. **Falta que sbx lo pase una vez en su PowerPoint.** Los tres revisores no la calificaron.
 - **Aprobada por sbx el 2026-12-24** («ASÍ ME GUSTA, guarda esto»). No cambiar el estilo ni el ritmo; falta saber si corre bien en su PowerPoint.
 - 2026-12-25 – `material-de-apoyo/mapas/puntos_de_conteo.jpg` (`notas/mapa_puntos.js`): los 6 puntos. Barraje y muro van en rosa, ubicados por la imagen satelital **[SIN VERIFICAR]**; falta que sbx los confirme. No pasarlos a las diapositivas antes.
+
+## v6: cuaderno de campo, 6 turnos (2026-12-27)
+- sbx mandó otro informe corregido: 6 turnos (se suman la mañana y la tarde del 25 de diciembre). **Cambian casi todas las cifras**: 12-13 oct 319 (antes 294), Shannon 1,26 y 1,01 (antes 1,34 y 1,06), etc. El PDF manda.
+- Eligió «Cuaderno de campo» entre cuatro estilos nuevos; 20 minutos; él es la persona 3. Falta el nombre de las personas 1 y 2.
+- El mapa del informe confirma dónde están el barraje (entre los dos puentes) y el muro (al norte de la laguna).
+- Rayador: solo fotos propias del 25; recorte `rayador_ilo.png`. La foto de Brasil ya no se usa.
+- Caras difuminadas en `am_banistas_v6`, `dic25_visitantes` y `mar_tarde`. No se usó la foto del grupo.
+- La foto del 27 de octubre viene del informe de octubre: el nuevo no trae la del turno completo.
+- Reglas de texto: «los datos indican que funciona como dormidero», «causa probable: crecida por lluvias aguas arriba», «herramienta de inteligencia artificial», bañistas «coincide, no está probado».
+- Revisores, ronda 1: diseño 7,1, contenido 8,2, público 7,6. Ronda 2: 8,1, 8,9 y 8,3, sin graves. Los medianos de la ronda 2 se corrigieron, pero no se volvieron a calificar.

@@ -3,26 +3,36 @@
 - Curso: Gestión Ambiental (UNAM, Ing. Ambiental, Ilo). Integrantes y docente: en la portada del deck.
 - Pidió: sbx, 2026-12-22: «diapositivas de esto separado para 4 personas y un video en 3d… 10 de 10».
 - Fuente única de datos: informe final del grupo (`Informe_Final_Aves_Osmore_2026.pdf`). **El PDF no está en el repo** porque trae códigos de estudiante y el repo es público; pedirlo a sbx.
-- Estado: **v5 entregada y aprobada** por sbx (2026-12-24, «así me gusta»): informal, fotos rayadas a plumón y **transiciones de cine con un solo clic**. Datos del informe ornitológico corregido. Versiones anteriores en `entregables/v1/` a `v4/` (la v3 tiene los datos viejos del 4 de diciembre: no usarla; la v4 es la formal, con datos correctos).
+- Estado: **v6 entregada** (2026-12-27): «cuaderno de campo», con el informe corregido de **6 turnos** (`Informe_Ornitologico_Osmore_2026.pdf` del 27 de diciembre, fuente única; tampoco está en el repo). Las versiones v1 a v5 están en `entregables/v1/` … `v5/` y **tienen datos viejos: no usarlas**.
 
 ## Entregables (`entregables/`)
 | Archivo | Qué es |
 | --- | --- |
-| `Aves_Osmore_v5.pptx` | 37 diapositivas + 3 tomas que pasan solas. Necesita la letra Caveat Brush y, para las cámaras, PowerPoint 2019, 2021 o 365 |
-| `Aves_Osmore_v5.pdf` | Las 37, sin animación (respaldo) |
-| `Aves_Osmore_v5_como_se_ve_animado.mp4` | Imitación de las transiciones hecha aquí (`previa_cine.py`); no es una grabación de PowerPoint |
-| `Video_3D_laguna_v3.mp4` | Maqueta 3D, 29,6 s, sin audio, sin beige y con letra a mano |
-| `Guia_exposicion_y_estudio_Aves_v5.docx` / `.md` | Cómo se maneja el clic, qué decir, reparto para 3 o 4, preguntas, recortes, glosario y práctica |
-| `Letra_para_instalar.zip` | Caveat Brush (licencia OFL) |
+| `Aves_Osmore_v6.pptx` | 39 diapositivas + 1 toma que pasa sola. Letra Kalam. Un clic por diapositiva |
+| `Aves_Osmore_v6.pdf` | Las 39, sin animación |
+| `Aves_Osmore_v6_como_se_ve_animado.mp4` | Imitación de las transiciones (`previa_cine.py`); no es PowerPoint |
+| `Guia_exposicion_Aves_v6.docx` / `.md` | Reparto para 3, guion, tiempos, preguntas del profesor, recortes y qué quedó fuera |
+| `Video_3D_laguna_v4.mp4` | Maqueta 3D del 21 de diciembre, 29,6 s |
+| `Letra_para_instalar.zip` | Kalam (licencia OFL) |
 
-Partes (número del PDF): 1 = 1 a 10 · 2 = 11 a 23 (14 a 17 = un monitoreo cada una) · 3 = 24 a 37. Unos 16 minutos.
+Persona 1 = 1 a 10; persona 2 = 11 a 22; persona 3 (sbx) = 23 a 39.
+
+## Rehacer la v6
+Instalar `plantillas/generador-pptx/fuentes/Kalam-*.ttf`.
+```
+cd notas/v6-cuaderno
+INTEGRANTES="Nombre 1, Nombre 2,|Nombre 3 y Nombre 4" python3 deck_cuaderno.py salida.pptx     # deck_a, deck_b, deck_c = personas 1, 2 y 3
+PDF=1 python3 deck_cuaderno.py pdf.pptx          # para el PDF: exportar y quitar la toma (lámina 18)
+python3 hacer_guia.py ../../entregables/Guia_exposicion_Aves_v6
+```
+Piezas del cuaderno en `comun.py`; hojas en `material-de-apoyo/hojas/`; video en `video/` (con lo de `notas/video-3d/`).
 
 ## Rehacer la v5
 Instalar `plantillas/generador-pptx/fuentes/CaveatBrush-Regular.ttf`.
 ```
 cd notas/v5-informal
 INTEGRANTES="Nombre 1 · Nombre 2|Nombre 3 · Nombre 4" python3 deck_informal.py salida.pptx      # deck_a, deck_b y deck_c = partes 1, 2 y 3
-python3 hacer_guia.py ../../entregables/Guia_exposicion_y_estudio_Aves_v5
+python3 hacer_guia.py ../../entregables/v5/Guia_exposicion_y_estudio_Aves_v5
 python3 ../../../../plantillas/generador-pptx/previa_cine.py salida.pptx previa.mp4 carpeta 1.3
 ```
 PDF: construir otra vez con `PDF=1` delante (así la foto del video lleva su título), exportar con LibreOffice y quitar las tomas (láminas 6, 20 y 24 del PPTX).

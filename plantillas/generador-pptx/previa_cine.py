@@ -164,6 +164,11 @@ def segmento(a):
             u = (i + 1) / n
             if tipo == 'morph': esc(morph(A, B, u))
             elif tipo == 'negro': esc(FA * (1 - 2 * u) if u < .5 else FB * (2 * u - 1))
+            elif tipo == 'hoja':      # imita la página que se dobla por la mitad
+                e = sua(u); X = FB.copy(); c = W // 2
+                if e < .5: w = max(2, int(c * math.cos(math.pi * e))); X[:, :c] = FA[:, :c]; X[:, c:c + w] = cv2.resize(FA[:, c:].astype(np.float32), (w, H)) * (1 - .45 * e)
+                else: w = max(2, int(-c * math.cos(math.pi * e))); X[:, :c] = FA[:, :c]; X[:, c - w:c] = cv2.resize(FB[:, :c].astype(np.float32), (w, H)) * (.55 + .45 * e)
+                esc(X)
             elif tipo == 'funde': esc(FA * (1 - u) + FB * u)
             else:
                 e = sua(u); m = int(e * (W if tipo[-1] == '<' else H)); esc(np.concatenate([FA[:, m:], FB[:, :m]], 1) if tipo[-1] == '<' else np.concatenate([FA[m:], FB[:m]], 0))

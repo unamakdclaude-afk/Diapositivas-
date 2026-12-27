@@ -6,11 +6,11 @@ Sesión transversal de sbx: artefacto «Diapositivas», kit para la amiga de Med
 Antes: `proyectos/aves-osmore-monitoreo/` (sbx, 2026-12-22, entregado), `proyectos/thermorec-ilo-energias/` (sbx, 2026-12-21) y `proyectos/turbina-eolica-arquimedes/` (Daniel, 2026-12-22, v2 completa).
 Daniel trabaja en paralelo en `proyectos/susceptibilidad-deslizamientos-mariscal-nieto/` (v1 de 18 diapositivas, 2026-12-24; faltan guía, video y las figuras 12–14 del informe), `proyectos/sinanpe-gestion-ambiental/`, `proyectos/geobotaderos-ilo-emprendimiento/` y `proyectos/bioquimica-metodos-analisis/`.
 
-## Lo último (2026-12-24, noche)
-**Aves v5** (`proyectos/aves-osmore-monitoreo/`): informal a plumón, 37 diapositivas + 3 tomas, con **transiciones de cine y un solo clic por diapositiva**. Entregada en el chat y **aprobada por sbx: «ASÍ ME GUSTA, guarda esto»** → es su estilo de referencia (receta A4). **Todavía no ha dicho si la pasó en su PowerPoint**: preguntarle si las cámaras y los videos se mueven bien; aquí no hay PowerPoint. Si algo falla ahí, corregir `plantillas/generador-pptx/cine.py` (receta A4), no el PPTX a mano.
+## Lo último (2026-12-27)
+**Aves v6** (`proyectos/aves-osmore-monitoreo/`): cuaderno de campo con el informe de 6 turnos, para 3 expositores y 20 minutos. Entregada en el chat. **Falta:** que sbx diga si le gusta el estilo nuevo, que la pruebe en su PowerPoint y los nombres de las personas 1 y 2 para la guía. La v5 (plumón) sigue siendo su estilo aprobado, pero tiene datos viejos.
 
 ## Estado en una línea
-Aves v5 aprobada y guardada como modelo de sbx; no hay ningún pedido suyo a medias. Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actualizado con las reglas de Daniel; falta cambiar las fotos de China por fotos de Ilo y que Daniel ponga el repo en privado.
+Aves v6 entregada, a la espera de su opinión. Aves v5 = modelo de estilo aprobado. Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actualizado con las reglas de Daniel; falta cambiar las fotos de China por fotos de Ilo y que Daniel ponga el repo en privado.
 
 ## Reglas vigentes (leer `CLAUDE.md` completo; estas son las que más cambian el trabajo)
 - **Regla prioritaria n.º 1 (Daniel, 2026-12-18):** cada diapositiva es diferente; nunca igual a otra, en el mismo deck ni respecto de anteriores. Rediseñar antes de entregar si se parecen.

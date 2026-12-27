@@ -9,7 +9,7 @@
     d.cierra('salida.pptx')
 
 Cortes: morph (Transformación; en PowerPoint 2016 o anterior se ve como fundido), negro (fundido a negro), funde, empuje< (entra desde la derecha),
-empuje^ (entra desde abajo), corte (sin transición).
+empuje^ (entra desde abajo), hoja (pasa la página del cuaderno), corte (sin transición).
 Efectos: aparece, funde, barre> barre< barrev barre^ (el trazo avanza hacia ese lado), rueda (en círculo, para óvalos), zoom, entra< entra> entrav entra^
 (entra moviéndose hacia ese lado), ruta (mueve por una línea). Ningún efecto espera clic: el clic siempre pasa a la siguiente."""
 from informal import *
@@ -63,7 +63,10 @@ class Cine(I_):
     # ---------- XML ----------
     def _transicion(s, a):
         tipo, dur = a['corte']; ms = int(dur * 1000); av = '' if a['auto'] is None else f' advTm="{int(a["auto"] * 1000)}"'
-        cu = {'negro': '<p:fade thruBlk="1"/>', 'funde': '<p:fade/>', 'morph': '<p:fade/>', 'empuje<': '<p:push dir="l"/>', 'empuje^': '<p:push dir="u"/>', 'corte': ''}[tipo]
+        cu = {'hoja': '', 'negro': '<p:fade thruBlk="1"/>', 'funde': '<p:fade/>', 'morph': '<p:fade/>', 'empuje<': '<p:push dir="l"/>', 'empuje^': '<p:push dir="u"/>', 'corte': ''}[tipo]
+        if tipo == 'hoja':     # pasar la hoja (Curvatura de página de PowerPoint 2013 o posterior; antes, fundido)
+            return (f'<mc:AlternateContent xmlns:mc="{MC}" xmlns:p="{NP}"><mc:Choice xmlns:p15="http://schemas.microsoft.com/office/powerpoint/2012/main" Requires="p15"><p:transition spd="slow" p14:dur="{ms}"{av} xmlns:p14="{P14}"><p15:prstTrans prst="pageCurlDouble"/></p:transition></mc:Choice>'
+                    f'<mc:Fallback><p:transition spd="slow"{av}><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>')
         if tipo == 'corte': return f'<p:transition xmlns:p="{NP}"{av}/>' if av else None
         el = f'<mc:Choice xmlns:p159="{P159}" Requires="p159"><p:transition spd="slow" p14:dur="{ms}"{av} xmlns:p14="{P14}"><p159:morph option="byObject"/></p:transition></mc:Choice>' if tipo == 'morph' else f'<mc:Choice xmlns:p14="{P14}" Requires="p14"><p:transition spd="slow" p14:dur="{ms}"{av}>{cu}</p:transition></mc:Choice>'
         return f'<mc:AlternateContent xmlns:mc="{MC}" xmlns:p="{NP}">{el}<mc:Fallback><p:transition spd="slow"{av}>{cu}</p:transition></mc:Fallback></mc:AlternateContent>'
