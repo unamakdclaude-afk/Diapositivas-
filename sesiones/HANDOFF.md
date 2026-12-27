@@ -7,10 +7,10 @@ Antes: `proyectos/aves-osmore-monitoreo/` (sbx, 2026-12-22, entregado), `proyect
 Daniel trabaja en paralelo en `proyectos/susceptibilidad-deslizamientos-mariscal-nieto/` (v1 de 18 diapositivas, 2026-12-24; faltan guía, video y las figuras 12–14 del informe), `proyectos/sinanpe-gestion-ambiental/`, `proyectos/geobotaderos-ilo-emprendimiento/` y `proyectos/bioquimica-metodos-analisis/`.
 
 ## Lo último (2026-12-27)
-**Aves v6** (`proyectos/aves-osmore-monitoreo/`): cuaderno de campo con el informe de 6 turnos, para 3 expositores y 20 minutos. Entregada en el chat. **Falta:** que sbx diga si le gusta el estilo nuevo, que la pruebe en su PowerPoint y los nombres de las personas 1 y 2 para la guía. La v5 (plumón) sigue siendo su estilo aprobado, pero tiene datos viejos.
+**Aves v6** (`proyectos/aves-osmore-monitoreo/`): cuaderno de campo con el informe de 6 turnos, para 3 expositores y 20 minutos. Entregada en el chat. **sbx aprobó el estilo** («ese estilo sí está bien»). Expositores: autores del informe; se asumió Daniel (1), Yordan (2) y Sebastian (3), falta que confirme. **Falta** probarla en su PowerPoint. La v5 (plumón) también está aprobada como estilo, pero tiene datos viejos.
 
 ## Estado en una línea
-Aves v6 entregada, a la espera de su opinión. Aves v5 = modelo de estilo aprobado. Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actualizado con las reglas de Daniel; falta cambiar las fotos de China por fotos de Ilo y que Daniel ponga el repo en privado.
+Aves v6 entregada y aprobada. Estilos aprobados de sbx: plumón (v5) y cuaderno de campo (v6). Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actualizado con las reglas de Daniel; falta cambiar las fotos de China por fotos de Ilo y que Daniel ponga el repo en privado.
 
 ## Reglas vigentes (leer `CLAUDE.md` completo; estas son las que más cambian el trabajo)
 - **Regla prioritaria n.º 1 (Daniel, 2026-12-18):** cada diapositiva es diferente; nunca igual a otra, en el mismo deck ni respecto de anteriores. Rediseñar antes de entregar si se parecen.

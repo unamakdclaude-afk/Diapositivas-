@@ -62,7 +62,7 @@
 **10. La luz engaña (35 s).** La luz también engaña. El 4 de diciembre, a contraluz, este grupo parecía de gallinetas; con más luz se ve que eran gaviotas. El 25 por la mañana hubo una fila de unas 40 aves oscuras, sin foto de cerca. Las dimos como rayadores, identificación probable: son oscuras y horizontales, y esa tarde había 69 rayadores claros en la misma laguna. Si fueran gaviotas, el total no cambia, pero la diversidad sí. Ahora, qué aves vimos.
 
 
-### Preguntas probables para persona 1
+### Preguntas probables para Persona 1
 
 - **¿Por qué comparan solo tres zonas?** Porque laguna, cauce y río arriba del puente son las únicas que se contaron en los seis turnos. Con las demás, un turno tendría más aves solo por haber visitado más sitios.
 - **¿Qué hizo la herramienta de inteligencia artificial?** Apoyó el conteo de las fotos de diciembre; los autores revisamos los resultados. Los grupos grandes se contaron dos veces y la diferencia fue de 0 a 18 %. El segundo conteo en otra foto usó la misma herramienta, así que no es del todo independiente, y lo decimos en el informe.
@@ -97,7 +97,7 @@
 **22. Dónde estaban (25 s).** Por zonas se ve el cambio. En octubre las aves estaban repartidas; el 4 y el 21 de diciembre, casi todas en la laguna; y el 25, entre la laguna y la playa. «No se contó» no es lo mismo que cero. El recuadro naranja marca las tres zonas que contamos siempre. Con esas compara Sebastian.
 
 
-### Preguntas probables para persona 2
+### Preguntas probables para Persona 2
 
 - **¿El 21 no fueron al barraje ni al muro?** Sí se revisaron: el barraje tuvo 5 aves y el muro ninguna. La playa se recorrió solo al anochecer.
 - **¿Cómo saben que son gaviotas de Franklin?** Por las fotos en vuelo del 4 de diciembre: manto gris, media capucha oscura y punta del ala negra separada por una banda blanca. No todas se pueden identificar una por una; conviene que un especialista valide el registro.
@@ -142,7 +142,7 @@
 **39. Referencias (5 s).** Estas son nuestras referencias. Gracias. ¿Preguntas?
 
 
-### Preguntas probables para Sebastian
+### Preguntas probables para Persona 3 (Sebastian)
 
 - **Si hay más aves, ¿por qué baja la diversidad?** Porque Shannon mide el reparto. El 4 de diciembre 82 % eran gaviotas; con dos grupos que suman casi todo, el índice baja aunque haya más aves.
 - **¿El 21 de diciembre difiere de octubre?** Solo de la tarde del 27 (p = 0,0011). Con la mañana del 12 y 13, p = 0,0040, que no pasa el nivel corregido de 0,0033.

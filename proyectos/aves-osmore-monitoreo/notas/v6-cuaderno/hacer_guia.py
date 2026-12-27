@@ -6,7 +6,8 @@ N = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.a
 TIT = ['Portada', 'Por qué aquí', 'Las normas', 'Los objetivos', 'Las seis zonas', 'Los seis turnos', 'Cómo contamos', 'Qué tan seguro es cada número', 'El margen de error', 'La luz engaña', 'Las 14 residentes', 'Las 6 que vienen de fuera', 'Las que hay que cuidar', 'Turno 1: 12 y 13 de octubre', 'Turno 2: 27 de octubre', 'Turno 3: 4 de diciembre', 'Turno 4: 21 de diciembre', 'El anochecer del 21', 'El cambio del río', 'Turno 5: 25 de diciembre, mañana', 'Turno 6: 25 de diciembre, tarde', 'Dónde estaban', 'Dos totales', 'Grupos de aves', 'Diversidad', 'Diferencias de verdad', 'Qué comen', 'Cómo es el rayador', 'La época del rayador', 'Los patos', 'Otros humedales', 'Amenazas', 'Límites', 'Conclusiones', 'Línea base', 'Qué pedimos', 'Próximos conteos', 'Video 3D', 'Referencias']
 seg = {i: max(5, round(len(v.split()) / 130 * 60 / 5) * 5) for i, v in N.items()}; seg[38] = 35
 mm = lambda s: f'{s // 60} min {s % 60:02d} s'; T = lambda a, b: sum(seg[i] for i in range(a, b + 1))
-PER = [('Persona 1', 1, 10, 'el lugar y el método'), ('Persona 2', 11, 22, 'las especies, los turnos y el río'), ('Persona 3 (Sebastian)', 23, 39, 'qué significa y qué hacer')]
+NOM = os.environ.get('EXPOSITORES', 'Persona 1|Persona 2|Persona 3 (Sebastian)').split('|')     # EXPOSITORES="A|B|C" para la copia del chat; en el repo va sin nombres
+PER = [(NOM[0], 1, 10, 'el lugar y el método'), (NOM[1], 11, 22, 'las especies, los turnos y el río'), (NOM[2], 23, 39, 'qué significa y qué hacer')]
 PREG = [
  [('¿Por qué comparan solo tres zonas?', 'Porque laguna, cauce y río arriba del puente son las únicas que se contaron en los seis turnos. Con las demás, un turno tendría más aves solo por haber visitado más sitios.'),
   ('¿Qué hizo la herramienta de inteligencia artificial?', 'Apoyó el conteo de las fotos de diciembre; los autores revisamos los resultados. Los grupos grandes se contaron dos veces y la diferencia fue de 0 a 18 %. El segundo conteo en otra foto usó la misma herramienta, así que no es del todo independiente, y lo decimos en el informe.'),
@@ -49,7 +50,7 @@ for c in CL: par(c, est=LB)
 for k, (a, i, j, t) in enumerate(PER):
     h(f'{a}: {t} ({mm(T(i, j))})', 2)
     for q in range(i, j + 1): par(N[q], f'{q}. {TIT[q - 1]} ({seg[q]} s).')
-    h(f'Preguntas probables para {a.lower() if k < 2 else "Sebastian"}', 3)
+    h(f'Preguntas probables para {a}', 3)
     for q, r in PREG[k]: par(r, q, LB)
 h('Si falta tiempo', 2)
 for a, b in REC: par(b, a + ':', LB)
