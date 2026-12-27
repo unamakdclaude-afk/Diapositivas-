@@ -11,11 +11,11 @@
 | `Aves_Osmore_v6.pptx` | 39 diapositivas + 1 toma que pasa sola. Letra Kalam. Un clic por diapositiva |
 | `Aves_Osmore_v6.pdf` | Las 39, sin animación |
 | `Aves_Osmore_v6_como_se_ve_animado.mp4` | Imitación de las transiciones (`previa_cine.py`); no es PowerPoint |
-| `Guia_exposicion_Aves_v6.docx` / `.md` | Reparto para 3, guion, tiempos, preguntas del profesor, recortes y qué quedó fuera |
+| `Guia_exposicion_Aves_v6.docx` / `.md` | Reparto para 4, guion, tiempos, preguntas del profesor, recortes y qué quedó fuera |
 | `Video_3D_laguna_v4.mp4` | Maqueta 3D del 21 de diciembre, 29,6 s |
 | `Letra_para_instalar.zip` | Kalam (licencia OFL) |
 
-Persona 1 = 1 a 10; persona 2 = 11 a 22; persona 3 (sbx) = 23 a 39.
+Exponen 4: 1 a 8, 9 a 17, 18 a 27 y 28 a 39 (sbx al final).
 
 ## Rehacer la v6
 Instalar `plantillas/generador-pptx/fuentes/Kalam-*.ttf`.

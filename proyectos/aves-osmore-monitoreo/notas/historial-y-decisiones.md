@@ -68,3 +68,4 @@ sbx mandó el informe ornitológico nuevo: «arregla las cosas, creo que en espe
 - La foto del 27 de octubre viene del informe de octubre: el nuevo no trae la del turno completo.
 - Reglas de texto: «los datos indican que funciona como dormidero», «causa probable: crecida por lluvias aguas arriba», «herramienta de inteligencia artificial», bañistas «coincide, no está probado».
 - Revisores, ronda 1: diseño 7,1, contenido 8,2, público 7,6. Ronda 2: 8,1, 8,9 y 8,3, sin graves. Los medianos de la ronda 2 se corrigieron, pero no se volvieron a calificar.
+- 2026-12-27: sbx corrigió, exponen los cuatro. Guía repartida en 4 partes parejas (4 min 25 s a 4 min 35 s). Las diapositivas no cambian.

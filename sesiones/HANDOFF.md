@@ -7,7 +7,7 @@ Antes: `proyectos/aves-osmore-monitoreo/` (sbx, 2026-12-22, entregado), `proyect
 Daniel trabaja en paralelo en `proyectos/susceptibilidad-deslizamientos-mariscal-nieto/` (v1 de 18 diapositivas, 2026-12-24; faltan guía, video y las figuras 12–14 del informe), `proyectos/sinanpe-gestion-ambiental/`, `proyectos/geobotaderos-ilo-emprendimiento/` y `proyectos/bioquimica-metodos-analisis/`.
 
 ## Lo último (2026-12-27)
-**Aves v6** (`proyectos/aves-osmore-monitoreo/`): cuaderno de campo con el informe de 6 turnos, para 3 expositores y 20 minutos. Entregada en el chat. **sbx aprobó el estilo** («ese estilo sí está bien»). Expositores: autores del informe; se asumió Daniel (1), Yordan (2) y Sebastian (3), falta que confirme. **Falta** probarla en su PowerPoint. La v5 (plumón) también está aprobada como estilo, pero tiene datos viejos.
+**Aves v6** (`proyectos/aves-osmore-monitoreo/`): cuaderno de campo con el informe de 6 turnos, para 4 expositores y 20 minutos. Entregada en el chat. **sbx aprobó el estilo** («ese estilo sí está bien»). Exponen los **cuatro** (sbx corrigió: no eran tres): Daniel 1-8, Yordan 9-17, Clinton 18-27, Sebastian 28-39. **Falta** probarla en su PowerPoint. La v5 (plumón) también está aprobada como estilo, pero tiene datos viejos.
 
 ## Estado en una línea
 Aves v6 entregada y aprobada. Estilos aprobados de sbx: plumón (v5) y cuaderno de campo (v6). Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actualizado con las reglas de Daniel; falta cambiar las fotos de China por fotos de Ilo y que Daniel ponga el repo en privado.

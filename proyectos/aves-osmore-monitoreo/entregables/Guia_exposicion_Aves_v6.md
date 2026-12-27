@@ -1,13 +1,14 @@
 # Guía de exposición: aves del río Osmore (v6, cuaderno de campo)
 
-39 diapositivas para tres personas. Hablado a ritmo normal son 18 min 00 s, y con la espera de cada clic (unos 2 s) queda cerca de los 20 minutos. Ensáyenla una vez con reloj. Todo sale del informe ornitológico corregido.
+39 diapositivas para cuatro personas. Hablado a ritmo normal son 18 min 00 s, y con la espera de cada clic (unos 2 s) queda cerca de los 20 minutos. Ensáyenla una vez con reloj. Todo sale del informe ornitológico corregido.
 
 
 ## Reparto
 
-- **Persona 1:** diapositivas 1 a 10, el lugar y el método. 5 min 40 s.
-- **Persona 2:** diapositivas 11 a 22, las especies, los turnos y el río. 5 min 50 s.
-- **Persona 3 (Sebastian):** diapositivas 23 a 39, qué significa y qué hacer. 6 min 30 s.
+- **Persona 1:** diapositivas 1 a 8, el lugar y cómo contamos. 4 min 30 s.
+- **Persona 2:** diapositivas 9 a 17, el error, las especies y los turnos 1 a 4. 4 min 30 s.
+- **Persona 3:** diapositivas 18 a 27, el anochecer, el río, los turnos 5 y 6 y la comparación. 4 min 35 s.
+- **Persona 4:** diapositivas 28 a 39, rayador, patos, amenazas, conclusiones y qué pedimos. 4 min 25 s.
 
 ## Cómo se maneja
 
@@ -39,7 +40,7 @@
 - Anochecer del 21: banco del mar de 0 a ~320; laguna de ~330 a ~710.
 - Aves muertas: 5 (cuatro el 4 de diciembre y una el 25).
 
-## Persona 1: el lugar y el método (5 min 40 s)
+## Persona 1: el lugar y cómo contamos (4 min 30 s)
 
 **1. Portada (20 s).** Buenos días. Presentamos el monitoreo de aves de la desembocadura del río Osmore, aquí en Ilo, entre octubre y diciembre de 2026. Lo contamos como nuestro cuaderno de campo: qué vimos en cada salida y qué tan seguros estamos de cada dato.
 
@@ -57,20 +58,19 @@
 
 **8. Qué tan seguro es cada número (40 s).** No todos los números valen lo mismo. Exacto: se distingue cada ave, como esta garza y este huaco. Aproximado: alguna puede quedar tapada, y el error es de pocas aves, como en estas gallinetas. Estimado: es un grupo denso o lejano, con un margen de más o menos 25 por ciento. Identificación probable: el número es confiable, pero la especie la dimos por la silueta, la postura o el contexto. Y lo dudoso no se suma. El 21 de diciembre dejamos fuera tres aves oscuras por eso.
 
-**9. El margen de error (35 s).** ¿Alcanza ese 25 por ciento? Contamos dos veces los grupos grandes de diciembre, y la diferencia fue de cero a 18, dentro del margen. A los rayadores probables les dimos más, 35 por ciento. El segundo conteo salió igual o mayor siempre, así que los totales de diciembre pueden estar un poco bajos. Y un detalle honesto: parte del segundo conteo se hizo con la misma herramienta, así que no es del todo independiente.
-
-**10. La luz engaña (35 s).** La luz también engaña. El 4 de diciembre, a contraluz, este grupo parecía de gallinetas; con más luz se ve que eran gaviotas. El 25 por la mañana hubo una fila de unas 40 aves oscuras, sin foto de cerca. Las dimos como rayadores, identificación probable: son oscuras y horizontales, y esa tarde había 69 rayadores claros en la misma laguna. Si fueran gaviotas, el total no cambia, pero la diversidad sí. Ahora, qué aves vimos.
-
 
 ### Preguntas probables para Persona 1
 
 - **¿Por qué comparan solo tres zonas?** Porque laguna, cauce y río arriba del puente son las únicas que se contaron en los seis turnos. Con las demás, un turno tendría más aves solo por haber visitado más sitios.
 - **¿Qué hizo la herramienta de inteligencia artificial?** Apoyó el conteo de las fotos de diciembre; los autores revisamos los resultados. Los grupos grandes se contaron dos veces y la diferencia fue de 0 a 18 %. El segundo conteo en otra foto usó la misma herramienta, así que no es del todo independiente, y lo decimos en el informe.
-- **¿Por qué ±25 %?** Es el margen que usa el informe para los grupos densos o lejanos. El segundo conteo salió entre 0 y 18 % distinto, dentro de ese margen. No es igual para todo: ±35 % en los rayadores probables, ±50 % en las gallinetas probables y ±10 % en los rayadores de la tarde del 25.
 - **¿Qué diferencia hay entre «estimado» e «identificación probable»?** En estimado la duda es cuántas aves hay. En identificación probable la duda es qué ave es: el número sí es confiable.
 - **¿Dónde empieza «río arriba del puente»?** En el puente del ferrocarril, el de vigas naranjas. El tramo entre los dos puentes es el barraje.
 
-## Persona 2: las especies, los turnos y el río (5 min 50 s)
+## Persona 2: el error, las especies y los turnos 1 a 4 (4 min 30 s)
+
+**9. El margen de error (35 s).** ¿Alcanza ese 25 por ciento? Contamos dos veces los grupos grandes de diciembre, y la diferencia fue de cero a 18, dentro del margen. A los rayadores probables les dimos más, 35 por ciento. El segundo conteo salió igual o mayor siempre, así que los totales de diciembre pueden estar un poco bajos. Y un detalle honesto: parte del segundo conteo se hizo con la misma herramienta, así que no es del todo independiente.
+
+**10. La luz engaña (35 s).** La luz también engaña. El 4 de diciembre, a contraluz, este grupo parecía de gallinetas; con más luz se ve que eran gaviotas. El 25 por la mañana hubo una fila de unas 40 aves oscuras, sin foto de cerca. Las dimos como rayadores, identificación probable: son oscuras y horizontales, y esa tarde había 69 rayadores claros en la misma laguna. Si fueran gaviotas, el total no cambia, pero la diversidad sí. Y con eso, vamos a las aves que vimos.
 
 **11. Las 14 residentes (15 s).** Registramos 20 especies, de 11 familias y 7 órdenes. Catorce son residentes, viven aquí todo el año: garzas, huaco, cormorán, pelícano, gallinetas, patos, gaviotas, el ostrero y el gallinazo.
 
@@ -86,6 +86,15 @@
 
 **17. Turno 4: 21 de diciembre (30 s).** Cuarto turno: 21 de diciembre, de 4 a 5 de la tarde. Unas 338 aves, casi todas en la laguna. Unas 190 gaviotas y, por primera vez, el rayador negro: unos 110, descansando en el banco de grava. Revisamos también el barraje, con cinco aves, y el muro, sin ninguna. Había gente bañándose al lado del banco del mar, y ese banco estaba vacío. Nos quedamos hasta el anochecer.
 
+
+### Preguntas probables para Persona 2
+
+- **¿Por qué ±25 %?** Es el margen que usa el informe para los grupos densos o lejanos. El segundo conteo salió entre 0 y 18 % distinto, dentro de ese margen. No es igual para todo: ±35 % en los rayadores probables, ±50 % en las gallinetas probables y ±10 % en los rayadores de la tarde del 25.
+- **¿El 21 no fueron al barraje ni al muro?** Sí se revisaron: el barraje tuvo 5 aves y el muro ninguna. La playa se recorrió solo al anochecer.
+- **¿Cómo saben que son gaviotas de Franklin?** Por las fotos en vuelo del 4 de diciembre: manto gris, media capucha oscura y punta del ala negra separada por una banda blanca. No todas se pueden identificar una por una; conviene que un especialista valide el registro.
+
+## Persona 3: el anochecer, el río, los turnos 5 y 6 y la comparación (4 min 35 s)
+
 **18. El anochecer del 21 (30 s).** Arriba, el banco del mar: con gente, cero aves; al anochecer, ya sin gente, unas 320. Abajo, el banco del puente: de unas 330 a unas 390. En total, la laguna pasó de unas 330 a unas 710, más del doble. Los datos indican que funciona como dormidero. Que el banco se llenara al irse la gente coincide, pero no está probado: también cambió la hora.
 
 **19. El cambio del río (35 s).** Volvimos cuatro días después y el río era otro. El 21 la laguna estaba quieta y con algas. El 25 el agua corría marrón hasta el mar y tapaba la losa del barraje; casi no quedaban algas. La causa probable es una crecida por lluvias aguas arriba, que la prensa informó esos días. No medimos el caudal ni la turbidez. Es decir, entre un turno y el otro cambiaron la fecha, el agua y también la hora.
@@ -94,18 +103,7 @@
 
 **21. Turno 6: 25 de diciembre, tarde (30 s).** Sexto turno: ese mismo día, de 5:30 a 6:20 de la tarde, otra vez las seis zonas. Unas 211 aves: 102 gaviotas y 69 rayadores, ahora sí de cerca, en los bancos y con el agua turbia. Nueve patos río arriba, probablemente colorados, y cinco pelícanos en el mar. También un ave muerta, probablemente una paloma, y encima una gaviota de Franklin con las alas caídas.
 
-**22. Dónde estaban (25 s).** Por zonas se ve el cambio. En octubre las aves estaban repartidas; el 4 y el 21 de diciembre, casi todas en la laguna; y el 25, entre la laguna y la playa. «No se contó» no es lo mismo que cero. El recuadro naranja marca las tres zonas que contamos siempre. Con esas compara Sebastian.
-
-
-### Preguntas probables para Persona 2
-
-- **¿El 21 no fueron al barraje ni al muro?** Sí se revisaron: el barraje tuvo 5 aves y el muro ninguna. La playa se recorrió solo al anochecer.
-- **¿Cómo saben que son gaviotas de Franklin?** Por las fotos en vuelo del 4 de diciembre: manto gris, media capucha oscura y punta del ala negra separada por una banda blanca. No todas se pueden identificar una por una; conviene que un especialista valide el registro.
-- **¿Seguro que la laguna es un dormidero?** Los datos lo indican: el 21 pasó de unas 330 a unas 710 aves al anochecer, y el 4 estaba llena al salir el sol. Es un solo recorrido de noche; hay que repetirlo.
-- **¿Midieron la crecida?** No. La causa probable es la lluvia aguas arriba, según la prensa (ríos Tumilaca y Otora). No hay dato del caudal en la desembocadura.
-- **¿Por qué «probables» los 40 rayadores del 25?** Eran aves oscuras lejanas, sin foto de cerca. Se asignaron por la silueta y porque esa tarde había 69 rayadores claros en la misma laguna. Podrían ser en parte gaviotas grises o juveniles.
-
-## Persona 3 (Sebastian): qué significa y qué hacer (6 min 30 s)
+**22. Dónde estaban (25 s).** Por zonas se ve el cambio. En octubre las aves estaban repartidas; el 4 y el 21 de diciembre, casi todas en la laguna; y el 25, entre la laguna y la playa. «No se contó» no es lo mismo que cero. El recuadro naranja marca las tres zonas que contamos siempre. Con esas comparamos ahora.
 
 **23. Dos totales (35 s).** Cada turno tiene dos números. En gris, todas las aves de ese día. En color, solo laguna, cauce y río arriba del puente. Los grises no se comparan, porque no contamos siempre las mismas zonas. Con las de color, el 4 y el 21 tuvieron entre 1,8 y 2 veces las aves de la mañana de octubre. Y en un solo día, el 25, pasamos de 86 a 187: un conteo no representa el día.
 
@@ -116,6 +114,18 @@
 **26. Diferencias de verdad (30 s).** El hilo rojo une los turnos que sí difieren según la prueba. Frente a octubre, el 4 de diciembre difiere de los dos turnos; el 21, solo del de la tarde. Los del 25 no se diferencian de octubre, aunque eso no prueba que sean iguales. Y si las 40 aves oscuras fueran gaviotas, esa mañana bajaría de 1,20 a 0,62 y sí sería menos diversa.
 
 **27. Qué comen (25 s).** Según su dieta general, en las tres tardes las que comen peces fueron alrededor del 40 por ciento: 38, 42 y 43. En las mañanas de octubre y del 4 de diciembre, 9 y 8. La mañana del 25 da 56, pero depende de los rayadores probables: si fueran gaviotas, sería 9.
+
+
+### Preguntas probables para Persona 3
+
+- **¿Seguro que la laguna es un dormidero?** Los datos lo indican: el 21 pasó de unas 330 a unas 710 aves al anochecer, y el 4 estaba llena al salir el sol. Es un solo recorrido de noche; hay que repetirlo.
+- **¿Midieron la crecida?** No. La causa probable es la lluvia aguas arriba, según la prensa (ríos Tumilaca y Otora). No hay dato del caudal en la desembocadura.
+- **¿Por qué «probables» los 40 rayadores del 25?** Eran aves oscuras lejanas, sin foto de cerca. Se asignaron por la silueta y porque esa tarde había 69 rayadores claros en la misma laguna. Podrían ser en parte gaviotas grises o juveniles.
+- **Si hay más aves, ¿por qué baja la diversidad?** Porque Shannon mide el reparto. El 4 de diciembre 82 % eran gaviotas; con dos grupos que suman casi todo, el índice baja aunque haya más aves.
+- **¿El 21 de diciembre difiere de octubre?** Solo de la tarde del 27 (p = 0,0011). Con la mañana del 12 y 13, p = 0,0040, que no pasa el nivel corregido de 0,0033.
+- **¿Y si los 40 rayadores fueran gaviotas?** El total sigue en 86. La diversidad bajaría de 1,20 a 0,62, el turno sería menos diverso que los de octubre, y las que comen peces pasarían de 56 a 9 %.
+
+## Persona 4: rayador, patos, amenazas, conclusiones y qué pedimos (4 min 25 s)
 
 **28. Cómo es el rayador (15 s).** Este es el rayador negro, en nuestras fotos del 25 de diciembre. Se reconoce por el lomo negro, la frente y el vientre blancos, y el pico rojo de punta negra.
 
@@ -142,11 +152,8 @@
 **39. Referencias (5 s).** Estas son nuestras referencias. Gracias. ¿Preguntas?
 
 
-### Preguntas probables para Persona 3 (Sebastian)
+### Preguntas probables para Persona 4
 
-- **Si hay más aves, ¿por qué baja la diversidad?** Porque Shannon mide el reparto. El 4 de diciembre 82 % eran gaviotas; con dos grupos que suman casi todo, el índice baja aunque haya más aves.
-- **¿El 21 de diciembre difiere de octubre?** Solo de la tarde del 27 (p = 0,0011). Con la mañana del 12 y 13, p = 0,0040, que no pasa el nivel corregido de 0,0033.
-- **¿Y si los 40 rayadores fueran gaviotas?** El total sigue en 86. La diversidad bajaría de 1,20 a 0,62, el turno sería menos diverso que los de octubre, y las que comen peces pasarían de 56 a 9 %.
 - **¿Las obras ahuyentaron a los patos?** Coincide en el tiempo, pero no lo prueba. En la tarde del 25 aparecieron nueve patos río arriba.
 - **¿Los bañistas dejan vacío el banco?** El 21 el banco del mar tenía 0 aves con gente al lado y unas 320 sin gente. Es una sola tarde y también cambió la hora. Para probarlo hay que contar en tardes con y sin bañistas.
 - **¿De dónde sale la franja de 60 a 100 metros?** Es la distancia que recomiendan Yorio y Quintana (1996) para observar cormoranes y gaviotines en la Patagonia.
