@@ -40,6 +40,17 @@ n(.95, 5.62, 9, 'Parte de las aves que son del grupo más numeroso:', 18, GR)
 ave('franklin', 4.1, 4.15, 1.2, .8)
 with d.paso('barre>', .4): n(.95, 6.48, 12, 'Shannon mide qué tan repartidas están. Menos diversidad no es un humedal vacío.', 21, TI)
 fuente('Shannon en nats, tres zonas comunes. * Si las 40 aves probables fueran gaviotas, sería 0,62. Los seis valores son bajos (Velazco Castro et al., 2022)', tam=14)
+# 26 los demás índices, en seis gráficos chicos
+nueva('naranja', ('hoja', 1.3), 'F26A1B'); logos(); tit('La diversidad, con otros índices', c=BL)
+IX = [('Riqueza', 'cuántos grupos de aves hay', [8, 7, 8, 6, 5, 6], 0), ('Simpson (1 - D)', 'que dos aves sean de otro grupo', [.63, .70, .32, .56, .64, .64], 2), ('Equidad de Pielou', 'qué tan parejos son los grupos', [.60, .69, .37, .57, .74, .70], 2), ('Riqueza de Margalef', 'grupos según el número de aves', [1.35, 1.39, 1.19, .86, .90, .96], 2), ('Dominancia', 'cuánto pesa el grupo mayor', [.53, .36, .82, .57, .47, .46], 2)]
+for k, (a, b, L, dc) in enumerate(IX):
+    x, y = .95 + (k % 3) * 4.05, 1.4 + (k // 3) * 2.8; m = d.marca(); papel(x, y, 3.85, 2.62, rot=(-.5, .4, -.4, .5, -.5)[k]); n(x + .15, y + .02, 3.6, a, 24, NE, b=True); n(x + .15, y + .47, 3.65, b, 16.5, GR); d.anima(d.grupo(m, a), 'entra^', .4, con=.12 if k else None)
+    with d.paso('barre^', .35, con=.2):
+        for i, v in enumerate(L): h_ = v / max(L) * 1.0; caja(x + .2 + i * .59, y + 2.2 - h_, .46, h_, CT[i]); n(x + .08 + i * .59, y + 1.86 - h_, .7, f'{v:.{dc}f}'.replace('.', ','), 14, NE, al='c')
+    for i, t in enumerate(('12o', '27o', '4d', '21d', '25m', '25t')): n(x + .08 + i * .59, y + 2.2, .7, t, 12.5, GR, al='c')
+ave('franklin', 9.2, 4.2, 1.5, 1.0)
+with d.paso('barre>', .5): n(9.15, 5.25, 4.0, ['El 4 de diciembre hubo 8', 'grupos, igual que el 12 y 13', 'de octubre, pero uno solo', 'era el 82 % de las aves.'], 20, BL, b=True)
+fuente('Tres zonas comunes. o: octubre; d: diciembre; m y t: mañana y tarde del 25. Todos los índices, en la Tabla 9 del informe', c=BL)
 # 26 qué diferencias son reales
 nueva('negra', ('negro', 1.0), '171B20'); logos(); tit('¿Qué diferencias pasan la prueba?', c=BL); MINI = [('cuad_oct', .5, .75), ('garzas_cuadricula_oct', .5, .5), ('dic4_franklin_vuelo', .4, .4), ('dic_rayadores', .5, .3), ('dic25_fila_cerca', .5, .9), ('dic25_bandada_mixta', .5, .5)]
 PO = [(1.0, 1.6), (1.0, 4.45), (4.0, 1.45), (6.6, 3.0), (4.0, 4.75), (6.6, 5.0)]; PO = [(1.0, 1.55), (1.0, 4.6), (4.1, 1.45), (4.1, 4.75), (7.1, 1.7), (7.1, 4.55)]; CE_ = [(x + .95, y + .75) for x, y in PO]

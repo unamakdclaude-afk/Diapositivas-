@@ -1,6 +1,6 @@
 # Guía de exposición: aves del río Osmore (v6, cuaderno de campo)
 
-39 diapositivas para cuatro personas. Hablado a ritmo normal son 18 min 00 s, y con la espera de cada clic (unos 2 s) queda cerca de los 20 minutos. Ensáyenla una vez con reloj. Todo sale del informe ornitológico corregido.
+40 diapositivas para cuatro personas. Hablado a ritmo normal son 18 min 25 s, y con la espera de cada clic (unos 2 s) queda cerca de los 20 minutos. Ensáyenla una vez con reloj. Todo sale del informe ornitológico corregido.
 
 
 ## Reparto
@@ -8,7 +8,7 @@
 - **Persona 1:** diapositivas 1 a 8, el lugar y cómo contamos. 4 min 30 s.
 - **Persona 2:** diapositivas 9 a 17, el error, las especies y los turnos 1 a 4. 4 min 30 s.
 - **Persona 3:** diapositivas 18 a 27, el anochecer, el río, los turnos 5 y 6 y la comparación. 4 min 35 s.
-- **Persona 4:** diapositivas 28 a 39, rayador, patos, amenazas, conclusiones y qué pedimos. 4 min 25 s.
+- **Persona 4:** diapositivas 28 a 40, qué comen, rayador, patos, amenazas, conclusiones y qué pedimos. 4 min 50 s.
 
 ## Cómo se maneja
 
@@ -24,7 +24,7 @@
 - La baja entre el 21 y el 25: 74 % menos aves por la mañana y 44 % menos por la tarde, en las tres zonas. La mezcla de aves fue casi igual en la tarde (Morisita-Horn 0,98; mide otra cosa que la diversidad).
 - La diversidad de Santa Rosa (hasta 2,46 en su zona más variada) y las fallas del GPS (3 de 14 fotos del 21 y todas las del 25).
 - Diversidad con las seis zonas (Tabla 11): 1,38 en la mañana de octubre, 1,04 y 1,34 el 25.
-- Los demás índices (Simpson, Pielou, Margalef, Chao1) y la simulación del error: el 4 y el 21 quedaron por debajo de octubre en más del 98 % de los casos.
+- El índice Chao1, la rarefacción, las fórmulas, el agrupamiento de turnos, el viento, la humedad y la marea de cada turno, y la simulación del error: el 4 y el 21 quedaron por debajo de octubre en más del 98 % de los casos.
 - La clave para separar aves oscuras (Figura 5) y las fotos una por una (anexos).
 - Las 14 aves del techo de la Concha Acústica: fuera de las seis zonas, no se cuentan.
 - Los patos, gallinetas y gallaretas fueron 38 % en octubre y de 1 a 11 % en diciembre.
@@ -111,9 +111,9 @@
 
 **25. Diversidad (20 s).** Por eso cambia la diversidad. Shannon mide qué tan repartidas están las aves entre los grupos. Fue 1,26 y 1,35 en octubre; bajó a 0,76 y 1,01 el 4 y el 21; y subió a 1,20 y 1,26 el 25. No es un humedal vacío: llegaron bandadas grandes.
 
-**26. Diferencias de verdad (30 s).** El hilo rojo une los turnos que sí difieren según la prueba. Frente a octubre, el 4 de diciembre difiere de los dos turnos; el 21, solo del de la tarde. Los del 25 no se diferencian de octubre, aunque eso no prueba que sean iguales. Y si las 40 aves oscuras fueran gaviotas, esa mañana bajaría de 1,20 a 0,62 y sí sería menos diversa.
+**26. Los otros índices (25 s).** El informe calcula otros índices. La riqueza cuenta grupos de aves. Simpson, la equidad y Margalef miran la variedad de otras formas, y la dominancia, cuánto pesa el grupo mayor. El 4 de diciembre es el caso claro: ocho grupos, igual que el 12 y 13 de octubre, pero uno solo era el 82 por ciento.
 
-**27. Qué comen (25 s).** Según su dieta general, en las tres tardes las que comen peces fueron alrededor del 40 por ciento: 38, 42 y 43. En las mañanas de octubre y del 4 de diciembre, 9 y 8. La mañana del 25 da 56, pero depende de los rayadores probables: si fueran gaviotas, sería 9.
+**27. Diferencias de verdad (30 s).** El hilo rojo une los turnos que sí difieren según la prueba. Frente a octubre, el 4 de diciembre difiere de los dos turnos; el 21, solo del de la tarde. Los del 25 no se diferencian de octubre, aunque eso no prueba que sean iguales. Y si las 40 aves oscuras fueran gaviotas, esa mañana bajaría de 1,20 a 0,62 y sí sería menos diversa.
 
 
 ### Preguntas probables para Persona 3
@@ -125,31 +125,33 @@
 - **¿El 21 de diciembre difiere de octubre?** Solo de la tarde del 27 (p = 0,0011). Con la mañana del 12 y 13, p = 0,0040, que no pasa el nivel corregido de 0,0033.
 - **¿Y si los 40 rayadores fueran gaviotas?** El total sigue en 86. La diversidad bajaría de 1,20 a 0,62, el turno sería menos diverso que los de octubre, y las que comen peces pasarían de 56 a 9 %.
 
-## Persona 4: rayador, patos, amenazas, conclusiones y qué pedimos (4 min 25 s)
+## Persona 4: qué comen, rayador, patos, amenazas, conclusiones y qué pedimos (4 min 50 s)
 
-**28. Cómo es el rayador (15 s).** Este es el rayador negro, en nuestras fotos del 25 de diciembre. Se reconoce por el lomo negro, la frente y el vientre blancos, y el pico rojo de punta negra.
+**28. Qué comen (25 s).** Según su dieta general, en las tres tardes las que comen peces fueron alrededor del 40 por ciento: 38, 42 y 43. En las mañanas de octubre y del 4 de diciembre, 9 y 8. La mañana del 25 da 56, pero depende de los rayadores probables: si fueran gaviotas, sería 9.
 
-**29. La época del rayador (25 s).** Su llegada encaja con lo que se sabe. Las barras son su temporada; las líneas, nuestras visitas. Un rayador marcado en el río Manu bajó hasta Chile con paradas en Camaná y Mejía. Tampoco es nuevo en Ilo: se vio en Pozo Lizas en 2015. Falta mirar de enero a abril.
+**29. Cómo es el rayador (15 s).** Este es el rayador negro, en nuestras fotos del 25 de diciembre. Se reconoce por el lomo negro, la frente y el vientre blancos, y el pico rojo de punta negra.
 
-**30. Los patos (25 s).** Con los patos pasó lo contrario. En las tres zonas comunes fueron 50, 1, 13, cero, cero, y nueve en la tarde del 25. En ese tiempo el cauce entre los puentes se removió con maquinaria, probablemente para reducir el riesgo de desborde. La coincidencia es clara, pero no demuestra que esa sea la causa.
+**30. La época del rayador (25 s).** Su llegada encaja con lo que se sabe. Las barras son su temporada; las líneas, nuestras visitas. Un rayador marcado en el río Manu bajó hasta Chile con paradas en Camaná y Mejía. Tampoco es nuevo en Ilo: se vio en Pozo Lizas en 2015. Falta mirar de enero a abril.
 
-**31. Otros humedales (20 s).** Nuestras 20 especies parecen pocas al lado de Ite, con 126, Santa Rosa, con 89, o el valle bajo de Ilo, con 78. Pero Ite es mucho más grande, y en los otros dos hubo visitas durante meses. Nosotros, seis días.
+**31. Los patos (25 s).** Con los patos pasó lo contrario. En las tres zonas comunes fueron 50, 1, 13, cero, cero, y nueve en la tarde del 25. En ese tiempo el cauce entre los puentes se removió con maquinaria, probablemente para reducir el riesgo de desborde. La coincidencia es clara, pero no demuestra que esa sea la causa.
 
-**32. Amenazas (30 s).** Estas son las amenazas, todas con fotos nuestras: bañistas y visitantes, cauce removido, residuos, vehículos en la playa, perros, aves muertas, algas y agua turbia. El 21, el banco del mar tuvo cero aves con gente al lado y unas 320 sin gente. Coincide, no está probado. Las aves muertas fueron cinco: cuatro el 4 de diciembre y una el 25, sin causa determinada.
+**32. Otros humedales (20 s).** Nuestras 20 especies parecen pocas al lado de Ite, con 126, Santa Rosa, con 89, o el valle bajo de Ilo, con 78. Pero Ite es mucho más grande, y en los otros dos hubo visitas durante meses. Nosotros, seis días.
 
-**33. Límites (25 s).** También hay cosas que no podemos decir. Son seis turnos, y la hora, la marea, la fecha y el río cambiaron juntos. Hay grupos estimados e identificaciones probables. Por eso no sabemos si el 25 hubo menos aves por la crecida, por la hora o porque estaban en la playa.
+**33. Amenazas (30 s).** Estas son las amenazas, todas con fotos nuestras: bañistas y visitantes, cauce removido, residuos, vehículos en la playa, perros, aves muertas, algas y agua turbia. El 21, el banco del mar tuvo cero aves con gente al lado y unas 320 sin gente. Coincide, no está probado. Las aves muertas fueron cinco: cuatro el 4 de diciembre y una el 25, sin causa determinada.
 
-**34. Conclusiones (25 s).** Nos quedamos con seis ideas. Veinte especies, 14 residentes. Más aves pero menos variadas el 4 y el 21. Llegaron la gaviota de Franklin y el rayador, en su época. Los datos indican que la laguna es dormidero. El 25, río turbio y menos aves, sin causa probada. Y un ave En Peligro con varias amenazas.
+**34. Límites (25 s).** También hay cosas que no podemos decir. Son seis turnos, y la hora, la marea, la fecha y el río cambiaron juntos. Hay grupos estimados e identificaciones probables. Por eso no sabemos si el 25 hubo menos aves por la crecida, por la hora o porque estaban en la playa.
 
-**35. Línea base (15 s).** Esta es la línea base. Quien vuelva en enero puede comparar con estos valores, siempre que cuente las mismas zonas y los mismos grupos. Describe tres meses, no un año.
+**35. Conclusiones (25 s).** Nos quedamos con seis ideas. Veinte especies, 14 residentes. Más aves pero menos variadas el 4 y el 21. Llegaron la gaviota de Franklin y el rayador, en su época. Los datos indican que la laguna es dormidero. El 25, río turbio y menos aves, sin causa probada. Y un ave En Peligro con varias amenazas.
 
-**36. Qué pedimos (25 s).** Pedimos una franja sin ingreso de 60 a 100 metros junto a los bancos; que la Municipalidad y la ANA lo incluyan en el Inventario de Humedales; playa sin vehículos ni perros sueltos; obras con evaluación ambiental; y avisar a SENASA y SERFOR de las aves muertas o enfermas, sin tocarlas.
+**36. Línea base (15 s).** Esta es la línea base. Quien vuelva en enero puede comparar con estos valores, siempre que cuente las mismas zonas y los mismos grupos. Describe tres meses, no un año.
 
-**37. Próximos conteos (20 s).** La próxima página es enero: volver cuando baje la crecida y contar cada mes, por lo menos hasta abril. Las mismas seis zonas, al salir el sol y a las 4, con un conteo más después de la puesta del sol. Y medir el agua.
+**37. Qué pedimos (25 s).** Pedimos una franja sin ingreso de 60 a 100 metros junto a los bancos; que la Municipalidad y la ANA lo incluyan en el Inventario de Humedales; playa sin vehículos ni perros sueltos; obras con evaluación ambiental; y avisar a SENASA y SERFOR de las aves muertas o enfermas, sin tocarlas.
 
-**38. Video 3D (35 s).** Cerramos con un video corto: una maqueta de la laguna la tarde del 21 de diciembre. (Dejar correr el video, 30 segundos.)
+**38. Próximos conteos (20 s).** La próxima página es enero: volver cuando baje la crecida y contar cada mes, por lo menos hasta abril. Las mismas seis zonas, al salir el sol y a las 4, con un conteo más después de la puesta del sol. Y medir el agua.
 
-**39. Referencias (5 s).** Estas son nuestras referencias. Gracias. ¿Preguntas?
+**39. Video 3D (35 s).** Cerramos con un video corto: una maqueta de la laguna la tarde del 21 de diciembre. (Dejar correr el video, 30 segundos.)
+
+**40. Referencias (5 s).** Estas son nuestras referencias. Gracias. ¿Preguntas?
 
 
 ### Preguntas probables para Persona 4
@@ -161,15 +163,19 @@
 
 ## Si falta tiempo
 
-- **Si faltan 2 minutos:** no pongas el video (38, 35 s), salta la 31 (15 s), la 24 (15 s) y la 27 (25 s), y en la 9 di solo «fallamos entre 0 y 18 %» (15 s).
-- **Si faltan 4 minutos:** además, salta la 9 y la 35, une la 11 y la 12 en una frase («20 especies, 14 residentes») y resume la 3 y la 29 en una frase cada una.
-- **Nunca recortes:** las seis de los turnos (14, 15, 16, 17, 20 y 21), el anochecer (18), las amenazas (32) ni las conclusiones (34).
+- **Si faltan 2 minutos:** no pongas el video (39, 35 s), salta la 32 (20 s), la 24 (15 s) y la 28 (25 s), y en la 9 di solo «fallamos entre 0 y 18 %» (15 s).
+- **Si faltan 4 minutos:** además, salta la 9, la 26 y la 36, une la 11 y la 12 en una frase («20 especies, 14 residentes») y resume la 3 y la 30 en una frase cada una.
+- **Nunca recortes:** las seis de los turnos (14, 15, 16, 17, 20 y 21), el anochecer (18), las amenazas (33) ni las conclusiones (35).
 
 ## Palabras que se usan
 
 - **Turno:** una salida de conteo; el 25 de diciembre hubo dos.
 - **Zonas comunes:** laguna, cauce y río arriba del puente.
 - **Shannon:** qué tan repartidas están las aves entre los grupos. Más alto, más variado.
+- **Simpson:** la probabilidad de que dos aves tomadas al azar sean de grupos distintos.
+- **Equidad (Pielou):** qué tan parejos son los grupos; 1 es totalmente parejo.
+- **Margalef:** riqueza de grupos según el número de aves.
+- **Dominancia (Berger-Parker):** la parte del total que es del grupo más numeroso.
 - **Dormidero:** lugar donde muchas aves pasan la noche.
 - **Línea base:** la primera medida, para comparar después.
 - **Descolmatación:** sacar el material acumulado en el río.
