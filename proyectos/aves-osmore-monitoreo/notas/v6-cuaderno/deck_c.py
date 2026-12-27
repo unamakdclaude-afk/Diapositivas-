@@ -1,6 +1,6 @@
 """Cuaderno de campo, persona 3: comparación, diversidad, alimento, rayador, patos, amenazas y qué hacer (láminas 23 a 40)."""
 from comun import *
-VIDEO = A1 + '/../../entregables/Video_3D_laguna_v4.mp4'; POSTER = MAT + 'cine/' + ('video_v4_titulo.jpg' if os.environ.get('PDF') else 'video_v4_inicio.jpg')
+VIDEO = A1 + '/../../entregables/v6/Video_3D_laguna_v4.mp4'; POSTER = MAT + 'cine/' + ('video_v4_titulo.jpg' if os.environ.get('PDF') else 'video_v4_inicio.jpg')
 SEIS = ['12-13 oct', '27 oct', '4 dic', '21 dic', '25 dic m.', '25 dic t.']; TODO = [319, 83, 369, 338, 159, 211]; COM = [181, 74, 366, 333, 86, 187]
 # 23 dos totales
 nueva('mili', ('hoja', 1.3)); logos(); tit('Para comparar, solo lo comparable', res=(3.45, 4.2, AM)); Y0 = 5.55; E = 3.35 / 380

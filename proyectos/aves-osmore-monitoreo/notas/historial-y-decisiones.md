@@ -70,3 +70,9 @@ sbx mandó el informe ornitológico nuevo: «arregla las cosas, creo que en espe
 - Revisores, ronda 1: diseño 7,1, contenido 8,2, público 7,6. Ronda 2: 8,1, 8,9 y 8,3, sin graves. Los medianos de la ronda 2 se corrigieron, pero no se volvieron a calificar.
 - 2026-12-27: sbx corrigió, exponen los cuatro. Guía repartida en 4 partes parejas (4 min 25 s a 4 min 35 s). Las diapositivas no cambian.
 - 2026-12-27: a pedido de sbx se agregó la 26, con riqueza, Simpson, Pielou, Margalef y dominancia (Tabla 9). Son 40 diapositivas.
+
+## v7: cómic (2026-12-27)
+- sbx, después de haber aprobado el cuaderno: «no me gusta el diseño, otro mejor, y los títulos ponlos como títulos de capítulos o índice, para entender de qué va». Rechazó dos muestras (documental oscura y franja de color): «otro informal». Eligió: «CÓMIC».
+- Títulos = número y nombre de la sección del informe; se agregó una diapositiva de índice y el orden sigue el del informe (anochecer 4.8 y río 4.9 van después de los índices).
+- Los globos solo dicen datos del informe; nada inventado.
+- No pasó por los revisores: el contenido es el de la v6 revisada.

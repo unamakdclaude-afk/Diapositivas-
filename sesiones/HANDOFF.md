@@ -7,10 +7,10 @@ Antes: `proyectos/aves-osmore-monitoreo/` (sbx, 2026-12-22, entregado), `proyect
 Daniel trabaja en paralelo en `proyectos/susceptibilidad-deslizamientos-mariscal-nieto/` (v1 de 18 diapositivas, 2026-12-24; faltan guía, video y las figuras 12–14 del informe), `proyectos/sinanpe-gestion-ambiental/`, `proyectos/geobotaderos-ilo-emprendimiento/` y `proyectos/bioquimica-metodos-analisis/`.
 
 ## Lo último (2026-12-27)
-**Aves v6** (`proyectos/aves-osmore-monitoreo/`): cuaderno de campo con el informe de 6 turnos, para 4 expositores y 20 minutos. Entregada en el chat. **sbx aprobó el estilo** («ese estilo sí está bien»). Exponen los **cuatro** (sbx corrigió: no eran tres): Daniel 1-8, Yordan 9-17, Clinton 18-27, Sebastian 28-40. **Falta** probarla en su PowerPoint. La v5 (plumón) también está aprobada como estilo, pero tiene datos viejos.
+**Aves v7, cómic** (`proyectos/aves-osmore-monitoreo/`): 41 diapositivas con los títulos del índice del informe, para los 4 autores (Daniel 1-9, Yordan 10-18, Clinton 19-28, Sebastian 29-41). Entregada en el chat. **Falta** su opinión y probarla en su PowerPoint. Reemplaza a la v6 (cuaderno), que primero aprobó y luego descartó.
 
 ## Estado en una línea
-Aves v6 entregada y aprobada. Estilos aprobados de sbx: plumón (v5) y cuaderno de campo (v6). Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actualizado con las reglas de Daniel; falta cambiar las fotos de China por fotos de Ilo y que Daniel ponga el repo en privado.
+Aves v7 (cómic) entregada, a la espera de su opinión. Estilo aprobado de sbx: plumón (v5). Las 3 diapositivas de residuos (v1) están entregadas y el kit UCSG está actualizado con las reglas de Daniel; falta cambiar las fotos de China por fotos de Ilo y que Daniel ponga el repo en privado.
 
 ## Reglas vigentes (leer `CLAUDE.md` completo; estas son las que más cambian el trabajo)
 - **Regla prioritaria n.º 1 (Daniel, 2026-12-18):** cada diapositiva es diferente; nunca igual a otra, en el mismo deck ni respecto de anteriores. Rediseñar antes de entregar si se parecen.

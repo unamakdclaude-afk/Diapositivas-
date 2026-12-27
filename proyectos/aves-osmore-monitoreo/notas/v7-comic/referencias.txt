@@ -1,0 +1,25 @@
+Apeño, A., & Aponte, H. (2022). Caracterización de la diversidad de aves en un humedal altamente intervenido del Pacífico suramericano. Revista de la Academia Colombiana de Ciencias Exactas, Físicas y Naturales, 46(179), 380–392. https://doi.org/10.18257/raccefyn.1605
+Caira Fernández, J. V. (2014). Diversidad ornitológica de la parte baja del valle de Ilo [Tesis, Universidad Nacional Jorge Basadre Grohmann]. https://repositorio.unjbg.edu.pe/handle/20.500.12510/3276
+Davenport, L. C., Goodenough, K. S., & Haugaasen, T. (2016). Birds of two oceans? Trans-Andean and divergent migration of Black Skimmers (Rynchops niger cinerascens) from the Peruvian Amazon. PLoS ONE, 11(1), e0144994. https://doi.org/10.1371/journal.pone.0144994
+Hutcheson, K. (1970). A test for comparing diversities based on the Shannon formula. Journal of Theoretical Biology, 29(1), 151–154. https://doi.org/10.1016/0022-5193(70)90124-4
+IUCN. (s. f.). The IUCN Red List of Threatened Species. Recuperado el 28 de octubre de 2026, de https://www.iucnredlist.org
+La Prensa Regional. (2026, 3 de diciembre). Retiran material acumulado en desembocadura del río Ilo ante riesgo de desbordes. https://prensaregional.pe/retiran-material-acumulado-en-desembocadura-del-rio-ilo-ante-riesgo-de-desbordes/
+Ley N.° 27446. Ley del Sistema Nacional de Evaluación de Impacto Ambiental. (2001, 23 de abril). Diario Oficial El Peruano.
+Ley N.° 28611. Ley General del Ambiente. (2005, 15 de octubre). Diario Oficial El Peruano.
+Ley N.° 29763. Ley Forestal y de Fauna Silvestre. (2011, 22 de julio). Diario Oficial El Peruano.
+Minhuey, A., Podestá, J., & Barona, D. (2023). Spatio-temporal distribution of aquatic birds of the family Laridae in a South American coastal wetland. Revista de Biología Tropical, 71(1), e52432. https://doi.org/10.15517/rev.biol.trop..v71i1.52432
+Ministerio de Agricultura y Riego [MINAGRI]. (2014). Decreto Supremo N.° 004-2014-MINAGRI. Diario Oficial El Peruano.
+Ministerio del Ambiente [MINAM]. (2015). Decreto Supremo N.° 004-2015-MINAM. Estrategia Nacional de Humedales. Diario Oficial El Peruano.
+Ministerio del Ambiente [MINAM]. (2017). Decreto Supremo N.° 004-2017-MINAM. Estándares de Calidad Ambiental (ECA) para Agua. Diario Oficial El Peruano.
+Ministerio del Ambiente [MINAM]. (2021). Decreto Supremo N.° 006-2021-MINAM. Disposiciones generales para la gestión multisectorial y descentralizada de los humedales. Diario Oficial El Peruano.
+Natural Earth. (s. f.). Límites administrativos [Datos geográficos, dominio público]. https://www.naturalearthdata.com
+Nomberto, I. (2026, 26 de diciembre). Aumento del caudal de los ríos Otora y Tumilaca obliga a cerrar bocatomas en Moquegua. La República. https://larepublica.pe/sociedad/2026/12/26/aumento-del-caudal-de-los-rios-otora-y-tumilaca-obliga-a-cerrar-bocatomas-en-moquegua-1134120
+Open-Meteo. (s. f.). Historical Weather API. Recuperado el 25 de diciembre de 2026, de https://open-meteo.com/en/docs/historical-weather-api
+OpenStreetMap. (2026). Colaboradores de OpenStreetMap [Datos geográficos, licencia ODbL]. Recuperado el 21 de diciembre de 2026, de https://www.openstreetmap.org
+Pizarro-Neyra, J. (2015). Avifauna de playa Pozo Lizas, provincia de Ilo, sur del Perú. The Biologist, 13(2), 429–436. https://dialnet.unirioja.es/descarga/articulo/9397869.pdf
+Pulido Capurro, V. M., & Bermúdez Díaz, L. (2018). Patrones de estacionalidad de las especies de aves residentes y migratorias de los Pantanos de Villa, Lima, Perú. Arnaldoa, 25(3), 1107–1128. https://journal.upao.edu.pe/index.php/Arnaldoa/article/view/954
+Radio Uno. (2026, 24 de diciembre). Aumenta caudal del río Tumilaca en Moquegua. https://radiouno.pe/noticias/291410/aumenta-caudal-del-rio-tumilaca-en-moquegua
+Thomson, R. F., Vukasovic, M. A., & Estades, C. F. (2020). Estado de las poblaciones del rayador (Rynchops niger) en Chile. Gayana, 84(2), 144–151. https://repositorio.uchile.cl/handle/2250/181104
+Velazco Castro, E. V., Tuisima Coral, L. L., & Castro Muñoz, C. P. (2022). Diversidad biológica de aves en un bosque ribereño del distrito de Yarinacocha, Ucayali, Perú. Llamkasun, 3(1), 14–19. https://doi.org/10.47797/llamkasun.v3i1.78
+Vizcarra, J. K. (2008). Composición y conservación de las aves en los humedales de Ite, suroeste del Perú. Boletín Chileno de Ornitología, 14(2), 59–80. https://www.aveschile.cl/wp-content/uploads/2019/03/01-1.pdf
+Yorio, P., & Quintana, F. (1996). Efectos del disturbio humano sobre una colonia mixta de aves marinas en Patagonia. El Hornero, 14(3), 60–66. https://doi.org/10.56178/eh.v14i3.1000

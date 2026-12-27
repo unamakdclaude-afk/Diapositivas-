@@ -115,7 +115,10 @@ Un juez que no sabía cuáles eran mías reconoció 12 de 12 de los decks entreg
 8. **Aquí no hay PowerPoint:** revisar con `previa_cine.py` (video que imita todo), `validate.py` y contar que no haya `clickEffect`. Decirle a la persona que lo pase una vez en su PowerPoint (Transformación necesita 2019, 2021 o 365; en uno más viejo se ve un fundido).
 Código: `plantillas/generador-pptx/cine.py`. Ejemplo completo: `proyectos/aves-osmore-monitoreo/notas/v5-informal/` (40 láminas, 3 tomas).
 
-**Variante «cuaderno de campo» (Aves v6, aprobada por sbx el 2026-12-27):** cuando sbx pida informal «pero otro». Hojas de cuaderno con espiral (blancas y de cartulina de color, nunca beige), fotos con cinta, resaltador en el título, separadores de color por etapa, letra Kalam y corte `hoja` (pasa la página) al cambiar de tema. Piezas: `proyectos/aves-osmore-monitoreo/notas/v6-cuaderno/comun.py`. Aprendido: con interlineado menor de 1, Kalam sube y se pega al borde (bajar el texto); las barras siempre desde cero; una flecha debe tocar exactamente lo que nombra; al acortar un texto, revisar que no cambie de sentido.
+**Variante «cuaderno de campo» (Aves v6, sbx la aprobó y luego la cambió por cómic):** cuando sbx pida informal «pero otro». Hojas de cuaderno con espiral (blancas y de cartulina de color, nunca beige), fotos con cinta, resaltador en el título, separadores de color por etapa, letra Kalam y corte `hoja` (pasa la página) al cambiar de tema. Piezas: `proyectos/aves-osmore-monitoreo/notas/v6-cuaderno/comun.py`. Aprendido: con interlineado menor de 1, Kalam sube y se pega al borde (bajar el texto); las barras siempre desde cero; una flecha debe tocar exactamente lo que nombra; al acortar un texto, revisar que no cambie de sentido.
+
+**Títulos para sbx (2026-12-27):** número y nombre de la sección del informe, como en un índice. La idea ingeniosa va en un globo, un subtítulo o en voz alta, nunca de título.
+**Variante «cómic» (Aves v7):** viñetas inclinadas (`panel`), globos con datos reales (`globo`), estallido para el total (`estalla`), caja de narrador (`narra`), fondos con puntos; letras Bangers y Comic Neue. Piezas en `proyectos/aves-osmore-monitoreo/notas/v7-comic/comun.py`.
 
 ## 0. Antes de diseñar
 0. Mirar la galería `referencias-de-estilo/buenas/` (solo diapositivas que pasaron la ficha) para elegir patrones.
