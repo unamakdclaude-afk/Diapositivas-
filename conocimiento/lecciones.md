@@ -68,3 +68,9 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-24 – No borrar la cuadrícula ni otras marcas de sus fotos con retoque: deja manchas que parecen IA. Mejor acomodar los textos dentro de los cuadros.
 - 2026-12-24 – **Aves v5 aprobada por sbx («ASÍ ME GUSTA»)**, sin pedir cambios. Lo que la distingue: sus propias fotos como hilo, letra de plumón, poco texto y cámara entre diapositivas con un solo clic.
 - 2026-12-28 – **sbx abre los PPTX en Canva**: usar solo letras que Canva tenga con el mismo nombre (Bangers, Balsamiq Sans, Kalam, Nunito, Poppins). Comic Neue no existe allí y desfasa todo. Para comprobar: `search_fonts` en `edit-design-v2` de Canva, y mirar las miniaturas.
+
+## Decks de una app (Shiny, web) – 2026-12-28 (Atlas de comisarías)
+- Correr la app real y capturarla con Playwright (2x) en vez de describirla. En Ubuntu: R con `r-cran-*` por apt; lo que no esté en apt se instala desde GitHub con `R CMD INSTALL`.
+- Lanzar con `LANG=C.UTF-8`, o las tildes salen rotas.
+- La diapositiva «Demostración» puede llevar un video corto grabado con `recordVideo` de Playwright y convertido a MP4 con ffmpeg. Agregar un puntero visible con `addInitScript`.
+- Verificar que la app reproduce las salidas entregadas (comparar CSV) antes de citar cifras.

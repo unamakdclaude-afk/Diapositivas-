@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas de Comisarías del Perú</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shiny agrega aquí sus archivos (jQuery, leaflet, etc.) -->
+  {{ headContent() }}
+
+  <!-- Los colores de los datos se definen una sola vez, en app.R, y aquí pasan al CSS -->
+  <style>
+    :root {
+      --tA: {{ colores_tipo[["A"]] }};
+      --tB: {{ colores_tipo[["B"]] }};
+      --tC: {{ colores_tipo[["C"]] }};
+      --tD: {{ colores_tipo[["D"]] }};
+      --tE: {{ colores_tipo[["E"]] }};
+      --celeste: {{ colores[["celeste"]] }};
+    }
+  </style>
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+
+<!-- Solo se ve si este archivo se abre suelto; dentro de Shiny lo oculta atlas.css -->
+<p id="aviso" style="font:18px sans-serif;padding:24px;background:#ffe3a3">Esta es la plantilla de la app: no se abre directamente. Abre app.R en RStudio y presiona Run App.</p>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="src"><span>Fuente: <b>Relación de comisarías PNP básicas</b> · noviembre 2019</span><span class="hide-s">{{ total }} comisarías ubicadas · WGS84 / UTM</span></div>
+    <a class="chip" href="#mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Buscar comisaría</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio">
+      <svg viewBox="0 0 30 34"><path d="M15 1 28 6v10c0 8.5-5.6 14.3-13 17C7.6 30.3 2 24.5 2 16V6z" fill="#1e2a78"/><path d="M15 1v32C7.6 30.3 2 24.5 2 16V6z" fill="#c8202f"/><path d="m15 9 2.3 4.7 5.2.8-3.8 3.6.9 5.1L15 20.8l-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z" fill="#f2a33a"/></svg>
+      <span>Atlas CPNP<small>COMISARÍAS DEL PERÚ</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#inicio" data-tab="inicio" class="on">Inicio</a>
+      <a href="#nosotros">Sobre los datos</a>
+      <a href="#mapa" data-tab="mapa">Mapa</a>
+      <a href="#estadisticas" data-tab="estadisticas">Estadísticas</a>
+      <a href="#directorio" data-tab="directorio">Directorio</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-red" href="tel:105"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Emergencias: 105</span></a>
+      <a class="btn btn-navy" href="#mapa">Ver mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg></a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<div class="view" id="view-inicio">
+<!-- HERO -->
+<section class="hero" id="inicio">
+  {{ leafletOutput("mapa_inicio", height = "100%") }}
+  <div class="wrap">
+    <span class="eyebrow">Cobertura nacional</span>
+    <h1>Red de Comisarías Básicas del Perú</h1>
+    <p>Ubicación de {{ total }} comisarías básicas del país sobre imagen satelital, con su tipo, región policial y coordenadas UTM calculadas por zona.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="#mapa">Explorar el mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a class="btn btn-red" href="#directorio">Directorio</a>
+    </div>
+  </div>
+  <div class="hero-badges">
+    <div class="hb"><b>{{ total }}</b><span>Comisarías</span></div>
+    <div class="hb"><b>{{ length(departamentos) - 1 }}</b><span>Departamentos</span></div>
+    <div class="hb"><b>17S–19S</b><span>Zonas UTM</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="eyebrow">Sobre los datos</span>
+        <h2>De una tabla de coordenadas a un mapa de todo el país</h2>
+        <p class="muted">La relación original lista cada comisaría con su departamento, provincia, distrito, región policial, división y tipo (A a E), además de si es rural, sectorial o zonal.</p>
+      </div>
+      <div>
+        <p>Las coordenadas venían juntas en una sola columna GPS y en dos formatos: grados decimales y, en algunas filas, grados‑minutos‑segundos. Se separaron, se convirtieron a grados decimales y se revisó que cayeran en su lugar: la CPNP Quichuas se excluyó porque su coordenada queda a unos 630 km de su provincia.</p>
+        <p style="margin-top:14px">Luego cada punto se proyectó a UTM WGS84 en su propia zona (17S, 18S o 19S) para obtener sus coordenadas Este y Norte en metros, y se midió a qué distancia está la comisaría más cercana.</p>
+      </div>
+    </div>
+    <div class="kpis">{{ indicadores }}</div>
+  </div>
+</section>
+
+</div>
+
+<!-- PANEL: los filtros valen para las tres pestañas -->
+<section class="tabs-sec view oculta" id="panel">
+  <div class="wrap">
+    <div class="filters">
+      {{ selectInput("dep", "Departamento", departamentos, selectize = FALSE) }}
+      <div class="sbox">
+        {{ textInput("q", "Buscar", placeholder = "Comisaría, provincia o distrito") }}
+        <div class="sugg">{{ uiOutput("sugerencias") }}</div>
+      </div>
+      {{ checkboxGroupInput("tipo", "Tipo", tipos, selected = tipos, inline = TRUE) }}
+      {{ radioButtons("ambito", "Ámbito", c("Todas", "Rural", "Urbana"), inline = TRUE) }}
+      {{ actionButton("limpiar", "Limpiar filtros", class = "reset") }}
+      <div class="count"><b>{{ textOutput("contador", inline = TRUE) }}</b> de {{ total }} comisarías</div>
+      {{ uiOutput("activos", class = "active") }}
+    </div>
+
+    {{ uiOutput("seleccion") }}
+
+    <!-- Pestaña: MAPA -->
+    <div class="tabpane" id="tab-mapa">
+      <p class="pane-note">Haz clic en un punto para ver su ficha y sus coordenadas UTM. Cambia el fondo en el control de capas (arriba a la derecha).</p>
+      <div class="map-shell">
+        {{ leafletOutput("mapa") }}
+        {{ uiOutput("sin_resultados") }}
+      </div>
+    </div>
+
+    <!-- Pestaña: ESTADÍSTICAS -->
+    <div class="tabpane oculta" id="tab-estadisticas">
+      <div class="stats-grid">
+        <div class="card">{{ plotOutput("barras", height = "360px") }}</div>
+        <div class="card">{{ plotOutput("cajas", height = "360px") }}</div>
+        <div class="card ancha">{{ plotOutput("dispersion", height = "380px", click = "clic_punto") }}</div>
+      </div>
+      <p class="pane-note">Haz clic en un departamento para filtrar el mapa y el directorio.</p>
+      <div class="stats-grid base">
+        <div class="card">
+          <h3>Comisarías por departamento</h3>
+          <div class="sub">Número de comisarías básicas</div>
+          {{ uiOutput("departamentos", class = "bars") }}
+        </div>
+        <div class="stack-col">
+          <div class="card">
+            <h3>Por tipo de comisaría</h3>
+            <div class="sub">A es la categoría mayor; E la menor</div>
+            {{ uiOutput("tipos_barras", class = "bars") }}
+          </div>
+          <div class="card">
+            <h3>Rural y urbana</h3>
+            <div class="sub">Comisarías marcadas como rurales en la relación</div>
+            {{ uiOutput("rural_urbana") }}
+          </div>
+          <div class="card">
+            <h3>Por zona UTM</h3>
+            <div class="sub">Zona usada para calcular Este y Norte</div>
+            {{ uiOutput("zonas", class = "zones") }}
+          </div>
+        </div>
+      </div>
+      <p class="notas">Aislamiento bajo: hasta 5 km de otra comisaría; medio: de 5 a 20 km; alto: más de 20 km. Es distancia en línea recta y se mide con todas las comisarías del país, aunque haya filtros. En Lima y Callao la relación no marca ninguna comisaría como rural, por eso allí todas figuran como urbanas.</p>
+    </div>
+
+    <!-- Pestaña: DIRECTORIO -->
+    <div class="tabpane oculta" id="tab-directorio">
+      <div class="dir-tools">
+        {{ downloadLink("descargar", "Descargar CSV filtrado", class = "btn btn-navy") }}
+        <span class="note">Se descargan las comisarías que cumplen los filtros.</span>
+      </div>
+      {{ uiOutput("tabla") }}
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Atlas CPNP</b> · Proyecto académico de programación ambiental. No es un sitio oficial de la Policía Nacional del Perú.</span>
+    <span>Datos: Relación de comisarías PNP básicas a nivel nacional (nov. 2019) · Imágenes: Esri, OpenStreetMap, CARTO</span>
+  </div>
+</footer>
+
+<script src="atlas.js"></script>
+</body>
+</html>

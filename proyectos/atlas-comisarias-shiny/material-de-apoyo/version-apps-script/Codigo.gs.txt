@@ -1,0 +1,15 @@
+/* Código.gs de la versión en Google Apps Script (pegado por el grupo en el chat, 2026-12-28).
+   Se guarda solo la parte que lee la hoja; el ID de la hoja de cálculo se reemplazó por <ID_DE_LA_HOJA>
+   para no publicarlo en el repositorio. El index.html de esta versión se pegó en el chat y no se guardó aquí. */
+const SPREADSHEET_ID = '<ID_DE_LA_HOJA>';
+const SHEET_GID = 608274906;
+function doGet() {
+  return HtmlService.createTemplateFromFile('index').evaluate()
+    .setTitle('Atlas de Comisarías del Perú')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+// latLonToUTM(lat, lon): zona = floor((lon + 180) / 6) + 1; fórmulas de Transverse Mercator (WGS84, k0 = 0.9996, falso norte 10 000 000 en el sur).
+// getDatosComisarias(): abre la hoja, busca cada columna por su encabezado (findCol), separa "lat,long" si vienen juntas,
+// descarta filas sin coordenadas o sin nombre, normaliza TIPO (A–E) y RURAL (1/SI/X → 1), calcula UTM si falta
+// y devuelve [comisaria, tipo, rural, sectorial, zonal, dep, prov, dist, regpol, divpol, cod_cpnp, lat, long, zona, este, norte].
