@@ -8,7 +8,7 @@
 ## Entregables (`entregables/`)
 | Archivo | Qué es |
 | --- | --- |
-| `Aves_Osmore_v7.pptx` | 41 diapositivas + 1 toma que pasa sola. Letras Bangers y Comic Neue |
+| `Aves_Osmore_v7.pptx` | 41 diapositivas + 1 toma que pasa sola. Letras Bangers y Balsamiq Sans (las dos existen en Canva) |
 | `Aves_Osmore_v7.pdf` | Las 41, sin animación |
 | `Aves_Osmore_v7_como_se_ve_animado.mp4` | Imitación de las transiciones; no es PowerPoint |
 | `Guia_exposicion_Aves_v7.docx` / `.md` | Reparto para 4, guion, tiempos, preguntas y recortes |

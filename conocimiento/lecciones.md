@@ -67,3 +67,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - 2026-12-24 – sbx: «no es que se anime sola solamente, trabajarás las transiciones pro, cinematográficas» y «solo con 1 clic» → receta A4. Lo que da el efecto de cine es que **la misma foto siga en la siguiente diapositiva** con otro encuadre, no poner más efectos.
 - 2026-12-24 – No borrar la cuadrícula ni otras marcas de sus fotos con retoque: deja manchas que parecen IA. Mejor acomodar los textos dentro de los cuadros.
 - 2026-12-24 – **Aves v5 aprobada por sbx («ASÍ ME GUSTA»)**, sin pedir cambios. Lo que la distingue: sus propias fotos como hilo, letra de plumón, poco texto y cámara entre diapositivas con un solo clic.
+- 2026-12-28 – **sbx abre los PPTX en Canva**: usar solo letras que Canva tenga con el mismo nombre (Bangers, Balsamiq Sans, Kalam, Nunito, Poppins). Comic Neue no existe allí y desfasa todo. Para comprobar: `search_fonts` en `edit-design-v2` de Canva, y mirar las miniaturas.

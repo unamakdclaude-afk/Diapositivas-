@@ -16,7 +16,7 @@
 - Espera de 2 a 4 segundos después de cada clic. Si te adelantas, PowerPoint puede completar el dibujo y pedir otro clic.
 - Antes de la 28 hay una escena que pasa sola (la foto del banco vacío): no des clic ahí.
 - Los números de esta guía son los del PDF. En PowerPoint, desde la 28 hay uno más.
-- Instala las letras del zip (Bangers y Comic Neue, tres archivos) en la computadora del aula. Si no se puede, usa el PDF.
+- Instala las letras del zip (Bangers y Balsamiq Sans, tres archivos) en la computadora del aula. Si no se puede, usa el PDF.
 - Las cámaras necesitan PowerPoint 2019, 2021 o 365.
 
 ## Lo que el informe trae y las diapositivas no

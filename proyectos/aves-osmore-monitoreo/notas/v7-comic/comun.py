@@ -3,7 +3,8 @@ import os, sys, json, math, hashlib
 A1 = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, A1 + '/../../../../plantillas/generador-pptx')
 from cine import *
 from PIL import ImageFont, ImageEnhance
-MAT = A1 + '/../../material-de-apoyo/'; F = MAT + 'fotos-informe/'; REC = MAT + 'recortes-aves/'; TIT_, LET = 'Bangers', 'Comic Neue'; FU = A1 + '/../../../../plantillas/generador-pptx/fuentes/Bangers-Regular.ttf'
+MAT = A1 + '/../../material-de-apoyo/'; F = MAT + 'fotos-informe/'; REC = MAT + 'recortes-aves/'; TIT_, LET = 'Bangers', 'Balsamiq Sans'; FU = A1 + '/../../../../plantillas/generador-pptx/fuentes/Bangers-Regular.ttf'
+# Bangers y Balsamiq Sans existen en Canva con el mismo nombre; con Comic Neue el texto se desfasaba allí
 NE, BL, TI, GR = '111318', 'FFFFFF', '1B2A6B', '3C434C'
 CT = ['F26A1B', '12964A', '1C6DD0', 'E0287A', '7440D6', '0B8E93']; FE = ['12 y 13 oct', '27 oct', '4 dic', '21 dic', '25 dic, mañana', '25 dic, tarde']
 AM, RS, CE, VC = 'FFE34F', 'FFB3CF', 'A9E2F7', 'BDEBB0'; ROJO = 'E3262E'
@@ -28,7 +29,7 @@ def logos():
 def n(x, y, w, t, tam=24, c=NE, rot=0, al='l', b=False, inter=.9, baja=True):
     """b=True: letra de título (Bangers). Lo demás, Comic Neue en negrita."""
     if b: return d.nota(x, y + .03, w, t, tam * 1.06, c, rot, al, fuente=TIT_, negrita=False, inter=.95)
-    return d.nota(x, y + .02, w, t, tam * .98, c, rot, al, fuente=LET, negrita=True, inter=inter)
+    return d.nota(x, y + .02, w, t, tam * .93, c, rot, al, fuente=LET, negrita=True, inter=inter)
 def ancho(t, tam): return ImageFont.truetype(FU, 200).getlength(t) / 200 * tam / 72
 def linea(q, c=NE, g=2.5):
     q.line.color.rgb = rgb(c); q.line.width = Pt(g); return q

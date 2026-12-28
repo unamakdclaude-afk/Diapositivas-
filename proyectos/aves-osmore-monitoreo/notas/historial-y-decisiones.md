@@ -76,3 +76,4 @@ sbx mandó el informe ornitológico nuevo: «arregla las cosas, creo que en espe
 - Títulos = número y nombre de la sección del informe; se agregó una diapositiva de índice y el orden sigue el del informe (anochecer 4.8 y río 4.9 van después de los índices).
 - Los globos solo dicen datos del informe; nada inventado.
 - No pasó por los revisores: el contenido es el de la v6 revisada.
+- 2026-12-28: sbx abre el PPTX en **Canva**, que no tiene Comic Neue: la cambió por otra ancha y en mayúsculas y los textos se salían. Se pasó a Balsamiq Sans.
