@@ -52,3 +52,5 @@ python3 mapa_y_gallineta.py      # mapa del rayador y recorte de la gallineta
 - Notas del orador: `v3-formal/notas_orador.json`; referencias: `v3-formal/referencias.txt`.
 - Aves recortadas: `material-de-apoyo/recortes-aves/`. Video: `notas/v2-chicha/video/`. La v2 se rehace con `notas/v2-chicha/generador_chicha.py`.
 - La v1 se rehace con `generador_aves.py` y `mapa_zonas_osmore.py`. Decisiones y pendientes: `notas/historial-y-decisiones.md`.
+
+- **Canva (2026-12-28):** v7 con la letra corregida: https://www.canva.com/d/9teqeiFF1rWOHax (diseño `DAHfAgVjfvw`, 42 páginas). Las dos importaciones anteriores tienen los textos desfasados y no se tocaron. En Canva no viajan las transiciones de PowerPoint igual.

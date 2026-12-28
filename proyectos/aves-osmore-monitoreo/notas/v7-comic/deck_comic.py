@@ -217,8 +217,8 @@ fuente('* La gaviota de Franklin de encima está viva, con las alas caídas', c=
 nueva('mili', ('empuje<', .8)); logos(); tit('4.2', 'Abundancia: turnos comparables'); Y0 = 5.55; E = 3.35 / 380
 for i in range(6):
     x = 1.35 + i * 1.42; a, b = TODO[i], COM[i]
-    with d.paso('barre^', .3, espera=.02): q = d.garabato(x, Y0 - a * E, .5, a * E, 'AEB8C0', .07, .13, i); n(x - .3, Y0 - a * E - .47, .95, str(a), 20, GR, al='c')
-    with d.paso('barre^', .3, con=.1): d.garabato(x + .58, Y0 - b * E, .5, b * E, CT[i], .07, .13, i + 9); n(x + .37, Y0 - b * E - .47, .95, str(b), 20, CT[i], al='c', b=True)
+    with d.paso('barre^', .3, espera=.02): rect(x, Y0 - a * E, .55, a * E, 'AEB8C0', 1.5); n(x - .3, Y0 - a * E - .47, .95, str(a), 20, GR, al='c')
+    with d.paso('barre^', .3, con=.1): rect(x + .58, Y0 - b * E, .55, b * E, CT[i], 1.5); n(x + .37, Y0 - b * E - .47, .95, str(b), 20, CT[i], al='c', b=True)
     n(x - .2, Y0 + .06, 1.5, SEIS[i], 17, NE, al='c')
 d.plumon([(1.15, Y0 + .03), (9.75, Y0)], NE, .04, 2, False)
 with d.paso('funde', .4): papel(10.0, 1.5, 3.0, 1.75, 'E4E9ED', 1); n(10.12, 1.52, 2.85, 'En gris', 24, GR, 1, b=True); n(10.12, 1.98, 2.85, ['todas las aves del turno,', 'en las zonas que se', 'contaron ese día'], 18, NE, 1)
@@ -384,7 +384,7 @@ fuente('La causa de las muertes no está determinada. No se midió la calidad de
 # ===== 35 =====
 # 33 límites
 nueva('raya', ('empuje<', 1.0)); logos(); tit('5.4', 'Limitaciones')
-LI = [('Seis turnos en tres meses', 'La hora, la marea, la fecha y el río cambiaron a la vez.'), ('Contamos de media hora a seis horas', 'Más tiempo y más zonas dan más especies.'), ('Los grupos grandes son estimados', '±25 %; octubre no tiene segundo conteo.'), ('Hay identificaciones probables', 'Rayadores y gallinetas del 25 en la mañana; patos en la tarde.'), ('Las bandadas llegan juntas', 'La prueba estadística parece más segura de lo que es.')]
+LI = [('Seis turnos en tres meses', 'La hora, la marea, la fecha y el río cambiaron a la vez.'), ('Contamos de media hora a seis horas', 'Más tiempo y más zonas dan más especies.'), ('Los grupos grandes son estimados', 'Error de ±25 %; octubre no tiene segundo conteo.'), ('Hay identificaciones probables', 'Rayadores y gallinetas del 25 en la mañana; patos en la tarde.'), ('Las bandadas llegan juntas', 'La prueba estadística parece más segura de lo que es.')]
 for i, (a, b) in enumerate(LI):
     y = 1.4 + i * 1.03
     with d.paso('barre>', .35): d.plumon([(1.1, y + .18), (1.35, y + .43)], CT[3], .06, i, False); d.plumon([(1.36, y + .17), (1.1, y + .44)], CT[3], .06, i + 5, False); n(1.6, y, 7.2, a, 25, NE, b=True); n(1.6, y + .45, 7.4, b, 19, NE)

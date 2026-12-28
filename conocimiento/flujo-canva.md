@@ -64,3 +64,8 @@ x980 ancho 820 (Figura N top 208, título 246, imagen top 300).
   carpeta Canva FAHcypB7GFw "Versiones viejas – Métodos de análisis" para que sbx la borre.
 - Movimientos de página (reorder_page) no se ven en read-design page_metadata hasta guardar;
   design_content con transaction_id sí los refleja.
+
+## Pasar un PPTX nuestro a Canva (2026-12-28)
+- `import-design-from-url` acepta PPTX con la URL raw del repo (solo mientras sea público). La subida directa (`create-upload-url`) rechaza PPTX.
+- Letras que existen en Canva; revisar todas las miniaturas con `read-design`.
+- Los garabatos (`d.garabato`) salen muy finos en Canva: en gráficos usar barras sólidas. Una línea que empieza con «±» puede cambiar de letra: empezarla con una palabra.
