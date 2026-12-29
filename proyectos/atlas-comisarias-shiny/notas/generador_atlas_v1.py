@@ -242,53 +242,49 @@ tabla(s, t, 5.6, 1.5, 7.15, filas, [1.9, 2.85, 2.4], size=13, alto=0.82)
 text(s, 5.6, 5.8, 7.15, 0.8, "El pop-up se arma una sola vez con paste0() y lo usan las dos capas de puntos. Ejemplo: CPNP Ilo, la más cercana a 2,19 km, aislamiento bajo, 4 comisarías a menos de 50 km, zona 19S (EPSG 32719).", size=13.5, color=rgb(t["txt"]))
 notes(s, "La ficha separa lo que trae el dataset de lo que calculamos. Mostrar el ejemplo de la CPNP Ilo, que se abre desde el buscador.")
 
-# 12. GRÁFICO 1 – barras (imagen a la izquierda, texto y código a la derecha)
-s = nueva("Gráficos (1/4): comisarías por tipo")
-encajar(s, C("s08_barras.jpg"), 0.6, 1.45, 5.6, 5.0, alinear="izq")
-text(s, 6.55, 1.45, 6.2, 1.7, [[("Tipo: ", {"bold": True, "color": rgb(VERDE)}), "barras apiladas (geom_bar)"],
-                               [("¿Qué muestra? ", {"bold": True, "color": rgb(VERDE)}), "cuántas comisarías hay de cada tipo y qué parte tiene aislamiento bajo, medio o alto; encima, el % con aislamiento alto."],
-                               [("Lectura: ", {"bold": True, "color": rgb(VERDE)}), "D tiene más aisladas (53), pero en proporción E (16 %) y D (15 %) superan a A (7 %)."]], size=14, color=rgb(t["txt"]))
-for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(6)
-codigo(s, 6.55, 3.55, 6.2, 2.1, ["ggplot(datos, aes(tipo)) +", "  geom_bar(aes(fill = aislamiento), width = 0.62) +", "  geom_text(data = porcentajes,", "    aes(y = total, label = paste0(alto, \"%\"))) +",
-                                 "  scale_fill_manual(values = colores_aislamiento) +", "  labs(title = \"Comisarías por tipo\") + tema"], size=12)
-text(s, 6.55, 5.8, 6.2, 0.7, [[("Reactivo a: ", {"bold": True, "color": rgb(VERDE)}), "departamento, buscador, tipo y ámbito; si hay una comisaría elegida, solo su departamento."]], size=13.5, color=rgb(t["txt"]))
-notes(s, "Primer gráfico: el aislamiento alto va pegado a la base para comparar su altura entre tipos. Las comisarías pequeñas (D y E) son las más aisladas en proporción.")
+# 14–17. GRÁFICOS – bloque de la plantilla (tipo, qué muestra, código, reactivo a) con capturas de app.R
+def bloque_g(s, x, y, w, h, tipo, muestra, size=13):
+    tb = text(s, x, y, w, h, [[("Tipo: ", {"bold": True, "color": V}), tipo], [("¿Qué muestra? ", {"bold": True, "color": V}), muestra]], size=size, color=rgb(t["txt"]), line=1.02)
+    for p in tb.text_frame.paragraphs: p.space_after = Pt(5)
+def reactivo(s, x, y, w, h, txt, size=13):
+    text(s, x, y, w, h, [[("Reactivo a: ", {"bold": True, "color": V}), txt]], size=size, color=rgb(t["txt"]), line=1.02)
 
-# 13. GRÁFICO 2 – cajas (imagen arriba a la izquierda, lectura a la derecha, código abajo)
-s = nueva("Gráficos (2/4): distancia por tipo y ámbito")
-encajar(s, C("s08_cajas.jpg"), 0.6, 1.4, 7.9, 3.75, alinear="izq")
-text(s, 8.85, 1.45, 3.9, 3.7, [[("Tipo: ", {"bold": True, "color": rgb(VERDE)}), "diagrama de cajas, un panel por ámbito"],
-                               [("¿Qué muestra? ", {"bold": True, "color": rgb(VERDE)}), "la distancia a la más cercana por tipo; línea celeste en 20 km."],
-                               [("Lectura: ", {"bold": True, "color": rgb(VERDE)}), "mediana rural 9,32 km frente a 2,29 km urbana."],
-                               [("Detalle: ", {"bold": True, "color": rgb(VERDE)}), "escala logarítmica porque va de 0,15 a 237 km; con menos de 5 comisarías se dibujan puntos."]], size=13.5, color=rgb(t["txt"]))
-for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(6)
-codigo(s, 0.6, 5.35, 12.15, 1.3, ["ggplot(datos, aes(tipo, dist_cercana_km)) + linea_20km +", "  geom_boxplot(data = muchas, aes(fill = tipo)) + geom_point(data = pocas, aes(fill = tipo), shape = 21) +",
-                                   "  facet_wrap(~ambito) + scale_y_log10() + labs(title = \"Distancia a la comisaría más cercana\")"], size=12)
-notes(s, "El boxplot compara rural y urbana: las rurales tienen la comisaría más cercana cuatro veces más lejos. Si se elige una comisaría, aparece como un punto con aro rojo.")
+# 14. Gráfico 1 – barras: gráfico y texto lado a lado, código de reacción abajo; función a la derecha
+s = nueva("Gráficos (1/4): barras")
+encajar(s, C("s08_barras.jpg"), 0.6, 1.4, 2.95, 2.6, alinear="izq")
+bloque_g(s, 3.7, 1.4, 2.45, 2.65, "barras apiladas (geom_bar y geom_text).", "¿cuántas hay de cada tipo y qué parte está aislada? Encima de cada barra, el % con aislamiento alto.", size=12.5)
+reactivo(s, 0.6, 4.15, 5.55, 0.9, "para_graficos(): los filtros de departamento, buscador, tipo y ámbito; si hay una comisaría elegida, solo su departamento.", size=12.5)
+pon(s, "g1r", 0.6, 5.1, 5.55)
+pon(s, "g1", 6.45, 1.4, 6.3)
+notes(s, "La función grafico_barras está en app.R, líneas 337 a 358. «Alto» va pegado a la base para comparar su altura entre tipos. Los datos llegan de para_graficos() (líneas 578 a 583) y se dibuja con renderPlot en las líneas 627 a 630.")
 
-# 14. GRÁFICO 3 – dispersión (imagen a lo ancho y tres columnas debajo)
-s = nueva("Gráficos (3/4): cercanía y cantidad de apoyo")
-encajar(s, C("s08_dispersion.jpg"), 0.6, 1.4, 12.15, 3.2)
-cols = [("¿Qué muestra?", "Cada punto es una comisaría: en x, cuántas hay a menos de 50 km; en y, la distancia a la más cercana. Arriba a la izquierda está el caso crítico: lejos y con pocas. 20 comisarías tienen 0 a 50 km."),
-        ("Código", None), ("Reactivo a", "Los mismos filtros. Al hacer clic en un punto, nearPoints() lo identifica y ver_en_mapa() abre el mapa con su ficha.")]
-for i, (a, b) in enumerate(cols):
-    x = 0.6 + i * 4.1
-    text(s, x, 4.75, 3.9, 0.4, a, size=16, bold=True, color=rgb(VERDE))
-    if b: text(s, x, 5.17, 3.9, 1.6, b, size=13, color=rgb(t["txt"]))
-codigo(s, 4.7, 5.17, 3.95, 1.5, ["ggplot(datos, aes(cerca_50km,", "    dist_cercana_km)) +", "  geom_point(aes(fill = tipo),", "    shape = 21) + eje_distancia", "plotOutput(click = \"clic_punto\")"], size=11)
-notes(s, "El gráfico une las dos variables nuevas de distancia. Se puede hacer clic en un punto y la app abre esa comisaría en el mapa.")
+# 15. Gráfico 2 – cajas: función a la izquierda; a la derecha gráfico y texto, eje logarítmico y reacción
+s = nueva("Gráficos (2/4): diagrama de cajas")
+pon(s, "g2", 0.6, 1.4, 5.0)
+encajar(s, C("s08_cajas.jpg"), 5.95, 1.4, 4.4, 2.5, alinear="izq")
+bloque_g(s, 10.5, 1.4, 2.25, 2.6, "cajas (geom_boxplot), un panel por ámbito.", "¿la distancia depende del tipo y del ámbito?", size=12.5)
+text(s, 5.95, 4.0, 6.8, 0.4, [[("Eje y línea de 20 km: ", {"bold": True, "color": V}), "la distancia va de 0,15 a 237 km, por eso escala logarítmica."]], size=12.5, color=rgb(t["txt"]))
+yb = pon(s, "g2e", 5.95, 4.42, 5.6)
+reactivo(s, 5.95, yb + 0.1, 6.8, 0.75, "para_graficos() y elegida(): la comisaría elegida aparece con aro rojo. Con menos de 5 comisarías en un grupo, se dibujan puntos.", size=12.5)
+notes(s, "grafico_cajas está en las líneas 360 a 388; el eje logarítmico y la línea de 20 km, en las líneas 330 a 335. Se dibuja con renderPlot en las líneas 632 a 635, que le pasa para_graficos() y elegida().")
 
-# 15. GRÁFICO 4 – tarjetas en HTML (imagen a la izquierda, cuadrícula 2 × 2 a la derecha)
+# 16. Gráfico 3 – dispersión: a la izquierda texto, gráfico y clic (de arriba abajo); función a la derecha
+s = nueva("Gráficos (3/4): dispersión")
+bloque_g(s, 0.6, 1.4, 6.1, 1.2, "dispersión (geom_point).", "¿las que tienen lejos a la más cercana tienen también pocas alrededor? Arriba a la izquierda queda el caso más crítico: lejos y con pocas.", size=12.5)
+encajar(s, C("s08_dispersion.jpg"), 0.6, 2.65, 6.1, 2.1, alinear="izq")
+reactivo(s, 0.6, 4.85, 6.1, 0.55, "filtros y elegida(); al hacer clic en un punto (input$clic_punto) se abre esa comisaría en el mapa.", size=12.5)
+pon(s, "g3c", 0.6, 5.42, 5.6)
+pon(s, "g3", 7.0, 1.4, 5.75)
+notes(s, "grafico_dispersion está en las líneas 390 a 412. El clic se maneja en las líneas 542 a 547: nearPoints() busca el punto más cercano al clic y ver_en_mapa() abre la comisaría en el mapa.")
+
+# 17. Gráfico 4 – tarjetas HTML: captura arriba a la izquierda, clic y texto abajo; función a la derecha
 s = nueva("Gráficos (4/4): tarjetas en HTML")
-encajar(s, C("s08_tarjetas.jpg"), 0.6, 1.45, 6.6, 5.2, alinear="izq")
-tar = [("Por departamento", "25 barras; Lima 161, Cajamarca 118, Arequipa 103. Un clic filtra el mapa y el directorio."), ("Por tipo", "D 359, E 307, B 283, C 202 y A 166."),
-       ("Rural y urbana", "876 rurales (67 %) y 441 urbanas (33 %)."), ("Por zona UTM", "17S: 373; 18S: 708; 19S: 236.")]
-for i, (a, b) in enumerate(tar):
-    x = 7.5 + (i % 2) * 2.7; y = 1.5 + (i // 2) * 2.15
-    rect(s, x, y, 2.55, 1.95, CLARO); text(s, x + 0.15, y + 0.12, 2.25, 0.4, a, size=15, bold=True, color=rgb(VERDE))
-    text(s, x + 0.15, y + 0.55, 2.25, 1.35, b, size=13, color=rgb(t["txt"]))
-text(s, 7.5, 5.85, 5.25, 0.8, "No son ggplot: se dibujan con HTML desde renderUI() (función fila_barra) para que se puedan clicar.", size=13, italic=True, color=rgb(t["sec"]))
-notes(s, "Cuatro tarjetas con barras hechas en HTML, como en el diseño original. La de departamentos funciona como filtro: un segundo clic lo quita.")
+encajar(s, C("s08_tarjetas.jpg"), 0.6, 1.4, 6.3, 2.85, alinear="izq")
+bloque_g(s, 4.75, 1.4, 2.15, 2.9, "barras hechas con HTML (fila_barra), no con ggplot.", "comisarías por departamento, tipo, rural/urbana y zona UTM.", size=12)
+reactivo(s, 0.6, 4.4, 6.3, 0.75, "sin_dep(): siempre muestra los 25 departamentos. Un clic en uno envía input$clic_dep y lo filtra; un segundo clic quita el filtro.", size=12.5)
+pon(s, "g4c", 0.6, 5.2, 6.0)
+pon(s, "g4", 7.15, 1.4, 5.6)
+notes(s, "Las tarjetas están en las líneas 642 a 703: fila_barra (643 a 649) dibuja cada barra con HTML y output$departamentos (652 a 664) arma la lista. El clic en un departamento se maneja en las líneas 666 a 670.")
 
 # 16. INTERFAZ (collage de vistas + paleta)
 s = nueva("Interfaz")

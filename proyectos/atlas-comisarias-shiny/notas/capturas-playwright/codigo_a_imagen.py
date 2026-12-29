@@ -5,7 +5,9 @@ from pygments.formatters import HtmlFormatter
 A, OUT = sys.argv[1], sys.argv[2]
 S = [("u1", "app.R", 427, 440, SLexer), ("u2", "www/atlas.css", 1, 9, CssLexer), ("u2b", "plantilla_shiny.html", 12, 22, HtmlLexer),
      ("u3", "plantilla_shiny.html", 103, 114, HtmlLexer), ("u4", "app.R", 213, 220, SLexer), ("u5", "plantilla_shiny.html", 127, 133, HtmlLexer),
-     ("s1", "app.R", 459, 470, SLexer), ("s2", "app.R", 585, 601, SLexer), ("s3", "app.R", 603, 613, SLexer), ("s4", "app.R", 621, 635, SLexer)]
+     ("s1", "app.R", 459, 470, SLexer), ("s2", "app.R", 585, 601, SLexer), ("s3", "app.R", 603, 613, SLexer), ("s4", "app.R", 621, 635, SLexer),
+     ("g1", "app.R", 337, 358, SLexer), ("g1r", "app.R", 578, 583, SLexer), ("g2", "app.R", 360, 388, SLexer), ("g2e", "app.R", 330, 335, SLexer),
+     ("g3", "app.R", 390, 412, SLexer), ("g3c", "app.R", 542, 547, SLexer), ("g4", "app.R", 642, 664, SLexer), ("g4c", "app.R", 666, 670, SLexer)]
 fmt = HtmlFormatter(style="default", nowrap=True)
 css = fmt.get_style_defs(".code") + """
 body{margin:0;background:#fff;font:16px/1.45 'DejaVu Sans Mono',monospace}

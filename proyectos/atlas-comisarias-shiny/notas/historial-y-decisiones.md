@@ -22,3 +22,7 @@
   - Se quitaron la imagen de portada con texto ocultado por CSS y el puntero agregado al video; la demo se volvió a grabar sin añadidos (1 min 13 s).
   - El problema usa ahora el texto de la app y las 3 preguntas de los comentarios de app.R (8.1 a 8.3); Resultados responde esas preguntas.
   - Se quitaron de limitaciones la nota de gob.pe y la frase sobre población y delitos (no salían del proyecto).
+- 2026-12-29 (Daniel): «haz eso de la parte de los gráficos».
+  - Las 4 diapositivas de gráficos siguen el bloque de la plantilla: tipo, qué muestra, código y reactivo a.
+  - Cada una lleva el gráfico tal como sale en la app, la captura de su función en app.R y la de lo que la hace reaccionar: barras 337–358 y 578–583; cajas 360–388 y 330–335; dispersión 390–412 y 542–547; tarjetas 642–664 y 666–670.
+  - Los textos salen de los comentarios de app.R; se quitaron cifras que no estaban en el código.
