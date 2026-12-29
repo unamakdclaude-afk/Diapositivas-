@@ -13,3 +13,7 @@
   - UI: htmlTemplate, CSS propio, inputs, leafletOutput y plotOutput. Server: reactive, renderLeaflet, renderPlot, observe, req y leafletProxy. Cada punto lleva cifras contadas en app.R.
   - Las dos diapositivas anteriores de estructura (UI y servidor) se juntaron en esta; el deck queda en 20.
   - Se aclara que req() no se usa: la app usa validate(need()).
+- 2026-12-29 (Daniel): «hazlo con capturas del código, en qué parte del código se encuentra».
+  - La estructura pasó a 4 diapositivas: UI (1/2) htmlTemplate y CSS; UI (2/2) inputs, leafletOutput y plotOutput; servidor (1/2) reactive y observe; servidor (2/2) renderLeaflet/leafletProxy y renderPlot/validate.
+  - Cada punto lleva la captura del código con el archivo y los números de línea reales (pygments + Playwright).
+  - El deck queda en 23 diapositivas.

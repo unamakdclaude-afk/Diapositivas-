@@ -75,3 +75,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - La diapositiva «Demostración» puede llevar un video corto grabado con `recordVideo` de Playwright y convertido a MP4 con ffmpeg. Agregar un puntero visible con `addInitScript`.
 - Verificar que la app reproduce las salidas entregadas (comparar CSV) antes de citar cifras.
 - **Tipos de dato en decks de programación** (Daniel, 2026-12-29): escribir la clase exacta del lenguaje (character, numeric, logical, factor), no «texto», y comprobarla corriendo el código (`sapply(datos, class)`). Si la limpieza cambia el tipo, mostrar «al leer» y «final».
+- **Capturas de código** (Daniel, 2026-12-29): en decks de programación, cada función o parte del código se muestra con una captura que indica el archivo y los números de línea reales. Hacerla con pygments + Playwright, ancho de 760 px y letra de 16 px para que se lea en la diapositiva. No nombrar clases CSS propias como `.n`, `.c` o `.t`: chocan con las de pygments.

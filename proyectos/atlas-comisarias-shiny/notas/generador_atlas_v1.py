@@ -164,39 +164,57 @@ encajar(s, C("s09_moq_barras.jpg"), 9.2, 1.5, 3.55, 4.7)
 pie(s, "Moquegua en la app: aislamiento por tipo.", x=9.2, y=6.3, w=3.55)
 notes(s, "aislamiento convierte la distancia en tres niveles: hasta 5, de 5 a 20 y más de 20 km. cerca_50km cuenta cuántas otras comisarías hay a menos de 50 km; juntas distinguen una comisaría lejana pero rodeada de otras de una realmente sola.")
 
-# 8. ESTRUCTURA DE LA APP (punto por punto como la plantilla: UI arriba de la lista izquierda, Server a la derecha)
-s = nueva("Estructura de la app")
+# 8–11. ESTRUCTURA DE LA APP con capturas del código (archivo y líneas reales)
+K = lambda k: os.path.join(FOT, "codigo", k + ".png")
 V = rgb(VERDE)
-def item(s, x, y, w, h, fn, desc, size=12.5):
-    tb = text(s, x, y, w, h, [[(fn, {"bold": True, "color": V}), ("  " + desc[0], {})]] + [[d] for d in desc[1:]], size=size, color=rgb(t["txt"]), line=1.0)
+def etiqueta(s, x, y, w, fn, desc, size=13.5, h=0.75):
+    tb = text(s, x, y, w, h, [[(fn, {"bold": True, "color": V, "size": size + 2})], [desc]], size=size, color=rgb(t["txt"]), line=1.02)
     tb.text_frame.paragraphs[0].runs[0].font.name = CODIGO
-    for p in tb.text_frame.paragraphs: p.space_after = Pt(2)
     return tb
-rect(s, 0.6, 1.4, 6.05, 0.42, TINTA)
-text(s, 0.75, 1.4, 5.8, 0.42, [[("UI · ", {}), ("plantilla_shiny.html", {"bold": True}), ("  + www/atlas.css y www/atlas.js", {"size": 12})]], size=15, color=BLANCO, anchor=MSO_ANCHOR.MIDDLE)
-ui = [("htmlTemplate()", ["la página está en HTML; cada {{ }} se reemplaza por un input u output. Recibe 6 valores de app.R: departamentos, tipos, colores, colores_tipo, total e indicadores."], 0.62),
-      ("CSS propio", ["Paleta: azul marino #1E2A78 (menú y fondos), rojo #C8202F (botones y selección), dorado #F2A33A (etiquetas); datos: 5 naranjas A–E y celeste #00B1D2, enviados desde app.R.",
-                      "Formas: esquinas de 2 px, tarjetas con borde fino, tipos como botones. Tipografía: Rajdhani (títulos) y Nunito Sans (texto).",
-                      "Distribución: menú fijo, portada con el mapa y 3 pestañas con la misma barra de filtros; se adapta a 980 y 560 px."], 1.45),
-      ("inputs Shiny", ["5 en el panel: selectInput(\"dep\") (Todo el Perú + 25 departamentos), textInput(\"q\") (comisaría, provincia o distrito), checkboxGroupInput(\"tipo\") (A–E), radioButtons(\"ambito\") (Todas, Rural, Urbana) y actionButton(\"limpiar\"). Además, 8 por clic: mapa, gráfico, departamento, «Ver», orden, página, quitar filtro y quitar selección."], 1.1),
-      ("leafletOutput", ["2: \"mapa_inicio\" (portada) y \"mapa\". Proveedores: Esri.WorldImagery (Satélite, por defecto), OpenStreetMap.Mapnik, CartoDB.Positron y Esri Boundaries and Places (nombres)."], 0.68),
-      ("plotOutput", ["3: \"barras\" (tipo y aislamiento), \"cajas\" (dist_cercana_km por tipo y ámbito) y \"dispersion\" (cerca_50km y dist_cercana_km; click = \"clic_punto\")."], 0.5)]
-y = 1.98
-for fn, desc, h in ui:
-    item(s, 0.6, y, 6.05, h, fn, desc, size=12); y += h + 0.08
-rect(s, 6.95, 1.4, 5.8, 0.42, TINTA)
-text(s, 7.1, 1.4, 5.6, 0.42, [[("Server · ", {}), ("R", {"bold": True}), ("  funciones principales del servidor", {"size": 12})]], size=15, color=BLANCO, anchor=MSO_ANCHOR.MIDDLE)
-sv = [("reactive()", ["6: buscado() (debounce de 300 ms), sin_dep(), filtradas(), elegida(), para_graficos() y directorio(); reactiveVal() guarda la elegida, el orden y la página."], 0.5),
-      ("renderLeaflet()", ["2: dibuja mapa_inicio y mapa una sola vez, al abrir la app."], 0.3),
-      ("renderPlot()", ["3: barras, cajas y dispersión (res = 96, con texto alternativo); reciben para_graficos() y elegida()."], 0.5),
-      ("observe()", ["1: pone el aro rojo sobre la elegida. Además, 12 observeEvent(): limpiar, ver en el mapa, ordenar, cambiar de página…"], 0.5),
-      ("req()", ["no se usa: en su lugar validate(need()) en hay_datos(); si no queda ninguna comisaría, el gráfico muestra un mensaje en vez de un error."], 0.5),
-      ("leafletProxy()", ["4 usos: al filtrar cambia solo los puntos y se acerca a ellos (fitBounds); abre la ficha (setView, zoom 13); borra el pop-up; redibuja el aro rojo."], 0.5)]
-y = 1.98
-for fn, desc, h in sv:
-    item(s, 6.95, y, 5.8, h, fn, desc, size=12); y += h + 0.14
-encajar(s, C("s03b_filtros.jpg"), 6.95, 6.05, 5.8, 0.67, alinear="izq")
-notes(s, "Seguir la plantilla: primero la interfaz (htmlTemplate, CSS, inputs, leafletOutput y plotOutput) y luego el servidor. Aclarar que la app no usa req(): usa validate(need()), que además muestra un mensaje. Abajo a la derecha, la barra real con los 5 inputs del panel. Otros outputs: textOutput(\"contador\"), 9 uiOutput y downloadLink(\"descargar\").")
+def pon(s, k, x, y, w):
+    iw, ih = Image.open(K(k)).size
+    s.shapes.add_picture(K(k), Inches(x), Inches(y), width=Inches(w)); return y + w * ih / iw
+
+# 8. UI (1/2): htmlTemplate() y CSS propio – dos columnas
+s = nueva("Estructura de la app: UI (1/2)")
+rect(s, 0.6, 1.4, 12.15, 0.4, TINTA)
+text(s, 0.75, 1.4, 11.9, 0.4, [[("UI · plantilla_shiny.html + www/atlas.css + www/atlas.js", {"bold": True}), ("   la página está escrita en HTML y Shiny la completa", {"size": 12})]], size=14, color=BLANCO, anchor=MSO_ANCHOR.MIDDLE)
+etiqueta(s, 0.6, 1.92, 6.0, "htmlTemplate()", "Cada {{ }} de la plantilla se reemplaza por un input u output. app.R le pasa 6 valores calculados con los datos.", h=0.7)
+yb = pon(s, "u1", 0.6, 2.68, 6.0)
+foto(s, "s01_inicio.jpg", 0.6, yb + 0.12, 1.95, 6.85 - yb - 0.12, focus=(0.3, 0.4))
+text(s, 2.7, yb + 0.15, 3.9, 6.85 - yb - 0.15, "Resultado: la portada muestra las cifras que entrega htmlTemplate().", size=12.5, italic=True, color=rgb(t["sec"]))
+etiqueta(s, 6.95, 1.92, 5.8, "CSS propio", "Paleta azul marino, rojo y dorado; esquinas de 2 px y tarjetas con borde fino; Rajdhani en títulos y Nunito Sans en texto; menú fijo y 3 pestañas.", h=0.95)
+yb = pon(s, "u2", 6.95, 2.9, 5.0)
+pon(s, "u2b", 6.95, yb + 0.12, 3.8)
+text(s, 10.9, yb + 0.15, 1.85, 1.5, "Los colores de los datos se definen en app.R y pasan al CSS.", size=12, italic=True, color=rgb(t["sec"]))
+notes(s, "htmlTemplate() está en app.R, líneas 427 a 440: recibe la plantilla y los valores que salen de los datos. El CSS propio está en www/atlas.css: las primeras líneas definen la paleta y las dos fuentes. Los colores de los datos se pasan al CSS en plantilla_shiny.html, líneas 12 a 22.")
+
+# 9. UI (2/2): inputs a la izquierda; leafletOutput y plotOutput apilados a la derecha
+s = nueva("Estructura de la app: UI (2/2)")
+etiqueta(s, 0.6, 1.45, 6.0, "inputs Shiny", "5 en el panel: departamento (Todo el Perú + 25), buscador, tipo A–E, ámbito (Todas, Rural, Urbana) y limpiar. Además, 8 por clic en el mapa, los gráficos y la tabla.", size=13, h=1.0)
+yb = pon(s, "u3", 0.6, 2.5, 6.0)
+encajar(s, C("s03b_filtros.jpg"), 0.6, yb + 0.12, 6.0, 6.85 - yb - 0.12, alinear="izq")
+etiqueta(s, 7.25, 1.45, 5.5, "leafletOutput", "2 mapas: Esri World Imagery (por defecto), OpenStreetMap, CARTO y nombres de Esri.", size=12.5, h=0.75)
+yb = pon(s, "u4", 7.25, 2.25, 5.2)
+etiqueta(s, 7.25, yb + 0.12, 5.5, "plotOutput", "3 gráficos: barras, cajas y dispersión (con clic).", size=12.5, h=0.5)
+pon(s, "u5", 7.25, yb + 0.68, 5.2)
+notes(s, "Los inputs están en plantilla_shiny.html, líneas 103 a 114, dentro de la barra de filtros (abajo, cómo se ven). Los proveedores del mapa se agregan en app.R, líneas 213 a 220, y el mapa se muestra con leafletOutput(\"mapa\") en la línea 122 de la plantilla. Los tres gráficos se colocan en las líneas 130 a 132; la dispersión tiene click = \"clic_punto\".")
+
+# 10. SERVIDOR (1/2): zigzag – código y explicación alternados
+s = nueva("Estructura de la app: servidor (1/2)")
+yb = pon(s, "s1", 0.6, 1.45, 5.6)
+etiqueta(s, 6.55, 1.6, 6.2, "reactive()", "6 en el servidor (server <- function(input, output, session), app.R líneas 457 a 783). Aquí los filtros: buscado() espera 300 ms (debounce) y filtradas() parte de sin_dep(); el mapa, los gráficos y el directorio leen filtradas(). Con reactiveVal() se guardan la elegida, el orden y la página.", size=13.5, h=2.5)
+pon(s, "s3", 7.15, yb + 0.1, 5.6)
+etiqueta(s, 0.6, yb + 0.25, 6.2, "observe()", "1 en la app: cada vez que cambia elegida(), borra y vuelve a dibujar el aro rojo sobre esa comisaría. Además hay 12 observeEvent() para limpiar, ver en el mapa, ordenar o cambiar de página.", size=13.5, h=2.3)
+notes(s, "reactive() está en las líneas 459 a 470: son los filtros que alimentan todo. observe() está en las líneas 603 a 613: dibuja el aro rojo de la comisaría elegida.")
+
+# 11. SERVIDOR (2/2): dos columnas, explicación arriba y código abajo
+s = nueva("Estructura de la app: servidor (2/2)")
+etiqueta(s, 0.6, 1.45, 6.0, "renderLeaflet() + leafletProxy()", "renderLeaflet() dibuja los 2 mapas una sola vez. Al filtrar, leafletProxy() cambia solo los puntos y acerca el mapa (fitBounds); también abre la ficha, quita el pop-up y el aro rojo (4 usos).", size=13, h=1.7)
+pon(s, "s2", 0.6, 3.25, 6.0)
+etiqueta(s, 6.95, 1.45, 5.8, "renderPlot() + validate(need())", "3 gráficos con res = 96 y texto alternativo. La app no usa req(): hay_datos() usa validate(need()), que muestra un mensaje si los filtros no dejan ninguna comisaría.", size=13, h=1.7)
+pon(s, "s4", 6.95, 3.25, 5.8)
+notes(s, "renderLeaflet() y el observeEvent con leafletProxy() están en las líneas 585 a 601. renderPlot() con validate(need()) está en las líneas 621 a 640. Si preguntan por req(): no se usó; validate(need()) cumple esa función y además avisa al usuario.")
 
 # 10. MAPA INTERACTIVO: capas y marcadores
 s = nueva("Mapa interactivo: capas y marcadores")
