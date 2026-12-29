@@ -9,3 +9,7 @@
   - [SIN VERIFICAR] Institución que publicó la relación de 2019; se cita solo con su título.
   - El ID de la hoja de Google no se subió al repositorio.
 - 2026-12-29 (Daniel): «¿seguro que son character?». Se comprobó en R con sapply(datos, class): al leer, las 14 son character (col_types = cols(.default = col_character())). Al final: RURAL/SECTORIAL/ZONAL son logical y del GPS salen lat y long como numeric. La tabla del Dataset ahora usa los nombres de clase de R y tiene dos columnas, «Al leer» y «Final».
+- 2026-12-29 (Daniel): la diapositiva «Estructura de la app» se rehízo punto por punto como la plantilla.
+  - UI: htmlTemplate, CSS propio, inputs, leafletOutput y plotOutput. Server: reactive, renderLeaflet, renderPlot, observe, req y leafletProxy. Cada punto lleva cifras contadas en app.R.
+  - Las dos diapositivas anteriores de estructura (UI y servidor) se juntaron en esta; el deck queda en 20.
+  - Se aclara que req() no se usa: la app usa validate(need()).
