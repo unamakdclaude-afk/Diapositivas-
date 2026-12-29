@@ -7,7 +7,9 @@ S = [("u1", "app.R", 427, 440, SLexer), ("u2", "www/atlas.css", 1, 9, CssLexer),
      ("u3", "plantilla_shiny.html", 103, 114, HtmlLexer), ("u4", "app.R", 213, 220, SLexer), ("u5", "plantilla_shiny.html", 127, 133, HtmlLexer),
      ("s1", "app.R", 459, 470, SLexer), ("s2", "app.R", 585, 601, SLexer), ("s3", "app.R", 603, 613, SLexer), ("s4", "app.R", 621, 635, SLexer),
      ("g1", "app.R", 337, 358, SLexer), ("g1r", "app.R", 578, 583, SLexer), ("g2", "app.R", 360, 388, SLexer), ("g2e", "app.R", 330, 335, SLexer),
-     ("g3", "app.R", 390, 412, SLexer), ("g3c", "app.R", 542, 547, SLexer), ("g4", "app.R", 642, 664, SLexer), ("g4c", "app.R", 666, 670, SLexer)]
+     ("g3", "app.R", 390, 412, SLexer), ("g3c", "app.R", 542, 547, SLexer), ("g4", "app.R", 642, 664, SLexer), ("g4c", "app.R", 666, 670, SLexer),
+     ("k9", "app.R", 415, 440, SLexer), ("k10", "app.R", 443, 457, SLexer), ("k101", "app.R", 459, 487, SLexer), ("k102", "app.R", 521, 547, SLexer),
+     ("k102b", "app.R", 554, 563, SLexer), ("k104", "app.R", 585, 613, SLexer), ("k105", "app.R", 621, 640, SLexer), ("k107", "app.R", 705, 727, SLexer), ("k107b", "app.R", 772, 783, SLexer)]
 fmt = HtmlFormatter(style="default", nowrap=True)
 css = fmt.get_style_defs(".code") + """
 body{margin:0;background:#fff;font:16px/1.45 'DejaVu Sans Mono',monospace}
@@ -19,7 +21,7 @@ body{margin:0;background:#fff;font:16px/1.45 'DejaVu Sans Mono',monospace}
 .code{padding:6px 0}.code .err{border:0}"""
 paginas = {}
 for k, f, a, b, Lx in S:
-    lines = open(f"{A}/{f}", encoding="utf-8").read().split("\n")[a - 1:b]
+    lines = open(f"{A}/{f}", encoding="utf-8").read().replace("\r", "").split("\n")[a - 1:b]
     while lines and not lines[-1].strip(): lines.pop()
     body = "".join(f"<div class=lin><div class=lnum>{a + i}</div><div class=ltxt>{highlight(l, Lx(), fmt).rstrip(chr(10)) or ' '}</div></div>" for i, l in enumerate(lines))
     w = 760

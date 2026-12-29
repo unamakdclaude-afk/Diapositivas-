@@ -2,7 +2,7 @@
 
 - Curso: Lenguaje de programación (trabajo final). Docente: no indicado.
 - Integrantes: Yassmyn Esther Cansaya Martinez y María Isabel Choque Huisa.
-- Estado (2026-12-28): deck v1 de 23 diapositivas con las secciones de la plantilla del curso (`Modelo_PRESENTACION_PROY_FINAL.pptx`).
+- Estado (2026-12-28): deck v1 de 28 diapositivas con las secciones de la plantilla del curso (`Modelo_PRESENTACION_PROY_FINAL.pptx`).
   - Las capturas y el video son de la app real corriendo.
   - El video de demostración (65 s) va dentro del PPTX.
 

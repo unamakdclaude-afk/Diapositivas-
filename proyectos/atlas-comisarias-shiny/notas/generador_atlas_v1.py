@@ -178,22 +178,23 @@ def pon(s, k, x, y, w):
     iw, ih = Image.open(K(k)).size
     s.shapes.add_picture(K(k), Inches(x), Inches(y), width=Inches(w)); return y + w * ih / iw
 
-# 8. UI (1/2): htmlTemplate() y CSS propio – dos columnas
-s = nueva("Estructura de la app: UI (1/2)")
-rect(s, 0.6, 1.4, 12.15, 0.4, TINTA)
-text(s, 0.75, 1.4, 11.9, 0.4, [[("UI · plantilla_shiny.html + www/atlas.css + www/atlas.js", {"bold": True}), ("   la página está escrita en HTML y Shiny la completa", {"size": 12})]], size=14, color=BLANCO, anchor=MSO_ANCHOR.MIDDLE)
-etiqueta(s, 0.6, 1.92, 6.0, "htmlTemplate()", "Cada {{ }} de la plantilla se reemplaza por un input u output. app.R le pasa 6 valores calculados con los datos.", h=0.7)
-yb = pon(s, "u1", 0.6, 2.68, 6.0)
-foto(s, "s01_inicio.jpg", 0.6, yb + 0.12, 1.95, 6.85 - yb - 0.12, focus=(0.3, 0.4))
-text(s, 2.7, yb + 0.15, 3.9, 6.85 - yb - 0.15, "Resultado: la portada muestra las cifras que entrega htmlTemplate().", size=12.5, italic=True, color=rgb(t["sec"]))
-etiqueta(s, 6.95, 1.92, 5.8, "CSS propio", "Paleta azul marino, rojo y dorado; esquinas de 2 px y tarjetas con borde fino; Rajdhani en títulos y Nunito Sans en texto; menú fijo y 3 pestañas.", h=0.95)
-yb = pon(s, "u2", 6.95, 2.9, 5.0)
-pon(s, "u2b", 6.95, yb + 0.12, 3.8)
-text(s, 10.9, yb + 0.15, 1.85, 1.5, "Los colores de los datos se definen en app.R y pasan al CSS.", size=12, italic=True, color=rgb(t["sec"]))
-notes(s, "htmlTemplate() está en app.R, líneas 427 a 440: recibe la plantilla y los valores que salen de los datos. El CSS propio está en www/atlas.css: las primeras líneas definen la paleta y las dos fuentes. Los colores de los datos se pasan al CSS en plantilla_shiny.html, líneas 12 a 22.")
+# 8. UI (1/3): ui <- htmlTemplate() – sección 9 de app.R
+s = nueva("Shiny UI (1/3): htmlTemplate()")
+pon(s, "k9", 0.6, 1.42, 5.6)
+args = [("departamentos", "opciones del selector: «Todo el Perú» y los 25 departamentos con su nombre legible (nombre())."),
+        ("tipos", "las casillas A a E."), ("colores, colores_tipo", "la paleta de app.R, que la plantilla pasa al CSS."),
+        ("total", "el número de comisarías, escrito con miles()."),
+        ("indicadores", "las 4 cifras de «Sobre los datos», hechas con indicador(): se calculan para que siempre coincidan con los datos.")]
+text(s, 6.55, 1.42, 6.2, 0.45, "Lo que app.R le pasa a la plantilla", size=17, bold=True, color=V)
+tb = text(s, 6.55, 1.92, 6.2, 3.3, [[(a, {"bold": True, "color": V}), "  " + b] for a, b in args], size=13, color=rgb(t["txt"]), line=1.02)
+for p in tb.text_frame.paragraphs:
+    p.space_after = Pt(6); p.runs[0].font.name = CODIGO
+encajar(s, recorte("s02_sobre.jpg", (270, 675, 2610, 965), "kpis"), 6.55, 5.35, 6.2, 0.95, alinear="izq")
+pie(s, "Resultado en la app: los indicadores de la sección «Sobre los datos».", x=6.55, y=6.4, w=6.2)
+notes(s, "Sección 9 de app.R (líneas 415 a 440). htmlTemplate() es la estructura principal: la página está en plantilla_shiny.html y cada {{ }} se reemplaza por un elemento de Shiny. Aquí solo se le pasan los valores que necesita y que salen de los datos.")
 
-# 9. UI (2/2): inputs a la izquierda; leafletOutput y plotOutput apilados a la derecha
-s = nueva("Estructura de la app: UI (2/2)")
+# 9. UI (2/3): inputs a la izquierda; leafletOutput y plotOutput apilados a la derecha
+s = nueva("Shiny UI (2/3): inputs y outputs")
 etiqueta(s, 0.6, 1.45, 6.0, "inputs Shiny", "5 en el panel: departamento (Todo el Perú + 25), buscador, tipo A–E, ámbito (Todas, Rural, Urbana) y limpiar. Además, 8 por clic en el mapa, los gráficos y la tabla.", size=13, h=1.0)
 yb = pon(s, "u3", 0.6, 2.5, 6.0)
 encajar(s, C("s03b_filtros.jpg"), 0.6, yb + 0.12, 6.0, 6.85 - yb - 0.12, alinear="izq")
@@ -203,21 +204,92 @@ etiqueta(s, 7.25, yb + 0.12, 5.5, "plotOutput", "3 gráficos: barras, cajas y di
 pon(s, "u5", 7.25, yb + 0.68, 5.2)
 notes(s, "Los inputs están en plantilla_shiny.html, líneas 103 a 114, dentro de la barra de filtros (abajo, cómo se ven). Los proveedores del mapa se agregan en app.R, líneas 213 a 220, y el mapa se muestra con leafletOutput(\"mapa\") en la línea 122 de la plantilla. Los tres gráficos se colocan en las líneas 130 a 132; la dispersión tiene click = \"clic_punto\".")
 
-# 10. SERVIDOR (1/2): zigzag – código y explicación alternados
-s = nueva("Estructura de la app: servidor (1/2)")
-yb = pon(s, "s1", 0.6, 1.45, 5.6)
-etiqueta(s, 6.55, 1.6, 6.2, "reactive()", "6 en el servidor (server <- function(input, output, session), app.R líneas 457 a 783). Aquí los filtros: buscado() espera 300 ms (debounce) y filtradas() parte de sin_dep(); el mapa, los gráficos y el directorio leen filtradas(). Con reactiveVal() se guardan la elegida, el orden y la página.", size=13.5, h=2.5)
-pon(s, "s3", 7.15, yb + 0.1, 5.6)
-etiqueta(s, 0.6, yb + 0.25, 6.2, "observe()", "1 en la app: cada vez que cambia elegida(), borra y vuelve a dibujar el aro rojo sobre esa comisaría. Además hay 12 observeEvent() para limpiar, ver en el mapa, ordenar o cambiar de página.", size=13.5, h=2.3)
-notes(s, "reactive() está en las líneas 459 a 470: son los filtros que alimentan todo. observe() está en las líneas 603 a 613: dibuja el aro rojo de la comisaría elegida.")
+# 10. UI (3/3): CSS propio – título arriba, dos capturas lado a lado, tres columnas abajo
+s = nueva("Shiny UI (3/3): CSS propio")
+text(s, 0.6, 1.42, 12.15, 0.75, [[("www/atlas.css", {"bold": True, "color": V}), "  define la paleta y las fuentes; los colores de los datos los pone app.R a través de la plantilla, así un color significa siempre lo mismo."]], size=14, color=rgb(t["txt"]))
+s.shapes[-1].text_frame.paragraphs[0].runs[0].font.name = CODIGO
+pon(s, "u2", 0.6, 2.3, 6.0)
+pon(s, "u2b", 6.85, 2.3, 5.9)
+for i, (a, b) in enumerate([("Paleta", "azul marino #1E2A78 y #0B1220, rojo #C8202F y dorado #F2A33A; datos: naranjas A–E y celeste #00B1D2."),
+                             ("Formas y tipografía", "esquinas de 2 px y tarjetas con borde fino; Rajdhani en títulos y Nunito Sans en texto."),
+                             ("Distribución", "menú fijo, portada con mapa y 3 pestañas con la misma barra de filtros; se adapta a 980 y 560 px.")]):
+    x = 0.6 + i * 4.1
+    text(s, x, 5.3, 3.9, 0.4, a, size=15, bold=True, color=V); text(s, x, 5.72, 3.9, 1.1, b, size=13, color=rgb(t["txt"]))
+notes(s, "El CSS propio está en www/atlas.css: las líneas 1 a 9 definen la paleta y las dos fuentes. Los colores de los datos se definen una sola vez en app.R y pasan al CSS en plantilla_shiny.html, líneas 12 a 22.")
 
-# 11. SERVIDOR (2/2): dos columnas, explicación arriba y código abajo
-s = nueva("Estructura de la app: servidor (2/2)")
-etiqueta(s, 0.6, 1.45, 6.0, "renderLeaflet() + leafletProxy()", "renderLeaflet() dibuja los 2 mapas una sola vez. Al filtrar, leafletProxy() cambia solo los puntos y acerca el mapa (fitBounds); también abre la ficha, quita el pop-up y el aro rojo (4 usos).", size=13, h=1.7)
-pon(s, "s2", 0.6, 3.25, 6.0)
-etiqueta(s, 6.95, 1.45, 5.8, "renderPlot() + validate(need())", "3 gráficos con res = 96 y texto alternativo. La app no usa req(): hay_datos() usa validate(need()), que muestra un mensaje si los filtros no dejan ninguna comisaría.", size=13, h=1.7)
-pon(s, "s4", 6.95, 3.25, 5.8)
-notes(s, "renderLeaflet() y el observeEvent con leafletProxy() están en las líneas 585 a 601. renderPlot() con validate(need()) está en las líneas 621 a 640. Si preguntan por req(): no se usó; validate(need()) cumple esa función y además avisa al usuario.")
+# 11. SERVER (1/6): organización – tabla de secciones y funciones de ayuda
+s = nueva("Shiny server (1/6): organización")
+filas = [["Sección", "Líneas", "Qué hace", "Salidas"],
+         ["10.1 Filtros", "459–519", "buscado(), sin_dep(), filtradas(); limpiar y quitar filtros", "contador, activos, sugerencias"],
+         ["10.2 Selección", "521–576", "codigo(), ver_en_mapa(), elegida()", "seleccion"],
+         ["10.3 Datos de gráficos", "578–583", "para_graficos()", "—"],
+         ["10.4 Mapas", "585–619", "renderLeaflet ×2, leafletProxy, observe()", "mapa_inicio, mapa, sin_resultados"],
+         ["10.5 Gráficos", "621–640", "hay_datos() y renderPlot ×3", "barras, cajas, dispersion"],
+         ["10.6 Tarjetas", "642–703", "fila_barra() y renderUI ×4", "departamentos, tipos_barras, rural_urbana, zonas"],
+         ["10.7 Directorio", "705–782", "orden, página, directorio(), descarga", "tabla, descargar"]]
+tabla(s, t, 0.6, 1.45, 7.6, filas, [1.85, 0.85, 2.6, 2.3], size=12, alto=0.62)
+text(s, 8.55, 1.45, 4.2, 0.75, [[("Antes del server: ", {"bold": True, "color": V}), "dos funciones de ayuda."]], size=14, color=rgb(t["txt"]))
+pon(s, "k10", 8.55, 2.05, 4.2)
+text(s, 8.55, 4.75, 4.2, 1.9, [[("simplificar()", {"bold": True, "color": V}), " quita tildes y mayúsculas para que «cañete» y «CANETE» se encuentren igual."],
+                               [("boton()", {"bold": True, "color": V}), " crea un botón que al pulsarlo cambia input$<id>."]], size=13, color=rgb(t["txt"]))
+for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(6); p.runs[0].font.name = CODIGO
+notes(s, "El servidor está entre las líneas 457 y 783 y se divide en siete secciones, numeradas en los comentarios de app.R. Las funciones de ayuda simplificar() y boton() están antes, en las líneas 443 a 455.")
+
+# 12. SERVER (2/6): 10.1 Filtros – texto e imagen a la izquierda, código a la derecha
+s = nueva("Shiny server (2/6): filtros")
+txt = [("buscado()", "lee el buscador y espera 300 ms (debounce) a que se deje de escribir."),
+       ("sin_dep()", "aplica tipo, ámbito y búsqueda; todo menos el departamento, porque su gráfico muestra siempre los 25."),
+       ("filtradas()", "agrega el departamento: de aquí salen el mapa, los gráficos y el directorio."),
+       ("quitar_filtro()", "limpia uno o todos los filtros (botón «Limpiar filtros» y las × de los filtros activos)."),
+       ("renderText / renderUI", "el contador, los filtros activos y las sugerencias del buscador (líneas 487 a 519).")]
+tb = text(s, 0.6, 1.42, 6.9, 3.6, [[(a, {"bold": True, "color": V}), "  " + b] for a, b in txt], size=13, color=rgb(t["txt"]), line=1.02)
+for p in tb.text_frame.paragraphs: p.space_after = Pt(6); p.runs[0].font.name = CODIGO
+encajar(s, C("c_buscador.jpg"), 0.6, 5.0, 3.0, 1.85, alinear="izq")
+pie(s, "Sugerencias al escribir «ilo» en el buscador.", x=3.0, y=5.1, w=3.6)
+pon(s, "k101", 7.75, 1.42, 5.0)
+notes(s, "Sección 10.1 (líneas 459 a 519). Todo el servidor parte de filtradas(). sin_dep() existe aparte porque el gráfico de departamentos siempre muestra los 25.")
+
+# 13. SERVER (3/6): 10.2 Selección – código a la izquierda; texto, código y franja a la derecha
+s = nueva("Shiny server (3/6): selección")
+pon(s, "k102", 0.6, 1.42, 5.6)
+text(s, 6.55, 1.42, 6.2, 1.9, [[("codigo()", {"bold": True, "color": V}), " guarda la comisaría elegida en el mapa, en la dispersión, en el buscador o en el directorio."],
+                               [("ver_en_mapa()", {"bold": True, "color": V}), " la elige, abre la pestaña del mapa y se acerca a ella (setView, zoom 13) con su pop-up."]], size=13, color=rgb(t["txt"]))
+for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(6); p.runs[0].font.name = CODIGO
+yb = pon(s, "k102b", 6.55, 3.35, 6.2)
+text(s, 6.55, yb + 0.1, 6.2, 0.6, "Si un filtro oculta la elegida, la selección se borra; elegida() devuelve su fila.", size=13, color=rgb(t["txt"]))
+encajar(s, C("c_seleccion.jpg"), 6.55, yb + 0.75, 6.2, 0.4, alinear="izq")
+notes(s, "Sección 10.2 (líneas 521 a 576). Hay cuatro formas de elegir una comisaría: clic en el marcador, «Ver» en el directorio o en una sugerencia, y clic en un punto de la dispersión. output$seleccion (líneas 565 a 576) muestra la franja de arriba.")
+
+# 14. SERVER (4/6): 10.3 y 10.4 – código de 10.3 y texto a la izquierda arriba, mapa abajo; 10.4 a la derecha
+s = nueva("Shiny server (4/6): datos de gráficos y mapas")
+text(s, 0.6, 1.42, 6.2, 0.6, [[("10.3 para_graficos()", {"bold": True, "color": V}), "  los filtrados y, si hay una elegida, solo su departamento."]], size=13, color=rgb(t["txt"]))
+s.shapes[-1].text_frame.paragraphs[0].runs[0].font.name = CODIGO
+pon(s, "g1r", 0.6, 2.05, 6.2)
+text(s, 0.6, 3.85, 6.2, 1.3, [[("10.4 Mapas", {"bold": True, "color": V}), "  renderLeaflet() los dibuja una vez; al filtrar, leafletProxy() cambia solo los puntos y acerca el mapa. observe() pone el aro rojo sobre la elegida."]], size=13, color=rgb(t["txt"]))
+s.shapes[-1].text_frame.paragraphs[0].runs[0].font.name = CODIGO
+foto(s, "s07_loreto.jpg", 0.6, 5.15, 6.2, 1.7, focus=(0.4, 0.5), ruta=recorte("s07_loreto.jpg", (290, 880, 2600, 1720), "lor"))
+pon(s, "k104", 7.15, 1.42, 5.6)
+notes(s, "10.3 en las líneas 578 a 583 y 10.4 en las líneas 585 a 619. Abajo, el mapa filtrado por Loreto: solo cambiaron los puntos, no el mapa entero.")
+
+# 15. SERVER (5/6): 10.5 y 10.6 – código a la izquierda, texto arriba y pantalla de estadísticas abajo a la derecha
+s = nueva("Shiny server (5/6): gráficos y tarjetas")
+pon(s, "k105", 0.6, 1.42, 6.0)
+text(s, 6.95, 1.42, 5.8, 2.6, [[("hay_datos()", {"bold": True, "color": V}), " usa validate(need()): si los filtros no dejan ninguna comisaría, el gráfico muestra un mensaje. La app no usa req()."],
+                               [("renderPlot() ×3", {"bold": True, "color": V}), " barras, cajas y dispersión, con res = 96 y texto alternativo."],
+                               [("10.6 Tarjetas", {"bold": True, "color": V}), " fila_barra() y 4 renderUI (líneas 642 a 703); ver Gráficos (4/4)."]], size=13, color=rgb(t["txt"]))
+for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(6); p.runs[0].font.name = CODIGO
+encajar(s, C("s08_estadisticas.jpg"), 6.95, 4.15, 5.8, 2.7, alinear="izq")
+notes(s, "10.5 en las líneas 621 a 640. Cada renderPlot llama a hay_datos() y a la función del gráfico con para_graficos(); cajas y dispersión reciben además elegida().")
+
+# 16. SERVER (6/6): 10.7 Directorio – código grande a la izquierda; texto, código y captura a la derecha
+s = nueva("Shiny server (6/6): directorio")
+pon(s, "k107", 0.6, 1.42, 5.6)
+text(s, 6.55, 1.42, 6.2, 1.25, [[("orden() y pagina()", {"bold": True, "color": V}), " con reactiveVal(): un clic en el encabezado ordena y otro invierte; 15 filas por página."]], size=13, color=rgb(t["txt"]))
+s.shapes[-1].text_frame.paragraphs[0].runs[0].font.name = CODIGO
+yb = pon(s, "k107b", 6.55, 2.3, 6.2)
+text(s, 6.55, yb + 0.08, 6.2, 0.6, "downloadHandler() descarga el CSV filtrado; outputOptions() hace que Shiny calcule los elementos ocultos.", size=12.5, color=rgb(t["txt"]))
+foto(s, "s10_directorio.jpg", 6.55, yb + 0.75, 6.2, 6.85 - yb - 0.75, focus=(0.5, 0.62))
+notes(s, "Sección 10.7 (líneas 705 a 782): tabla con orden y páginas (output$tabla, líneas 729 a 770), descarga del CSV filtrado (772 a 776) y outputOptions para los elementos ocultos (778 a 782).")
 
 # 10. MAPA INTERACTIVO: capas y marcadores
 s = nueva("Mapa interactivo: capas y marcadores")

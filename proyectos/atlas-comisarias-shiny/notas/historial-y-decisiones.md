@@ -26,3 +26,7 @@
   - Las 4 diapositivas de gráficos siguen el bloque de la plantilla: tipo, qué muestra, código y reactivo a.
   - Cada una lleva el gráfico tal como sale en la app, la captura de su función en app.R y la de lo que la hace reaccionar: barras 337–358 y 578–583; cajas 360–388 y 330–335; dispersión 390–412 y 542–547; tarjetas 642–664 y 666–670.
   - Los textos salen de los comentarios de app.R; se quitaron cifras que no estaban en el código.
+- 2026-12-29 (Daniel): «de esto hazme la diapo de shiny del ui y server» (pegó la sección 9 y el server de app.R).
+  - La estructura pasó a 9 diapositivas: Shiny UI (1/3) htmlTemplate (415–440), (2/3) inputs y outputs, (3/3) CSS propio.
+  - Shiny server (1/6) organización 10.1–10.7 con funciones de ayuda (443–457), y luego filtros (459–487), selección (521–547 y 554–563), datos de gráficos y mapas (578–583 y 585–613), gráficos y tarjetas (621–640) y directorio (705–727 y 772–783).
+  - Los textos salen de los comentarios de app.R. El deck queda en 28.
