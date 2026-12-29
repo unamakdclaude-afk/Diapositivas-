@@ -14,7 +14,9 @@
 | `material-de-apoyo/capturas/` | Capturas (Playwright, 2x), `demo_app.mp4` y `codigo/`: capturas del código con archivo y números de línea reales (las genera `notas/capturas-playwright/codigo_a_imagen.py`). |
 | `notas/generador_atlas_v1.py` | `python3 notas/generador_atlas_v1.py entregables/Atlas_Comisarias_Shiny_v1.pptx` |
 | `notas/capturas-playwright/` | Scripts que tomaron las capturas y grabaron la demo. |
-| `entregables/Atlas_Comisarias_Shiny_v1.pptx` / `.pdf` | Deck v1. |
+| `entregables/Atlas_Comisarias_Shiny_v1.pptx` / `.pdf` | Deck v1 (generado). |
+| `material-de-apoyo/Atlas_Comisarias_Shiny_v2_editado_por_el_grupo.pptx` | **Versión final del grupo** (27 diapositivas, editada por ellas: contexto propio, tabla y captura de la fuente en la diapositiva 4, sin Referencias). |
+| `entregables/Guia_exposicion_Atlas_Comisarias.md` / `.docx` / `.pdf` | Guía de exposición de la versión del grupo: qué decir por diapositiva, preguntas probables y qué recortar. |
 
 Para volver a correr la app en un contenedor Linux:
 1. `apt-get install r-base-core r-cran-sf r-cran-shiny r-cran-ggplot2 r-cran-dplyr r-cran-readr r-cran-htmlwidgets r-cran-raster`.

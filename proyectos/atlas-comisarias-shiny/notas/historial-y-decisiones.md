@@ -30,3 +30,7 @@
   - La estructura pasó a 9 diapositivas: Shiny UI (1/3) htmlTemplate (415–440), (2/3) inputs y outputs, (3/3) CSS propio.
   - Shiny server (1/6) organización 10.1–10.7 con funciones de ayuda (443–457), y luego filtros (459–487), selección (521–547 y 554–563), datos de gráficos y mapas (578–583 y 585–613), gráficos y tarjetas (621–640) y directorio (705–727 y 772–783).
   - Los textos salen de los comentarios de app.R. El deck queda en 28.
+- 2026-12-29 (Daniel): pasó la versión editada por el grupo (27 diapositivas) y pidió qué decir en cada una.
+  - Se guardó tal cual en material-de-apoyo y se hizo la guía de exposición sobre esa versión.
+  - Fuente del dataset confirmada por el grupo: MININTER, en la Plataforma Nacional de Datos Abiertos (antes marcada [SIN VERIFICAR]).
+  - Avisos en la guía: pie «Atlas de del Perú» en la diapositiva 8; «Excel (.xlsx)» frente al recurso CSV en la diapositiva 4; «cambian 4» son en realidad 3 columnas más lat y long.
