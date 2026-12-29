@@ -65,7 +65,9 @@ def pie(s, txt, x=0.6, y=6.72, w=12.1, size=12):
 
 # 1. TÍTULO
 s = prs.slides.add_slide(D.BLANK); D.NUM[0] += 1
-encajar(s, recorte("c_mapa_peru.jpg", (820, 420, 1950, 1520), "peru"), 5.55, 0, 7.783, 7.5)
+rect(s, 5.55, 0, 7.783, 7.5, TINTA)
+encajar(s, C("s01_inicio.jpg"), 5.75, 1.2, 7.38, 5.1)
+text(s, 5.75, 6.55, 7.38, 0.35, "Portada de la app", size=12, italic=True, color=rgb("#C9D2CC"))
 s.shapes.add_picture(D.LOGO_UNAM, Inches(0.6), Inches(0.5), height=Inches(0.85))
 text(s, 1.6, 0.52, 3.9, 0.85, [["Universidad Nacional de Moquegua"], ["Escuela Profesional de Ingeniería Ambiental"]], size=13, color=rgb(t["sec"]), anchor=MSO_ANCHOR.MIDDLE)
 text(s, 0.6, 1.9, 4.75, 1.9, "Atlas de Comisarías Básicas del Perú", size=38, bold=True, color=rgb(t["tit"]), line=0.95)
@@ -73,7 +75,7 @@ rect(s, 0.6, 3.85, 1.1, 0.06, VERDE)
 text(s, 0.6, 4.05, 4.75, 1.1, "Aplicación interactiva en R Shiny: ubicación, coordenadas UTM y aislamiento de 1317 comisarías", size=17, color=rgb(t["txt"]))
 text(s, 0.6, 5.3, 4.75, 1.4, [[("Trabajo final · Lenguaje de programación", {"bold": True})], ["Integrantes:"], ["Yassmyn Esther Cansaya Martinez"], ["María Isabel Choque Huisa"]], size=15, color=rgb(t["txt"]))
 text(s, 0.6, 6.85, 4.75, 0.35, "Ilo – Perú, 2026", size=13, italic=True, color=rgb(t["sec"]))
-notes(s, "Presentar el atlas: una app hecha en R Shiny que convierte la relación de comisarías básicas de la PNP en un mapa interactivo con estadísticas. Imagen: el mapa de la portada de la app (1317 puntos sobre Esri World Imagery).")
+notes(s, "Presentar el atlas: una app hecha en R Shiny que convierte la relación de comisarías básicas de la PNP en un mapa interactivo con estadísticas. Imagen: captura de la portada de la app tal como se ve al abrirla.")
 
 # 2. ÍNDICE (cuatro columnas con miniatura, como los puntos de la plantilla)
 s = nueva("Índice")
@@ -92,14 +94,15 @@ notes(s, "Cuatro partes, en el orden de la plantilla del curso: problema y datas
 # 3. EL PROBLEMA
 s = nueva("El problema")
 foto(s, "s07_loreto.jpg", 0.6, 1.5, 6.1, 5.0, focus=(0.35, 0.78))
-pie(s, "Loreto en la app: el anillo celeste marca las comisarías a más de 20 km de otra.", x=0.6, y=6.55, w=6.1)
+pie(s, "Loreto en la app: el anillo celeste marca las comisarías a más de 20 km de otra (aislamiento alto).", x=0.6, y=6.55, w=6.1)
 text(s, 7.1, 1.45, 5.6, 0.45, "Contexto", size=20, bold=True, color=rgb(VERDE))
-text(s, 7.1, 1.92, 5.6, 1.6, "La relación de comisarías básicas de la PNP es una tabla de 1318 filas: tipo (A a E), ubicación administrativa y una columna GPS con coordenadas en dos formatos. En una tabla no se ve qué zonas del país quedan lejos de cualquier comisaría.", size=15, color=rgb(t["txt"]))
-rect(s, 7.1, 3.7, 0.07, 1.05, VERDE)
-text(s, 7.35, 3.7, 5.35, 1.05, "¿Qué comisarías están a más de 20 km de la comisaría más cercana y dónde se concentran?", size=18, bold=True, italic=True, color=rgb(t["tit"]), anchor=MSO_ANCHOR.MIDDLE)
-text(s, 7.1, 5.0, 5.6, 0.45, "Objetivo", size=20, bold=True, color=rgb(VERDE))
-text(s, 7.1, 5.47, 5.6, 1.3, "Construir en R Shiny un atlas que ubique las 1317 comisarías sobre imagen satelital, calcule sus coordenadas UTM y su aislamiento, y permita filtrar, buscar y comparar.", size=15, color=rgb(t["txt"]))
-notes(s, "Contexto: la PNP entrega una tabla. Pregunta: qué comisarías están aisladas (más de 20 km de la más cercana) y dónde. Objetivo: un atlas en Shiny que lo muestre y lo cuantifique.")
+text(s, 7.1, 1.9, 5.6, 1.55, "La relación original lista cada comisaría con su departamento, provincia, distrito, región policial, división y tipo (A a E), además de si es rural, sectorial o zonal. Las coordenadas venían juntas en una sola columna GPS y en dos formatos.", size=14, color=rgb(t["txt"]))
+text(s, 7.1, 3.5, 5.6, 0.45, "Preguntas", size=20, bold=True, color=rgb(VERDE))
+rect(s, 7.1, 3.98, 0.07, 1.45, VERDE)
+text(s, 7.35, 3.98, 5.35, 1.45, [["¿Cuántas hay de cada tipo y qué parte está aislada?"], ["¿La distancia depende del tipo y del ámbito?"], ["¿Las que tienen lejos a la más cercana tienen también pocas alrededor?"]], size=14, bold=True, italic=True, color=rgb(t["tit"]), anchor=MSO_ANCHOR.MIDDLE)
+text(s, 7.1, 5.55, 5.6, 0.45, "Objetivo", size=20, bold=True, color=rgb(VERDE))
+text(s, 7.1, 6.0, 5.6, 0.9, "Ubicar las 1317 comisarías básicas sobre imagen satelital, con su tipo, región policial y coordenadas UTM por zona, y medir a qué distancia está la comisaría más cercana.", size=14, color=rgb(t["txt"]))
+notes(s, "El contexto está tomado de la sección «Sobre los datos» de la app. Las tres preguntas son las que guían los gráficos en app.R (secciones 8.1, 8.2 y 8.3). El objetivo resume el texto de la portada de la app.")
 
 # 4. DATASET
 s = nueva("Dataset")
@@ -144,7 +147,7 @@ bloque(s, 4.85, 1.5, 4.05, 5.2, "dist_cercana_km", ["cercana <- st_nearest_featu
        "Mide a qué distancia está el apoyo de otra comisaría.", "numeric (km, 2 decimales)", "mediana 7,44 km; máximo 237,27 km (CPNP Torres Causana, Loreto).")
 encajar(s, recorte("s06_seleccion_graf.jpg", (270, 640, 1500, 1500), "sel"), 9.15, 1.5, 3.6, 4.8)
 pie(s, "En la app: «la más cercana está a 2,19 km» (CPNP Ilo) y el gráfico por ámbito.", x=9.15, y=6.35, w=3.6)
-notes(s, "Dos de las cuatro variables nuevas. ámbito ordena el dato de RURAL; dist_cercana_km usa sf: st_nearest_feature busca la más cercana sin contarse a sí misma y st_distance mide en metros sobre el elipsoide.")
+notes(s, "Dos de las cuatro variables nuevas. ámbito ordena el dato de RURAL; dist_cercana_km usa sf: st_nearest_feature busca la más cercana sin contarse a sí misma y st_distance mide la distancia en línea recta, en metros, y se pasa a km.")
 
 # 7. NUEVAS VARIABLES (2/2) – bandas horizontales
 s = nueva("Nuevas variables (2/2)")
@@ -322,34 +325,35 @@ notes(s, "Además de Shiny, el grupo hizo una versión que lee los datos desde G
 
 # 18. RESULTADOS (preguntas con su respuesta en la app)
 s = nueva("Resultados: preguntas que responde la app")
-qa = [("¿Cuántas comisarías de Moquegua están aisladas?", "Filtro Departamento = Moquegua: 18 comisarías; 2 aisladas, Ichuña (28,30 km) y Puquina (20,88 km). Las 4 de Ilo tienen aislamiento bajo o medio.", recorte("s09_moq_mapa.jpg", (290, 880, 2600, 1720), "moq"), (0.5, 0.5)),
-      ("¿Qué tipo tiene más aisladas en proporción?", "Gráfico de barras: E 16 %, D 15 %, C 14 %, B 10 % y A 7 %.", C("s08_barras.jpg"), (0.5, 0.6)),
-      ("¿Cuál es la más aislada del país?", "CPNP Torres Causana (Loreto): 237,27 km a la más cercana y ninguna a menos de 50 km. Loreto reúne 31 de las 170 aisladas.", recorte("s07_loreto.jpg", (290, 880, 2600, 1720), "lor"), (0.42, 0.5)),
-      ("¿Rural o urbana?", "138 de las 170 aisladas son rurales (81 %); la mediana rural es 9,32 km frente a 2,29 km urbana.", C("s08_cajas.jpg"), (0.5, 0.5))]
+qa = [("¿Cuántas hay de cada tipo y qué parte está aislada?", "D 359, E 307, B 283, C 202 y A 166. Con aislamiento alto: E 16 %, D 15 %, C 14 %, B 10 % y A 7 %.", C("s08_barras.jpg"), (0.5, 0.6)),
+      ("¿La distancia depende del tipo y del ámbito?", "Sobre todo del ámbito: mediana rural 9,32 km y urbana 2,29 km; 138 de las 170 aisladas son rurales.", C("s08_cajas.jpg"), (0.5, 0.5)),
+      ("¿Las que tienen lejos a la más cercana tienen también pocas alrededor?", "20 comisarías no tienen ninguna otra a menos de 50 km; la más lejana es la CPNP Torres Causana (Loreto), a 237,27 km.", C("s08_dispersion.jpg"), (0.12, 0.5)),
+      ("Ejemplo de uso: ¿cómo está Moquegua?", "Departamento = Moquegua: 18 comisarías; 2 con aislamiento alto, Ichuña (28,30 km) y Puquina (20,88 km). Las 4 de Ilo tienen aislamiento bajo o medio.", recorte("s09_moq_mapa.jpg", (290, 880, 2600, 1720), "moq"), (0.5, 0.5))]
 for i, (q, a, f, fc) in enumerate(qa):
-    x = 0.6 + (i % 2) * 6.15; y = 1.45 + (i // 2) * 2.7
-    foto(s, os.path.basename(f), x, y, 2.3, 2.45, focus=fc, ruta=f)
-    text(s, x + 2.45, y, 3.5, 0.85, q, size=15, bold=True, color=rgb(t["tit"]))
-    text(s, x + 2.45, y + 0.88, 3.5, 1.6, a, size=13, color=rgb(t["txt"]))
-notes(s, "Cuatro preguntas reales y cómo se responden con la app: filtros, barras, mapa y boxplot. Las cifras salen del CSV que genera app.R.")
+    x = 0.6 + (i % 2) * 6.2; y = 1.35 + (i // 2) * 2.8
+    if "moq" in f: foto(s, os.path.basename(f), x, y, 5.95, 1.5, focus=fc, ruta=f)
+    else: encajar(s, f, x, y, 5.95, 1.5, alinear="izq")
+    text(s, x, y + 1.56, 5.95, 0.5, q, size=13.5, bold=True, color=rgb(t["tit"]), anchor=MSO_ANCHOR.BOTTOM, line=0.95)
+    text(s, x, y + 2.1, 5.95, 0.62, a, size=12.5, color=rgb(t["txt"]))
+notes(s, "Las tres primeras son las preguntas que app.R escribe para cada gráfico (8.1 barras, 8.2 cajas, 8.3 dispersión); la cuarta es un ejemplo de uso con el filtro de departamento. Todas las cifras salen de la app (comisarias_utm.csv).")
 
 # 19. RESULTADOS: limitaciones
 s = nueva("Resultados: limitaciones")
 foto(s, "s07_loreto.jpg", 0.6, 1.45, 3.6, 4.85, focus=(0.4, 0.5), ruta=recorte("s07_loreto.jpg", (290, 880, 2600, 1720), "lor"))
-pie(s, "Loreto: entre comisarías hay ríos y selva, no carreteras.", x=0.6, y=6.35, w=3.6)
-for i, (a, its) in enumerate([("De los datos", ["Relación de noviembre de 2019; la PNP publica en gob.pe relaciones más recientes.", "Solo comisarías básicas.", "Distancia en línea recta: en la Amazonía el acceso es por río y puede ser mucho mayor.", "Lima y Callao no marcan ninguna comisaría como rural.", "Se excluyó la CPNP Quichuas por su coordenada; no se verificó cada GPS en campo."]),
-                              ("De la app", ["Necesita R y los paquetes instalados, o publicarla en un servidor Shiny.", "Los fondos del mapa se cargan de internet.", "El aislamiento se mide con todo el país aunque haya filtros.", "Mide distancia, no población atendida ni delitos."])]):
+pie(s, "Loreto en la app: comisarías con aislamiento alto.", x=0.6, y=6.35, w=3.6)
+for i, (a, its) in enumerate([("De los datos", ["La relación es de noviembre de 2019 y solo incluye comisarías básicas.", "La distancia a la más cercana es en línea recta.", "En Lima y Callao la relación no marca ninguna comisaría como rural: allí todas figuran como urbanas.", "Se excluyó la CPNP Quichuas: su coordenada cae a unos 630 km de su provincia."]),
+                              ("De la app", ["Se abre con Run App desde la carpeta atlas_shiny; app.R se detiene si falta un archivo.", "Los fondos del mapa (Esri, OpenStreetMap y CARTO) se cargan de internet.", "El aislamiento se mide con todas las comisarías del país, aunque haya filtros.", "comisarias_utm.csv y mapa_comisarias.html se guardan solo la primera vez: si cambian los datos, hay que borrarlos."])]):
     x = 4.55 + i * 4.15
     text(s, x, 1.45, 3.95, 0.45, a, size=18, bold=True, color=rgb(VERDE)); hline(s, x, 1.95, 3.95, "#C9CCC4", 1)
     text(s, x, 2.1, 3.95, 4.6, [["· " + it] for it in its], size=14, color=rgb(t["txt"]))
     for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(8)
-notes(s, "Ser honestas con los límites: datos de 2019, distancia en línea recta y sin datos de demanda. La versión en Apps Script resuelve en parte la actualización de datos.")
+notes(s, "Todo sale del propio proyecto: el título del CSV, los comentarios de app.R (secciones 2, 4 y 7) y la nota de la pestaña Estadísticas de la app.")
 
 # 20. DEMOSTRACIÓN (video real de la app)
 s = nueva("Demostración")
 mov = s.shapes.add_movie(C("demo_app.mp4"), Inches(0.6), Inches(1.45), Inches(8.3), Inches(4.67), poster_frame_image=C("demo_poster.png"), mime_type="video/mp4")
 pasos = ["Portada y cifras de los datos", "Buscar «Ilo» y abrir su ficha", "Ver los gráficos de la elegida (aro rojo)", "Clic en Loreto: filtra mapa y gráficos", "Solo tipo E, con los anillos de aislamiento", "Directorio: ordenar por Este y «Ver» en el mapa"]
-text(s, 9.25, 1.45, 3.5, 0.4, "En el video (65 s)", size=16, bold=True, color=rgb(VERDE))
+text(s, 9.25, 1.45, 3.5, 0.4, "En el video (1 min 13 s)", size=16, bold=True, color=rgb(VERDE))
 for i, p_ in enumerate(pasos):
     y = 1.95 + i * 0.7
     text(s, 9.25, y, 0.4, 0.6, str(i + 1), size=18, bold=True, color=rgb(VERDE)); text(s, 9.65, y + 0.03, 3.1, 0.65, p_, size=13, color=rgb(t["txt"]))
@@ -368,7 +372,7 @@ refs = ["Chang, W., Cheng, J., Allaire, J., Sievert, C., Schloerke, B., Xie, Y.,
         "Wickham, H., Hester, J., & Bryan, J. (2024). readr: Read rectangular text data (Versión 2.1.5) [Paquete de R]. https://CRAN.R-project.org/package=readr"]
 text(s, 0.6, 1.45, 8.6, 5.3, [[r] for r in refs], size=12.5, color=rgb(t["txt"]), line=1.0)
 for p in s.shapes[-1].text_frame.paragraphs: p.space_after = Pt(7)
-foto(s, "c_mapa_peru.jpg", 9.55, 1.45, 3.2, 5.25, focus=(0.68, 0.55))
+foto(s, "s03_mapa.jpg", 9.55, 1.45, 3.2, 5.25, focus=(0.42, 0.5), ruta=recorte("s03_mapa.jpg", (290, 880, 2600, 1720), "mapa"))
 notes(s, "Paquetes de R en APA 7 (versiones con las que se probó la app para estas diapositivas; revisar las propias con packageVersion()). Fondos del mapa: Esri, OpenStreetMap y CARTO.")
 
 prs.save(OUT); print("OK", OUT, len(prs.slides), "diapositivas")

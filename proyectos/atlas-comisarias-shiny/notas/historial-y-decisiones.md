@@ -17,3 +17,8 @@
   - La estructura pasó a 4 diapositivas: UI (1/2) htmlTemplate y CSS; UI (2/2) inputs, leafletOutput y plotOutput; servidor (1/2) reactive y observe; servidor (2/2) renderLeaflet/leafletProxy y renderPlot/validate.
   - Cada punto lleva la captura del código con el archivo y los números de línea reales (pygments + Playwright).
   - El deck queda en 23 diapositivas.
+- 2026-12-29 (Daniel): «solo con lo del código que te di, no cambies nada».
+  - Se comprobó que app.R, la plantilla, el CSS y el JS son idénticos a los entregados (md5).
+  - Se quitaron la imagen de portada con texto ocultado por CSS y el puntero agregado al video; la demo se volvió a grabar sin añadidos (1 min 13 s).
+  - El problema usa ahora el texto de la app y las 3 preguntas de los comentarios de app.R (8.1 a 8.3); Resultados responde esas preguntas.
+  - Se quitaron de limitaciones la nota de gob.pe y la frase sobre población y delitos (no salían del proyecto).
