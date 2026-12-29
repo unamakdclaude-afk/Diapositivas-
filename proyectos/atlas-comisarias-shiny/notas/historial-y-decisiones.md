@@ -34,3 +34,4 @@
   - Se guardó tal cual en material-de-apoyo y se hizo la guía de exposición sobre esa versión.
   - Fuente del dataset confirmada por el grupo: MININTER, en la Plataforma Nacional de Datos Abiertos (antes marcada [SIN VERIFICAR]).
   - Avisos en la guía: pie «Atlas de del Perú» en la diapositiva 8; «Excel (.xlsx)» frente al recurso CSV en la diapositiva 4; «cambian 4» son en realidad 3 columnas más lat y long.
+- 2026-12-29 (Daniel): «pero dando una explicación del código usado, el porqué y para qué se usó». La guía ahora trae, por diapositiva, una tabla con el código (líneas reales), qué hace y por qué/para qué se usó, más preguntas de Shiny (reactive frente a reactiveVal, observe frente a observeEvent).
