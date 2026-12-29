@@ -74,3 +74,4 @@ Formato: `AAAA-MM-DD – qué pasó → regla`.
 - Lanzar con `LANG=C.UTF-8`, o las tildes salen rotas.
 - La diapositiva «Demostración» puede llevar un video corto grabado con `recordVideo` de Playwright y convertido a MP4 con ffmpeg. Agregar un puntero visible con `addInitScript`.
 - Verificar que la app reproduce las salidas entregadas (comparar CSV) antes de citar cifras.
+- **Tipos de dato en decks de programación** (Daniel, 2026-12-29): escribir la clase exacta del lenguaje (character, numeric, logical, factor), no «texto», y comprobarla corriendo el código (`sapply(datos, class)`). Si la limpieza cambia el tipo, mostrar «al leer» y «final».

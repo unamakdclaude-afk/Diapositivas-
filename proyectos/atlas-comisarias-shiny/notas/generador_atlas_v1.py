@@ -103,20 +103,20 @@ notes(s, "Contexto: la PNP entrega una tabla. Pregunta: qué comisarías están 
 
 # 4. DATASET
 s = nueva("Dataset")
-text(s, 0.6, 1.4, 7.6, 0.4, "Cada fila es una comisaría básica; se leen 14 columnas útiles.", size=15, color=rgb(t["txt"]))
-filas = [["Campo", "Tipo en R", "Descripción"], ["CODIGO INEI", "texto", "4 dígitos; texto para no perder el 0 inicial"],
-         ["CODIGO CPNP", "texto", "Identificador de la comisaría"], ["NOMBREDD, PP, DI", "texto", "Departamento, provincia y distrito"],
-         ["GPS", "texto", "«latitud,longitud» en grados decimales o en grados-minutos-segundos"],
-         ["MACREGPOL, REGPOL, DIVPOL", "texto", "Macro región, región y división policial"], ["COMISARÍA", "texto", "Nombre, p. ej., «CPNP ILO»"],
-         ["TIPO*", "texto", "Categoría de A (mayor) a E (menor)"], ["RURAL*, SECTORIAL*, ZONAL*", "texto → lógico", "«X» = sí; vacío = no"]]
-tabla(s, t, 0.6, 1.9, 7.6, filas, [2.55, 1.35, 3.7], size=13, alto=0.5)
+text(s, 0.6, 1.4, 7.6, 0.4, [["Las 14 columnas se leen como ", ("character", {"bold": True}), "; en la limpieza cambian 4."]], size=14, color=rgb(t["txt"]))
+filas = [["Campo", "Al leer", "Final", "Descripción"], ["CODIGO INEI", "character", "character", "4 dígitos; conserva el 0 inicial (0957)"],
+         ["CODIGO CPNP", "character", "character", "Identificador de la comisaría"], ["NOMBREDD, PP, DI", "character", "character", "Departamento, provincia y distrito"],
+         ["GPS", "character", "lat, long: numeric", "«lat,long» decimal o grados-min-seg"],
+         ["MACREGPOL, REGPOL, DIVPOL", "character", "character", "Macro región, región y división"], ["COMISARÍA", "character", "character", "Nombre, p. ej., «CPNP ILO»"],
+         ["TIPO*", "character", "character", "Categoría de A (mayor) a E (menor)"], ["RURAL*, SECTORIAL*, ZONAL*", "character", "logical", "«X» = TRUE; vacío = FALSE"]]
+tabla(s, t, 0.6, 1.9, 7.6, filas, [2.65, 1.0, 1.5, 2.45], size=12.5, alto=0.52)
 encajar(s, C("c_csv.jpg"), 8.55, 1.45, 4.2, 1.6, alinear="izq")
 hechos = [("Fuente", "Relación de comisarías PNP básicas a nivel nacional, noviembre de 2019"),
           ("Registros", "1331 filas leídas → 1318 comisarías → 1317 en el mapa"), ("Formato", "CSV (comisarias_1318.csv), 17 columnas; las 3 últimas vacías")]
 for i, (a, b) in enumerate(hechos):
     y = 3.35 + i * 1.12
     text(s, 8.55, y, 4.2, 0.35, a, size=15, bold=True, color=rgb(VERDE)); text(s, 8.55, y + 0.36, 4.2, 0.7, b, size=14, color=rgb(t["txt"]))
-notes(s, "Explicar la tabla: 14 columnas con datos y 3 vacías. Se lee todo como texto para no perder los ceros del código INEI. RURAL, SECTORIAL y ZONAL usan una X para decir sí. La imagen es la vista del archivo original: dos filas de título y luego el encabezado.")
+notes(s, "Explicar la tabla: 14 columnas con datos y 3 vacías. Todo se lee como character a propósito, para no perder los ceros del código INEI y para que R no adivine tipos. Después de limpiar, RURAL, SECTORIAL y ZONAL pasan a logical (la X es TRUE) y del GPS salen lat y long como numeric. Se hace con col_types = cols(.default = col_character()). Comprobado con sapply(datos, class). La imagen es la vista del archivo original: dos filas de título y luego el encabezado.")
 
 # 5. FLUJO DE DATOS (flechas como en la plantilla)
 s = nueva("Flujo de datos")

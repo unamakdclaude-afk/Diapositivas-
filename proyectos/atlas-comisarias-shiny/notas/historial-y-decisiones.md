@@ -8,3 +8,4 @@
   - Sin balotario ni créditos, porque es un proyecto propio. Sí lleva demostración en video, porque la plantilla la pide.
   - [SIN VERIFICAR] Institución que publicó la relación de 2019; se cita solo con su título.
   - El ID de la hoja de Google no se subió al repositorio.
+- 2026-12-29 (Daniel): «¿seguro que son character?». Se comprobó en R con sapply(datos, class): al leer, las 14 son character (col_types = cols(.default = col_character())). Al final: RURAL/SECTORIAL/ZONAL son logical y del GPS salen lat y long como numeric. La tabla del Dataset ahora usa los nombres de clase de R y tiene dos columnas, «Al leer» y «Final».
