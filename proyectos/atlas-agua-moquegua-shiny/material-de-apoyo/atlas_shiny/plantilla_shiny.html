@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas de Calidad del Agua | Moquegua</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Shiny agrega aquí sus archivos (jQuery, leaflet, etc.) -->
+{{ headContent() }}
+
+<!-- Los colores se definen una sola vez, en app.R, y aquí pasan al CSS -->
+<style>
+:root {
+  --azul:{{ colores[["azul"]] }};
+  --azul-2:{{ colores[["azul_2"]] }};
+  --celeste:{{ colores[["celeste"]] }};
+  --aqua:{{ colores[["aqua"]] }};
+  --esmeralda:{{ colores[["esmeralda"]] }};
+  --ambar:{{ colores[["ambar"]] }};
+  --coral:{{ colores[["coral"]] }};
+  --borde:{{ colores[["borde"]] }};
+  --texto:{{ colores[["texto"]] }};
+}
+</style>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body class="en-inicio">
+
+<!-- Solo se ve si este archivo se abre suelto; dentro de Shiny lo oculta atlas.css -->
+<p id="aviso">Esta es la plantilla de la app: no se abre directamente. Abre app.R en RStudio y presiona Run App.</p>
+
+<!-- Cada enlace abre una pestaña; el cambio lo hace www/atlas.js -->
+<nav>
+  <div class="nav-inner ancho" id="menu">
+    <span class="marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s7.5 8 7.5 13a7.5 7.5 0 0 1-15 0C4.500 10 12 2 12 2z" fill="#5eead4"/><path d="M4.600 14c2.500-1.800 5-1.800 7.400 0s4.900 1.800 7.400 0V15a7.500 7.500 0 0 1-15 0z" fill="#0ea5b7"/></svg><span>Atlas del Agua<small>Moquegua, Perú</small></span></span>
+    <a href="#inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M6 9.5V20h12V9.5"/></svg>Resumen</a>
+    <a href="#mapa-seccion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mapa</a>
+    <a href="#estadisticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V5M17 16v-8"/></svg>Estadísticas</a>
+    <a href="#directorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Directorio</a>
+  </div>
+</nav>
+
+<!-- PORTADA: solo se ve en Resumen -->
+<header class="portada">
+  <div class="ancho">
+    <div>
+      <h1>¿Qué patrones muestra el <em>agua superficial</em> de Moquegua?</h1>
+      <p>Explora dónde se monitoreó, qué se midió y cuánto se pudo cuantificar en los registros del OEFA de 2013 a 2026.</p>
+    </div>
+    <!-- La silueta y los puntos salen de los datos: se arman en app.R, sección 10 -->
+    <figure class="silueta">
+      {{ silueta }}
+      <figcaption>Cada punto es un lugar donde se tomó una muestra</figcaption>
+    </figure>
+  </div>
+  <svg class="olas" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 42C240 92 420 2 720 34s480 52 720 4v72H0z"/>
+    <path d="M0 62C200 22 460 92 760 58s460-30 680 8v44H0z"/>
+    <path d="M0 78c260 30 480-22 760 2s460 22 680-6v36H0z"/>
+  </svg>
+</header>
+
+<main class="ancho">
+  <!-- Pestaña: RESUMEN. Muestra los totales de la base, sin filtros -->
+  <section id="inicio" class="vista">
+    <div class="indicadores">
+      <div class="kpi"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></div><div><b>{{ total }}</b><span>registros de laboratorio</span></div></div>
+      <div class="kpi"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>{{ total_sitios }}</b><span>ubicaciones de muestreo</span></div></div>
+      <div class="kpi"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></div><div><b>{{ total_parametros }}</b><span>parámetros evaluados</span></div></div>
+      <div class="kpi"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/><path d="m9.5 14.5 2 2 3.5-4"/></svg></div><div><b>{{ total_pct }}</b><span>de resultados cuantificados</span></div></div>
+    </div>
+
+    <div class="panel contexto-grid">
+      <div>
+        <h2>De una tabla de laboratorio a un atlas</h2>
+        <p>El OEFA registra miles de resultados. Este atlas los ordena por lugar, fecha y parámetro para poder compararlos.</p>
+        <p>Cada punto del mapa es una coordenada y no un código, porque los {{ total_codigos }} códigos de punto se repiten en lugares distintos.</p>
+      </div>
+      <dl class="derivadas">
+        <div><dt>Periodo anual</dt><dd>Agrupa los años para comparar etapas con distinta cantidad de monitoreos.</dd></div>
+        <div><dt>Tipo de resultado</dt><dd>Separa lo medido (=) de lo que quedó bajo (&lt;) o sobre (&gt;) el límite del laboratorio.</dd></div>
+        <div><dt>Grupo analítico</dt><dd>Reúne los parámetros en cinco familias comparables.</dd></div>
+        <div><dt>Porcentaje cuantificado</dt><dd>Permite comparar lugares aunque sus parámetros tengan unidades distintas.</dd></div>
+      </dl>
+    </div>
+
+  </section>
+
+  <!-- Los filtros valen para las otras tres pestañas -->
+  <section class="panel filtros">
+    {{ selectInput("anio", "Año", c("Todos los años" = "Todos"), selectize = FALSE) }}
+    {{ selectInput("grupo", "Grupo analítico", c("Todos los grupos" = "Todos"), selectize = FALSE) }}
+    {{ selectInput("parametro", "Parámetro", c("Todos los parámetros" = "Todos"), selectize = FALSE) }}
+    {{ textInput("buscar", "Punto de monitoreo", placeholder = "Ej. ESP-AS-1, AG-10") }}
+    {{ actionButton("limpiar", "Limpiar filtros") }}
+    <p class="conteo">
+      <span><b>{{ textOutput("kpi_registros", inline = TRUE) }}</b> registros</span>
+      <span><b>{{ textOutput("kpi_sitios", inline = TRUE) }}</b> ubicaciones</span>
+      <span>{{ textOutput("kpi_codigos", inline = TRUE) }}</span>
+      <span><b>{{ textOutput("kpi_parametros", inline = TRUE) }}</b> parámetros</span>
+      <span><b>{{ textOutput("kpi_pct", inline = TRUE) }}</b> cuantificado {{ textOutput("kpi_anios", inline = TRUE) }}</span>
+    </p>
+  </section>
+
+  <!-- Pestaña: MAPA -->
+  <section id="mapa-seccion" class="vista oculta">
+    <div class="seccion-hdr">
+      <h2>Mapa interactivo de estaciones</h2>
+      <span class="meta">{{ textOutput("meta_mapa", inline = TRUE) }}</span>
+    </div>
+    <div class="mapa-barra">
+      {{ radioButtons("modo", "Color de los puntos", c("Porcentaje cuantificado" = "pct", "Mediana del parámetro de referencia" = "mediana"), inline = TRUE) }}
+    </div>
+    {{ leafletOutput("mapa", height = "540px") }}
+    {{ uiOutput("seleccion") }}
+  </section>
+
+  <!-- Pestaña: ESTADÍSTICAS. Aquí solo va el lugar de cada gráfico: todos se dibujan
+       en R con ggplot2 (app.R, sección 9) y llegan por plotOutput -->
+  <section id="estadisticas" class="vista oculta">
+    <div class="seccion-hdr">
+      <h2>Estadísticas ambientales</h2>
+      <span class="meta">{{ textOutput("meta_parametro", inline = TRUE) }}</span>
+    </div>
+    <div class="graficos">
+      <div class="grafico">{{ plotOutput("tiempo", height = "100%") }}</div>
+      <div class="grafico">{{ plotOutput("barras", height = "100%") }}</div>
+      <div class="grafico">{{ plotOutput("grupos", height = "100%") }}</div>
+      <div class="grafico">
+        {{ radioButtons("forma", "Tipo de gráfico", c("Cajas", "Dispersión"), inline = TRUE) }}
+        {{ plotOutput("distribucion", height = "100%") }}
+      </div>
+      <div class="grafico ancha">{{ plotOutput("calor", height = "100%") }}</div>
+    </div>
+    <p class="nota">Para ver un solo lugar, haz clic en un punto del mapa. Las concentraciones usan una sola unidad y un solo grupo por parámetro. Que un resultado se cuantifique no significa que el agua incumpla los ECA: el atlas es descriptivo.</p>
+  </section>
+
+  <!-- Pestaña: DIRECTORIO -->
+  <section id="directorio" class="vista oculta">
+    <div class="seccion-hdr">
+      <h2>Directorio de monitoreos</h2>
+      <span class="meta">{{ textOutput("contador", inline = TRUE) }}</span>
+    </div>
+    <div class="tabla-barra">
+      {{ downloadLink("descargar", "Descargar CSV filtrado", class = "descarga") }}
+    </div>
+    {{ uiOutput("tabla", class = "tabla-contenedor") }}
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <span><b>Atlas de Calidad del Agua</b> · Proyecto académico, Universidad Nacional de Moquegua</span>
+    <span>Datos: OEFA (2013–2026) · Mapas: Esri</span>
+  </div>
+</footer>
+
+<script src="atlas.js"></script>
+</body>
+</html>

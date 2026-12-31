@@ -18,3 +18,4 @@ Al comenzar la primera sesión del amigo: preguntar nombre/alias y preferencias 
   - El contenido sale únicamente del código y los archivos entregados: comentarios, textos de la app y salidas al correrla. Nada de datos de fuera (web, deducciones propias).
   - Las capturas y los videos muestran la app tal cual: sin CSS inyectado, sin punteros ni marcas agregadas.
   - El código nunca se modifica para hacer las diapositivas.
+- **Daniel – paleta por deck** (2026-12-31): puede pedir otra paleta para un deck concreto. Ejemplo: celeste para el Atlas del Agua, usando los colores de la propia app. Esa paleta se aplica solo a ese deck; «Grafito y bosque» sigue siendo la base.
